@@ -16,7 +16,6 @@ import {
   Info, 
   ArrowRight, 
   TrendingUp, 
-  Crosshair, 
   ShieldCheck,
   Layers,
   ChevronRight
@@ -50,7 +49,7 @@ import { PHASE2_EXCHANGE_RULES } from '../data/exchangeRulesP2';
 const Conversores: React.FC = () => {
   const { t, i18n } = useTranslation();
   const { playHover, playClick } = useSound();
-  const [activeTab, setActiveTab] = useState<'treasures' | 'speedups' | 'resources' | 'luminio' | 'equipment' | 'jewels_files'>('treasures');
+  const [activeTab, setActiveTab] = useState<'treasures' | 'speedups' | 'resources' | 'luminio' | 'jewels_files'>('treasures');
   const [selectedP2RuleId, setSelectedP2RuleId] = useState<string>(PHASE2_EXCHANGE_RULES[0].id);
   const [p2Mode, setP2Mode] = useState<'input' | 'output'>('input');
   const [p2Amount, setP2Amount] = useState<number>(100);
@@ -467,26 +466,6 @@ ${t('converters.clipboard.source')}`;
             )}
             <Gem size={16} className="relative z-10" />
             <span className="relative z-10">{t('converters.tabs.luminio')}</span>
-          </button>
-
-          <button
-            onClick={() => { playClick(); setActiveTab('equipment'); }}
-            onMouseEnter={playHover}
-            className={`relative flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs sm:text-sm transition-colors duration-200 cursor-pointer ${
-              activeTab === 'equipment'
-                ? 'text-white'
-                : 'text-gray-400 hover:text-white hover:bg-neutral-900 border border-transparent'
-            }`}
-          >
-            {activeTab === 'equipment' && (
-              <motion.span
-                layoutId="conversores-active-tab"
-                transition={TACTICAL_SPRING}
-                className="absolute inset-0 rounded-xl bg-blood-red shadow-[0_0_15px_rgba(255,0,0,0.4)] border border-red-500/40 -z-10"
-              />
-            )}
-            <Crosshair size={16} className="relative z-10" />
-            <span className="relative z-10">{t('converters.tabs.equipment')}</span>
           </button>
 
           <button
@@ -1546,99 +1525,6 @@ ${t('converters.clipboard.source')}`;
             </motion.div>
           )}
 
-          {/* ============================================================ */}
-          {/* TAB 5: ACCESO RÁPIDO A EQUIPAMIENTO Y ARMAS EXCLUSIVAS       */}
-          {/* ============================================================ */}
-          {activeTab === 'equipment' && (
-            <motion.div
-              key="equipment-tab"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              className="space-y-8"
-            >
-              <div className="bg-neutral-950/90 border border-neutral-800 rounded-2xl p-4 sm:p-8 backdrop-blur-md relative overflow-hidden shadow-2xl">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 border-b border-neutral-800/80 pb-5">
-                  <div>
-                    <h2 className="text-xl sm:text-2xl font-bebas tracking-wide text-white flex items-center gap-2.5">
-                      <Crosshair className="text-blood-red" size={24} />
-                      {t('converters.equipment.title')}
-                    </h2>
-                    <p className="text-xs sm:text-sm text-gray-400 font-inter">
-                      {t('converters.equipment.desc')}
-                    </p>
-                  </div>
-
-                  <Link
-                    to="/heroes"
-                    className="px-4 py-2 rounded-xl bg-blood-red hover:bg-red-700 text-xs font-mono text-white flex items-center gap-2 transition-colors shadow-lg shadow-blood-red/30"
-                  >
-                    <span>{t('converters.equipment.btn_explore')}</span>
-                    <ChevronRight size={14} />
-                  </Link>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="p-5 rounded-2xl bg-neutral-900/50 border border-neutral-800">
-                    <h3 className="text-base font-bebas tracking-wide text-white mb-2 flex items-center gap-2">
-                      <Sparkles size={18} className="text-amber-400" />
-                      {t('converters.equipment.normal_title')}
-                    </h3>
-                    <p className="text-xs text-gray-400 font-inter leading-relaxed mb-4">
-                      {t('converters.equipment.normal_desc')}
-                    </p>
-                    <div className="space-y-2 font-mono text-xs text-gray-300">
-                      <div className="flex justify-between p-2 rounded bg-neutral-950">
-                        <span>{t('converters.equipment.upgrade_parts_label')}</span>
-                        <strong className="text-amber-400">{t('converters.equipment.upgrade_parts_val')}</strong>
-                      </div>
-                      <div className="flex justify-between p-2 rounded bg-neutral-950">
-                        <span>{t('converters.equipment.legend_weapons_label')}</span>
-                        <strong className="text-purple-400">{t('converters.equipment.legend_weapons_val')}</strong>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="p-5 rounded-2xl bg-neutral-900/50 border border-neutral-800">
-                    <h3 className="text-base font-bebas tracking-wide text-white mb-2 flex items-center gap-2">
-                      <Gem size={18} className="text-blood-red" />
-                      {t('converters.equipment.exclusive_title')}
-                    </h3>
-                    <p className="text-xs text-gray-400 font-inter leading-relaxed mb-4">
-                      {t('converters.equipment.exclusive_desc')}
-                    </p>
-                    <div className="space-y-2 font-mono text-xs text-gray-300">
-                      <div className="flex justify-between p-2 rounded bg-neutral-950">
-                        <span>{t('converters.equipment.unlock_label')}</span>
-                        <strong className="text-blood-red">{t('converters.equipment.unlock_val')}</strong>
-                      </div>
-                      <div className="flex justify-between p-2 rounded bg-neutral-950">
-                        <span>{t('converters.equipment.max_label')}</span>
-                        <strong className="text-amber-400">{t('converters.equipment.max_val')}</strong>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-6 p-4 rounded-xl bg-neutral-900/30 border border-neutral-800 text-center">
-                  <p className="text-xs text-gray-400 font-inter mb-3">
-                    {t('converters.equipment.explore_prompt')}
-                  </p>
-                  <div className="flex flex-wrap justify-center gap-2">
-                    {['leon', 'bsaa-chris', 'sheva', 'cazadora', 'hunk'].map(id => (
-                      <Link
-                        key={id}
-                        to={`/heroes/${id}`}
-                        className="px-3 py-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-xs font-mono text-gray-300 uppercase hover:text-white transition-colors"
-                      >
-                        {id.replace('-', ' ')}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          )}
         </AnimatePresence>
       </div>
     </div>
