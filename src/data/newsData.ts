@@ -51,6 +51,201 @@ export interface NewsArticle {
 
 export const NEWS_DATA: NewsArticle[] = [
   {
+    id: 'actualizacion-herramientas-as-7d-skins-mitico',
+    date: '12 DIC 2026',
+    readTime: '5 min',
+    author: 'Red Queen Intelligence',
+    version: 'v1.12.2',
+    category: 'tools',
+    tag: {
+      es: 'GUÍA DE NOVEDADES Y HERRAMIENTAS',
+      en: 'NEW TOOLS & FEATURES GUIDE',
+      ja: '新機能・ツール活用ガイド'
+    },
+    badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+    title: {
+      es: 'Gran Renovación de la Wiki: Calculadora de Puntos Cumbre de Ases (7 Días), Modo Mítico 7★+, Sección de Skins y Cómo Usar Cada Herramienta',
+      en: 'Major Wiki Overhaul: 7-Day Ace Summit Points Calculator, Mythic 7★+ Mode, Hero Skins Hub & How Every Tool Works',
+      ja: 'Wiki大型アップデート：エースサミット7日間ポイント計算機・神話7★+モード・スキン一覧と全ツール使い方ガイド'
+    },
+    excerpt: {
+      es: 'Estrenamos la calculadora completa de 7 días para la Cumbre de Ases (y base SvS) con Asistente de CP y aceleradores con colores de rareza, límites reales P1–P5 en el Árbol de Luminio, fondos oficiales de rareza con Modo Mítico 7★+, sección dedicada de Skins, nuevo render de Albert Wesker y tutorial interactivo en /herramientas.',
+      en: 'Introducing the full 7-day Ace Summit (& SvS) Points Calculator with Research CP Assistant and rarity-colored speedups, authentic P1–P5 Luminio Lab limits, official Mythic 7★+ card backgrounds, dedicated Hero Skins showcase & hero tab, full-body Albert Wesker render, and an interactive /herramientas tutorial.',
+      ja: 'エースサミット7日間ポイント計算機（研究CPアシスタント・レアリティ色別加速付き）、ルミニウム研究所P1〜P5の実制限対応、公式レアリティ背景＆神話7★+切替、英雄スキン専用セクション＆個別タブ、ウェスカー全身ビジュアル、さらに/herramientas対話型チュートリアルを実装しました。'
+    },
+    intro: {
+      es: 'Hemos desplegado una actualización masiva enfocada en ayudarte a planificar eventos y comparar héroes con máxima precisión. En este boletín te explicamos qué hay de nuevo y cómo sacar el máximo partido a cada herramienta paso a paso.',
+      en: 'We have deployed a major update focused on helping you plan competitive events and compare operatives with zero guesswork. Here is everything new and a step-by-step guide on how each tool works.',
+      ja: 'イベント計画と英雄比較をより正確かつ快適に行うための大型アップデートを実装しました。追加された全機能と、それぞれの具体的な使い方をわかりやすく解説します。'
+    },
+    image: '/noticias/Event_1st_2nd_BG_01.webp',
+    gallery: [
+      {
+        src: '/noticias/Event_1st_2nd_BG_01.webp',
+        caption: {
+          es: 'Nueva Calculadora de Puntos de Eventos (Cumbre de Ases 7 Días + SvS) en /herramientas',
+          en: 'New 7-Day Ace Summit & SvS Event Points Calculator inside /herramientas',
+          ja: '/herramientas に新登場したエースサミット7日間＆SvSポイント計算機'
+        }
+      },
+      {
+        src: '/noticias/Lucky_Box_Wesker.webp',
+        caption: {
+          es: 'Albert Wesker, Agente Leon y Ada Wong (RE4) con visuales oficiales, armas exclusivas y Modo Mítico 7★+',
+          en: 'Albert Wesker, Agent Leon & Ada Wong (RE4) with official renders, exclusive weapons & Mythic 7★+ Mode',
+          ja: 'ウェスカー・エージェントレオン・エイダ(RE:4)の公式ビジュアル・専用武器・神話7★+表示'
+        }
+      }
+    ],
+    isFeatured: true,
+    actionLink: {
+      href: '/herramientas?tab=training',
+      label: {
+        es: 'Abrir Calculadora de Eventos',
+        en: 'Open Event Points Calculator',
+        ja: 'イベント計算機を開く'
+      }
+    },
+    highlights: {
+      es: [
+        'Calculadora de Puntos Cumbre de Ases (7 Días) en /herramientas: introduce tu inventario real por día, usa el Asistente de CP de Investigaciones/Luminio y simula colas de tropas con aceleradores con colores de rareza u OCR.',
+        'Árbol de Luminio con Requisitos Reales (P1–P5): el simulador respeta ahora el nivel real de tu Laboratorio de Luminio y solo exige el nivel mínimo parcial de cada nodo previo.',
+        'Fondos Oficiales y Modo Mítico 7★+ en /heroes y /comparador: alterna entre Legendario (dorado) y Mítico 7★+ (rojo cristalizado) en la galería y el comparador, con estadísticas máximas directas a Nv. 100.',
+        'Nueva Sección de Skins / Aspectos: pestaña dedicada en /heroes solo para operativos con skin (Claire y Ashley activas; Ada marcada como No Activada Aún) y pestaña propia Skin / Aspecto dentro de cada héroe.',
+        'Gen 6 Pulido + Tutorial Interactivo: cuerpo completo oficial de Albert Wesker, iconos reales de armas exclusivas y habilidades de arma, Modo Rendimiento en el menú superior y tour guiado en /herramientas.'
+      ],
+      en: [
+        '7-Day Ace Summit Points Calculator (/herramientas): enter your actual daily inventory, use the Research/Luminio CP Assistant, and simulate Day 3 troop training queues with rarity-colored speedups or OCR.',
+        'Luminio Tree with Real Lab Caps (P1–P5): enforces authentic Luminio Lab prestige caps and exact partial prerequisite levels instead of forcing max level on parent nodes.',
+        'Official Card Backgrounds & Mythic 7★+ Mode (/heroes & /comparador): switch between Legendary (gold) and Mythic 7★+ (crimson) visuals with direct Lv. 100 max stats.',
+        'Dedicated Hero Skins Hub & Tab: browse only operatives with official skins inside /heroes (Claire & Ashley active; Ada flagged as Not Active Yet) plus a dedicated Skin tab inside each hero dossier.',
+        'Gen 6 Polish & Interactive Tools Tutorial: full-body Albert Wesker render, official Gen 6 exclusive weapon & weapon-skill icons, Performance Mode toggle in the Navbar, and a step-by-step tour in /herramientas.'
+      ],
+      ja: [
+        'エースサミット7日間ポイント計算機（/herramientas）：日ごとの手持ち資材から獲得ポイントを算出し、研究CPアシスタントやDay3訓練シミュレーター（レアリティ色別加速・OCR対応）で最適化。',
+        'ルミニウム研究ツリーのP1〜P5実制限対応：研究所レベル上限と前提ノードの必要最小レベルを正確に反映し、無駄のない育成ルートを計画可能に。',
+        '公式レアリティ背景＆神話7★+モード（/heroes・/comparador）：伝説（金）と神話7★+（紅）をワンタップ切替でき、Lv.100最大ステータスで直接比較可能。',
+        '英雄スキン専用セクション＆個別タブ：スキン実装済み英雄のみを一覧表示（クレア・アシュリーは実装済み、エイダは未実装表示）し、各英雄画面に「スキン」タブを追加。',
+        '第6世代ビジュアル刷新＆ツールチュートリアル：ウェスカー全身イラスト・専用武器＆武器スキルアイコン完備、ナビバーのパフォーマンス切替、/herramientas対話型ガイドを実装。'
+      ]
+    },
+    sections: [
+      {
+        title: {
+          es: '1. Cómo usar la Calculadora de Puntos Cumbre de Ases (7 Días)',
+          en: '1. How to Use the 7-Day Ace Summit Points Calculator',
+          ja: '1. エースサミット7日間ポイント計算機の使い方'
+        },
+        description: {
+          es: 'Disponible en /herramientas dentro de la pestaña Puntos SvS / AS. Está diseñada para que sepas exactamente cuántos puntos puedes hacer con lo que tienes en tu mochila antes de gastar recursos:',
+          en: 'Live inside /herramientas under the SvS / AS Points tab. Built so you know your exact achievable score from your real inventory before spending a single resource:',
+          ja: '/herramientas の「SvS / ASポイント」タブから利用できます。資材を消費する前に実際の獲得予定ポイントを正確に把握できます：'
+        },
+        items: {
+          es: [
+            'Elige el Día del Evento (Días 1 al 7): cada día agrupa sus fuentes oficiales de puntos (Luminio, Aceleradores, Equipamiento, Joyas, Tesoros, Archivos de Héroe, Recolección y Aumento de Poder CP) con enlaces directos a nuestras otras calculadoras.',
+            'Usa el Asistente de CP de Investigaciones: si no sabes cuánto Poder de Combate (CP) te dará subir tecnología, despliega el asistente para sumar nodos de Luminio o investigaciones base y pasarlo con un clic al cálculo del día.',
+            'Simula el Día 3 (Entrenamiento de Tropas): carga tus Aceleradores Generales (1m a 8h) y de Entrenamiento (1m a 1h) —ahora con sus colores oficiales de rareza— o súbelos con Escanear OCR, configura tus colas de entrenamiento/ascenso y revisa tu total semanal frente a tu meta.'
+          ],
+          en: [
+            'Pick any Event Day (Days 1–7): each day organizes its official point sources (Luminio, Speedups, Gear, Jewels, Treasures, Hero Files, Gathering, and CP Gains) with quick links to our companion calculators.',
+            'Use the Research CP Assistant: unsure how much Combat Power a research upgrade grants? Open the assistant to sum Luminio or base tech CP presets and apply them directly to your daily score.',
+            'Simulate Day 3 (Troop Training): enter your General (1m–8h) and Training (1m–1h) speedups—now styled with official rarity colors—or scan them via OCR, add training/promotion queues, and track your weekly total against your target goal.'
+          ],
+          ja: [
+            'イベント日程（Day 1〜7）を選択：日ごとの公式ポイント項目（ルミニウム、加速、装備、ジュエル、秘宝、英雄ファイル、採集、戦力上昇）を整理し、関連計算機へすぐ移動できます。',
+            '研究CPアシスタントを活用：研究で上がる戦力（CP）が分からない時は、アシスタントからルミニウムや基礎研究のプリセットを加算してワンクリック反映できます。',
+            'Day 3（部隊訓練）シミュレーター：公式レアリティ色に刷新された汎用加速（1分〜8時間）と訓練加速（1分〜1時間）を入力（またはOCR読込）し、目標スコアとの差分を確認できます。'
+          ]
+        }
+      },
+      {
+        title: {
+          es: '2. Árbol de Luminio con Límites Reales (P1–P5) y 723 Investigaciones Base',
+          en: '2. Luminio Tree with Authentic Lab Caps (P1–P5) & 723 Base Techs',
+          ja: '2. ルミニウム研究所P1〜P5制限＆基礎研究723種エクスプローラー'
+        },
+        description: {
+          es: 'En la pestaña Luminio (Árbol) de /herramientas actualizamos el simulador con las reglas exactas del juego:',
+          en: 'Inside the Luminio (Tree) tab of /herramientas, the simulator now mirrors exact in-game progression rules:',
+          ja: '/herramientas の「ルミニウム（ツリー）」タブをゲーム内の実仕様に完全準拠させました：'
+        },
+        items: {
+          es: [
+            'Selecciona tu Nivel de Laboratorio de Luminio (P1 a P5): los nodos bloqueados por nivel de edificio te indicarán exactamente qué Prestigio de Laboratorio requieren.',
+            'Dependencias Parciales Reales: ya no necesitas llenar al máximo un nodo anterior para avanzar al siguiente; el árbol activa automáticamente solo el nivel mínimo exigido por el juego.',
+            'Explorador de Investigaciones Base: justo debajo del árbol puedes consultar las 723 tecnologías del laboratorio normal (costes de recursos, Tierra Rara y CP ganado).'
+          ],
+          en: [
+            'Set your Luminio Lab Level (P1 to P5): nodes gated by building level now display the exact Lab Prestige required.',
+            'Real Partial Prerequisites: you no longer have to max a parent node to unlock the next tier—the tree auto-fills only the exact minimum prerequisite level required in-game.',
+            'Base Research Explorer: directly below the Luminio tree, browse all 723 regular lab technologies including resource costs, Rare Earth, and Combat Power gains.'
+          ],
+          ja: [
+            'ルミニウム研究所レベル（P1〜P5）を選択：施設レベル制限のあるノードには必要なプレステージ段階が明示されます。',
+            '前提レベルの正確な自動設定：親ノードを最大にする必要はなく、ゲーム内で実際に必要な最小レベルのみが自動で確保されます。',
+            '基礎研究723種エクスプローラー：ツリー下部から通常研究所の全723研究の必要資源・レアアース・獲得戦力を検索できます。'
+          ]
+        }
+      },
+      {
+        title: {
+          es: '3. Modo Mítico 7★+, Sección de Skins y Fichas Gen 6 a Nv. 100',
+          en: '3. Mythic 7★+ Mode, Hero Skins Hub & Lv. 100 Gen 6 Dossiers',
+          ja: '3. 神話7★+モード、スキン一覧＆第6世代Lv.100データ刷新'
+        },
+        description: {
+          es: 'Renovamos /heroes, /heroes/:id y /comparador para reflejar fielmente cómo se ven y escalan los operativos en el juego:',
+          en: 'We upgraded /heroes, /heroes/:id, and /comparador to match how operatives look and scale in-game:',
+          ja: '/heroes・/heroes/:id・/comparador をゲーム内の表示と育成仕様に合わせて大幅にブラッシュアップしました：'
+        },
+        items: {
+          es: [
+            'Fondos Oficiales y Toggle Legendario 6★ ↔ Mítico 7★+: al activar la vista Mítica en /heroes o /comparador, todos los Legendarios (y Albert Wesker como Arch-Villano) cambian a su fondo rojo cristalizado oficial.',
+            'Sección de Skins / Aspectos en /heroes y Pestaña Propia: consulta de un vistazo los operativos que tienen Aspecto (Claire y Ashley activas; Ada Wong marcada como No Activada Aún) y abre su calculadora de 100 niveles desde la nueva pestaña Skin / Aspecto dentro de cada héroe.',
+            'Estadísticas Directas a Nv. 100 y Gen 6 Completo: eliminamos la vista redundante de Nv. 80 para comparar siempre a Nv. 100, estrenamos el render de cuerpo completo de Albert Wesker y conectamos los iconos oficiales de armas exclusivas y habilidades de arma para toda la Gen 6.'
+          ],
+          en: [
+            'Official Card Backgrounds & Legend 6★ ↔ Mythic 7★+ Toggle: flip to Mythic view in /heroes or /comparador to see all Legendary heroes (and Arch-Villain Albert Wesker) switch to their official crimson Mythic card background.',
+            'Hero Skins Section & Dedicated Hero Tab: view all operatives with official skins at a glance in /heroes (Claire & Ashley active; Ada Wong flagged as Not Active Yet) and jump straight into their 100-level Skin calculator tab inside each hero dossier.',
+            'Direct Lv. 100 Max Stats & Complete Gen 6 Visuals: removed the redundant Lv. 80 toggle for cleaner Lv. 100 comparisons, added Albert Wesker’s full-body render, and wired official Gen 6 exclusive weapon & weapon-skill icons.'
+          ],
+          ja: [
+            '公式カード背景＆伝説6★ ↔ 神話7★+切替：/heroes や /comparador で神話表示に切り替えると、全レジェンダリー英雄（およびウェスカー）が公式の紅い神話背景へ変化します。',
+            'スキン一覧＆英雄個別「スキン」タブ：スキン対象英雄（クレア・アシュリー実装済み／エイダ未実装）を /heroes から一覧でき、各英雄ページの専用タブでLv.1〜100の必要素材を計算できます。',
+            'Lv.100最大ステータス統一＆第6世代完全版：比較しやすいLv.100表示へ統一し、ウェスカー全身ビジュアルと第6世代の専用武器・武器スキル公式アイコンを反映しました。'
+          ]
+        }
+      },
+      {
+        title: {
+          es: '4. Tutorial Interactivo en /herramientas y Modo Rendimiento',
+          en: '4. Interactive /herramientas Tutorial & Performance Mode',
+          ja: '4. /herramientas 対話型チュートリアル＆パフォーマンスモード'
+        },
+        description: {
+          es: 'Para que cualquier jugador pueda dominar la web en segundos y navegar fluido desde cualquier dispositivo:',
+          en: 'Built so any commander can master every calculator in seconds with smooth 60 FPS navigation on any device:',
+          ja: 'どの端末からでも快適に操作し、各計算機の使い方をすぐ把握できるよう改善しました：'
+        },
+        items: {
+          es: [
+            'Botón de Tutorial en /herramientas: haz clic en "Ver Tutorial" en la parte superior de /herramientas para recorrer paso a paso Mansión, Puntos SvS / AS, Tesoros/Joyas, Luminio, Villanos y Conversores.',
+            'Modo Rendimiento en la Barra Superior: si usas un PC modesto o prefieres cero animaciones, puedes activar o desactivar los efectos Motion Graphics al instante desde el botón de rayo en el menú superior.'
+          ],
+          en: [
+            'Guided Tutorial in /herramientas: click the Tutorial button at the top of /herramientas for a quick step-by-step tour covering Mansion, SvS/AS Points, Treasures/Jewels, Luminio, Villains, and Converters.',
+            'Navbar Performance Mode Toggle: toggle Motion Graphics on or off at any time from the top navigation bar so the site stays smooth on every PC and mobile device.'
+          ],
+          ja: [
+            '/herramientas チュートリアルボタン：ページ上部のチュートリアルから、拠点・イベント計算機・秘宝/ジュエル・ルミニウム・ヴィラン・変換機の使い方を順番に確認できます。',
+            'ナビバーのパフォーマンス切替：お使いのPCやスマホに合わせて、画面上部のボタンからいつでもモーション演出のON/OFFを切り替えられます。'
+          ]
+        }
+      }
+    ]
+  },
+  {
     id: 'parche-v1-12-0-wesker-ruinas-llaveros',
     date: '26 NOV 2026',
     readTime: '6 min',
@@ -105,7 +300,7 @@ export const NEWS_DATA: NewsArticle[] = [
         }
       }
     ],
-    isFeatured: true,
+    isFeatured: false,
     actionLink: {
       href: '/guias/ruinas-y-villanos-maestros',
       label: {
