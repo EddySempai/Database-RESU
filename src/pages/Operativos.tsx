@@ -1,23 +1,21 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { TACTICAL_EASE, TACTICAL_SPRING, SpotlightCard } from '../components/MotionPrimitives';
 import { Target, Search, Filter } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { useOperativos } from '../hooks/useOperativos';
 import { useSound } from '../contexts/SoundContext';
+import { isDefender, isAttacker, isRanger, getUnitIconUrl } from '../utils/unitIcons';
 
-const isDefender = (type: string) => type?.toLowerCase().includes('defen') || type?.includes('ディフェン');
-const isAttacker = (type: string) => type?.toLowerCase().includes('atac') || type?.toLowerCase().includes('attack') || type?.includes('アタッカー');
-const isRanger = (type: string) => type?.toLowerCase().includes('rang') || type?.includes('レンジャー');
 const isLegendary = (rarity: string) => rarity?.toLowerCase().includes('legen') || rarity?.includes('レジェン');
 const isCommon = (rarity: string) => rarity?.toLowerCase().includes('com') || rarity?.includes('コモン');
 
 const getUnitIcon = (type: string) => {
-  if (isDefender(type)) return <img src="/icons/units/UI_Hero_Infantry.webp" alt="Defensor" className="w-3.5 h-3.5 object-contain inline-block shrink-0" />;
-  if (isAttacker(type)) return <img src="/icons/units/UI_Hero_Heavy.webp" alt="Atacante" className="w-3.5 h-3.5 object-contain inline-block shrink-0" />;
-  if (isRanger(type)) return <img src="/icons/units/UI_Hero_Rifle.webp" alt="Ranger" className="w-3.5 h-3.5 object-contain inline-block shrink-0" />;
-  return null;
+  const iconUrl = getUnitIconUrl(type);
+  if (!iconUrl) return null;
+  return <img src={iconUrl} alt={type} className="w-3.5 h-3.5 object-contain inline-block shrink-0" />;
 };
 
 const Heroes = () => {
@@ -129,9 +127,16 @@ const Heroes = () => {
                       key={opt.id}
                       onMouseEnter={playHover}
                       onClick={() => { playClick(); setFilterType(opt.id); }}
-                      className={`text-xs font-mono px-2 py-1 border transition-colors ${filterType === opt.id ? 'bg-white/10 border-white text-white' : 'bg-black border-gray-800 text-gray-400 hover:border-gray-500'}`}
+                      className={`relative text-xs font-mono px-2.5 py-1 border transition-colors cursor-pointer ${filterType === opt.id ? 'border-white text-white' : 'bg-black border-gray-800 text-gray-400 hover:border-gray-500'}`}
                     >
-                      {opt.label}
+                      {filterType === opt.id && (
+                        <motion.span
+                          layoutId="heroes-filter-type"
+                          transition={TACTICAL_SPRING}
+                          className="absolute inset-0 bg-white/15 -z-10"
+                        />
+                      )}
+                      <span className="relative z-10">{opt.label}</span>
                     </button>
                   ))}
                 </div>
@@ -145,9 +150,16 @@ const Heroes = () => {
                       key={opt.id}
                       onMouseEnter={playHover}
                       onClick={() => { playClick(); setFilterRarity(opt.id); }}
-                      className={`text-xs font-mono px-2 py-1 border transition-colors ${filterRarity === opt.id ? 'bg-white/10 border-white text-white' : 'bg-black border-gray-800 text-gray-400 hover:border-gray-500'}`}
+                      className={`relative text-xs font-mono px-2.5 py-1 border transition-colors cursor-pointer ${filterRarity === opt.id ? 'border-white text-white' : 'bg-black border-gray-800 text-gray-400 hover:border-gray-500'}`}
                     >
-                      {opt.label}
+                      {filterRarity === opt.id && (
+                        <motion.span
+                          layoutId="heroes-filter-rarity"
+                          transition={TACTICAL_SPRING}
+                          className="absolute inset-0 bg-white/15 -z-10"
+                        />
+                      )}
+                      <span className="relative z-10">{opt.label}</span>
                     </button>
                   ))}
                 </div>
@@ -157,29 +169,37 @@ const Heroes = () => {
         )}
       </AnimatePresence>
 
-      {/* Tarjetas Originales de Héroes con Icono Circular de la Tier List en la Esquina */}
-      <motion.div 
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ staggerChildren: 0.1 }}
-        className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6"
-      >
+      {/* Tarjetas Originales de Héroes con Entrada Fluida GPU */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
         {filteredOperativos.map((op: any, idx) => {
           const localImage = `/operativos/${op.imageUrl.split('/').pop()}`;
           return (
-            <Link 
-              to={`/heroes/${op.id}`}
-              key={idx} 
-              onMouseEnter={playHover}
-              onClick={playClick}
-              className={`group relative bg-[#050505] border ${isLegendary(op.rarity) ? 'border-yellow-600/30 hover:border-yellow-500/80 shadow-[0_0_10px_rgba(202,138,4,0.05)] hover:shadow-[0_0_15px_rgba(202,138,4,0.2)] card-shine' : (isCommon(op.rarity) ? 'border-blue-900/50 hover:border-blue-500/80' : 'border-purple-900/50 hover:border-purple-500/80')} overflow-hidden cursor-pointer transition-all duration-300 flex flex-col h-[280px]`}
+            <motion.div
+              key={op.id}
+              layout="position"
+              initial={{ opacity: 0, y: 18, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.38, delay: Math.min(idx * 0.02, 0.28), ease: TACTICAL_EASE }}
             >
-              <motion.div 
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: idx * 0.05 }}
-                className={`flex flex-col h-full bg-gradient-to-t ${isLegendary(op.rarity) ? 'from-[#1a1400] to-[#111]' : (isCommon(op.rarity) ? 'from-[#000a1a] to-[#111]' : 'from-[#1a001a] to-[#111]')} relative overflow-hidden`}
+              <SpotlightCard
+                glowColor={
+                  isLegendary(op.rarity)
+                    ? 'rgba(234, 179, 8, 0.28)'
+                    : isCommon(op.rarity)
+                      ? 'rgba(59, 130, 246, 0.24)'
+                      : 'rgba(168, 85, 247, 0.26)'
+                }
+                className="h-full"
               >
+              <Link 
+                to={`/heroes/${op.id}`}
+                onMouseEnter={playHover}
+                onClick={playClick}
+                className={`group relative bg-[#050505] border ${isLegendary(op.rarity) ? 'border-yellow-600/30 hover:border-yellow-500/80 shadow-[0_0_10px_rgba(202,138,4,0.05)] hover:shadow-[0_0_20px_rgba(202,138,4,0.28)] card-shine' : (isCommon(op.rarity) ? 'border-blue-900/50 hover:border-blue-500/80' : 'border-purple-900/50 hover:border-purple-500/80')} overflow-hidden cursor-pointer transition-colors duration-300 flex flex-col h-[280px]`}
+              >
+                <div 
+                  className={`flex flex-col h-full bg-gradient-to-t ${isLegendary(op.rarity) ? 'from-[#1a1400] to-[#111]' : (isCommon(op.rarity) ? 'from-[#000a1a] to-[#111]' : 'from-[#1a001a] to-[#111]')} relative overflow-hidden`}
+                >
                 
                 {/* Icono Circular de Clase con Expansión de Nombre al hacer Hover */}
                 {op.unitType && op.unitType !== 'Desconocido' && (
@@ -234,11 +254,13 @@ const Heroes = () => {
                     {op.name}
                   </h3>
                 </div>
-              </motion.div>
+              </div>
             </Link>
+              </SpotlightCard>
+          </motion.div>
           );
         })}
-      </motion.div>
+      </div>
       
       {filteredOperativos.length === 0 && (
         <div className="text-center py-20 font-mono text-gray-500">

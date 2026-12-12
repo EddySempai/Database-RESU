@@ -67,7 +67,9 @@ input[type=number] {
   100% { transform: translateY(0px); }
 }
 .animate-icon-float {
-  animation: icon-float 3s ease-in-out infinite;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: icon-float 3s ease-in-out infinite;
+  }
 }
 
 @keyframes pulse-slow {
@@ -75,7 +77,9 @@ input[type=number] {
   50% { opacity: 0.9; transform: scale(0.98); }
 }
 .animate-pulse-slow {
-  animation: pulse-slow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: pulse-slow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
 }
 
 @keyframes legendary-glow {
@@ -84,7 +88,9 @@ input[type=number] {
   100% { box-shadow: 0 0 5px rgba(234, 179, 8, 0.3); border-color: rgba(234, 179, 8, 0.6); }
 }
 .animate-legendary-glow {
-  animation: legendary-glow 2.5s ease-in-out infinite;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: legendary-glow 2.5s ease-in-out infinite;
+  }
 }
 
 @keyframes card-shine {
@@ -110,7 +116,42 @@ input[type=number] {
     rgba(255,255,255,0) 100%
   );
   transform: translateX(-150%) rotate(45deg);
-  animation: card-shine 3.5s infinite;
   pointer-events: none;
   z-index: 10;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: card-shine 3.5s infinite;
+  }
+}
+
+@keyframes tactical-shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+.animate-tactical-shimmer {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: tactical-shimmer 2.2s ease-in-out infinite;
+  }
+}
+
+@keyframes tactical-scanline {
+  0% { transform: translateY(-100%); opacity: 0; }
+  15% { opacity: 0.55; }
+  85% { opacity: 0.55; }
+  100% { transform: translateY(500%); opacity: 0; }
+}
+.animate-tactical-scanline {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: tactical-scanline 5.5s linear infinite;
+  }
+}
+
+
+/* Modo Rendimiento: desactiva animaciones decorativas CSS cuando el usuario desactiva animaciones */
+html.reduce-motion .card-shine::before,
+html.reduce-motion .animate-legendary-glow,
+html.reduce-motion .animate-icon-float,
+html.reduce-motion .animate-pulse-slow,
+html.reduce-motion .animate-pulse,
+html.reduce-motion .animate-ping {
+  animation: none !important;
 }

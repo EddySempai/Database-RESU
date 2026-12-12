@@ -71,3 +71,60 @@ export const LUMINIO_COSTS = {
   normal: [] as LuminioLevelCost[],
   advanced: [] as LuminioLevelCost[]
 };
+
+/**
+ * Nivel mínimo oficial de Laboratorio de Luminio (P1–P5) requerido para investigar un nodo al nivel dado.
+ * Extraído directamente de ResearchLevelSheet (v1.12, Kind 30: P1=Lv1, P2=Lv6, P3=Lv11, P4=Lv16, P5=Lv21).
+ */
+export function getLuminioRequiredLabPrestige(node: LuminioNodeConfig, level: number): number {
+  if (level <= 0) return 0;
+  if (node.row === 0) return 1;
+  if (node.row === 1) {
+    if (level >= 8) return 5;
+    if (level >= 7) return 4;
+    if (level >= 5) return 3;
+    if (level >= 2) return 2;
+    return 1;
+  }
+  if (node.row === 2) {
+    if (node.col === 0) {
+      // Unidad de Luminio (2100401): Lv1=P4, Lv4=P5
+      return level >= 4 ? 5 : 4;
+    }
+    // Laterales (2100501 / 2100601): Lv1=P3, Lv3=P4, Lv7=P5
+    if (level >= 7) return 5;
+    if (level >= 3) return 4;
+    return 3;
+  }
+  // Fila 3 (T11) y Fila 4 (post-T11): siempre Lab P5
+  return 5;
+}
+
+/**
+ * Nivel mínimo oficial requerido en cada nodo padre (Precedence en ResearchLevelSheet v1.12)
+ * para alcanzar `level` en `node`. Ya NO exige tener el padre al máximo salvo cuando el juego lo pide.
+ */
+export function getLuminioMinDepLevel(node: LuminioNodeConfig, level: number): number {
+  if (level <= 0 || node.dependencies.length === 0) return 0;
+  if (node.row === 1) {
+    // Disparo/Salud (max 8) -> depende de Líder (max 5): Lv1-3 pide 3, Lv4 pide 4, Lv5+ pide 5
+    if (level >= 5) return 5;
+    if (level >= 4) return 4;
+    return 3;
+  }
+  if (node.row === 2) {
+    // Unidad / Laterales (max 12) -> depende de Fila 1 (max 8): Lv1-6 pide 6, Lv7 pide 7, Lv8+ pide 8
+    if (level >= 8) return 8;
+    if (level >= 7) return 7;
+    return 6;
+  }
+  if (node.row === 3) {
+    // T11 (max 1) -> pide los 3 nodos de Fila 2 al 12/12
+    return 12;
+  }
+  if (node.row === 4) {
+    // Post-T11 -> pide T11 a nivel 1
+    return 1;
+  }
+  return 0;
+}

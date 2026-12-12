@@ -102,7 +102,26 @@
     "no_skills": "Sin registros de habilidad",
     "ai_analysis": "Análisis Táctico de Red Queen",
     "btn_evaluate": "Solicitar Evaluación",
-    "analyzing": "Procesando datos..."
+    "analyzing": "Procesando datos...",
+    "title_main": "Análisis Comparativo",
+    "subtitle_main": "Simulación de combate directo. Solo operativos de la misma clase táctica son elegibles para comparación.",
+    "must_be_class": "Debes seleccionar un operativo clase {{unitType}}",
+    "base_performance": "Rendimiento Máximo Legendario (Nv. 80 / 6★)",
+    "max_mythic_perf": "Rendimiento Máximo Mítico (Nv. 100 / 8★)",
+    "skin_bonus_toggle": "Aspecto Nv.100 (+50% ATK Tropas)",
+    "skin_passive_note": "Bono global de Aspecto Nv. 100 activo en comparativa: +50.00% Ataque Todas las Tropas (+1,050,000 BP)",
+    "field_percentages": "Porcentajes de Campo (Habilidades)",
+    "no_field_stats": "Sin estadísticas de campo registradas",
+    "field_stat": "Estadística",
+    "tactical_resolution": "Resolución Táctica",
+    "all_skills": "Todas las Habilidades",
+    "skill_archives_subtitle": "Comparación detallada de habilidades activas y pasivas entre ambos operativos según su contexto táctico.",
+    "skills_count": "Habilidades",
+    "field_skills_title": "Sección Campo (Combate Táctico)",
+    "battle_bonuses": "Bonificaciones de Batalla",
+    "explore_skills_title": "Sección Exploración (Aventura y Mapa)",
+    "adventure_effects": "Efectos en Aventura",
+    "no_vip_skills": "Sin habilidad VIP"
   },
   "heroes": {
     "showing": "MOSTRANDO: ",
@@ -118,7 +137,11 @@
     "defense": "Defensa",
     "no_results": "No se encontraron operativos con los parámetros especificados.",
     "page_title": "Base de Datos de Héroes y Operativos | Resident Evil: Survival Unit Wiki",
-    "meta_description": "Lista completa de los 31 operativos de Resident Evil: Survival Unit. Consulta estadísticas de combate, habilidades de exploración y campo, talentos y armas exclusivas."
+    "meta_description": "Lista completa de los 34 operativos de Resident Evil: Survival Unit. Consulta estadísticas de combate, habilidades de exploración y campo, talentos y armas exclusivas.",
+    "exploration": "Exploración",
+    "field": "Campo",
+    "field_attack": "Poder de Ataque",
+    "field_defense": "Poder de Defensa"
   },
   "op_detail": {
     "play_voice": "Reproducir voz",
@@ -212,7 +235,20 @@
     "legendary_weapon_box": "Maletín de Arma Legendaria a Elección",
     "total_legendary_weapons_cost": "COSTO TOTAL ARMAS LEGENDARIAS (+10+)",
     "legendary_weapons_abbr": "Armas Leg.",
-    "legendary_weapons_note": "Tier 10+ (+11 a +20) requiere armas legendarias"
+    "legendary_weapons_note": "Tier 10+ (+11 a +20) requiere armas legendarias",
+    "skin_badge": "Aspecto Oficial (100 Niveles)",
+    "skin_all_troops_atk": "Ataque Todas las Tropas",
+    "skin_coins": "Monedas de Aspecto",
+    "skin_files": "Archivos de Héroe",
+    "skin_buff_gain": "Ataque Global Tropas",
+    "skin_bp_gain": "Poder (BP) Ganado",
+    "mythic_files_req": "Archivos Míticos",
+    "mythic_passive": "Pasiva Mítica (6★.1 ➔ 8★)",
+    "mythic_passive_note": "Escala automático 5% ➔ 100% con astas míticas (0 libros)",
+    "mythic_kits": "KITS MÍTICOS",
+    "mythic_kits_note": "Rupturas Nv. 120 a 200",
+    "special_weapon": "Arma Especial",
+    "vip_stars_unlock": "Desbloqueo por Estrellas"
   },
   "footer": {
     "support_badge": "INICIATIVA COMUNITARIA // CÓDIGO ABIERTO",
@@ -252,13 +288,15 @@
     "badge_new": "NUEVO",
     "reset_all": "REINICIAR TODO",
     "page_title": "Calculadoras Tácticas (Tropas, Luminio, Tesoros, Mansión) | Resident Evil: Survival Unit Wiki",
-    "page_desc": "Calculadoras y simuladores tácticos de Resident Evil: Survival Unit. Simula aceleradores de tropas para Cumbre de Ases, mapa de Mansión P1-P10, árbol de Luminio, tesoros míticos y gemas."
+    "page_desc": "Calculadoras y simuladores tácticos de Resident Evil: Survival Unit. Simula aceleradores de tropas para Cumbre de Ases, mapa de Mansión P1-P10, árbol de Luminio, tesoros míticos y gemas.",
+    "tab_villains": "Villanos & Ruinas"
   },
   "common": {
     "restricted": "ÁREA",
     "area": "RESTRINGIDA",
     "restricted_desc": "ESTA SECCIÓN DE LA BASE DE DATOS SE ENCUENTRA ACTUALMENTE EN CONSTRUCCIÓN O REQUIERE UN NIVEL DE AUTORIZACIÓN SUPERIOR. VUELVE PRONTO PARA NUEVAS ACTUALIZACIONES.",
-    "back_home": "VOLVER AL INICIO"
+    "back_home": "VOLVER AL INICIO",
+    "all": "Todas"
   },
   "treasures": {
     "current_tier": "T. ACTUAL",
@@ -274,7 +312,8 @@
     "levels_gained": "NIVELES SUBIDOS:",
     "title_simulator": "SIMULADOR DE TESOROS",
     "click_current": "CLICK (ACTUAL)",
-    "click_target": "CLICK (META)"
+    "click_target": "CLICK (META)",
+    "quick_presets": "Presets Rápidos (×1 / ×3 / ×6 Tesoros ➔ Mítico++++):"
   },
   "jewels": {
     "title": "CALCULADORA DE GEMAS",
@@ -305,7 +344,11 @@
     "moderate": "Moderado",
     "high": "Alto",
     "support": "Apoyo:",
-    "tanks": "Tanques:"
+    "tanks": "Tanques:",
+    "meta1_title": "Trinidad Gen 6 — Sinergia Letal",
+    "meta1_desc": "Albert Wesker y Leon S. Kennedy sellan la vanguardia mientras Agente Leon y Ada Wong (RE4) activan sus escudos cruzados y limpiadores de aturdimiento en retaguardia junto a Excella para castigar defensas enemigas.",
+    "meta2_title": "Escuadrón BSAA & Control Táctico",
+    "meta2_desc": "Dúo clásico de BSAA Chris y Sheva en sinergia directa de ataque y curación, escoltados por Jack Krauser en vanguardia y la precisión de Piers y Ashley en retaguardia para PvP y PvE sostenido."
   },
   "guides": {
     "title": "CENTRO DE GUÍAS",
@@ -330,7 +373,10 @@
     "no_results_title": "Sin coincidencias en los archivos",
     "no_results_desc": "No se encontraron expedientes con los filtros aplicados. Prueba ajustando la búsqueda o reiniciando los parámetros.",
     "clear_filters": "Limpiar Filtros",
-    "suggested_searches": "Búsquedas frecuentes:"
+    "suggested_searches": "Búsquedas frecuentes:",
+    "alliance_bond_title": "CHECKLIST DE MISIONES DE VÍNCULO DE ALIANZA",
+    "alliance_bond_pts": "Puntos seleccionados",
+    "alliance_bond_search": "Filtrar misión (Gems, Luminium, Speed Up, B.O.W.)..."
   },
   "luminio": {
     "title_prefix": "SIMULADOR DE INVESTIGACION DE",
@@ -379,7 +425,9 @@
     "branch_ranger": "RANGER",
     "level_prefix": "Nv.",
     "max_label": "MAX:",
-    "btn_done": "Listo"
+    "btn_done": "Listo",
+    "cp_gain": "Poder (CP) Ganado",
+    "node_cp_gain": "Poder (CP) del nodo:"
   },
   "tour": {
     "button": "Tutorial",
@@ -399,7 +447,11 @@
     "luminio_step1": "Haz clic en cualquier nodo para configurar su nivel actual y el nivel meta. Puedes seguir las tres ramas: Atacante, Defensor y Ranger.",
     "luminio_step2": "Aquí verás el costo total calculado automáticamente.",
     "comparador_step1": "Selecciona a los dos operativos que deseas comparar. Tienen que ser de la misma clase táctica.",
-    "comparador_step2": "Compara sus estadísticas base y escalado de combate lado a lado."
+    "comparador_step2": "Compara sus estadísticas base y escalado de combate lado a lado.",
+    "comparador_step1_modal": "Selecciona a cualquier operativo de la lista para comenzar.",
+    "comparador_step2_modal": "Elige al segundo operativo para completar la pareja y ver los resultados.",
+    "comparador_step3": "Aquí verás quién gana en estadísticas base de vida, ataque y defensa.",
+    "comparador_step4": "Si quieres un análisis más profundo, nuestra IA (Red Queen) puede generar un reporte táctico de cómo interactúan las habilidades de ambos héroes."
   },
   "admin": {
     "command_center": "Centro de Mando",
@@ -509,7 +561,7 @@
     "title": "BASE DE DATOS: LLAVEROS",
     "meta_title": "Base de Datos de Llaveros y Sub-Estadísticas | Resident Evil: Survival Unit Wiki",
     "meta_desc": "Catálogo de los llaveros de Resident Evil: Survival Unit con efectos pasivos, sub-estadísticas equipables por rareza y calculadora de EXP a Nivel 30.",
-    "subtitle": "Catálogo del Maletín Attaché (KeyRing) v1.10.1 (Máx: Nv. 30). Equipa hasta 3 llaveros a la vez. Los efectos de rareza Épica y Legendaria aplican pasivamente desde el inventario.",
+    "subtitle": "Catálogo del Maletín Attaché (KeyRing) v1.12.0 (Máx: Nv. 30). Escalado Nv.11–30 a 3,049,306 EXP y 3,139,200 CP en Legendario (+12.53%).",
     "importance": "Importante:",
     "importance_desc": "Los efectos principales de los llaveros aplican automáticamente sin necesidad de equiparlos, pero no se acumulan si tienes llaveros duplicados del mismo tipo exacto. Las sub-estadísticas sí requieren que el llavero esté equipado para activarse y varían según su nivel.",
     "guide_button": "LEER GUÍA DE LLAVEROS",
@@ -518,8 +570,8 @@
     "mechanics_toggle_hide": "OCULTAR AYUDA (20%)",
     "mechanics_title": "LOS 5 CANDIDATOS (20% DE PROBABILIDAD C/U)",
     "mechanics_desc": "Al obtener un llavero, se sortea 1 de 5 candidatos iniciales (cada uno con un 20% de probabilidad fija). Al subir a Nv. 30, el crecimiento por nivel es idéntico, por lo que el candidato inicial define el rango final mínimo o máximo.",
-    "bug_title": "BUG VISUAL DEL POPUP EN EL JUEGO (v1.10.1)",
-    "bug_desc": "El popup interno del juego muestra erróneamente valores inflados (ej. +12,13% en lugar de +3,90% a +4,30%) porque suma sub-stats al tooltip. Los valores de esta web son los datos reales de combate del juego.",
+    "bug_title": "REBALANCEO V1.12.0 Y RECALIBRACIÓN DE LLAVEROS",
+    "bug_desc": "En v1.12.0, los niveles 11–30 escalaron oficialmente a +12.13%–+12.53% (Legendario) y 3,139,200 CP. Además puedes recalibrar sub-stats con la Herramienta de Recalibración o cambiar su tipo con el Cupón Reroll.",
     "tabs": {
       "catalog": "Llaveros",
       "progression": "EXP & Poder (CP)",
@@ -558,9 +610,9 @@
       "quick": "Rápido:",
       "exp_needed": "EXP Requerida para subir:",
       "from_to": "(De Nv. {{from}} a Nv. {{to}})",
-      "calc_formula": "Calculada según la curva oficial de 193,790 EXP acumulada a Nv.30.",
+      "calc_formula": "Calculada nivel a nivel según KeyRingLevelSheet v1.12.0: 3,049,306 EXP acumulada total (vs 1,560,390 en v1.10.1).",
       "progress": "Avance hacia Nv. 30:",
-      "total_exp": "EXP Total para Nv.30: 193,790",
+      "total_exp": "EXP Total para Nv.30: 3,049,306",
       "milestone_title": "Hito Nv. {{level}}",
       "milestone_badge": "HITO NV. {{level}}",
       "milestone_total": "{{exp}} EXP Total"
@@ -597,9 +649,12 @@
         "defend_base": "Defender Base",
         "herbs": "Hierbas",
         "vaccine": "Vacunas",
-        "saint_vale": "Saint Vale"
+        "saint_vale": "Saint Vale",
+        "economy": "Economía y Base"
       }
-    }
+    },
+    "recal_change": "Cambiar Potenciador",
+    "recal_reroll": "Reajustar Valor"
   },
   "red_queen": {
     "uplink_title": "Uplink Establecido",
@@ -733,10 +788,16 @@
       "p8": "Desbloquea Lumi Level 8 (P8). Requiere Centro de Alianza P7 y Campo de Tiro P7.",
       "p9": "Desbloquea Lumi Level 9 (P9). Requiere Centro de Alianza P8 y Cuartel de Infantería P8.",
       "p10": "Desbloquea Lumi Level 10 (P10). Requiere Centro de Alianza P9 y Taller Pesado P9."
-    }
+    },
+    "show_substages": "▸ Desglose .1–.5 (5 etapas)",
+    "hide_substages": "▾ Ocultar Sub-etapas (.1–.5)",
+    "all_buildings_title": "Explorador Completo: 25 Edificios (Nv. 1–30) & Rare Earth",
+    "all_buildings_desc": "Consulta tiempos, recursos comunes, requisitos y costes de Rare Earth (Mansión 20/30 y Helipuerto 15/25/30).",
+    "btn_show_all_25": "Ver 25 Edificios",
+    "rare_earth_title": "Hitos Oficiales de Rare Earth (Tierra Rara)"
   },
   "converters": {
-    "badge": "V1.10.1 // HERRAMIENTAS Y CONVERSORES DE INVENTARIO",
+    "badge": "V1.12.0 // HERRAMIENTAS Y CONVERSORES DE INVENTARIO",
     "title": "Centro de Conversores Tácticos",
     "description": "Optimiza la economía de tu asentamiento. Calcula intercambios oficiales de artefactos con límites semanales, proyecta la duración de tus aceleradores, cuantifica tus reservas seguras de recursos y calcula equivalencias de Luminio.",
     "seo_title": "Centro de Conversores Tácticos (Tesoros, Aceleradores, Recursos) | Resident Evil: Survival Unit Wiki",
@@ -748,7 +809,8 @@
       "speedups": "Aceleradores",
       "resources": "Maletines de Recursos",
       "luminio": "Luminio (Polvo ⇄ Piedras)",
-      "equipment": "Equipo & Armas"
+      "equipment": "Equipo & Armas",
+      "jewels_files": "Joyas & Archivos Míticos"
     },
     "treasures": {
       "title": "Tienda de Intercambio de Tesoros (Treasure Exchange)",
@@ -779,7 +841,8 @@
       "th_ratio": "Tasa / Ratio",
       "th_weekly_limit": "Límite Semanal",
       "th_evaluation": "Evaluación Táctica",
-      "ops_per_week": "{{count}} ops"
+      "ops_per_week": "{{count}} ops",
+      "will_receive": "Recibirás"
     },
     "speedups": {
       "title": "Calculadora & Optimizador de Aceleradores",
@@ -844,7 +907,7 @@
     },
     "equipment": {
       "title": "Calculadora de Equipamiento (+1 a +20) y Armas Exclusivas",
-      "desc": "Cada uno de los 31 operativos del juego cuenta con su simulador interactivo completo de ranuras de armas y arma exclusiva.",
+      "desc": "Cada uno de los 34 operativos del juego cuenta con su simulador interactivo completo de ranuras de armas y arma exclusiva.",
       "btn_explore": "Explorar Operativos",
       "normal_title": "Mejora de Equipamiento Normal (+1 a +20)",
       "normal_desc": "Cada operativo dispone de 4 ranuras de equipo militar (Arma Grande, Pistola, Revólver, Cuchillo) con niveles del 1 al 100.",
@@ -928,6 +991,43 @@
       "resource_header": "[RE:SU Reservas Protegidas en Mochila]",
       "resource_safe_total": "Total de Recursos Seguros no saqueables: {{total}}",
       "source": "Fuente: resudb.com/conversores"
+    },
+    "p2": {
+      "title": "Intercambio de Joyas (2:1 / 40:1) y Archivos Míticos (50:1)",
+      "desc": "Calcula exactamente los materiales semanales necesarios para tallar Joyas Míticas y canjear Archivos Míticos.",
+      "input_unit": "uds"
     }
+  },
+  "villains": {
+    "badge": "Ruinas & Villanos Maestros v1.12",
+    "title": "CALCULADORA DE VILLANOS Y DESPERTAR",
+    "guide_link": "Ver Guía de Ruinas ➔",
+    "enhancers": "Potenciadores",
+    "drug_basic": "Drug I (Básico)",
+    "drug_middle": "Drug II (Medio)",
+    "drug_advanced": "Drug III (Avanzado)",
+    "passive_atk_def": "Ataque y Defensa Pasivos (Nivel)",
+    "active_skill": "Habilidad Activa Desbloqueada",
+    "breakthrough_table": "Desglose de Ruptura (cada 10 niveles)",
+    "awakening_title": "DESPERTAR DE VILLANO MAESTRO (ALBERT WESKER)",
+    "std_7505": "Estándar",
+    "adv_7506": "Avanzado",
+    "sim_roll": "Simular Despertar",
+    "sim_up": "▲ Sube",
+    "sim_down": "▼ Baja",
+    "sim_same": "= Sin cambio"
+  },
+  "research_trees": {
+    "badge": "723 Investigaciones Base",
+    "title": "ÁRBOLES DE INVESTIGACIÓN: GUERRA / DESARROLLO / ECONOMÍA",
+    "search": "Buscar investigación (ej. Assault Formation)...",
+    "war": "Guerra (War)",
+    "dev": "Desarrollo",
+    "eco": "Economía",
+    "levels_unit": "niveles",
+    "showing": "Mostrando {{count}} niveles de investigación",
+    "all": "Ver los 723",
+    "th_name": "Investigación",
+    "th_time": "Tiempo Base"
   }
 }

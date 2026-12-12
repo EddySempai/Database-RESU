@@ -95,7 +95,15 @@
         "isArmaEspecial": false,
         "isVipSkill": true
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 228632,
+      "attack": 5982,
+      "defense": 2596,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "claire",
@@ -185,7 +193,15 @@
         "isArmaEspecial": true,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 114337,
+      "attack": 12049,
+      "defense": 814,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "jill",
@@ -283,7 +299,15 @@
         "isArmaEspecial": false,
         "isVipSkill": true
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 114337,
+      "attack": 13929,
+      "defense": 1012,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "carlos",
@@ -373,7 +397,15 @@
         "isArmaEspecial": true,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 177215,
+      "attack": 4420,
+      "defense": 2596,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "ada",
@@ -463,7 +495,15 @@
         "isArmaEspecial": true,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 157185,
+      "attack": 8394,
+      "defense": 1012,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "mikhail",
@@ -529,7 +569,15 @@
         "isArmaEspecial": false,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 82930,
+      "attack": 6454,
+      "defense": 4884,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "marvin",
@@ -595,7 +643,15 @@
         "isArmaEspecial": false,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 97575,
+      "attack": 4824,
+      "defense": 1045,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "becca",
@@ -661,7 +717,15 @@
         "isArmaEspecial": false,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 82930,
+      "attack": 6906,
+      "defense": 429,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "tyrone",
@@ -727,7 +791,15 @@
         "isArmaEspecial": false,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 112200,
+      "attack": 1891,
+      "defense": 2200,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "murphy",
@@ -793,7 +865,15 @@
         "isArmaEspecial": false,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 68305,
+      "attack": 5364,
+      "defense": 286,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "alyssa",
@@ -859,7 +939,15 @@
         "isArmaEspecial": false,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 78069,
+      "attack": 6439,
+      "defense": 990,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "katherine",
@@ -925,7 +1013,15 @@
         "isArmaEspecial": false,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 46347,
+      "attack": 9839,
+      "defense": 396,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "mark",
@@ -991,7 +1087,15 @@
         "isArmaEspecial": false,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 131707,
+      "attack": 1891,
+      "defense": 1232,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "barry",
@@ -1057,7 +1161,15 @@
         "isArmaEspecial": false,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 73166,
+      "attack": 7565,
+      "defense": 506,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "tyrell",
@@ -1123,7 +1235,15 @@
         "isArmaEspecial": false,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 78069,
+      "attack": 6821,
+      "defense": 748,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "robert",
@@ -1189,7 +1309,15 @@
         "isArmaEspecial": false,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 102436,
+      "attack": 3782,
+      "defense": 1474,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "brad",
@@ -1255,7 +1383,15 @@
         "isArmaEspecial": false,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 58540,
+      "attack": 6146,
+      "defense": 281,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "chris",
@@ -1345,7 +1481,15 @@
         "isArmaEspecial": true,
         "isVipSkill": true
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 200724,
+      "attack": 6552,
+      "defense": 2195,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "rebecca",
@@ -1435,7 +1579,15 @@
         "isArmaEspecial": true,
         "isVipSkill": true
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 109916,
+      "attack": 15195,
+      "defense": 1133,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "billy",
@@ -1525,7 +1677,15 @@
         "isArmaEspecial": true,
         "isVipSkill": true
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 120816,
+      "attack": 14985,
+      "defense": 752,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "ashley",
@@ -1615,7 +1775,15 @@
         "isArmaEspecial": true,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 120561,
+      "attack": 14695,
+      "defense": 2656,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "luis",
@@ -1705,7 +1873,15 @@
         "isArmaEspecial": true,
         "isVipSkill": true
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 132308,
+      "attack": 13222,
+      "defense": 2925,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "jack",
@@ -1795,7 +1971,15 @@
         "isArmaEspecial": true,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 146989,
+      "attack": 8826,
+      "defense": 5870,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "jake",
@@ -1885,7 +2069,15 @@
         "isArmaEspecial": true,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 197022,
+      "attack": 12541,
+      "defense": 4054,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "sherry",
@@ -1975,7 +2167,15 @@
         "isArmaEspecial": true,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 149357,
+      "attack": 15875,
+      "defense": 3970,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "piers",
@@ -2065,7 +2265,15 @@
         "isArmaEspecial": true,
         "isVipSkill": true
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 130290,
+      "attack": 19220,
+      "defense": 3899,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "cazador",
@@ -2163,7 +2371,15 @@
         "isArmaEspecial": false,
         "isVipSkill": true
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 214373,
+      "attack": 11570,
+      "defense": 3147,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "cazadora",
@@ -2261,7 +2477,15 @@
         "isArmaEspecial": false,
         "isVipSkill": true
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 188396,
+      "attack": 13656,
+      "defense": 2563,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "bsaa-chris",
@@ -2348,7 +2572,15 @@
     "specialWeapon": {
       "name": "Tactical Pistol",
       "imageUrl": "/recursos/Item_Hero_Epuip_A_13017.webp"
-    }
+    },
+    "statsLv100": {
+      "health": 229958,
+      "attack": 5997,
+      "defense": 2585,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "sheva",
@@ -2435,7 +2667,15 @@
     "specialWeapon": {
       "name": "Longbow",
       "imageUrl": "/recursos/Item_Hero_Epuip_A_13016.webp"
-    }
+    },
+    "statsLv100": {
+      "health": 229968,
+      "attack": 5996,
+      "defense": 2579,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "excella",
@@ -2522,6 +2762,356 @@
     "specialWeapon": {
       "name": "Toxicity Syringe",
       "imageUrl": "/recursos/Item_Hero_Epuip_A_13018.webp"
-    }
+    },
+    "statsLv100": {
+      "health": 229966,
+      "attack": 5998,
+      "defense": 2586,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
+  },
+  {
+    "id": "albert-wesker",
+    "name": "アルバート・ウェスカー",
+    "imageUrl": "/operativos/Portrait_ALBERT_L01.webp",
+    "iconUrl": "/portraits/PortraitBust_ALBERT_L01.webp",
+    "stats": {
+      "health": 286624,
+      "attack": 18277,
+      "defense": 5936,
+      "troops": 13470
+    },
+    "fieldStats": [
+      {
+        "label": "ディフェンダー攻撃力",
+        "value": "715.58%"
+      },
+      {
+        "label": "ディフェンダー防御力",
+        "value": "715.58%"
+      }
+    ],
+    "unitType": "ディフェンダー",
+    "rarity": "レジェンド",
+    "skills": [
+      {
+        "name": "掌打",
+        "description": "アルバート・ウェスカーが腕を突き出し、範囲内の敵に攻撃力の100%–304%のダメージを1回与える この攻撃は対象の防御力を無視し、命中した敵を2秒間気絶させてノックバックさせる",
+        "iconUrl": "/icons/skill/Icon_Skill_113019.webp",
+        "type": "探検",
+        "category": "active",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "クリティカルインパクト",
+        "description": "範囲内の敵1体を狙い、攻撃力の450%–810%のダメージを与えて1秒間気絶させる さらに、対象の防御力を10秒間6%–30%減少させる",
+        "iconUrl": "/icons/skill/Icon_Skill_123019.webp",
+        "type": "探検",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "予測回避",
+        "description": "自分の最大体力の5%–25%以上のダメージを受ける場合、そのダメージを回避する この効果は発動後12秒間、再発動しない(ただし、回避無視攻撃や掴み攻撃は回避できない)",
+        "iconUrl": "/icons/skill/Icon_Skill_133019.webp",
+        "type": "探検",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "冷徹な視線",
+        "description": "アルバート・ウェスカーの受けるダメージが5%–25%減少する 10秒ごとに自分が気絶状態の場合に気絶を解除し、最大体力の4%–20%を回復する",
+        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13019.webp",
+        "type": "探検",
+        "category": "passive",
+        "isArmaEspecial": true,
+        "isVipSkill": false
+      },
+      {
+        "name": "絶対統制",
+        "description": "この英雄が含まれる味方部隊が戦闘時、5%–25%の確率で1ターンの間、敵から受けるダメージが4%–20%減少し、敵に与えるダメージが4%–20%上昇する",
+        "iconUrl": "/icons/skill/Icon_Skill_213019.webp",
+        "type": "フィールド",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "弱点無効化",
+        "description": "この英雄が含まれる味方部隊が戦闘時、敵の殺傷力を5%–25%減少させる",
+        "iconUrl": "/icons/skill/Icon_Skill_223019.webp",
+        "type": "フィールド",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "ダブルタップ",
+        "description": "この英雄が含まれる部隊の味方ディフェンダーが3回攻撃するたびに、敵アタッカーに4%–20%の追加ダメージを与える",
+        "iconUrl": "/icons/skill/Icon_Skill_233019.webp",
+        "type": "フィールド",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "防衛戦術指南",
+        "description": "この英雄が駐屯リーダーのとき、味方部隊の防衛戦闘時の防御力が5%–25%上昇する",
+        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13019.webp",
+        "type": "フィールド",
+        "category": "passive",
+        "isArmaEspecial": true,
+        "isVipSkill": false
+      },
+      {
+        "type": "フィールド",
+        "name": "グランドマスター",
+        "description": "アルバート・ウェスカーの出撃の有無に関わらず、味方部隊が戦闘時、殺傷力と体力が3%–18%上昇する",
+        "iconUrl": "/icons/skill/Icon_Vip_Skill_00.webp",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": true
+      }
+    ],
+    "backgroundUrl": "/operativos/bg/Character_bg_12.webp",
+    "specialWeapon": {
+      "name": "キラー7ウェスカーカスタム",
+      "imageUrl": "/icons/skill/Item_Hero_Epuip_A_13019.webp"
+    },
+    "statsLv100": {
+      "health": 374501,
+      "attack": 23883,
+      "defense": 7758,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
+  },
+  {
+    "id": "agente-leon",
+    "name": "エージェント レオン・S・ケネディ",
+    "imageUrl": "/operativos/Portrait_LEON_L02.webp",
+    "iconUrl": "/portraits/PortraitBust_LEON_L02.webp",
+    "stats": {
+      "health": 164593,
+      "attack": 17509,
+      "defense": 4367,
+      "troops": 13470
+    },
+    "fieldStats": [
+      {
+        "label": "アタッカー攻撃力",
+        "value": "540.44%"
+      },
+      {
+        "label": "アタッカー防御力",
+        "value": "540.44%"
+      }
+    ],
+    "unitType": "アタッカー",
+    "rarity": "レジェンド",
+    "skills": [
+      {
+        "name": "特殊スコープ",
+        "description": "特殊スコープを装着した狙撃銃で対象を攻撃し、攻撃力の510%–900%のダメージを与えて2秒間気絶させる 対象にシールドがある場合は解除する",
+        "iconUrl": "/icons/skill/Icon_Skill_113020.webp",
+        "type": "探検",
+        "category": "active",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "カウンターキック",
+        "description": "近くの敵に回し蹴りを繰り出し、攻撃力の300%–720%のダメージを与えてノックバックさせ、3秒間気絶させる スキル発動中はダメージを無効化する",
+        "iconUrl": "/icons/skill/Icon_Skill_123020.webp",
+        "type": "探検",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "断ち切れぬ絆",
+        "description": "気絶状態の味方1体の気絶を解除する 対象がエイダ・ウォン(RE:4)の場合、さらに自分の攻撃力の20%–40%分のシールドを付与する",
+        "iconUrl": "/icons/skill/Icon_Skill_133020.webp",
+        "type": "探検",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "教官の教え",
+        "description": "7秒ごとに自分のスキル「特殊スコープ」のクールタイムが1–5秒減少する",
+        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13020.webp",
+        "type": "探検",
+        "category": "passive",
+        "isArmaEspecial": true,
+        "isVipSkill": false
+      },
+      {
+        "name": "サバイバル戦闘術",
+        "description": "この英雄が含まれる部隊の味方アタッカーが3回攻撃するたびに、次のターンに味方アタッカーの攻撃力が1%–5%上昇する この効果は重複し、戦闘終了時まで持続する",
+        "iconUrl": "/icons/skill/Icon_Skill_213020.webp",
+        "type": "フィールド",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "コンドル１",
+        "description": "この英雄が含まれる味方部隊が戦闘時、敵の受けるダメージが6%–30%上昇する",
+        "iconUrl": "/icons/skill/Icon_Skill_223020.webp",
+        "type": "フィールド",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "エージェントショット",
+        "description": "この英雄が含まれる味方部隊が戦闘時、攻撃力が4%–20%、殺傷力が4%–20%上昇する",
+        "iconUrl": "/icons/skill/Icon_Skill_233020.webp",
+        "type": "フィールド",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "ハニガンの情報支援",
+        "description": "この英雄が集結リーダーのとき、味方部隊の集結戦闘時の防御力が5%–25%上昇する",
+        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13020.webp",
+        "type": "フィールド",
+        "category": "passive",
+        "isArmaEspecial": true,
+        "isVipSkill": false
+      }
+    ],
+    "backgroundUrl": "/operativos/bg/Character_bg_12.webp",
+    "specialWeapon": {
+      "name": "スティングレイカスタム",
+      "imageUrl": "/icons/skill/Item_Hero_Epuip_A_13020.webp"
+    },
+    "statsLv100": {
+      "health": 215060,
+      "attack": 22870,
+      "defense": 5706,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
+  },
+  {
+    "id": "ada-re4",
+    "name": "エイダ・ウォン（RE:4）",
+    "imageUrl": "/operativos/Portrait_ADA_L02.webp",
+    "iconUrl": "/portraits/PortraitBust_ADA_L02.webp",
+    "stats": {
+      "health": 143572,
+      "attack": 21206,
+      "defense": 4288,
+      "troops": 13470
+    },
+    "fieldStats": [
+      {
+        "label": "レンジャー攻撃力",
+        "value": "540.44%"
+      },
+      {
+        "label": "レンジャー防御力",
+        "value": "540.44%"
+      }
+    ],
+    "unitType": "レンジャー",
+    "rarity": "レジェンド",
+    "skills": [
+      {
+        "name": "フックショット",
+        "description": "フックショットを上に発射して空中へ移動し、TMPで広範囲の敵に攻撃力の30%–60%のダメージを10回与えた後、元の位置に戻る 空中にいる間は敵の攻撃を受けない",
+        "iconUrl": "/icons/skill/Icon_Skill_113021.webp",
+        "type": "探検",
+        "category": "active",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "I.R.I.S.",
+        "description": "最も近い敵1体に10秒間持続するマークを付与する エイダ・ウォンがマークの付いた対象を攻撃するたびに、自分の攻撃力の5%–25%の追加ダメージを与える",
+        "iconUrl": "/icons/skill/Icon_Skill_123021.webp",
+        "type": "探検",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "断ち切れぬ縁",
+        "description": "気絶状態の味方1体の気絶を解除する 対象がエージェントレオン・S・ケネディの場合、さらに自分の攻撃力の20%–40%分のシールドを付与する",
+        "iconUrl": "/icons/skill/Icon_Skill_133021.webp",
+        "type": "探検",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "エイダ（SP）のチャーム",
+        "description": "フックショットのスキルが命中した対象の攻撃力を10秒間5%–25%減少させ、5%–25%の確率で1秒間気絶させる",
+        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13021.webp",
+        "type": "探検",
+        "category": "passive",
+        "isArmaEspecial": true,
+        "isVipSkill": false
+      },
+      {
+        "name": "エクストラチャージ",
+        "description": "この英雄が含まれる味方部隊が戦闘時、4%–20%の確率で1ターンの間、敵に与えるダメージが6%–30%上昇します",
+        "iconUrl": "/icons/skill/Icon_Skill_213021.webp",
+        "type": "フィールド",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "クライアントの支援",
+        "description": "この英雄が含まれる部隊の味方レンジャーが戦闘時、敵に与えるダメージが4%–20%上昇し、敵ディフェンダーの防御力を2%–10%減少させる",
+        "iconUrl": "/icons/skill/Icon_Skill_223021.webp",
+        "type": "フィールド",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "しのびあし",
+        "description": "この英雄が含まれる部隊の味方レンジャーが戦闘時、4%–20%の確率で敵の攻撃を回避する",
+        "iconUrl": "/icons/skill/Icon_Skill_233021.webp",
+        "type": "フィールド",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "そういうとこ　好きよ",
+        "description": "この英雄が駐屯リーダーのとき、味方部隊の防衛戦闘時の体力が5%–25%上昇します",
+        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13021.webp",
+        "type": "フィールド",
+        "category": "passive",
+        "isArmaEspecial": true,
+        "isVipSkill": false
+      }
+    ],
+    "backgroundUrl": "/operativos/bg/Character_bg_12.webp",
+    "specialWeapon": {
+      "name": "フックショット",
+      "imageUrl": "/icons/skill/Item_Hero_Epuip_A_13021.webp"
+    },
+    "statsLv100": {
+      "health": 187591,
+      "attack": 27722,
+      "defense": 5608,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   }
 ]

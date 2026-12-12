@@ -15,6 +15,8 @@ import {
   type BuildingId,
   type SettlementBuildingConfig
 } from '../data/mansionData';
+import { BASE_BUILDINGS_DATA, BASE_BUILDING_NAMES } from '../data/baseBuildingsData';
+import { RARE_EARTH_MILESTONES } from '../data/exchangeRulesP2';
 import {
   Castle,
   CheckCircle2,
@@ -168,6 +170,9 @@ const MansionCalculator: React.FC = () => {
   // Mostrar/ocultar tabla de referencia rápida de costos por nivel (Excel Lumi 1 - 10)
   const [showCostTable, setShowCostTable] = useState(false);
   const [showBase1To30Table, setShowBase1To30Table] = useState(false);
+  const [showSubstages, setShowSubstages] = useState(false);
+  const [showAllBuildingsExplorer, setShowAllBuildingsExplorer] = useState(false);
+  const [selectedExplorerBuilding, setSelectedExplorerBuilding] = useState<string>('Mansion');
 
   // Zoom & Drag-Pan del Mini-Mapa
   const [mapZoom, setMapZoom] = useState<number>(1.25);
@@ -1352,9 +1357,24 @@ const MansionCalculator: React.FC = () => {
               </button>
             </div>
 
-            <p className="text-xs text-gray-400 mt-3 mb-4 leading-relaxed">
-              {t('mansion.roadmap_desc', 'Cada edificio consta de 5 sub-etapas por nivel. Haz clic sobre cualquier objetivo ya completado para descontarlo del total.')}
-            </p>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mt-3 mb-4">
+              <p className="text-xs text-gray-400 leading-relaxed m-0">
+                {t('mansion.roadmap_desc', 'Cada edificio consta de 5 sub-etapas por nivel. Haz clic sobre cualquier objetivo ya completado para descontarlo del total.')}
+              </p>
+              <button
+                type="button"
+                onClick={() => setShowSubstages(prev => !prev)}
+                className={`px-3 py-1 rounded-lg font-mono text-[11px] border shrink-0 cursor-pointer transition-colors ${
+                  showSubstages
+                    ? 'bg-amber-500/20 border-amber-400 text-amber-300 font-bold'
+                    : 'bg-black/50 border-gray-700 text-gray-400 hover:text-white'
+                }`}
+              >
+                {showSubstages
+                  ? t('mansion.hide_substages', '▾ Ocultar Sub-etapas (.1–.5)')
+                  : t('mansion.show_substages', '▸ Desglose .1–.5 (5 etapas)')}
+              </button>
+            </div>
 
             {/* Lista de Fases por Nivel de Mansión */}
             <div className="space-y-4 max-h-[500px] overflow-y-auto pr-1 custom-scrollbar">
@@ -1469,6 +1489,18 @@ const MansionCalculator: React.FC = () => {
                                 </strong>{' '}
                                 <span className="text-gray-500">({step.stepCost}{t('mansion.per_stage', '/etapa')})</span>
                               </div>
+                              {showSubstages && (
+                                <div className="flex flex-wrap gap-1 mt-1.5">
+                                  {[1, 2, 3, 4, 5].map((stageNum) => (
+                                    <span
+                                      key={stageNum}
+                                      className="px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-500/25 text-[9px] font-mono text-amber-200"
+                                    >
+                                      .{stageNum} (+{step.stepCost.toLocaleString()})
+                                    </span>
+                                  ))}
+                                </div>
+                              )}
                               <div className="flex items-center gap-2 mt-1 font-mono text-[10px] text-gray-400 flex-wrap">
                                 <span className="inline-flex items-center gap-1" title={`Comida: ${step.foodCost.toLocaleString()}`}>
                                   <img src="/recursos/Item_Food.webp" alt="" className="w-3 h-3 object-contain" /> {formatResourceNumber(step.foodCost)}
@@ -1575,6 +1607,18 @@ const MansionCalculator: React.FC = () => {
                                 </strong>{' '}
                                 <span className="text-gray-500">({step.stepCost}{t('mansion.per_stage', '/etapa')})</span>
                               </div>
+                              {showSubstages && (
+                                <div className="flex flex-wrap gap-1 mt-1.5">
+                                  {[1, 2, 3, 4, 5].map((stageNum) => (
+                                    <span
+                                      key={stageNum}
+                                      className="px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-500/25 text-[9px] font-mono text-amber-200"
+                                    >
+                                      .{stageNum} (+{step.stepCost.toLocaleString()})
+                                    </span>
+                                  ))}
+                                </div>
+                              )}
                               <div className="flex items-center gap-2 mt-1 font-mono text-[10px] text-gray-400 flex-wrap">
                                 <span className="inline-flex items-center gap-1" title={`Comida: ${step.foodCost.toLocaleString()}`}>
                                   <img src="/recursos/Item_Food.webp" alt="" className="w-3 h-3 object-contain" /> {formatResourceNumber(step.foodCost)}
@@ -1886,6 +1930,95 @@ const MansionCalculator: React.FC = () => {
                       <td className="py-2.5 px-3 text-right text-gray-400">
                         {item.oil > 0 ? item.oil.toLocaleString() : '—'}
                       </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+      </div>
+      {/* RARE EARTH + EXPLORADOR COMPLETO DE 25 EDIFICIOS (Nv. 1-30) */}
+      <div className="mt-6 bg-[#0c0d12] border border-violet-500/25 rounded-2xl overflow-hidden">
+        <button
+          type="button"
+          onClick={() => setShowAllBuildingsExplorer(!showAllBuildingsExplorer)}
+          className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-white/[0.02] transition-colors cursor-pointer"
+        >
+          <div className="flex items-center gap-3">
+            <Wrench className="w-4 h-4 text-violet-400" />
+            <div>
+              <span className="font-bebas text-xl tracking-wider text-white uppercase">
+                {t('mansion.all_buildings_title', 'Explorador Completo: 25 Edificios (Nv. 1–30) & Rare Earth')}
+              </span>
+              <span className="block text-xs text-gray-400">
+                {t('mansion.all_buildings_desc', 'Consulta tiempos, recursos comunes, requisitos y costes de Rare Earth (Mansión 20/30 y Helipuerto 15/25/30).')}
+              </span>
+            </div>
+          </div>
+          <span className="font-mono text-xs text-violet-300 border border-violet-500/30 px-3 py-1 rounded-full shrink-0">
+            {showAllBuildingsExplorer ? t('mansion.btn_hide_tables', 'Ocultar') : t('mansion.btn_show_all_25', 'Ver 25 Edificios')}
+          </span>
+        </button>
+
+        {showAllBuildingsExplorer && (
+          <div className="p-6 border-t border-white/10 space-y-5">
+            <div className="p-4 rounded-xl bg-violet-950/20 border border-violet-500/30">
+              <div className="text-xs font-mono uppercase text-violet-300 font-bold mb-2.5">
+                {t('mansion.rare_earth_title', 'Hitos Oficiales de Rare Earth (Tierra Rara)')}
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                {RARE_EARTH_MILESTONES.map((m) => (
+                  <div key={m.buildingEn} className="p-2.5 rounded-lg bg-black/50 border border-violet-500/20 text-center">
+                    <span className="text-[11px] font-mono text-gray-300 block">{m.buildingEs}</span>
+                    <span className="font-bebas text-xl text-violet-300">{m.rareEarth.toLocaleString()}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
+              {BASE_BUILDING_NAMES.map((bName) => (
+                <button
+                  key={bName}
+                  type="button"
+                  onClick={() => setSelectedExplorerBuilding(bName)}
+                  className={`px-2.5 py-1 rounded-lg font-mono text-[11px] border cursor-pointer transition-colors ${
+                    selectedExplorerBuilding === bName
+                      ? 'bg-violet-600 text-white border-violet-400 font-bold'
+                      : 'bg-black/40 text-gray-400 border-gray-800 hover:text-white'
+                  }`}
+                >
+                  {bName}
+                </button>
+              ))}
+            </div>
+
+            <div className="overflow-x-auto rounded-xl border border-white/10 bg-black/50 max-h-96 overflow-y-auto custom-scrollbar">
+              <table className="w-full text-left font-mono text-xs">
+                <thead className="sticky top-0 bg-[#121318] border-b border-white/10 text-[10px] text-gray-400 uppercase z-10">
+                  <tr>
+                    <th className="py-2.5 px-3">Nv.</th>
+                    <th className="py-2.5 px-3">{t('mansion.th_prereqs', 'Requisitos')}</th>
+                    <th className="py-2.5 px-2 text-right">{t('mansion.th_base_time', 'Tiempo')}</th>
+                    <th className="py-2.5 px-2 text-right text-emerald-300">{t('mansion.th_food', 'Comida')}</th>
+                    <th className="py-2.5 px-2 text-right text-amber-200">{t('mansion.th_wood', 'Madera')}</th>
+                    <th className="py-2.5 px-2 text-right text-slate-300">{t('mansion.th_iron', 'Hierro')}</th>
+                    <th className="py-2.5 px-2 text-right text-red-300">{t('mansion.th_oil', 'Petróleo')}</th>
+                    <th className="py-2.5 px-3 text-right text-violet-300">Rare Earth</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/5">
+                  {BASE_BUILDINGS_DATA.filter((row) => row.building === selectedExplorerBuilding).map((row) => (
+                    <tr key={`${row.building}-${row.level}`} className="hover:bg-white/[0.02]">
+                      <td className="py-2 px-3 font-bold text-amber-300">Nv. {row.level}</td>
+                      <td className="py-2 px-3 font-sans text-gray-300 text-xs">{row.reqs}</td>
+                      <td className="py-2 px-2 text-right text-gray-300">{row.time}</td>
+                      <td className="py-2 px-2 text-right text-gray-400">{row.food > 0 ? row.food.toLocaleString() : '—'}</td>
+                      <td className="py-2 px-2 text-right text-gray-400">{row.wood > 0 ? row.wood.toLocaleString() : '—'}</td>
+                      <td className="py-2 px-2 text-right text-gray-400">{row.iron > 0 ? row.iron.toLocaleString() : '—'}</td>
+                      <td className="py-2 px-2 text-right text-gray-400">{row.oil > 0 ? row.oil.toLocaleString() : '—'}</td>
+                      <td className="py-2 px-3 text-right font-bold text-violet-300">{row.rareEarth > 0 ? row.rareEarth.toLocaleString() : '—'}</td>
                     </tr>
                   ))}
                 </tbody>

@@ -1,13 +1,15 @@
 import React, { Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from 'react-router-dom';
-import { AnimatePresence, LayoutGroup } from 'framer-motion';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
 import Particles from './components/Particles';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import PageTransition from './components/PageTransition';
 import LoadingScreen from './components/LoadingScreen';
+import BootPreloader from './components/BootPreloader';
 import { Analytics } from '@vercel/analytics/react';
 import { SoundProvider } from './contexts/SoundContext';
+import { MotionProvider, useMotion } from './contexts/MotionContext';
 import { AdminAuthProvider } from './contexts/AdminAuthContext';
 import { ThemeProvider, useTheme } from './contexts/ThemeContext';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -33,24 +35,26 @@ const AppContent = () => {
   const location = useLocation();
   const isAdmin = location.pathname.startsWith('/admin');
   const { isDark } = useTheme();
+  const { animationsEnabled } = useMotion();
   
   const isArticleDetail = location.pathname.startsWith('/noticias/');
   
   return (
-    <div className={`font-inter relative flex flex-col transition-colors duration-200 ${
-      isAdmin 
-        ? (isDark ? 'min-h-screen bg-[#0c0e14] text-slate-100' : 'min-h-screen bg-[#f8fafc] text-slate-800') 
-        : 'min-h-screen bg-umbrella-black text-white overflow-x-hidden'
-    }`}>
-      {!isAdmin && !isArticleDetail && <Particles />}
-      <Analytics />
-      {!isAdmin && <Navbar />}
-      
-      <main className="flex-1">
-        <LayoutGroup>
+    <MotionConfig reducedMotion={animationsEnabled ? 'never' : 'always'}>
+      <div className={`font-inter relative flex flex-col transition-colors duration-200 ${
+        isAdmin 
+          ? (isDark ? 'min-h-screen bg-[#0c0e14] text-slate-100' : 'min-h-screen bg-[#f8fafc] text-slate-800') 
+          : 'min-h-screen bg-umbrella-black text-white overflow-x-clip'
+      }`}>
+        {!isAdmin && animationsEnabled && <BootPreloader />}
+        {!isAdmin && !isArticleDetail && animationsEnabled && <Particles />}
+        <Analytics />
+        {!isAdmin && <Navbar />}
+        
+        <main className="flex-1">
           <AnimatePresence
             mode={location.pathname.startsWith('/noticias') ? 'popLayout' : 'wait'}
-            onExitComplete={() => window.scrollTo(0, 0)}
+            onExitComplete={() => window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })}
           >
             <PageTransition key={location.pathname}>
               <Suspense fallback={<LoadingScreen />}>
@@ -80,25 +84,27 @@ const AppContent = () => {
               </Suspense>
             </PageTransition>
           </AnimatePresence>
-        </LayoutGroup>
-      </main>
-      
-      {!isAdmin && <Footer />}
-    </div>
+        </main>
+        
+        {!isAdmin && <Footer />}
+      </div>
+    </MotionConfig>
   );
 };
 
 function App() {
   return (
-    <ThemeProvider>
-      <SoundProvider>
-        <AdminAuthProvider>
-          <Router>
-            <AppContent />
-          </Router>
-        </AdminAuthProvider>
-      </SoundProvider>
-    </ThemeProvider>
+    <MotionProvider>
+      <ThemeProvider>
+        <SoundProvider>
+          <AdminAuthProvider>
+            <Router>
+              <AppContent />
+            </Router>
+          </AdminAuthProvider>
+        </SoundProvider>
+      </ThemeProvider>
+    </MotionProvider>
   );
 }
 

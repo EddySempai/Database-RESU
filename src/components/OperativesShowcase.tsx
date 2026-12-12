@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { TacticalReveal, TACTICAL_SPRING } from './MotionPrimitives';
 
 const topCharacters = [
   { id: 'leon', name: 'Leon S. Kennedy', img: 'character-LeonSKennedy-visual.webp', role: 'Asalto / Liderazgo' },
@@ -18,13 +19,13 @@ const OperativesShowcase = () => {
   const navigate = useNavigate();
 
   return (
-    <section className="relative py-24 z-10 bg-[#050505] border-t border-gray-900">
+    <section id="sector-operatives" className="relative py-24 z-10 bg-[#050505] border-t border-gray-900">
       <div className="max-w-[1400px] mx-auto px-6">
         
-        <div className="mb-12 text-center">
+        <TacticalReveal accentLine="red" className="mb-12 text-center max-w-2xl mx-auto">
           <h3 className="font-mono text-neon-red text-sm tracking-widest uppercase mb-2">{t('showcase.tag')}</h3>
           <h2 className="font-bebas text-5xl md:text-6xl tracking-wider text-white">{t('showcase.title')}</h2>
-        </div>
+        </TacticalReveal>
 
         <motion.div 
           initial={{ opacity: 0, y: 50 }}
@@ -37,15 +38,22 @@ const OperativesShowcase = () => {
             const isHovered = hoveredIndex === index;
             
             return (
-              <motion.div
+              <div
                 key={char.id}
                 onMouseEnter={() => setHoveredIndex(index)}
                 onClick={() => setHoveredIndex(index)}
-                className={`relative overflow-hidden cursor-pointer border border-gray-800 transition-all duration-500 ease-[cubic-bezier(0.25,0.8,0.25,1)] ${
-                  isHovered ? 'h-[300px] md:h-full md:flex-[4] border-blood-red' : 'h-[100px] md:h-full md:flex-[1]'
+                className={`relative overflow-hidden cursor-pointer border transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  isHovered ? 'h-[300px] md:h-full md:flex-[4] border-blood-red' : 'h-[100px] md:h-full md:flex-[1] border-gray-800'
                 }`}
               >
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent z-10" />
+                {isHovered && (
+                  <motion.div
+                    layoutId="showcase-active-bar"
+                    transition={TACTICAL_SPRING}
+                    className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blood-red via-neon-red to-amber-400 z-30 shadow-[0_0_15px_rgba(255,42,42,0.8)]"
+                  />
+                )}
                 
                 <img 
                   src={`/operativos/${char.img}`} 
@@ -94,20 +102,28 @@ const OperativesShowcase = () => {
                   </motion.div>
                 </div>
 
-              </motion.div>
+              </div>
             );
           })}
         </motion.div>
         
         {/* View All Button */}
-        <div className="mt-12 text-center relative z-20">
-          <Link 
-            to="/heroes"
-            className="inline-block border border-gray-600 text-gray-300 font-mono text-sm px-8 py-3 uppercase tracking-widest hover:border-blood-red hover:text-white hover:bg-blood-red/10 transition-all duration-300"
-          >
-            {t('showcase.btn_viewall')}
-          </Link>
-        </div>
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.4 }}
+          className="mt-12 text-center relative z-20"
+        >
+          <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.96 }} transition={TACTICAL_SPRING} className="inline-block">
+            <Link 
+              to="/heroes"
+              className="inline-block border border-gray-600 text-gray-300 font-mono text-sm px-8 py-3 uppercase tracking-widest hover:border-blood-red hover:text-white hover:bg-blood-red/15 hover:shadow-[0_0_24px_rgba(220,38,38,0.25)] transition-all duration-300"
+            >
+              {t('showcase.btn_viewall')}
+            </Link>
+          </motion.div>
+        </motion.div>
 
       </div>
     </section>

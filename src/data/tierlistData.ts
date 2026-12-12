@@ -1,13 +1,13 @@
 export const PvP_MidGame_TierList: Record<string, string[]> = {
-  SS: ['leon', 'jake', 'piers', 'bsaa-chris', 'sheva', 'excella'],
-  S: ['jack', 'chris', 'ashley', 'sherry', 'jill', 'mark'],
+  SS: ['albert-wesker', 'agente-leon', 'ada-re4', 'leon', 'jake', 'piers', 'excella'],
+  S: ['bsaa-chris', 'sheva', 'jack', 'chris', 'ashley', 'sherry', 'jill', 'mark'],
   A: ['luis', 'claire', 'barry', 'carlos', 'rebecca', 'marvin', 'billy', 'cazador'],
   B: ['ada', 'becca', 'mikhail', 'tyrell', 'cazadora'],
   C: ['robert', 'tyrone', 'murphy', 'brad', 'katherine', 'alyssa']
 };
 
 export const PvP_EarlyGame_TierList: Record<string, string[]> = {
-  S: ['sheva', 'barry', 'mark', 'bsaa-chris'],
+  S: ['albert-wesker', 'agente-leon', 'ada-re4', 'sheva', 'barry', 'mark', 'bsaa-chris'],
   A: ['ashley', 'chris', 'sherry', 'piers', 'luis', 'rebecca', 'marvin'],
   B: ['excella', 'becca', 'carlos', 'tyrell', 'jake', 'robert', 'cazadora', 'leon', 'murphy'],
   C: ['ada', 'brad', 'claire', 'jill', 'cazador', 'mikhail'],
@@ -15,8 +15,8 @@ export const PvP_EarlyGame_TierList: Record<string, string[]> = {
 };
 
 export const PvP_LateGame_TierList: Record<string, string[]> = {
-  SS: ['jack', 'bsaa-chris', 'leon', 'ashley', 'excella', 'sheva', 'chris'],
-  S: ['luis', 'becca', 'rebecca', 'jill', 'mikhail'],
+  SS: ['albert-wesker', 'agente-leon', 'ada-re4', 'jack', 'leon', 'ashley', 'excella', 'chris'],
+  S: ['bsaa-chris', 'sheva', 'luis', 'becca', 'rebecca', 'jill', 'mikhail'],
   A: ['carlos', 'cazadora', 'murphy', 'ada'],
   B: ['billy', 'claire', 'cazador'],
   C: ['mark', 'barry', 'marvin'],
@@ -24,8 +24,8 @@ export const PvP_LateGame_TierList: Record<string, string[]> = {
 };
 
 export const PvE_MidGame_TierList: Record<string, string[]> = {
-  SS: ['carlos', 'piers', 'luis', 'ashley', 'sheva', 'rebecca'],
-  S: ['excella', 'bsaa-chris', 'jill', 'chris'],
+  SS: ['albert-wesker', 'agente-leon', 'ada-re4', 'carlos', 'piers', 'luis', 'ashley', 'rebecca'],
+  S: ['bsaa-chris', 'sheva', 'excella', 'jill', 'chris'],
   A: ['ada', 'cazadora', 'mikhail', 'jack', 'leon', 'sherry', 'mark'],
   B: ['barry', 'billy', 'cazador', 'claire'],
   C: ['marvin', 'tyrell', 'becca'],
@@ -33,8 +33,8 @@ export const PvE_MidGame_TierList: Record<string, string[]> = {
 };
 
 export const PvE_LateGame_TierList: Record<string, string[]> = {
-  SS: ['carlos', 'piers', 'sheva', 'leon', 'ashley', 'rebecca', 'luis', 'excella'],
-  S: ['bsaa-chris', 'jill', 'ada', 'sherry'],
+  SS: ['albert-wesker', 'agente-leon', 'ada-re4', 'carlos', 'piers', 'leon', 'ashley', 'rebecca', 'luis', 'excella'],
+  S: ['bsaa-chris', 'sheva', 'jill', 'ada', 'sherry'],
   A: ['cazadora', 'mikhail', 'jack'],
   B: ['chris', 'billy', 'claire', 'cazador'],
   C: ['mark', 'barry', 'marvin', 'tyrell'],

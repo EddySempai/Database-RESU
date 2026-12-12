@@ -7,14 +7,14 @@ const Particles = () => {
     // Generate random particles for the ash/spores effect
     const generateParticles = () => {
       const newParticles = [];
-      for (let i = 0; i < 70; i++) {
+      for (let i = 0; i < 28; i++) {
         newParticles.push({
           id: i,
           x: Math.random() * 100,
           y: Math.random() * 100,
-          size: Math.random() * 5 + 2, // Slightly larger
-          speed: Math.random() * 0.4 + 0.1,
-          opacity: Math.random() * 0.6 + 0.3 // Higher opacity
+          size: Math.random() * 4 + 2,
+          speed: Math.random() * 0.35 + 0.12,
+          opacity: Math.random() * 0.55 + 0.25
         });
       }
       setParticles(newParticles);
@@ -24,29 +24,28 @@ const Particles = () => {
   }, []);
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden" style={{ contain: 'strict' }}>
       {particles.map((p) => (
         <div
           key={p.id}
-          className="absolute rounded-full bg-red-600"
+          className="absolute rounded-full bg-red-600 will-change-transform"
           style={{
             left: `${p.x}vw`,
             top: `${p.y}vh`,
             width: `${p.size}px`,
             height: `${p.size}px`,
             opacity: p.opacity,
-            boxShadow: `0 0 ${p.size * 2}px rgba(255, 42, 42, 0.8)`, // Added glow
             animation: `float ${10 / p.speed}s linear infinite`,
-            animationDelay: `-${Math.random() * 10}s`
+            animationDelay: `-${(p.id * 0.7) % 10}s`
           }}
         />
       ))}
       <style>{`
         @keyframes float {
-          0% { transform: translateY(0) translateX(0); opacity: 0; }
-          10% { opacity: 0.8; }
-          90% { opacity: 0.8; }
-          100% { transform: translateY(-100vh) translateX(20vw); opacity: 0; }
+          0% { transform: translate3d(0, 0, 0); opacity: 0; }
+          10% { opacity: 0.75; }
+          90% { opacity: 0.75; }
+          100% { transform: translate3d(18vw, -100vh, 0); opacity: 0; }
         }
       `}</style>
     </div>

@@ -1,5 +1,8 @@
 import { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { supabase } from '../../lib/supabase';
+import { getOrFetch, invalidateCache, setCached } from '../../lib/adminCache';
+import { AnimatedNumber, TACTICAL_EASE } from '../../components/MotionPrimitives';
 import { useSound } from '../../contexts/SoundContext';
 import { AdminModal, type AdminModalType } from '../../components/admin/AdminModal';
 import { Plus, Search, Loader2, Tag, X, Users, Database } from 'lucide-react';
@@ -54,23 +57,28 @@ const MembersPanel = ({ activeAlliance }: { activeAlliance: string }) => {
   const fetchData = async () => {
     setLoading(true);
     try {
-      // 1. Fetch members
-      const { data: memData, error: memErr } = await supabase
-        .from('members')
-        .select('*')
-        .eq('alliance_name', activeAlliance)
-        .order('rank', { ascending: false })
-        .order('nickname', { ascending: true });
-        
-      if (memErr) throw memErr;
-      setMembers(memData || []);
+      const [memData, aliasData] = await Promise.all([
+        getOrFetch(`admin:members:${activeAlliance}`, async () => {
+          const { data, error } = await supabase
+            .from('members')
+            .select('*')
+            .eq('alliance_name', activeAlliance)
+            .order('rank', { ascending: false })
+            .order('nickname', { ascending: true });
+          if (error) throw error;
+          return data || [];
+        }),
+        getOrFetch('admin:member_aliases', async () => {
+          const { data } = await supabase
+            .from('guild_settings')
+            .select('*')
+            .eq('key', 'member_aliases')
+            .maybeSingle();
+          return data;
+        }),
+      ]);
 
-      // 2. Fetch alias mappings from guild_settings
-      const { data: aliasData } = await supabase
-        .from('guild_settings')
-        .select('*')
-        .eq('key', 'member_aliases')
-        .maybeSingle();
+      setMembers(memData || []);
 
       if (aliasData && aliasData.value && typeof aliasData.value === 'object') {
         setAliases(aliasData.value);
@@ -100,6 +108,7 @@ const MembersPanel = ({ activeAlliance }: { activeAlliance: string }) => {
 
   const saveAliasMap = async (updated: Record<string, string[]>) => {
     setAliases(updated);
+    setCached('admin:member_aliases', { key: 'member_aliases', value: updated });
     try {
       await supabase
         .from('guild_settings')
@@ -156,6 +165,7 @@ const MembersPanel = ({ activeAlliance }: { activeAlliance: string }) => {
         .select();
 
       if (error) throw error;
+      invalidateCache(`admin:members:${activeAlliance}`);
       if (data) {
         setMembers([...members, data[0]].sort((a, b) => b.rank.localeCompare(a.rank) || a.nickname.localeCompare(b.nickname)));
         setNewNickname('');
@@ -180,6 +190,8 @@ const MembersPanel = ({ activeAlliance }: { activeAlliance: string }) => {
         .from('members')
         .update({ [field]: value })
         .eq('id', id);
+
+      if (!error) invalidateCache(`admin:members:${activeAlliance}`);
 
       if (error) throw error;
       
@@ -239,14 +251,19 @@ const MembersPanel = ({ activeAlliance }: { activeAlliance: string }) => {
             title="Total de operativos en la base de datos sincronizados con el Mapeo OCR"
           >
             <Users size={14} className={isDark ? 'text-rose-400' : 'text-rose-600'} />
-            <span>Total: <strong className={isDark ? 'text-white' : 'text-slate-900'}>{members.length}</strong></span>
+            <span>Total: <strong className={isDark ? 'text-white' : 'text-slate-900'}><AnimatedNumber value={members.length} /></strong></span>
             <Database size={12} className={`ml-2 ${isDark ? 'text-sky-400' : 'text-sky-600'}`} />
           </div>
         </div>
       </div>
 
       {/* Add Operative Quick Card */}
-      <form onSubmit={handleAddMember} className={`p-5 rounded-2xl border transition-colors shadow-sm ${
+      <motion.form
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.32, ease: TACTICAL_EASE }}
+        onSubmit={handleAddMember}
+        className={`p-5 rounded-2xl border transition-colors shadow-sm ${
         isDark ? 'bg-gradient-to-b from-[#141824] to-[#10131d] border-slate-800/80' : 'bg-gradient-to-b from-white to-slate-50 border-black'
       }`}>
         <div className={`text-xs font-mono uppercase tracking-widest mb-4 flex items-center gap-2 font-bold ${
@@ -318,20 +335,22 @@ const MembersPanel = ({ activeAlliance }: { activeAlliance: string }) => {
             />
           </div>
           <div className="flex items-end">
-            <button 
+            <motion.button 
               type="submit"
+              whileHover={{ scale: 1.03, y: -1 }}
+              whileTap={{ scale: 0.96 }}
               onMouseEnter={playHover}
-              className={`w-full px-4 py-2 font-mono text-xs uppercase tracking-widest flex items-center justify-center gap-2 rounded-xl transition-all shadow-sm font-bold border ${
+              className={`w-full px-4 py-2 font-mono text-xs uppercase tracking-widest flex items-center justify-center gap-2 rounded-xl transition-colors shadow-sm font-bold border ${
                 isDark 
                   ? 'bg-rose-600/20 border-rose-500/50 text-rose-400 hover:bg-rose-500 hover:text-white' 
                   : 'bg-rose-50 border-rose-400 text-rose-700 hover:bg-rose-100'
               }`}
             >
               <Plus size={14} /> Registrar
-            </button>
+            </motion.button>
           </div>
         </div>
-      </form>
+      </motion.form>
 
       {/* Modern Filter Toolbar */}
       <div className="flex flex-col gap-4">

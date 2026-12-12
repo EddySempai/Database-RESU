@@ -30,3 +30,10 @@ Para **nunca perder el contexto del juego ni de la arquitectura de la web**, deb
    - Mantén siempre sincronizados los cambios entre:
      - `C:\Users\Usuario\.gemini\antigravity\worktrees\re-survival-unit\convert-assets-web-format`
      - `C:\Users\Usuario\.gemini\antigravity\scratch\re-survival-unit`
+
+---
+
+## 3. Regla Permanente de UI: Nunca Mostrar IDs Internos del Juego
+
+- **PROHIBIDO mostrar IDs internos de ítems, iconos o tablas del juego** (como `ID 7304`, `Item 7203`, `44001`, `7501`–`7506`, `300006`, `300008`, etc.) en cualquier texto visible para el usuario: etiquetas, títulos, badges, atributos `alt`, descripciones, traducciones, guías o noticias.
+- Los IDs internos solo pueden existir como referencia técnica en comentarios de código o en los archivos del Second Brain (`docs/second-brain/*.md`), nunca en la interfaz visible.

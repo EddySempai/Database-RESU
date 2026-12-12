@@ -366,7 +366,7 @@ export default function Noticias() {
                 sessionStorage.setItem('resu_morph_src', 'list');
                 playClick();
               }}
-              className="group relative block rounded-xl border border-white/[0.08] hover:border-white/[0.18] bg-[#09090c] overflow-hidden p-5 sm:p-6 transition-all"
+              className="group relative block rounded-xl border border-white/[0.08] hover:border-blood-red/50 bg-[#09090c] overflow-hidden p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(220,38,38,0.16)] active:scale-[0.99]"
             >
               {/* Left-Side Faded Background Image (Fades transparently into text, no box) */}
               {item.image && (

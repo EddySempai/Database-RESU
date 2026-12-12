@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { getRedQueenResponse } from '../services/geminiService';
+import { PulseBeacon, TacticalReveal, TACTICAL_EASE } from './MotionPrimitives';
 
 const RedQueenAI = () => {
   const { t } = useTranslation();
@@ -57,20 +59,23 @@ const RedQueenAI = () => {
   return (
     <section className="relative z-10 py-24 px-6 md:px-12 bg-black">
       <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-12">
-          <h3 className="font-mono text-neon-red text-sm tracking-widest uppercase mb-2">
+        <TacticalReveal accentLine="red" className="text-center mb-12">
+          <h3 className="font-mono text-neon-red text-sm tracking-widest uppercase mb-2 flex items-center justify-center gap-2">
+            <PulseBeacon colorClass="bg-neon-red" sizeClass="w-2 h-2" />
             {t('red_queen.uplink_title', 'Uplink Establecido')}
           </h3>
           <h2 className="font-bebas text-5xl md:text-6xl tracking-wider text-white">
             {t('red_queen.ai_title', 'IA Táctica "Red Queen"')}
           </h2>
-        </div>
+        </TacticalReveal>
 
-        <div className="bg-[#050505] border-2 border-gray-800 rounded-md overflow-hidden flex flex-col h-[500px] shadow-[0_0_30px_rgba(158,0,0,0.1)]">
+        <TacticalReveal delay={0.08} className="relative bg-[#050505] border-2 border-gray-800 hover:border-blood-red/60 transition-colors rounded-md overflow-hidden flex flex-col h-[500px] shadow-[0_0_40px_rgba(158,0,0,0.18)]">
+          {/* Scanline CRT sutil */}
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-neon-red/10 to-transparent animate-tactical-scanline z-20" />
           {/* Console Header */}
           <div className="bg-gray-900 border-b border-gray-800 px-4 py-2 flex items-center justify-between">
-            <span className="font-mono text-xs text-red-500 flex items-center">
-              <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse mr-2"></span>
+            <span className="font-mono text-xs text-red-500 flex items-center gap-2">
+              <PulseBeacon colorClass="bg-red-500" sizeClass="w-2 h-2" />
               {t('red_queen.log_sys', 'SYS.RED_QUEEN.V4.1')}
             </span>
             <div className="flex space-x-1">
@@ -93,23 +98,33 @@ const RedQueenAI = () => {
             </div>
             
             {messages.map((msg, idx) => (
-              <div key={idx} className={`flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'}`}>
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 10, x: msg.role === 'user' ? 12 : -12 }}
+                animate={{ opacity: 1, y: 0, x: 0 }}
+                transition={{ duration: 0.28, ease: TACTICAL_EASE }}
+                className={`flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'}`}
+              >
                 <span className={`text-xs mb-1 ${msg.role === 'user' ? 'text-gray-600' : 'text-blood-red'}`}>
                   {msg.role === 'user' ? t('red_queen.role_commander', 'COMANDANTE') : t('red_queen.role_ai', 'RED QUEEN')}
                 </span>
                 <div className={`whitespace-pre-wrap ${msg.role === 'user' ? 'text-gray-300' : 'text-neon-red'}`}>
                   {msg.role === 'user' ? `> ${msg.text}` : msg.text}
                 </div>
-              </div>
+              </motion.div>
             ))}
 
             {isTyping && (
-              <div className="flex flex-col items-start">
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="flex flex-col items-start"
+              >
                 <span className="text-xs mb-1 text-blood-red">{t('red_queen.role_ai', 'RED QUEEN')}</span>
                 <div className="whitespace-pre-wrap text-neon-red drop-shadow-[0_0_5px_rgba(255,42,42,0.5)]">
                   {currentTypedText}<span className="animate-pulse bg-neon-red w-[8px] h-[16px] inline-block ml-1 align-middle"></span>
                 </div>
-              </div>
+              </motion.div>
             )}
           </div>
 
@@ -127,15 +142,17 @@ const RedQueenAI = () => {
                 }
               }}
             />
-            <button 
+            <motion.button 
               type="submit"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.96 }}
               disabled={isTyping || !input.trim()}
               className="bg-gray-800 hover:bg-blood-red disabled:opacity-50 disabled:hover:bg-gray-800 text-white font-mono uppercase text-sm px-6 transition-colors duration-300 h-16 cursor-pointer"
             >
               {t('red_queen.btn_send', 'Enviar')}
-            </button>
+            </motion.button>
           </form>
-        </div>
+        </TacticalReveal>
       </div>
     </section>
   );

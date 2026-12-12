@@ -1,9 +1,13 @@
 
 import { Helmet } from 'react-helmet-async';
 import Hero from '../components/Hero';
+import KineticMarquee from '../components/KineticMarquee';
+import TaglineReveal from '../components/TaglineReveal';
+import FeatureShowcase from '../components/FeatureShowcase';
 import NewsSection from '../components/NewsSection';
 import QuickLinks from '../components/QuickLinks';
 import OperativesShowcase from '../components/OperativesShowcase';
+import FacilitySectorNav from '../components/FacilitySectorNav';
 
 const Home = () => {
   return (
@@ -17,9 +21,13 @@ const Home = () => {
         <meta property="og:url" content="https://resudb.com/" />
         <meta property="og:image" content="https://resudb.com/metadata-img.png" />
       </Helmet>
+      <FacilitySectorNav />
       <Hero />
-      <NewsSection />
+      <KineticMarquee />
+      <TaglineReveal />
+      <FeatureShowcase />
       <QuickLinks />
+      <NewsSection />
       <OperativesShowcase />
     </>
   );

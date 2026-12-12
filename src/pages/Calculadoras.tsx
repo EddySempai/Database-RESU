@@ -1,19 +1,39 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import TrainingCalculator from '../components/TrainingCalculator';
+import EventPointsCalculator from '../components/EventPointsCalculator';
 import Treasures from '../components/Treasures';
 import Jewels from '../components/Jewels';
 import LuminioTree from '../components/LuminioTree';
 import MansionCalculator from '../components/MansionCalculator';
-import { LUMINIO_NODES } from '../data/luminio';
+import VillainsCalculator from '../components/VillainsCalculator';
+import ResearchTreesExplorer from '../components/ResearchTreesModal';
+import { LUMINIO_NODES, getLuminioMinDepLevel } from '../data/luminio';
 import RedQueenAI from '../components/RedQueenAI';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
+import { TACTICAL_EASE, TACTICAL_SPRING } from '../components/MotionPrimitives';
 
 const Calculadoras = () => {
   const { t } = useTranslation();
-  const [activeTab, setActiveTab] = useState('mansion');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const normalizeTab = (raw: string | null) => {
+    if (!raw) return 'mansion';
+    if (['events', 'svs', 'as', 'training'].includes(raw)) return 'training';
+    if (['mansion', 'treasures', 'luminio', 'villains'].includes(raw)) return raw;
+    return 'mansion';
+  };
+  const [activeTab, setActiveTab] = useState(normalizeTab(searchParams.get('tab')));
+  useEffect(() => {
+    const tabParam = searchParams.get('tab');
+    if (tabParam) {
+      setActiveTab(normalizeTab(tabParam));
+    }
+  }, [searchParams]);
+  const selectTab = (tab: string) => {
+    setActiveTab(tab);
+    setSearchParams({ tab }, { replace: true });
+  };
   const [luminioBase, setLuminioBase] = useState<Record<string, number>>({});
   const [luminioTarget, setLuminioTarget] = useState<Record<string, number>>({});
 
@@ -22,41 +42,44 @@ const Calculadoras = () => {
       const updatedBase = { ...prevBase, [id]: newLevel };
       
       if (newLevel > 0) {
-        const autoActivate = (nodeId: string) => {
+        const autoActivate = (nodeId: string, lvl: number) => {
           const node = LUMINIO_NODES.find(n => n.id === nodeId);
           if (!node) return;
+          const minDep = getLuminioMinDepLevel(node, lvl);
           node.dependencies.forEach(depId => {
-            const depNode = LUMINIO_NODES.find(n => n.id === depId);
-            if (depNode) {
-              if (!updatedBase[depId] || updatedBase[depId] < depNode.maxLevel) {
-                updatedBase[depId] = depNode.maxLevel;
-              }
-              autoActivate(depId);
+            if (minDep > 0 && (!updatedBase[depId] || updatedBase[depId] < minDep)) {
+              updatedBase[depId] = minDep;
+              autoActivate(depId, minDep);
             }
           });
         };
-        autoActivate(id);
+        autoActivate(id, newLevel);
       }
       
-      if (newLevel === 0) {
-        const autoDeactivate = (nodeId: string) => {
-           const dependents = LUMINIO_NODES.filter(n => n.dependencies.includes(nodeId));
-           dependents.forEach(dep => {
-             if (updatedBase[dep.id] > 0) {
-               updatedBase[dep.id] = 0;
-               autoDeactivate(dep.id);
-             }
-           });
-        };
-        autoDeactivate(id);
-      }
+      // Ajustar dependientes solo si ya no cumplen su requisito mínimo real
+      const clampDependents = (parentId: string, parentLvl: number) => {
+        const dependents = LUMINIO_NODES.filter(n => n.dependencies.includes(parentId));
+        dependents.forEach(dep => {
+          const curDepLvl = updatedBase[dep.id] || 0;
+          if (curDepLvl > 0) {
+            let validLvl = curDepLvl;
+            while (validLvl > 0 && getLuminioMinDepLevel(dep, validLvl) > parentLvl) {
+              validLvl--;
+            }
+            if (validLvl !== curDepLvl) {
+              updatedBase[dep.id] = validLvl;
+              clampDependents(dep.id, validLvl);
+            }
+          }
+        });
+      };
+      clampDependents(id, newLevel);
       
       // Also ensure target is at least base
       setLuminioTarget(prevTarget => {
         const newTarget = { ...prevTarget };
         let targetChanged = false;
         
-        // Ensure all bases are reflected in targets
         Object.entries(updatedBase).forEach(([bId, bLevel]) => {
            if ((newTarget[bId] || 0) < bLevel) {
              newTarget[bId] = bLevel;
@@ -76,34 +99,37 @@ const Calculadoras = () => {
       const updatedTarget = { ...prevTarget, [id]: newLevel };
       
       if (newLevel > 0) {
-        const autoActivate = (nodeId: string) => {
+        const autoActivate = (nodeId: string, lvl: number) => {
           const node = LUMINIO_NODES.find(n => n.id === nodeId);
           if (!node) return;
+          const minDep = getLuminioMinDepLevel(node, lvl);
           node.dependencies.forEach(depId => {
-            const depNode = LUMINIO_NODES.find(n => n.id === depId);
-            if (depNode) {
-              if (!updatedTarget[depId] || updatedTarget[depId] < depNode.maxLevel) {
-                updatedTarget[depId] = depNode.maxLevel;
-              }
-              autoActivate(depId);
+            if (minDep > 0 && (!updatedTarget[depId] || updatedTarget[depId] < minDep)) {
+              updatedTarget[depId] = minDep;
+              autoActivate(depId, minDep);
             }
           });
         };
-        autoActivate(id);
+        autoActivate(id, newLevel);
       }
       
-      if (newLevel === 0) {
-        const autoDeactivate = (nodeId: string) => {
-           const dependents = LUMINIO_NODES.filter(n => n.dependencies.includes(nodeId));
-           dependents.forEach(dep => {
-             if (updatedTarget[dep.id] > 0) {
-               updatedTarget[dep.id] = 0;
-               autoDeactivate(dep.id);
-             }
-           });
-        };
-        autoDeactivate(id);
-      }
+      const clampDependents = (parentId: string, parentLvl: number) => {
+        const dependents = LUMINIO_NODES.filter(n => n.dependencies.includes(parentId));
+        dependents.forEach(dep => {
+          const curDepLvl = updatedTarget[dep.id] || 0;
+          if (curDepLvl > 0) {
+            let validLvl = curDepLvl;
+            while (validLvl > 0 && getLuminioMinDepLevel(dep, validLvl) > parentLvl) {
+              validLvl--;
+            }
+            if (validLvl !== curDepLvl) {
+              updatedTarget[dep.id] = validLvl;
+              clampDependents(dep.id, validLvl);
+            }
+          }
+        });
+      };
+      clampDependents(id, newLevel);
 
       return updatedTarget;
     });
@@ -128,31 +154,78 @@ const Calculadoras = () => {
       {/* TABS */}
       <div className="flex flex-wrap justify-center gap-2 sm:gap-4 mb-8 px-4 max-w-full">
         <button 
-          onClick={() => setActiveTab('mansion')}
-          className={`px-4 sm:px-6 py-2 font-mono text-xs sm:text-sm uppercase tracking-wider sm:tracking-widest rounded-full transition-all duration-300 cursor-pointer flex items-center gap-2 ${activeTab === 'mansion' ? 'bg-amber-600 text-white shadow-[0_0_15px_rgba(217,119,6,0.55)]' : 'bg-transparent text-gray-500 border border-gray-800 hover:text-white hover:border-gray-500'}`}
+          onClick={() => selectTab('mansion')}
+          className={`relative px-4 sm:px-6 py-2 font-mono text-xs sm:text-sm uppercase tracking-wider sm:tracking-widest rounded-full transition-colors duration-300 cursor-pointer flex items-center gap-2 ${activeTab === 'mansion' ? 'text-white' : 'bg-transparent text-gray-500 border border-gray-800 hover:text-white hover:border-gray-500'}`}
         >
-          <span>{t('tools_page.tab_mansion', 'Mansión')}</span>
-          <span className="px-1.5 py-0.5 text-[9px] rounded bg-black/40 text-amber-300 border border-amber-400/30">
+          {activeTab === 'mansion' && (
+            <motion.span
+              layoutId="calculadoras-active-tab"
+              transition={TACTICAL_SPRING}
+              className="absolute inset-0 rounded-full bg-amber-600 shadow-[0_0_15px_rgba(217,119,6,0.55)] -z-10"
+            />
+          )}
+          <span className="relative z-10">{t('tools_page.tab_mansion', 'Mansión')}</span>
+          <span className="relative z-10 px-1.5 py-0.5 text-[9px] rounded bg-black/40 text-amber-300 border border-amber-400/30">
             {t('tools_page.badge_new', 'NUEVO')}
           </span>
         </button>
         <button 
-          onClick={() => setActiveTab('training')}
-          className={`px-4 sm:px-6 py-2 font-mono text-xs sm:text-sm uppercase tracking-wider sm:tracking-widest rounded-full transition-all duration-300 cursor-pointer ${activeTab === 'training' ? 'bg-blood-red text-white shadow-[0_0_15px_rgba(255,0,0,0.5)]' : 'bg-transparent text-gray-500 border border-gray-800 hover:text-white hover:border-gray-500'}`}
+          onClick={() => selectTab('training')}
+          className={`relative px-4 sm:px-6 py-2 font-mono text-xs sm:text-sm uppercase tracking-wider sm:tracking-widest rounded-full transition-colors duration-300 cursor-pointer flex items-center gap-2 ${activeTab === 'training' ? 'text-white' : 'bg-transparent text-gray-500 border border-gray-800 hover:text-white hover:border-gray-500'}`}
         >
-          {t('tools_page.tab_training', 'Exp / Fragmentos')}
+          {activeTab === 'training' && (
+            <motion.span
+              layoutId="calculadoras-active-tab"
+              transition={TACTICAL_SPRING}
+              className="absolute inset-0 rounded-full bg-blood-red shadow-[0_0_15px_rgba(255,0,0,0.5)] -z-10"
+            />
+          )}
+          <span className="relative z-10">{t('tools_page.tab_svs_as', 'Puntos SvS / AS')}</span>
+          <span className="relative z-10 px-1.5 py-0.5 text-[9px] rounded bg-black/40 text-red-200 border border-red-400/30">
+            7D
+          </span>
         </button>
         <button 
-          onClick={() => setActiveTab('treasures')}
-          className={`px-4 sm:px-6 py-2 font-mono text-xs sm:text-sm uppercase tracking-wider sm:tracking-widest rounded-full transition-all duration-300 cursor-pointer ${activeTab === 'treasures' ? 'bg-purple-700 text-white shadow-[0_0_15px_rgba(128,0,128,0.5)]' : 'bg-transparent text-gray-500 border border-gray-800 hover:text-white hover:border-gray-500'}`}
+          onClick={() => selectTab('treasures')}
+          className={`relative px-4 sm:px-6 py-2 font-mono text-xs sm:text-sm uppercase tracking-wider sm:tracking-widest rounded-full transition-colors duration-300 cursor-pointer ${activeTab === 'treasures' ? 'text-white' : 'bg-transparent text-gray-500 border border-gray-800 hover:text-white hover:border-gray-500'}`}
         >
-          {t('tools_page.tab_treasures', 'Tesoros / Joyas')}
+          {activeTab === 'treasures' && (
+            <motion.span
+              layoutId="calculadoras-active-tab"
+              transition={TACTICAL_SPRING}
+              className="absolute inset-0 rounded-full bg-purple-700 shadow-[0_0_15px_rgba(128,0,128,0.5)] -z-10"
+            />
+          )}
+          <span className="relative z-10">{t('tools_page.tab_treasures', 'Tesoros / Joyas')}</span>
         </button>
         <button 
-          onClick={() => setActiveTab('luminio')}
-          className={`px-4 sm:px-6 py-2 font-mono text-xs sm:text-sm uppercase tracking-wider sm:tracking-widest rounded-full transition-all duration-300 cursor-pointer ${activeTab === 'luminio' ? 'bg-yellow-600 text-white shadow-[0_0_15px_rgba(202,138,4,0.5)]' : 'bg-transparent text-gray-500 border border-gray-800 hover:text-white hover:border-gray-500'}`}
+          onClick={() => selectTab('luminio')}
+          className={`relative px-4 sm:px-6 py-2 font-mono text-xs sm:text-sm uppercase tracking-wider sm:tracking-widest rounded-full transition-colors duration-300 cursor-pointer ${activeTab === 'luminio' ? 'text-white' : 'bg-transparent text-gray-500 border border-gray-800 hover:text-white hover:border-gray-500'}`}
         >
-          {t('tools_page.tab_luminio', 'Luminio (Árbol)')}
+          {activeTab === 'luminio' && (
+            <motion.span
+              layoutId="calculadoras-active-tab"
+              transition={TACTICAL_SPRING}
+              className="absolute inset-0 rounded-full bg-yellow-600 shadow-[0_0_15px_rgba(202,138,4,0.5)] -z-10"
+            />
+          )}
+          <span className="relative z-10">{t('tools_page.tab_luminio', 'Luminio (Árbol)')}</span>
+        </button>
+        <button 
+          onClick={() => selectTab('villains')}
+          className={`relative px-4 sm:px-6 py-2 font-mono text-xs sm:text-sm uppercase tracking-wider sm:tracking-widest rounded-full transition-colors duration-300 cursor-pointer flex items-center gap-2 ${activeTab === 'villains' ? 'text-white' : 'bg-transparent text-gray-500 border border-gray-800 hover:text-white hover:border-gray-500'}`}
+        >
+          {activeTab === 'villains' && (
+            <motion.span
+              layoutId="calculadoras-active-tab"
+              transition={TACTICAL_SPRING}
+              className="absolute inset-0 rounded-full bg-red-800 shadow-[0_0_15px_rgba(185,28,28,0.55)] -z-10"
+            />
+          )}
+          <span className="relative z-10">{t('tools_page.tab_villains', 'Villanos & Ruinas')}</span>
+          <span className="relative z-10 px-1.5 py-0.5 text-[9px] rounded bg-black/40 text-red-300 border border-red-400/30">
+            v1.12
+          </span>
         </button>
         <Link 
           to="/conversores"
@@ -169,9 +242,10 @@ const Calculadoras = () => {
         {activeTab === 'mansion' && (
           <motion.div
             key="mansion"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.22, ease: TACTICAL_EASE }}
           >
             <MansionCalculator />
           </motion.div>
@@ -180,20 +254,22 @@ const Calculadoras = () => {
         {activeTab === 'training' && (
           <motion.div
             key="training"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.22, ease: TACTICAL_EASE }}
           >
-            <TrainingCalculator />
+            <EventPointsCalculator />
           </motion.div>
         )}
         
         {activeTab === 'treasures' && (
           <motion.div
             key="treasures"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.22, ease: TACTICAL_EASE }}
           >
             <Treasures />
             <Jewels />
@@ -203,9 +279,10 @@ const Calculadoras = () => {
         {activeTab === 'luminio' && (
           <motion.div
             key="luminio"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.22, ease: TACTICAL_EASE }}
           >
             <LuminioTree 
               baseLevels={luminioBase} 
@@ -213,6 +290,19 @@ const Calculadoras = () => {
               onBaseChange={handleLuminioBaseChange} 
               onTargetChange={handleLuminioTargetChange} 
             />
+            <ResearchTreesExplorer />
+          </motion.div>
+        )}
+
+        {activeTab === 'villains' && (
+          <motion.div
+            key="villains"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.22, ease: TACTICAL_EASE }}
+          >
+            <VillainsCalculator />
           </motion.div>
         )}
       </AnimatePresence>

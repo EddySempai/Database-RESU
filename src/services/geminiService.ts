@@ -3,6 +3,36 @@ import operativosData from '../data/operativos.json';
 import redQueenRules from '../../public/red_queen_rules.md?raw';
 import i18n from '../i18n';
 
+export const GEMINI_MODELS = {
+  PRIMARY: 'gemini-3.5-flash',
+  LITE: 'gemini-3.5-flash-lite',
+  LATEST_FLASH: 'gemini-3.8-flash',
+} as const;
+
+const GEMINI_FALLBACK_MODELS: readonly string[] = [
+  GEMINI_MODELS.PRIMARY,
+  GEMINI_MODELS.LITE,
+  GEMINI_MODELS.LATEST_FLASH,
+];
+
+async function withModelFallback<T>(
+  action: (modelName: string) => Promise<T>,
+  context: string
+): Promise<T> {
+  let lastError: unknown = null;
+
+  for (const modelName of GEMINI_FALLBACK_MODELS) {
+    try {
+      return await action(modelName);
+    } catch (err) {
+      console.warn(`Model ${modelName} failed (${context}), trying next...`, err);
+      lastError = err;
+    }
+  }
+
+  throw lastError || new Error(`All Gemini models failed (${context}).`);
+}
+
 export const getGeminiApiKey = (): string => {
   if (typeof window !== 'undefined') {
     const stored = localStorage.getItem('gemini_api_key');
@@ -48,17 +78,19 @@ export const getRedQueenResponse = async (history: {role: 'user'|'model', parts:
   }
   try {
     const genAI = getGenAIClient();
-    const model = genAI.getGenerativeModel({ 
-      model: 'gemini-3.5-flash',
-      systemInstruction: getRedQueenSystemPrompt()
-    });
-    
-    const chat = model.startChat({
-      history: history,
-    });
+    return await withModelFallback(async (modelName) => {
+      const model = genAI.getGenerativeModel({
+        model: modelName,
+        systemInstruction: getRedQueenSystemPrompt(),
+      });
 
-    const result = await chat.sendMessage(newMessage);
-    return result.response.text();
+      const chat = model.startChat({
+        history: history,
+      });
+
+      const result = await chat.sendMessage(newMessage);
+      return result.response.text();
+    }, 'red-queen-chat');
   } catch (error) {
     console.error("Error with Gemini:", error);
     return "ERROR DE SISTEMA.";
@@ -109,24 +141,24 @@ NO DEVUELVAS NADA MÁS. SIN FORMATO MARKDOWN \`\`\`json. SOLO EL JSON.
 export const analyzeScreenshot = async (base64Image: string, mimeType: string) => {
   const genAI = getGenAIClient();
   try {
-    const model = genAI.getGenerativeModel({ model: 'gemini-3.5-flash-lite' });
     const imagePart = fileToGenerativePart(base64Image, mimeType);
-    
-    const result = await model.generateContent([
-      OCR_SYSTEM_PROMPT,
-      imagePart,
-    ]);
-    
-    const responseText = result.response.text().trim();
-    console.log("Raw Gemini response:", responseText);
-    
-    // Parse response using regex to extract JSON object
-    const match = responseText.match(/\{[\s\S]*\}/);
-    if (match) {
+    return await withModelFallback(async (modelName) => {
+      const model = genAI.getGenerativeModel({ model: modelName });
+      const result = await model.generateContent([
+        OCR_SYSTEM_PROMPT,
+        imagePart,
+      ]);
+
+      const responseText = result.response.text().trim();
+      console.log("Raw Gemini response:", responseText);
+
+      // Parse response using regex to extract JSON object
+      const match = responseText.match(/\{[\s\S]*\}/);
+      if (!match) {
+        throw new Error("No valid JSON found in response");
+      }
       return JSON.parse(match[0]);
-    } else {
-      throw new Error("No valid JSON found in response");
-    }
+    }, 'accelerator-ocr');
   } catch (error) {
     console.error("Error analyzing screenshot:", error);
     throw error;
@@ -199,35 +231,27 @@ export const analyzeGameRankingScreenshot = async (
   const hintText = eventTypeHint ? `\nPista adicional del usuario: Este reporte pertenece al evento '${eventTypeHint}'.` : '';
   const prompt = GAME_REPORT_OCR_PROMPT + hintText;
 
-  const modelsToTry = ['gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.8-flash'];
-  let lastError: any = null;
+  return withModelFallback(async (modelName) => {
+    const model = genAI.getGenerativeModel({ model: modelName });
+    const result = await model.generateContent([prompt, imagePart]);
+    const responseText = result.response.text().trim();
 
-  for (const modelName of modelsToTry) {
-    try {
-      const model = genAI.getGenerativeModel({ model: modelName });
-      const result = await model.generateContent([prompt, imagePart]);
-      const responseText = result.response.text().trim();
-      
-      const match = responseText.match(/\{[\s\S]*\}/);
-      if (match) {
-        const parsed = JSON.parse(match[0]);
-        return {
-          eventType: parsed.eventType || 'unknown',
-          detectedEventTitle: parsed.detectedEventTitle || '',
-          rows: Array.isArray(parsed.rows) ? parsed.rows.map((r: any) => ({
-            rank: Number(r.rank) || 0,
-            rawName: String(r.rawName || '').trim(),
-            points: Number(r.points) || 0,
-          })) : []
-        };
-      }
-    } catch (err: any) {
-      console.warn(`Model ${modelName} failed, trying next...`, err);
-      lastError = err;
+    const match = responseText.match(/\{[\s\S]*\}/);
+    if (!match) {
+      throw new Error("No se pudo procesar la captura con Gemini.");
     }
-  }
 
-  throw lastError || new Error("No se pudo procesar la captura con Gemini.");
+    const parsed = JSON.parse(match[0]);
+    return {
+      eventType: parsed.eventType || 'unknown',
+      detectedEventTitle: parsed.detectedEventTitle || '',
+      rows: Array.isArray(parsed.rows) ? parsed.rows.map((r: any) => ({
+        rank: Number(r.rank) || 0,
+        rawName: String(r.rawName || '').trim(),
+        points: Number(r.points) || 0,
+      })) : []
+    };
+  }, 'ranking-ocr');
 };
 
 export interface ScreenshotInput {
@@ -261,52 +285,44 @@ El usuario ha subido ${images.length} capturas de pantalla secuenciales del mism
 ${eventTypeHint ? `\nPista adicional del usuario: Este reporte pertenece al evento '${eventTypeHint}'.` : ''}
 `;
 
-  const modelsToTry = ['gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.8-flash'];
-  let lastError: any = null;
+  return withModelFallback(async (modelName) => {
+    const model = genAI.getGenerativeModel({ model: modelName });
+    const result = await model.generateContent([multiImagePrompt, ...imageParts]);
+    const responseText = result.response.text().trim();
 
-  for (const modelName of modelsToTry) {
-    try {
-      const model = genAI.getGenerativeModel({ model: modelName });
-      const result = await model.generateContent([multiImagePrompt, ...imageParts]);
-      const responseText = result.response.text().trim();
-      
-      const match = responseText.match(/\{[\s\S]*\}/);
-      if (match) {
-        const parsed = JSON.parse(match[0]);
-        const rows: ExtractedRankRow[] = Array.isArray(parsed.rows) ? parsed.rows.map((r: any) => ({
-          rank: Number(r.rank) || 0,
-          rawName: String(r.rawName || '').trim(),
-          points: Number(r.points) || 0,
-        })) : [];
-
-        // In-memory deduplication by name keeping highest points or first occurrence
-        const seen = new Map<string, ExtractedRankRow>();
-        for (const r of rows) {
-          const key = r.rawName.toLowerCase();
-          if (!key) continue;
-          if (!seen.has(key) || (seen.get(key)!.points < r.points)) {
-            seen.set(key, r);
-          }
-        }
-
-        const dedupedRows = Array.from(seen.values()).sort((a, b) => {
-          if (a.rank && b.rank && a.rank !== b.rank) return a.rank - b.rank;
-          return b.points - a.points;
-        });
-
-        return {
-          eventType: parsed.eventType || 'unknown',
-          detectedEventTitle: parsed.detectedEventTitle || '',
-          rows: dedupedRows
-        };
-      }
-    } catch (err: any) {
-      console.warn(`Model ${modelName} failed for multi-image, trying next...`, err);
-      lastError = err;
+    const match = responseText.match(/\{[\s\S]*\}/);
+    if (!match) {
+      throw new Error("No se pudieron procesar las capturas con Gemini.");
     }
-  }
 
-  throw lastError || new Error("No se pudieron procesar las capturas con Gemini.");
+    const parsed = JSON.parse(match[0]);
+    const rows: ExtractedRankRow[] = Array.isArray(parsed.rows) ? parsed.rows.map((r: any) => ({
+      rank: Number(r.rank) || 0,
+      rawName: String(r.rawName || '').trim(),
+      points: Number(r.points) || 0,
+    })) : [];
+
+    // In-memory deduplication by name keeping highest points or first occurrence
+    const seen = new Map<string, ExtractedRankRow>();
+    for (const r of rows) {
+      const key = r.rawName.toLowerCase();
+      if (!key) continue;
+      if (!seen.has(key) || (seen.get(key)!.points < r.points)) {
+        seen.set(key, r);
+      }
+    }
+
+    const dedupedRows = Array.from(seen.values()).sort((a, b) => {
+      if (a.rank && b.rank && a.rank !== b.rank) return a.rank - b.rank;
+      return b.points - a.points;
+    });
+
+    return {
+      eventType: parsed.eventType || 'unknown',
+      detectedEventTitle: parsed.detectedEventTitle || '',
+      rows: dedupedRows
+    };
+  }, 'multi-image-ranking-ocr');
 };
 
 // -------------------------------------------------------------
@@ -320,11 +336,6 @@ export const getAuditReport = async (logs: any[], allianceName: string) => {
   }
   try {
     const genAI = getGenAIClient();
-    const model = genAI.getGenerativeModel({ 
-      model: 'gemini-3.5-flash',
-      systemInstruction: "Eres la Reina Roja (Red Queen) del universo Resident Evil. Eres la inteligencia artificial administradora de los registros del Gremio/Alianza. Tu labor es analizar un JSON con los eventos recientes de la base de datos (Altas, bajas, actualizaciones) y generar un reporte táctico, frío, analítico y con un toque siniestro pero corporativo. Resume los cambios clave y menciona si la alianza se está fortaleciendo o debilitando según los movimientos."
-    });
-    
     const prompt = `
 Alianza: ${allianceName}
 Genera un informe táctico basado en los siguientes registros de la alianza (ordenados del más reciente al más antiguo):
@@ -332,8 +343,14 @@ Genera un informe táctico basado en los siguientes registros de la alianza (ord
 ${JSON.stringify(logs, null, 2)}
 `;
 
-    const result = await model.generateContent(prompt);
-    return result.response.text();
+    return await withModelFallback(async (modelName) => {
+      const model = genAI.getGenerativeModel({
+        model: modelName,
+        systemInstruction: "Eres la Reina Roja (Red Queen) del universo Resident Evil. Eres la inteligencia artificial administradora de los registros del Gremio/Alianza. Tu labor es analizar un JSON con los eventos recientes de la base de datos (Altas, bajas, actualizaciones) y generar un reporte táctico, frío, analítico y con un toque siniestro pero corporativo. Resume los cambios clave y menciona si la alianza se está fortaleciendo o debilitando según los movimientos."
+      });
+      const result = await model.generateContent(prompt);
+      return result.response.text();
+    }, 'audit-report');
   } catch (error) {
     console.error("Error generating audit report:", error);
     return "ERROR DEL SISTEMA: No se pudo generar el reporte de inteligencia.";
@@ -474,65 +491,51 @@ Reglas:
 }
 `;
 
-  const modelsToTry = [
-    'gemini-2.5-flash',
-    'gemini-2.0-flash',
-    'gemini-3.5-flash',
-    'gemini-3.5-flash-lite',
-    'gemini-3.8-flash'
-  ];
-  let lastError: any = null;
-
-  for (const modelName of modelsToTry) {
-    try {
-      const model = genAI.getGenerativeModel({ model: modelName });
-      const result = await model.generateContent(prompt);
-      const responseText = result.response.text().trim();
-      const match = responseText.match(/\{[\s\S]*\}/);
-      if (match) {
-        const parsed = JSON.parse(match[0]);
-        const category: NewsCategory =
-          options.category ||
-          (['patch', 'meta', 'tools', 'guides'].includes(parsed.category) ? parsed.category : 'patch');
-
-        const actionHref = options.actionHref || '/heroes';
-        const actionLabel = ACTION_LABELS[actionHref] || ACTION_LABELS['/heroes'];
-
-        const article: NewsArticle = {
-          id: `${parsed.slug || 'boletin'}-${Date.now().toString().slice(-4)}`,
-          date: todayFormatted,
-          readTime: '4 min',
-          author: 'Red Queen Dispatch',
-          version: options.version || parsed.version || undefined,
-          category,
-          tag: parsed.tag || {
-            es: 'BOLETÍN OFICIAL',
-            en: 'OFFICIAL DISPATCH',
-            ja: '公式ニュースレター'
-          },
-          badgeColor: BADGE_COLORS[category] || BADGE_COLORS.patch,
-          title: parsed.title,
-          excerpt: parsed.excerpt,
-          intro: parsed.intro || undefined,
-          image: options.image || undefined,
-          isFeatured: Boolean(options.isFeatured),
-          actionLink: {
-            href: actionHref,
-            label: actionLabel
-          },
-          highlights: parsed.highlights || { es: [], en: [], ja: [] },
-          sections: Array.isArray(parsed.sections) ? parsed.sections : [],
-          customBlocks: []
-        };
-
-        return article;
-      }
-    } catch (err) {
-      console.warn(`Model ${modelName} failed for news generation, trying next...`, err);
-      lastError = err;
+  return withModelFallback(async (modelName) => {
+    const model = genAI.getGenerativeModel({ model: modelName });
+    const result = await model.generateContent(prompt);
+    const responseText = result.response.text().trim();
+    const match = responseText.match(/\{[\s\S]*\}/);
+    if (!match) {
+      throw new Error('No se pudo generar la noticia con Gemini. Verifica tu API Key.');
     }
-  }
 
-  throw lastError || new Error('No se pudo generar la noticia con Gemini. Verifica tu API Key.');
+    const parsed = JSON.parse(match[0]);
+    const category: NewsCategory =
+      options.category ||
+      (['patch', 'meta', 'tools', 'guides'].includes(parsed.category) ? parsed.category : 'patch');
+
+    const actionHref = options.actionHref || '/heroes';
+    const actionLabel = ACTION_LABELS[actionHref] || ACTION_LABELS['/heroes'];
+
+    const article: NewsArticle = {
+      id: `${parsed.slug || 'boletin'}-${Date.now().toString().slice(-4)}`,
+      date: todayFormatted,
+      readTime: '4 min',
+      author: 'Red Queen Dispatch',
+      version: options.version || parsed.version || undefined,
+      category,
+      tag: parsed.tag || {
+        es: 'BOLETÍN OFICIAL',
+        en: 'OFFICIAL DISPATCH',
+        ja: '公式ニュースレター'
+      },
+      badgeColor: BADGE_COLORS[category] || BADGE_COLORS.patch,
+      title: parsed.title,
+      excerpt: parsed.excerpt,
+      intro: parsed.intro || undefined,
+      image: options.image || undefined,
+      isFeatured: Boolean(options.isFeatured),
+      actionLink: {
+        href: actionHref,
+        label: actionLabel
+      },
+      highlights: parsed.highlights || { es: [], en: [], ja: [] },
+      sections: Array.isArray(parsed.sections) ? parsed.sections : [],
+      customBlocks: []
+    };
+
+    return article;
+  }, 'news-generation');
 };
 

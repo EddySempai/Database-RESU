@@ -32,6 +32,7 @@ import {
 } from 'lucide-react';
 import { GUIAS_DATA } from '../data/guiasData';
 import { BASE_MANSION_LEVELS_1_TO_30, formatResourceNumber, type BaseMansionLevel } from '../data/mansionData';
+import AllianceBondSection from '../components/AllianceBondChecklist';
 import { useSound } from '../contexts/SoundContext';
 
 export default function GuiaDetalle() {
@@ -446,6 +447,14 @@ export default function GuiaDetalle() {
               💡 <strong>Regla Táctica:</strong> {aceDays[activeAceDay].tip}
             </div>
           </motion.div>
+        </div>
+      )}
+
+      {/* 1B. Alliance Bond Quests (146 Misiones con filtro por Rango) */}
+      {guide.slug === 'cumbre-de-ases' && (
+        <div className="mb-10">
+          {/* Dynamically rendered Alliance Bond Checklist */}
+          <AllianceBondSection />
         </div>
       )}
 

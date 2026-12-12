@@ -1,23 +1,32 @@
 import { useState, useEffect, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import { TACTICAL_SPRING } from '../components/MotionPrimitives';
 import { Helmet } from 'react-helmet-async';
 import { BookOpen, Star, Sword, Shield, Heart, ChevronLeft, ChevronRight, Users, Volume2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useOperativos } from '../hooks/useOperativos';
 import { useSound } from '../contexts/SoundContext';
-import { calculateRequiredExp, calculateRequiredContracts, calculateSkillBooks, getMaxSkillsByRarity } from '../utils/calculators';
+import {
+  calculateRequiredExp,
+  calculateRequiredContracts,
+  calculateRequiredMythicFiles,
+  calculateSkillBooks,
+  getMaxSkillsByRarity,
+  HERO_MAX_LEVEL,
+  HERO_MAX_STAR_LEGENDARY,
+  HERO_MAX_STAR_STANDARD,
+  MYTHIC_PASSIVE_PCT_BY_LEVEL
+} from '../utils/calculators';
+import HeroSkinView from '../components/HeroSkinView';
+import { getHeroSkinMeta } from '../data/heroSkins';
+import { getUnitIconUrl } from '../utils/unitIcons';
 import EquipamientoView from '../components/EquipamientoView';
 
-const isDefender = (type: string) => type?.toLowerCase().includes('defen') || type?.includes('ディフェン');
-const isAttacker = (type: string) => type?.toLowerCase().includes('atac') || type?.toLowerCase().includes('attack') || type?.includes('アタッカー');
-const isRanger = (type: string) => type?.toLowerCase().includes('rang') || type?.includes('レンジャー');
-
 const getUnitIcon = (type: string) => {
-  if (isDefender(type)) return <img src="/icons/units/UI_Hero_Infantry.webp" alt="Defensor" className="w-4 h-4 object-contain inline-block shrink-0" />;
-  if (isAttacker(type)) return <img src="/icons/units/UI_Hero_Heavy.webp" alt="Atacante" className="w-4 h-4 object-contain inline-block shrink-0" />;
-  if (isRanger(type)) return <img src="/icons/units/UI_Hero_Rifle.webp" alt="Ranger" className="w-4 h-4 object-contain inline-block shrink-0" />;
-  return null;
+  const iconUrl = getUnitIconUrl(type);
+  if (!iconUrl) return null;
+  return <img src={iconUrl} alt={type} className="w-4 h-4 object-contain inline-block shrink-0" />;
 };
 
 const getUnitColor = (_type?: string) => {
@@ -78,7 +87,10 @@ const CHARACTER_BG_MAP: Record<string, string> = {
   cazador: '/operativos/bg/Character_bg_11.webp',
   excella: '/operativos/bg/Character_bg_12.webp',
   'bsaa-chris': '/operativos/bg/Character_bg_13.webp',
-  sheva: '/operativos/bg/Character_bg_13.webp'
+  sheva: '/operativos/bg/Character_bg_13.webp',
+  'albert-wesker': '/operativos/bg/Character_bg_15.webp',
+  'agente-leon': '/operativos/bg/Character_bg_14.webp',
+  'ada-re4': '/operativos/bg/Character_bg_14.webp'
 };
 
 const OperativoDetalle = () => {
@@ -91,11 +103,12 @@ const OperativoDetalle = () => {
   const op = operativosData.find((o: any) => o.id === id);
 
   const [currentLevel, setCurrentLevel] = useState(1);
-  const [targetLevel, setTargetLevel] = useState(80);
+  const [targetLevel, setTargetLevel] = useState(100);
   const [currentStar, setCurrentStar] = useState(0);
   const [currentNode, setCurrentNode] = useState(0);
   const [targetStar, setTargetStar] = useState(6);
   const [targetNode, setTargetNode] = useState(0);
+  const [statsMode, setStatsMode] = useState<'80' | '100'>('80');
 
   const [skillsState, setSkillsState] = useState<Record<string, { current: number; target: number }>>({
     c1: { current: 1, target: 5 },
@@ -128,6 +141,10 @@ const OperativoDetalle = () => {
 
   const rarity = op.rarity || 'Desconocida';
   const maxSkills = getMaxSkillsByRarity(rarity);
+  const isLegendaryHero = (op as any).maxStars === 8 || /legend/i.test(rarity) || rarity === 'レジェンダリー' || rarity === 'レジェンド';
+  const heroMaxStars = isLegendaryHero ? HERO_MAX_STAR_LEGENDARY : HERO_MAX_STAR_STANDARD;
+  const displayedStats = statsMode === '100' && (op as any).statsLv100 ? (op as any).statsLv100 : op.stats;
+  const mythicCalc = calculateRequiredMythicFiles(currentStar, currentNode, targetStar, targetNode);
 
   const fieldSkills = (op?.skills || []).filter((s: any) => s.type === 'Campo' || s.type === 'Field' || s.type === 'フィールド');
   const exploreSkills = (op?.skills || []).filter((s: any) => s.type === 'Exploración' || s.type === 'Exploration' || s.type === '探索');
@@ -229,27 +246,39 @@ const OperativoDetalle = () => {
           centerOnDesktop ? 'justify-start md:justify-center' : 'justify-start'
         }`}
       >
-        {tabs.map(tab => (
-          <button
-            key={tab.id}
-            type="button"
-            onMouseEnter={playHover}
-            onClick={() => {
-              if (hasMovedRef.current) return;
-              playClick();
-              setActiveTab(tab.id);
-            }}
-            className={`shrink-0 whitespace-nowrap font-mono text-[11px] sm:text-xs uppercase tracking-wider px-3.5 py-2 sm:px-4 sm:py-2.5 transition-all cursor-pointer rounded-t-sm ${
-              activeTab === tab.id
-                ? (tab.id === 'equipment'
-                    ? 'bg-yellow-500/20 text-yellow-400 border-b-2 border-yellow-500 font-bold shadow-[0_0_15px_rgba(234,179,8,0.3)]'
-                    : 'bg-blood-red/20 text-white border-b-2 border-blood-red font-bold')
-                : 'text-gray-400 hover:text-gray-200 hover:bg-white/5'
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
+        {tabs.map(tab => {
+          const isActive = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onMouseEnter={playHover}
+              onClick={() => {
+                if (hasMovedRef.current) return;
+                playClick();
+                setActiveTab(tab.id);
+              }}
+              className={`relative shrink-0 whitespace-nowrap font-mono text-[11px] sm:text-xs uppercase tracking-wider px-3.5 py-2 sm:px-4 sm:py-2.5 transition-colors cursor-pointer rounded-t-sm ${
+                isActive
+                  ? (tab.id === 'equipment' ? 'text-yellow-400 font-bold' : 'text-white font-bold')
+                  : 'text-gray-400 hover:text-gray-200 hover:bg-white/5'
+              }`}
+            >
+              {isActive && (
+                <motion.span
+                  layoutId="op-detail-active-tab"
+                  transition={TACTICAL_SPRING}
+                  className={`absolute inset-0 rounded-t-sm -z-10 ${
+                    tab.id === 'equipment'
+                      ? 'bg-yellow-500/20 border-b-2 border-yellow-500 shadow-[0_0_15px_rgba(234,179,8,0.3)]'
+                      : 'bg-blood-red/20 border-b-2 border-blood-red'
+                  }`}
+                />
+              )}
+              <span className="relative z-10">{tab.label}</span>
+            </button>
+          );
+        })}
       </div>
 
       <button
@@ -346,19 +375,49 @@ const OperativoDetalle = () => {
 
               {op.stats && (
                 <div className="space-y-2 border-t border-gray-800 pt-4 sm:pt-6 relative z-10">
-                  <h3 className="font-mono text-gray-500 text-xs uppercase tracking-widest mb-2">{t('op_detail.max_stats')}</h3>
+                  <div className="flex items-center justify-between gap-2 mb-2 flex-wrap">
+                    <h3 className="font-mono text-gray-500 text-xs uppercase tracking-widest">
+                      {t('op_detail.max_stats')}
+                    </h3>
+                    <div className="inline-flex p-0.5 rounded bg-black/80 border border-gray-800 text-[10px] font-mono">
+                      <button
+                        type="button"
+                        onClick={() => setStatsMode('80')}
+                        className={`px-2 py-0.5 rounded cursor-pointer transition-colors ${
+                          statsMode === '80' ? 'bg-blood-red text-white font-bold' : 'text-gray-400 hover:text-white'
+                        }`}
+                      >
+                        Nv.80 (6★)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setStatsMode('100')}
+                        className={`px-2 py-0.5 rounded cursor-pointer transition-colors ${
+                          statsMode === '100' ? 'bg-amber-500 text-black font-bold' : 'text-gray-400 hover:text-amber-300'
+                        }`}
+                      >
+                        Nv.100 ({heroMaxStars}★)
+                      </button>
+                    </div>
+                  </div>
                   <div className="grid grid-cols-2 bg-black/50 p-2.5 border border-gray-800/50">
                     <div className="flex items-center gap-2 text-green-500"><Heart size={14} /> <span className="font-bebas tracking-wider text-sm">{t('heroes.health')}</span></div>
-                    <span className="font-mono text-white font-bold text-xs text-right">{op.stats.health.toLocaleString()}</span>
+                    <span className="font-mono text-white font-bold text-xs text-right">{displayedStats.health.toLocaleString()}</span>
                   </div>
                   <div className="grid grid-cols-2 bg-black/50 p-2.5 border border-gray-800/50">
                     <div className="flex items-center gap-2 text-blood-red"><Sword size={14} /> <span className="font-bebas tracking-wider text-sm">{t('heroes.attack')}</span></div>
-                    <span className="font-mono text-white font-bold text-xs text-right">{op.stats.attack.toLocaleString()}</span>
+                    <span className="font-mono text-white font-bold text-xs text-right">{displayedStats.attack.toLocaleString()}</span>
                   </div>
                   <div className="grid grid-cols-2 bg-black/50 p-2.5 border border-gray-800/50">
                     <div className="flex items-center gap-2 text-blue-500"><Shield size={14} /> <span className="font-bebas tracking-wider text-sm">{t('heroes.defense')}</span></div>
-                    <span className="font-mono text-white font-bold text-xs text-right">{op.stats.defense.toLocaleString()}</span>
+                    <span className="font-mono text-white font-bold text-xs text-right">{displayedStats.defense.toLocaleString()}</span>
                   </div>
+                  {displayedStats.troops && (
+                    <div className="grid grid-cols-2 bg-black/50 p-2.5 border border-gray-800/50">
+                      <span className="font-mono text-gray-400 uppercase text-[10px] tracking-wider self-center">{t('op_detail.base_troops', 'Tropas')}</span>
+                      <span className="font-mono text-amber-300 font-bold text-xs text-right">{displayedStats.troops.toLocaleString()}</span>
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -597,16 +656,33 @@ const OperativoDetalle = () => {
               </h2>
               <p className="text-gray-500 font-mono text-[11px] sm:text-xs uppercase tracking-widest mb-6 sm:mb-8">{t('op_detail.exp_plan')}</p>
               
+              <div className="flex flex-wrap gap-2 mb-4">
+                {[
+                  { label: '1 ➔ 80', from: 1, to: 80 },
+                  { label: '80 ➔ 100', from: 80, to: 100 },
+                  { label: '1 ➔ 100', from: 1, to: 100 }
+                ].map(p => (
+                  <button
+                    key={p.label}
+                    type="button"
+                    onClick={() => { setCurrentLevel(p.from); setTargetLevel(p.to); }}
+                    className="px-2.5 py-1 rounded bg-black/70 hover:bg-blood-red/20 border border-gray-700 hover:border-blood-red text-xs font-mono text-gray-300 hover:text-white cursor-pointer transition-colors"
+                  >
+                    {p.label}
+                  </button>
+                ))}
+              </div>
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8 mb-6 sm:mb-8">
                 <div>
                   <label className="block text-gray-400 font-mono text-xs uppercase mb-2">{t('op_detail.curr_level')}</label>
                   <input 
                     placeholder='0'
-                    type="number" min="1" max="80" 
+                    type="number" min="1" max={HERO_MAX_LEVEL}
                     value={currentLevel} 
                     onChange={e => {
                       let val = Number(e.target.value);
-                      if (val > 80) val = 80;
+                      if (val > HERO_MAX_LEVEL) val = HERO_MAX_LEVEL;
                       if (val < 1 && e.target.value !== '') val = 1;
                       setCurrentLevel(val);
                     }}
@@ -614,14 +690,14 @@ const OperativoDetalle = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-gray-400 font-mono text-xs uppercase mb-2">{t('op_detail.target_level')}</label>
+                  <label className="block text-gray-400 font-mono text-xs uppercase mb-2">{t('op_detail.target_level')} (Máx. 100)</label>
                   <input 
                     placeholder='0'
-                    type="number" min="1" max="80" 
+                    type="number" min="1" max={HERO_MAX_LEVEL}
                     value={targetLevel} 
                     onChange={e => {
                       let val = Number(e.target.value);
-                      if (val > 80) val = 80;
+                      if (val > HERO_MAX_LEVEL) val = HERO_MAX_LEVEL;
                       if (val < 1 && e.target.value !== '') val = 1;
                       setTargetLevel(val);
                     }}
@@ -654,6 +730,31 @@ const OperativoDetalle = () => {
               </h2>
               <p className="text-gray-500 font-mono text-[11px] sm:text-xs uppercase tracking-widest mb-6 sm:mb-8">{t('op_detail.req_contracts')}</p>
               
+              {/* Presets rápidos de Ascensión */}
+              <div className="flex flex-wrap gap-2 mb-4">
+                {[
+                  { label: '0★ ➔ 6★', cs: 0, cn: 0, ts: 6, tn: 0 },
+                  ...(isLegendaryHero ? [
+                    { label: '6★ ➔ 8★ Mítico', cs: 6, cn: 0, ts: 8, tn: 0 },
+                    { label: '0★ ➔ 8★ Mítico', cs: 0, cn: 0, ts: 8, tn: 0 },
+                  ] : [])
+                ].map(p => (
+                  <button
+                    key={p.label}
+                    type="button"
+                    onClick={() => {
+                      setCurrentStar(p.cs);
+                      setCurrentNode(p.cn);
+                      setTargetStar(p.ts);
+                      setTargetNode(p.tn);
+                    }}
+                    className="px-2.5 py-1 rounded bg-black/70 hover:bg-amber-500/20 border border-gray-700 hover:border-amber-400 text-xs font-mono text-gray-300 hover:text-amber-300 cursor-pointer transition-colors"
+                  >
+                    {p.label}
+                  </button>
+                ))}
+              </div>
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-6 sm:mb-8 bg-black/30 p-4 sm:p-6 border border-gray-800 rounded-sm">
                 
                 {/* ESTADO ACTUAL */}
@@ -662,9 +763,10 @@ const OperativoDetalle = () => {
                   
                   {/* Visual Stars */}
                   <div className="flex gap-1 sm:gap-1.5 cursor-pointer items-center justify-center flex-wrap">
-                    {[0, 1, 2, 3, 4, 5].map(i => {
+                    {Array.from({ length: heroMaxStars }).map((_, i) => {
                       const isFilled = currentStar > i;
-                      const isPurple = currentStar === 6;
+                      const isMythicSlot = i >= 6;
+                      const isPurple = currentStar >= 6;
                       const starImage = isPurple 
                         ? '/stars/Hero_Star_6_00.webp' 
                         : '/stars/Hero_Star_00.webp';
@@ -673,12 +775,20 @@ const OperativoDetalle = () => {
                         <div 
                           key={i} 
                           onClick={() => { setCurrentStar(i + 1); setCurrentNode(0); }} 
-                          className="relative w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 transition-transform hover:scale-110 flex items-center justify-center"
+                          className="relative w-7 h-7 sm:w-8 sm:h-8 md:w-9 md:h-9 transition-transform hover:scale-110 flex items-center justify-center"
                         >
                           <img 
                             src={isFilled ? starImage : '/stars/Hero_Star_Back_01.webp'} 
                             alt={`Star ${i + 1}`} 
-                            className={`w-full h-full object-contain filter drop-shadow-md transition-all duration-300 ${isFilled ? 'brightness-110 drop-shadow-[0_0_8px_rgba(234,179,8,0.5)]' : 'opacity-40 grayscale'}`} 
+                            className={`w-full h-full object-contain filter drop-shadow-md transition-all duration-300 ${
+                              isFilled
+                                ? isMythicSlot
+                                  ? 'brightness-125 hue-rotate-[300deg] saturate-150 drop-shadow-[0_0_10px_rgba(239,68,68,0.85)]'
+                                  : 'brightness-110 drop-shadow-[0_0_8px_rgba(234,179,8,0.5)]'
+                                : isMythicSlot
+                                  ? 'opacity-30 hue-rotate-[300deg]'
+                                  : 'opacity-40 grayscale'
+                            }`} 
                             onError={(e) => {
                               e.currentTarget.src = isFilled ? '/stars/Hero_Star_00.webp' : '/stars/Hero_Star_Back_01.webp';
                             }}
@@ -702,8 +812,8 @@ const OperativoDetalle = () => {
                     
                     <div className="flex gap-1 sm:gap-1.5 items-center">
                        {[1, 2, 3, 4, 5].map(n => {
-                          const isActive = currentStar === 6 || n <= currentNode;
-                          const isPurple = currentStar === 6;
+                          const isActive = currentStar === heroMaxStars || n <= currentNode;
+                          const isPurple = currentStar >= 6;
                           const nodeImage = isPurple 
                             ? `/stars/Hero_Star_6_P_0${n}.webp` 
                             : `/stars/Hero_Star_P_0${n}.webp`;
@@ -729,11 +839,11 @@ const OperativoDetalle = () => {
                     <button 
                       onClick={() => {
                         let ns = currentStar, nn = currentNode + 1;
-                        if (nn > 4) { if (ns < 6) { ns++; nn = 0; } else { nn = 0; } }
-                        if (ns === 6) nn = 0;
+                        if (nn > 4) { if (ns < heroMaxStars) { ns++; nn = 0; } else { nn = 0; } }
+                        if (ns === heroMaxStars) nn = 0;
                         setCurrentStar(ns); setCurrentNode(nn);
                       }} 
-                      disabled={currentStar === 6}
+                      disabled={currentStar === heroMaxStars}
                       className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center bg-gray-900 border border-gray-700 text-white hover:bg-gray-800 hover:border-neon-red transition-colors disabled:opacity-30 disabled:hover:border-gray-700 rounded-sm font-mono font-bold text-sm"
                     >+</button>
                   </div>
@@ -749,9 +859,10 @@ const OperativoDetalle = () => {
                   
                   {/* Visual Stars */}
                   <div className="flex gap-1 sm:gap-1.5 cursor-pointer items-center justify-center flex-wrap">
-                    {[0, 1, 2, 3, 4, 5].map(i => {
+                    {Array.from({ length: heroMaxStars }).map((_, i) => {
                       const isFilled = targetStar > i;
-                      const isPurple = targetStar === 6;
+                      const isMythicSlot = i >= 6;
+                      const isPurple = targetStar >= 6;
                       const starImage = isPurple 
                         ? '/stars/Hero_Star_6_00.webp' 
                         : '/stars/Hero_Star_00.webp';
@@ -760,12 +871,20 @@ const OperativoDetalle = () => {
                         <div 
                           key={i} 
                           onClick={() => { setTargetStar(i + 1); setTargetNode(0); }} 
-                          className="relative w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 transition-transform hover:scale-110 flex items-center justify-center"
+                          className="relative w-7 h-7 sm:w-8 sm:h-8 md:w-9 md:h-9 transition-transform hover:scale-110 flex items-center justify-center"
                         >
                           <img 
                             src={isFilled ? starImage : '/stars/Hero_Star_Back_01.webp'} 
                             alt={`Target Star ${i + 1}`} 
-                            className={`w-full h-full object-contain filter drop-shadow-md transition-all duration-300 ${isFilled ? 'brightness-110 drop-shadow-[0_0_8px_rgba(234,179,8,0.5)]' : 'opacity-40 grayscale'}`} 
+                            className={`w-full h-full object-contain filter drop-shadow-md transition-all duration-300 ${
+                              isFilled
+                                ? isMythicSlot
+                                  ? 'brightness-125 hue-rotate-[300deg] saturate-150 drop-shadow-[0_0_10px_rgba(239,68,68,0.85)]'
+                                  : 'brightness-110 drop-shadow-[0_0_8px_rgba(234,179,8,0.5)]'
+                                : isMythicSlot
+                                  ? 'opacity-30 hue-rotate-[300deg]'
+                                  : 'opacity-40 grayscale'
+                            }`} 
                             onError={(e) => {
                               e.currentTarget.src = isFilled ? '/stars/Hero_Star_00.webp' : '/stars/Hero_Star_Back_01.webp';
                             }}
@@ -789,8 +908,8 @@ const OperativoDetalle = () => {
                     
                     <div className="flex gap-1 sm:gap-1.5 items-center">
                        {[1, 2, 3, 4, 5].map(n => {
-                          const isActive = targetStar === 6 || n <= targetNode;
-                          const isPurple = targetStar === 6;
+                          const isActive = targetStar === heroMaxStars || n <= targetNode;
+                          const isPurple = targetStar >= 6;
                           const nodeImage = isPurple 
                             ? `/stars/Hero_Star_6_P_0${n}.webp` 
                             : `/stars/Hero_Star_P_0${n}.webp`;
@@ -816,11 +935,11 @@ const OperativoDetalle = () => {
                     <button 
                       onClick={() => {
                         let ns = targetStar, nn = targetNode + 1;
-                        if (nn > 4) { if (ns < 6) { ns++; nn = 0; } else { nn = 0; } }
-                        if (ns === 6) nn = 0;
+                        if (nn > 4) { if (ns < heroMaxStars) { ns++; nn = 0; } else { nn = 0; } }
+                        if (ns === heroMaxStars) nn = 0;
                         setTargetStar(ns); setTargetNode(nn);
                       }} 
-                      disabled={targetStar === 6}
+                      disabled={targetStar === heroMaxStars}
                       className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center bg-gray-900 border border-gray-700 text-white hover:bg-gray-800 hover:border-yellow-500 transition-colors disabled:opacity-30 disabled:hover:border-gray-700 rounded-sm font-mono font-bold text-sm"
                     >+</button>
                   </div>
@@ -844,6 +963,41 @@ const OperativoDetalle = () => {
                 </div>
                 <p className="text-[11px] sm:text-xs text-gray-500 mt-2 font-inter">{t('op_detail.contracts_note')}</p>
               </div>
+
+              {isLegendaryHero && (mythicCalc.mythicFiles > 0 || targetStar >= 6) && (
+                <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="p-4 rounded-sm bg-red-950/20 border border-red-500/40 flex items-center gap-3.5">
+                    <img src="/recursos/UI_Icon_Hero_Piece_Almighty_Mythic.webp" alt="Archivo de Héroe Mítico" className="w-12 h-12 object-contain shrink-0 drop-shadow-[0_0_10px_rgba(239,68,68,0.5)]" />
+                    <div>
+                      <span className="text-[10px] font-mono uppercase text-red-400 block">
+                        {t('op_detail.mythic_files_req', 'Archivos Míticos')}
+                      </span>
+                      <span className="font-bebas text-3xl text-red-300 tracking-wider leading-none">
+                        {mythicCalc.mythicFiles.toLocaleString()} <span className="text-xs font-mono text-gray-400">uds</span>
+                      </span>
+                      <span className="block text-[10px] font-mono text-gray-400 mt-1">
+                        Canje 50:1 = {mythicCalc.legendaryEquivalent.toLocaleString()} Univ. ({mythicCalc.weeksAtWeeklyCap} sem. máx. 5/sem)
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="p-4 rounded-sm bg-amber-950/20 border border-amber-500/40 flex items-center gap-3.5">
+                    <img src="/icons/skill/Icon_Vip_Skill_04.webp" alt="Mythic Passive" className="w-12 h-12 object-contain rounded-full border border-amber-400/50 shrink-0" />
+                    <div>
+                      <span className="text-[10px] font-mono uppercase text-amber-400 block">
+                        {t('op_detail.mythic_passive', 'Pasiva Mítica (6★.1 ➔ 8★)')}
+                      </span>
+                      <span className="font-bebas text-2xl text-amber-300 tracking-wider leading-none">
+                        Nv. {mythicCalc.mythicPassiveLevel} / 10 —{' '}
+                        {mythicCalc.mythicPassiveLevel > 0 ? `+${MYTHIC_PASSIVE_PCT_BY_LEVEL[mythicCalc.mythicPassiveLevel - 1]}%` : '0%'}
+                      </span>
+                      <span className="block text-[10px] font-mono text-gray-400 mt-1">
+                        {t('op_detail.mythic_passive_note', 'Escala automático 5% ➔ 100% con astas míticas (0 libros)')}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           )}
 
@@ -1114,6 +1268,11 @@ const OperativoDetalle = () => {
               </motion.div>
             </AnimatePresence>
           </div>
+          {getHeroSkinMeta(op.id) && (
+            <div className="mt-6">
+              <HeroSkinView heroId={op.id} />
+            </div>
+          )}
         </motion.div>
       </div>
     )}

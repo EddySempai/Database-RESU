@@ -102,7 +102,26 @@
     "no_skills": "スキル記録がありません",
     "ai_analysis": "レッドクイーン戦術分析",
     "btn_evaluate": "評価をリクエスト",
-    "analyzing": "データを処理中..."
+    "analyzing": "データを処理中...",
+    "title_main": "戦術比較分析",
+    "subtitle_main": "1v1の直接シミュレーション。同一兵種クラスのオペレーター同士で比較できます。",
+    "must_be_class": "{{unitType}} クラスのオペレーターを選択してください",
+    "base_performance": "伝説最大性能 (Lv. 80 / 6★)",
+    "max_mythic_perf": "神話最大性能 (Lv. 100 / 8★)",
+    "skin_bonus_toggle": "Lv.100 スキン (+50% 部隊攻撃)",
+    "skin_passive_note": "比較適用中：Lv.100 スキン全体ボーナス +50.00% 部隊攻撃力 (+1,050,000 BP)",
+    "field_percentages": "フィールド割合バフ（スキル）",
+    "no_field_stats": "フィールド数値データなし",
+    "field_stat": "ステータス項目",
+    "tactical_resolution": "戦術判定",
+    "all_skills": "全スキル一覧",
+    "skill_archives_subtitle": "戦闘・探索それぞれのモードにおけるアクティブ／パッシブスキルの詳細比較。",
+    "skills_count": "スキル数",
+    "field_skills_title": "フィールド戦（戦術戦闘）",
+    "battle_bonuses": "戦闘ボーナス",
+    "explore_skills_title": "探索モード（冒険＆マップ）",
+    "adventure_effects": "探索効果",
+    "no_vip_skills": "VIPスキルなし"
   },
   "heroes": {
     "showing": "表示中: ",
@@ -118,7 +137,11 @@
     "defense": "防御力",
     "no_results": "指定された条件に一致する工作員が見つかりませんでした。",
     "page_title": "戦闘工作員データベース | バイオハザード サバイバルユニット Wiki",
-    "meta_description": "『バイオハザード サバイバルユニット』の全31名の戦闘工作員データベース。ステータス、フィールドおよび探索スキル、タレント、専用武器を完全網羅。"
+    "meta_description": "『バイオハザード サバイバルユニット』の全34名の戦闘工作員データベース。ステータス、フィールドおよび探索スキル、タレント、専用武器を完全網羅。",
+    "exploration": "探索",
+    "field": "フィールド",
+    "field_attack": "攻撃力",
+    "field_defense": "防御力"
   },
   "op_detail": {
     "play_voice": "ボイス再生",
@@ -212,7 +235,20 @@
     "legendary_weapon_box": "レジェンダリー武器選択チェスト",
     "total_legendary_weapons_cost": "必要レジェンダリー武器 合計 (+10+)",
     "legendary_weapons_abbr": "レジェ武器",
-    "legendary_weapons_note": "Tier 10+ (+11〜+20) はレジェンダリー武器が必要"
+    "legendary_weapons_note": "Tier 10+ (+11〜+20) はレジェンダリー武器が必要",
+    "skin_badge": "公式ヒーロースキン（最大Lv.100）",
+    "skin_all_troops_atk": "全部隊攻撃力",
+    "skin_coins": "スキンコイン",
+    "skin_files": "英雄ファイル",
+    "skin_buff_gain": "部隊全体攻撃バフ",
+    "skin_bp_gain": "獲得戦闘力 (BP)",
+    "mythic_files_req": "神話級英雄ファイル",
+    "mythic_passive": "神話パッシブ (6★.1 ➔ 8★)",
+    "mythic_passive_note": "神話スター昇格で 5% ➔ 100% 自動上昇（スキル書不要）",
+    "mythic_kits": "神話装備キット",
+    "mythic_kits_note": "突破 Lv. 120〜200",
+    "special_weapon": "専用武器",
+    "vip_stars_unlock": "スター昇格解放"
   },
   "footer": {
     "support_badge": "コミュニティ主導 // オープンソース",
@@ -252,13 +288,15 @@
     "badge_new": "NEW",
     "reset_all": "すべてリセット",
     "page_title": "戦術計算機 (部隊、ルミニウム、宝物、マンション) | Resident Evil: Survival Unit Wiki",
-    "page_desc": "『バイオハザード サバイバルユニット』の戦術計算機＆シミュレーター。エース司令官向け部隊加速、マンションP1-P10計画、ルミニウム研究ツリー、宝石をシミュレーション。"
+    "page_desc": "『バイオハザード サバイバルユニット』の戦術計算機＆シミュレーター。エース司令官向け部隊加速、マンションP1-P10計画、ルミニウム研究ツリー、宝石をシミュレーション。",
+    "tab_villains": "ヴィラン＆遺跡"
   },
   "common": {
     "restricted": "制限",
     "area": "エリア",
     "restricted_desc": "データベースのこのセクションは現在構築中であるか、より高いアクセス権限が必要です。今後の更新をお待ちください。",
-    "back_home": "ホームに戻る"
+    "back_home": "ホームに戻る",
+    "all": "すべて"
   },
   "treasures": {
     "current_tier": "現在のTier",
@@ -274,7 +312,8 @@
     "levels_gained": "上昇レベル数:",
     "title_simulator": "宝物シミュレーター",
     "click_current": "クリック (現在)",
-    "click_target": "クリック (目標)"
+    "click_target": "クリック (目標)",
+    "quick_presets": "クイック目標 (×1 / ×3 / ×6 秘宝 ➔ 神話++++):"
   },
   "jewels": {
     "title": "宝石計算機",
@@ -304,7 +343,11 @@
     "moderate": "中等",
     "high": "高",
     "support": "サポート:",
-    "tanks": "タンク:"
+    "tanks": "タンク:",
+    "meta1_title": "第6世代トリニティ — 必殺連携編成",
+    "meta1_desc": "アルバート・ウェスカーとレオンが前衛を固め、後衛のエージェント・レオンとエイダ（RE:4）が相互シールド＆気絶解除を発動しつつエクセラのデバフで敵陣を殲滅します。",
+    "meta2_title": "BSAA部隊＆戦術コントロール",
+    "meta2_desc": "クラウザーとシェバが前線を維持し、BSAAクリスとの相乗効果に加え、ピアーズとアシュリーの支援でPvP・PvE双方を安定攻略する定番編成です。"
   },
   "guides": {
     "title": "ガイド＆戦略",
@@ -341,7 +384,10 @@
     "g5_title": "スキルブックの優先順位",
     "g5_desc": "影響の低いスキルにリソースを浪費しないための金・紫スキルブックの投資戦略。",
     "g6_title": "戦術ユーティリティ端末",
-    "g6_desc": "経験値計算機、オペレーティブ比較ツール、公式Tier Listへのクイックアクセス。"
+    "g6_desc": "経験値計算機、オペレーティブ比較ツール、公式Tier Listへのクイックアクセス。",
+    "alliance_bond_title": "同盟の絆（ALLIANCE BOND）ミッション一覧",
+    "alliance_bond_pts": "選択合計ポイント",
+    "alliance_bond_search": "ミッション検索 (Gems, Luminium, Speed Up, B.O.W.)..."
   },
   "luminio": {
     "title_prefix": "ルミニウム",
@@ -390,7 +436,9 @@
     "branch_ranger": "レンジャー",
     "level_prefix": "Lv.",
     "max_label": "最大:",
-    "btn_done": "完了"
+    "btn_done": "完了",
+    "cp_gain": "獲得戦闘力 (CP)",
+    "node_cp_gain": "ノード獲得CP:"
   },
   "tour": {
     "button": "チュートリアル",
@@ -411,13 +459,16 @@
     "luminio_step2": "自動的に計算された総コストがここに表示されます。",
     "comparador_step1": "比較したい2人のオペレーターを選択します。同じ戦術クラスである必要があります。",
     "comparador_step2": "基本統計と戦闘スケーリングを並べて比較します。",
-    "comparador_step3": "生成された戦術レポートを読んで、各オペレーターの長所と短所を理解してください。"
+    "comparador_step3": "基本ステータス（HP・攻撃力・防御力）と部隊数の優劣を確認できます。",
+    "comparador_step1_modal": "リストから比較したい最初のオペレーターを選択してください。",
+    "comparador_step2_modal": "2人目のオペレーターを選択して比較を開始します。",
+    "comparador_step4": "生成された戦術レポートを読んで、各オペレーターの長所と短所を理解してください。"
   },
   "keyrings": {
     "title": "キーリング データベース",
     "meta_title": "キーリング＆サブステータス データベース | Resident Evil: Survival Unit Wiki",
     "meta_desc": "バイオハザード サバイバルユニットのキーリング一覧。パッシブ効果、レアリティ別サブステータス、Lv.30必要EXP計算機。",
-    "subtitle": "アタッシェケース（KeyRing）装備カタログ v1.10.1 (最大: Lv.30)。一度に最大3個まで装備可能。エピックおよびレジェンダリー効果はインベントリからパッシブ適用されます。",
+    "subtitle": "アタッシェケース（KeyRing）カタログ v1.12.0（最大Lv.30）。Lv.11〜30が累計3,049,306 EXP・レジェンダリー3,139,200 CP（+12.53%）へ刷新。",
     "importance": "重要:",
     "importance_desc": "キーリングのメイン効果は装備しなくても自動適用されます（同一タイプの重複所持は重複しません）。サブステータスは装備中のみ発動し、レベルに応じて強化されます。",
     "guide_button": "キーリングガイドを読む",
@@ -426,8 +477,8 @@
     "mechanics_toggle_hide": "20%抽選の説明を閉じる",
     "mechanics_title": "公式初期抽選仕様（5候補、各20%）",
     "mechanics_desc": "キーリング獲得時、5つの初期候補から1つが抽選されます（各20%の固定確率）。Lv.30までの成長率は一律のため、初期候補が最終的な最小・最大ステータスを決定します。",
-    "bug_title": "ゲーム内ポップアップ表示バグ (v1.10.1)",
-    "bug_desc": "ゲーム内のツールチップはサブステータスを加算して表示するため、誤って高い数値（例: +3.90%〜+4.30%の代わりに+12.13%）が表示されます。本サイトの数値が実際の戦闘データです。",
+    "bug_title": "v1.12.0 上方調整＆サブステ再抽選仕様",
+    "bug_desc": "v1.12.0よりLv.11〜30がレジェンダリー+12.13%〜+12.53%・3,139,200 CPへ大幅強化。また数値再調整ツールと種別変更クーポンでサブ効果を厳選できます。",
     "tabs": {
       "catalog": "キーリング",
       "progression": "EXP＆戦力 (CP)",
@@ -466,9 +517,9 @@
       "quick": "クイック:",
       "exp_needed": "レベルアップ必要EXP:",
       "from_to": "(Lv. {{from}} から Lv. {{to}})",
-      "calc_formula": "Lv.30総累積193,790 EXPの公式成長曲線に基づき算出。",
+      "calc_formula": "KeyRingLevelSheet v1.12.0準拠：Lv.30累計 3,049,306 EXP（v1.10.1の1,560,390から拡張）。",
       "progress": "Lv.30への進行度:",
-      "total_exp": "Lv.30総EXP: 193,790",
+      "total_exp": "Lv.30累計EXP: 3,049,306",
       "milestone_title": "到達目標 Lv. {{level}}",
       "milestone_badge": "目標 LV. {{level}}",
       "milestone_total": "総EXP {{exp}}"
@@ -505,9 +556,12 @@
         "defend_base": "拠点防衛",
         "herbs": "ハーブ",
         "vaccine": "ワクチン",
-        "saint_vale": "SAINT VALE"
+        "saint_vale": "SAINT VALE",
+        "economy": "経済＆拠点"
       }
-    }
+    },
+    "recal_change": "バフ種類を変更",
+    "recal_reroll": "数値を再抽選"
   },
   "red_queen": {
     "uplink_title": "アップリンク確立",
@@ -641,10 +695,16 @@
       "p8": "ルミレベル8 (P8) を解放。同盟センター P7 と射撃場 P7 が必要。",
       "p9": "ルミレベル9 (P9) を解放。同盟センター P8 と歩兵兵舎 P8 が必要。",
       "p10": "ルミレベル10 (P10) を解放。同盟センター P9 と車両工場 P9 が必要。"
-    }
+    },
+    "show_substages": "▸ サブ段階 .1〜.5 を表示",
+    "hide_substages": "▾ サブ段階 (.1〜.5) を隠す",
+    "all_buildings_title": "全25施設データベース (Lv.1–30) & レアアース",
+    "all_buildings_desc": "建設時間、必要資源、前提条件およびレアアース必要量（邸宅20/30・ヘリポート15/25/30）を確認。",
+    "btn_show_all_25": "全25施設を表示",
+    "rare_earth_title": "レアアース公式必要マイルストーン"
   },
   "converters": {
-    "badge": "V1.10.1 // 戦術ツール＆インベントリ変換",
+    "badge": "V1.12.0 // 戦術ツール＆インベントリ変換",
     "title": "戦術コンバーターセンター",
     "description": "拠点の資源管理を最適化。週間上限を考慮した神話秘宝交換、加速アイテムの合計時間算出、略奪されない安全バッグ資源の集計、ルミニウム粉末と原石の変換レートを計算します。",
     "seo_title": "戦術コンバーターセンター（秘宝・加速・資源・ルミニウム） | バイオハザード サバイバルユニット Wiki",
@@ -656,7 +716,8 @@
       "speedups": "加速アイテム",
       "resources": "安全資源バッグ",
       "luminio": "ルミニウム（粉末 ⇄ 原石）",
-      "equipment": "装備＆専用武器"
+      "equipment": "装備＆専用武器",
+      "jewels_files": "ジュエル＆神話ファイル"
     },
     "treasures": {
       "title": "秘宝交換ショップ（Treasure Exchange）",
@@ -687,7 +748,8 @@
       "th_ratio": "交換レート",
       "th_weekly_limit": "週間上限",
       "th_evaluation": "戦術評価",
-      "ops_per_week": "{{count}} 回"
+      "ops_per_week": "{{count}} 回",
+      "will_receive": "獲得数"
     },
     "speedups": {
       "title": "加速計算＆最適化ツール",
@@ -752,7 +814,7 @@
     },
     "equipment": {
       "title": "装備強化（+1〜+20）＆ 専用武器",
-      "desc": "全31名の戦闘員それぞれに、4スロットの軍事装備および専用武器シミュレーターが用意されています。",
+      "desc": "全34名の戦闘員それぞれに、4スロットの軍事装備および専用武器シミュレーターが用意されています。",
       "btn_explore": "戦闘員一覧を見る",
       "normal_title": "通常装備強化（+1〜+20）",
       "normal_desc": "各戦闘員は4つの装備スロット（大型火器、ハンドガン、リボルバー、ナイフ）を持ち、レベル1〜100まで強化可能です。",
@@ -836,6 +898,43 @@
       "resource_header": "【RE:SU 安全保護資源バッグ】",
       "resource_safe_total": "略奪不可 安全資源総量: {{total}}",
       "source": "出典: resudb.com/conversores"
+    },
+    "p2": {
+      "title": "ジュエル交換 (2:1 / 40:1) & 神話ファイル交換 (50:1)",
+      "desc": "神話ジュエルの精製コストおよび週間上限付き神話ファイルの交換必要数を算出します。",
+      "input_unit": "個"
     }
+  },
+  "villains": {
+    "badge": "遺跡＆マスターヴィラン v1.12",
+    "title": "ヴィラン強化＆覚醒計算機",
+    "guide_link": "遺跡攻略ガイドへ ➔",
+    "enhancers": "強化ポーション",
+    "drug_basic": "薬剤 I（初級）",
+    "drug_middle": "薬剤 II（中級）",
+    "drug_advanced": "薬剤 III（上級）",
+    "passive_atk_def": "パッシブ攻撃・防御（Lv補正）",
+    "active_skill": "解放アクティブスキル",
+    "breakthrough_table": "突破段階コスト表（10レベル毎）",
+    "awakening_title": "マスターヴィラン覚醒 (アルバート・ウェスカー)",
+    "std_7505": "通常触媒",
+    "adv_7506": "上級触媒",
+    "sim_roll": "覚醒シミュレート",
+    "sim_up": "▲ 上昇",
+    "sim_down": "▼ 下降",
+    "sim_same": "= 変化なし"
+  },
+  "research_trees": {
+    "badge": "基本研究 723段階",
+    "title": "研究ツリー：戦争 / 発展 / 経済",
+    "search": "研究名を検索 (例: Assault Formation)...",
+    "war": "戦争 (War)",
+    "dev": "発展 (Development)",
+    "eco": "経済 (Economy)",
+    "levels_unit": "段階",
+    "showing": "{{count}} 件の研究レベルを表示中",
+    "all": "全723件を表示",
+    "th_name": "研究項目",
+    "th_time": "基本時間"
   }
 }

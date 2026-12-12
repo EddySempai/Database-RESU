@@ -51,6 +51,221 @@ export interface NewsArticle {
 
 export const NEWS_DATA: NewsArticle[] = [
   {
+    id: 'parche-v1-12-0-wesker-ruinas-llaveros',
+    date: '26 NOV 2026',
+    readTime: '6 min',
+    author: 'Red Queen Intelligence',
+    version: 'v1.12.0',
+    category: 'patch',
+    tag: {
+      es: 'BOLETÍN DE PARCHE V1.12.0',
+      en: 'PATCH v1.12.0 DISPATCH',
+      ja: 'パッチ v1.12.0 速報'
+    },
+    badgeColor: 'bg-red-500/20 text-red-300 border-red-500/40',
+    title: {
+      es: 'Parche v1.12.0: Generación 6 (Albert Wesker), Ruinas y Villanos Maestros, Rebalanceo x3.3 de Llaveros y Nuevo Meta',
+      en: 'Patch v1.12.0: Gen 6 Operatives (Albert Wesker), Ruins & Master Villains, Keyrings x3.3 Rebalance & Meta Update',
+      ja: 'パッチ v1.12.0：第6世代英雄（ウェスカー）、遺跡＆ヴィラン覚醒、キーリング3.3倍改修＆最新メタ更新'
+    },
+    excerpt: {
+      es: 'Análisis completo de la actualización v1.12.0 tras cruzar el datamine oficial con hojas verificadas: valores numéricos Nv.1–5 de Albert Wesker, Agente Leon S. Kennedy y Ada Wong (RE4), nueva guía de Ruinas y Villanos Maestros, rebalanceo de Llaveros a 3,049,306 EXP y 3,139,200 CP (+12.53%), recalibración de sub-stats, ajustes en Tier List (BSAA Chris y Sheva a S) y calibración exacta de Tesoros Míticos.',
+      en: 'Full intelligence report on Patch v1.12.0 cross-verified against official game sheets: Lv.1–5 skill numbers for Albert Wesker, Agent Leon S. Kennedy & Ada Wong (RE4), Ruins & Master Villains guide, Keyrings Lv.11–30 rebalance to 3,049,306 EXP and 3,139,200 CP (+12.53%), substat recalibration tools, Tier List shift (BSAA Chris & Sheva to S) and Mythic Treasures calibration.',
+      ja: 'v1.12.0大型アップデート完全解析：ウェスカー・エージェントレオン・エイダ(RE:4)のLv.1〜5実数値反映、遺跡＆ヴィラン強化・覚醒ガイド、キーリングLv.30曲線刷新（累計3,049,306 EXP・3,139,200 CP・+12.53%）、サブステ再調整機能、Tier List改定（BSAAクリス＆シェバをSへ）、神話秘宝コスト精密修正を一挙公開。'
+    },
+    intro: {
+      es: 'La versión v1.12.0 marca el salto de poder más agresivo desde el lanzamiento de Resident Evil: Survival Unit. Hemos extraído todas las tablas actualizadas del cliente y las hemos cruzado contra datos verificados de jugadores para actualizar cada calculadora, ficha de operativo y composición meta en resudb.com.',
+      en: 'Update v1.12.0 introduces the steepest power scaling leap since launch. We unpacked every updated client sheet and cross-checked it against verified player spreadsheets to bring exact numbers to every calculator, operative dossier, and meta squad across resudb.com.',
+      ja: 'バージョンv1.12.0はリリース以来最大規模の戦力インフレをもたらしました。ゲームクライアントから全最新テーブルを抽出し、プレイヤー検証データと照合のうえ、resudb.comの全計算機・英雄データ・メタ編成を最新仕様へアップデートしました。'
+    },
+    image: '/noticias/Villain_BG_01_High.webp',
+    gallery: [
+      {
+        src: '/noticias/Villain_BG_01_High.webp',
+        caption: {
+          es: 'Sistema de Ruinas y Villanos Maestros (Krauser, Excella y Albert Wesker) en v1.12.0',
+          en: 'Ruins & Master Villains System (Krauser, Excella & Albert Wesker) in v1.12.0',
+          ja: 'v1.12.0 新システム「遺跡＆マスターヴィラン」（クラウザー・エクセラ・ウェスカー）'
+        }
+      },
+      {
+        src: '/noticias/Lucky_Box_Wesker.webp',
+        caption: {
+          es: 'Caja Táctica y despliegue de Generación 6 liderada por Albert Wesker',
+          en: 'Gen 6 Tactical Drop featuring Albert Wesker, Agent Leon & Ada Wong (RE4)',
+          ja: 'アルバート・ウェスカーら第6世代レジェンダリー英雄参戦'
+        }
+      },
+      {
+        src: '/noticias/Event_1st_2nd_BG_01.webp',
+        caption: {
+          es: 'Celebración del 1er Aniversario y rebalanceo masivo de Llaveros a Nv.30 (3.14M CP)',
+          en: '1st Anniversary Event Banner alongside the Keyring Lv.11–30 3.14M CP Overhaul',
+          ja: '1周年記念イベント＆キーリングLv.30（最大313万CP）大規模バランス調整'
+        }
+      }
+    ],
+    isFeatured: true,
+    actionLink: {
+      href: '/guias/ruinas-y-villanos-maestros',
+      label: {
+        es: 'Ver Guía de Ruinas y Villanos',
+        en: 'Open Ruins & Villains Guide',
+        ja: '遺跡＆ヴィラン攻略ガイドを見る'
+      }
+    },
+    highlights: {
+      es: [
+        'Operativos Gen 6 Completos: Albert Wesker, Agente Leon S. Kennedy y Ada Wong (RE4) ya muestran sus porcentajes reales Nv.1–Nv.5, fondos oficiales y voces interactivas (EN/JA).',
+        'Nuevo Sistema Ruinas y Villanos Maestros: Publicada la guía táctica en /guias/ruinas-y-villanos-maestros con costes exactos de Mejoradores, Pociones I/II/III y tasas de Despertar.',
+        'Rebalanceo Masivo de Llaveros (/llaveros): Nv.11–30 escalan a 3,049,306 EXP acumulada y 3,139,200 CP Legendario; los 12 buffs principales de combate suben a +12.13%–+12.53% (~3.3x).',
+        'Recalibración y Reroll de Sub-stats: Actualizadas las 480 entradas (96 sub-estadísticas × 5 rarezas) e incorporada la mecánica oficial de Herramienta de Recalibración y Cupón de Reroll.',
+        'Ajuste de Tier List y Equipos Meta 5v5: Trinidad Gen 6 entra en SS con nueva formación Meta #1 sinérgica, mientras BSAA Chris y Sheva pasan a Tier S en tablas competitivas.',
+        'Auditoría de Tesoros Míticos (/herramientas): Corregidas las 16 filas de Mythic T1 a Mythic+++ T4 tras auditar el Excel maestro (total exacto ×6: 12.9M Frag., 145,920 Pulidor, 28,020 Planos, 2,640 Avanzados).'
+      ],
+      en: [
+        'Complete Gen 6 Dossiers: Albert Wesker, Agent Leon S. Kennedy, and Ada Wong (RE4) now show authentic Lv.1–Lv.5 skill percentages, custom backgrounds, and voice lines.',
+        'Ruins & Master Villains System: Published full tactical dossier at /guias/ruinas-y-villanos-maestros with verified Enhancer/Drug I-II-III costs and Awakening odds.',
+        'Keyrings x3.3 Rebalance (/llaveros): Levels 11–30 scale to 3,049,306 cumulative EXP and 3,139,200 Legendary CP; all 12 main combat buffs surge to +12.13%–+12.53%.',
+        'Substat Recalibration & Reroll: Updated all 480 entries (96 substats × 5 tiers) and added official Changer Tool and Reroll Ticket recalibration intel.',
+        'Tier List & Real 5v5 Meta Teams: Gen 6 Trinity headlines Tier SS and replaces the Meta #1 showcase squad, while BSAA Chris and Sheva move to Tier S.',
+        'Mythic Treasures Calibration (/herramientas): Fixed all 16 Mythic T1–T4 rows against verified sheet totals (×6 set: 12.9M Frags, 145,920 Polish, 28,020 Blueprints, 2,640 Adv. Polish).'
+      ],
+      ja: [
+        '第6世代英雄データ完全版：アルバート・ウェスカー、エージェント・レオン、エイダ(RE:4)のLv.1〜5スキル実数値、専用背景、ボイス音声を実装。',
+        '新システム「遺跡＆マスターヴィラン」：クラウザー、エクセラ、ウェスカーの必要強化素材数・ポーションI〜III・覚醒成功率を /guias/ruinas-y-villanos-maestros に公開。',
+        'キーリングLv.11〜30大規模強化（/llaveros）：累計3,049,306 EXP・レジェンダリー最大3,139,200 CPへ拡張され、戦闘系12種の主要効果も+12.13%〜+12.53%（約3.3倍）に上昇。',
+        'サブステ480種刷新＆再調整：全96種×5レアリティの数値をv1.12.0準拠に更新し、再調整ツール・リロールクーポンによる仕様を解説。',
+        'Tier List＆実践5v5メタ編成更新：第6世代トリオがSSランク＆META #1編成に参戦し、BSAAクリス＆シェバをSランクへ調整。',
+        '神話秘宝コスト精密修正（/herramientas）：Mythic T1〜Mythic+++ T4の16段階の丸め誤差を修正し、6部位合計（12.9M破片 / 145,920研磨剤 / 28,020設計図 / 2,640上級）を完全一致。'
+      ]
+    },
+    sections: [
+      {
+        title: {
+          es: '1. Operativos Gen 6 con Datos Numéricos y VIP Oficiales',
+          en: '1. Gen 6 Operatives with Verified Lv.1–5 Values & VIP Skill',
+          ja: '1. 第6世代オペレーターのLv.1〜5スキル数値・VIP効果実装'
+        },
+        description: {
+          es: 'Eliminamos los marcadores sin resolver ({0}/{1}) en Albert Wesker, Agente Leon y Ada Wong (RE4), inyectando las escalas exactas de nivel 1 a nivel 5 directamente desde las tablas de combate:',
+          en: 'All unresolved placeholders have been replaced for Albert Wesker, Agent Leon, and Ada Wong (RE4) using verified Lv.1 to Lv.5 scaling values:',
+          ja: '未解決のプレースホルダーを全て解消し、公式データから抽出したLv.1〜Lv.5の実戦値を反映しました：'
+        },
+        image: '/noticias/Lucky_Box_Wesker.webp',
+        imageCaption: {
+          es: 'Despliegue Gen 6 liderado por Albert Wesker (Defensor SS+)',
+          en: 'Gen 6 banner headlined by Albert Wesker (SS+ Defender)',
+          ja: '第6世代ピックアップ：アルバート・ウェスカー（SS+ディフェンダー）'
+        },
+        items: {
+          es: [
+            'Albert Wesker (Defensor): Golpe potente alcanza 100%–304% de daño ignorando defensa; Impacto Crítico sube a 450%–810% (-6%–30% DEF) y se añade su habilidad VIP Gran Maestro (+3%–18% Penetración y Salud pasiva global).',
+            'Agente Leon S. Kennedy (Atacante): Mira con biosensor escala de 510% a 900% eliminando escudos; Patada de contraataque inflige 300%–720% con inmunidad y Enseñanzas del instructor recorta -1s–5s de CD.',
+            'Ada Wong (RE4) (Ranger): Pistola con gancho dispara 10 ráfagas de 30%–60% en el aire (invulnerable), activa escudo cruzado de 20%–40% junto a Agente Leon y otorga 4%–20% de evasión a Rangers aliados.'
+          ],
+          en: [
+            'Albert Wesker (Defender): Power Strike scales 100%–304% ignoring Defense; Critical Impact hits 450%–810% (-6%–30% DEF), plus global passive VIP skill Grandmaster (+3%–18% Penetration & HP).',
+            'Agent Leon S. Kennedy (Attacker): Biosensor Scope scales 510%–900% with shield removal; Counter Kick strikes for 300%–720% immune damage while cutting skill cooldown by 1s–5s.',
+            'Ada Wong (RE4) (Ranger): Grappling Gun fires 10 airborne hits of 30%–60% AoE damage, triggers a 20%–40% cross-synergy shield with Agent Leon, and grants 4%–20% Ranger dodge.'
+          ],
+          ja: [
+            'アルバート・ウェスカー（ディフェンダー）：掌打は防御無視で100%〜304%、クリティカルインパクトは450%〜810%（防御-6%〜30%）に成長。さらにVIPスキル「グランドマスター」（全体貫通＆HP+3%〜18%）も収録。',
+            'エージェント・レオン（アタッカー）：特殊スコープが510%〜900%＋シールド解除、カウンターキック300%〜720%無敵、パッシブでCDを1〜5秒短縮。',
+            'エイダ・ウォン(RE:4)（レンジャー）：フックショットで空中無敵の30%〜60%×10回攻撃、エージェント・レオンとの連携シールド（20%〜40%）、味方レンジャー回避+4%〜20%を付与。'
+          ]
+        }
+      },
+      {
+        title: {
+          es: '2. Nuevo Edificio Ruinas y Progresión de Villanos Maestros',
+          en: '2. New Ruins Building & Master Villains Progression',
+          ja: '2. 新拠点施設「遺跡」＆マスターヴィラン育成システム'
+        },
+        description: {
+          es: 'El parche v1.12.0 desbloquea las Ruinas junto al árbol de habilidades de Villano para Krauser, Excella y Wesker. Consulta el desglose completo en nuestra nueva guía Ruinas y Villanos Maestros:',
+          en: 'Update v1.12.0 introduces the Ruins building and dedicated Villain skill trees for Krauser, Excella, and Wesker. Full breakdown now live in our Ruins & Master Villains guide:',
+          ja: 'v1.12.0で解禁された「遺跡」と3名のヴィラン専用強化ツリーの詳細コストを新規攻略ガイドとして公開しました：'
+        },
+        image: '/guias/T_Villain_Base_01.webp',
+        imageCaption: {
+          es: 'Edificio Ruinas para entrenamiento y despertar de Villanos Maestros',
+          en: 'Ruins Facility for training and awakening Master Villains',
+          ja: 'ヴィランのスキル強化・覚醒を行う新施設「遺跡」'
+        },
+        items: {
+          es: [
+            'Costes Exactos de Habilidad y Ruptura: Krauser (tope Nv.70) exige 541,815 Mejoradores y 1,993/425/128 Pociones I/II/III; Excella (Nv.80) sube a 840,135 y 2,873/625/248; Albert Wesker (Nv.100) consume 1,954,025 Mejoradores y 6,161/1,251/698 Pociones.',
+            'Catalizadores Normal vs Avanzado: A partir de calidad Legendaria (Nv.50), el Catalizador Avanzado eleva la probabilidad de éxito inmediato del 15% al 35% para asegurar tu umbral de 1.00.'
+          ],
+          en: [
+            'Exact Ability & Breakthrough Costs: Krauser (Lv.70 cap) needs 541,815 Enhancers and 1,993/425/128 Drugs I/II/III; Excella (Lv.80) takes 840,135 and 2,873/625/248; Albert Wesker (Lv.100) totals 1,954,025 Enhancers and 6,161/1,251/698 Drugs.',
+            'Standard vs Advanced Awakening Catalyst: At Legendary grade (Lv.50 cap), the Advanced Catalyst boosts upgrade success rate from 15% up to 35%.'
+          ],
+          ja: [
+            '能力強化＆突破コスト実測：クラウザー（上限Lv.70）は強化材541,815個・薬I/II/III 1,993/425/128個、エクセラ（Lv.80）は840,135個・2,873/625/248個、ウェスカー（Lv.100）は1,954,025個・6,161/1,251/698個が必要。',
+            '覚醒触媒（通常 vs 上級）：レジェンダリー品質（上限Lv.50）では上級触媒の使用で上昇確率が15%から35%へと大幅に向上します。'
+          ]
+        }
+      },
+      {
+        title: {
+          es: '3. Rebalanceo Masivo de Llaveros (3.04M EXP / 3.13M CP) y Recalibración',
+          en: '3. Massive Keyrings Overhaul (3.04M EXP / 3.13M CP) & Recalibration',
+          ja: '3. キーリング大規模上方修正（304万EXP / 313万CP）＆再調整仕様'
+        },
+        description: {
+          es: 'La antigua referencia de v1.10.1 quedó atrás: v1.12.0 multiplicó drásticamente el escalado de niveles 11 a 30 en Llaveros y corrigió la confusión del antiguo tooltip:',
+          en: 'The v1.10.1 ceiling has been shattered: v1.12.0 heavily re-scaled Keyring levels 11 through 30 across CP, EXP, and combat stats:',
+          ja: 'v1.10.1の旧上限から一変し、v1.12.0ではLv.11〜30の戦力・必要EXP・戦闘バフが大幅に引き上げられました：'
+        },
+        items: {
+          es: [
+            'Curva Real de EXP: Sumar niveles 1 a 10 sigue costando 27,000 EXP y hasta Nv.20 419,460 EXP, pero llevar un llavero a Nivel 30 completo requiere ahora 3,049,306 EXP acumuladas (418,862 EXP solo del 29 al 30).',
+            'Salto a 3,139,200 CP y +12.53%: Los 12 llaveros principales de combate ahora alcanzan +12.13% a +12.53% en Legendario (+9.86%–+10.21% en Épico), junto con un salto x3.3 en las 96 sub-estadísticas de combate.',
+            'Recalibración en /llaveros: Añadida la documentación oficial de Herramienta para cambiar potenciadores y Cupón de Reroll, además del Excel v1.12.0 actualizado.'
+          ],
+          en: [
+            'True Cumulative EXP Curve: Levels 1–10 cost 27,000 EXP and Lv.20 totals 419,460 EXP, while reaching Level 30 now requires 3,049,306 cumulative EXP (418,862 EXP on Lv.29→30 alone).',
+            'Leap to 3,139,200 CP & +12.53%: All 12 main combat Keyrings scale to +12.13%–+12.53% Legendary (+9.86%–+10.21% Epic), paired with a ~3.3x multiplier on all 96 combat substats.',
+            'Recalibration Intel at /llaveros: Documented the new Substat Value Changer Tool and Type Reroll Ticket alongside the updated v1.12.0 Excel sheet.'
+          ],
+          ja: [
+            '真の累計EXP曲線：Lv.1〜10は27,000 EXP、Lv.20は419,460 EXP、Lv.30完全育成には累計3,049,306 EXP（Lv.29→30のみで418,862 EXP）が必要となります。',
+            '3,139,200 CP＆+12.53%への跳躍：戦闘系12種キーリングはレジェンダリー最大+12.13%〜+12.53%（エピック+9.86%〜+10.21%）へ強化され、96種サブステも約3.3倍に上昇。',
+            '/llaveros に再調整情報を配備：効果値変更ツール・効果種別リロールクーポンの仕様解説とv1.12.0対応Excelを配信中。'
+          ]
+        }
+      },
+      {
+        title: {
+          es: '4. Tier List v1.12.0 y Corrección de Tesoros Míticos',
+          en: '4. v1.12.0 Tier List Shift & Mythic Treasures Calibration',
+          ja: '4. Tier List v1.12.0 改定＆神話秘宝データの精密補正'
+        },
+        description: {
+          es: 'Completamos la actualización recalibrando el meta competitivo y auditando nuestra calculadora de Tesoros Míticos en /herramientas:',
+          en: 'We wrapped this release by realigning competitive rankings and patching Mythic Treasure step totals inside /herramientas:',
+          ja: '競技メタの再編と、/herramientas の神話秘宝計算データの完全検証を完了しました：'
+        },
+        items: {
+          es: [
+            'Reajuste en /tier-list: Albert Wesker, Agente Leon y Ada Wong (RE4) lideran la tabla SS (y S en Early Game) junto a dos formaciones reales Meta 5v5, mientras BSAA Chris Redfield y Sheva Alomar bajan a Tier S tras la llegada de Gen 6.',
+            'Tesoros Míticos Exactos: Corregidas las 16 filas de Mythic T1 a Mythic+++ T4 según la auditoría del Excel oficial y LordTreasureSheet (total exacto para las 6 piezas: 12,900,000 Fragmentos, 145,920 Pulidor, 28,020 Planos y 2,640 Pulidor Avanzado).'
+          ],
+          en: [
+            'Updated /tier-list: Albert Wesker, Agent Leon, and Ada Wong (RE4) debut in SS (S in Early Game) with two clickable 5v5 Meta formations, while BSAA Chris and Sheva move to Tier S.',
+            'Calibrated Mythic Treasures: Rectified all 16 Mythic T1 to Mythic+++ T4 tiers to match LordTreasureSheet and the community Excel (full ×6 set: 12,900,000 Frags, 145,920 Polish, 28,020 Blueprints, 2,640 Adv. Polish).'
+          ],
+          ja: [
+            '/tier-list 改定：ウェスカー・エージェントレオン・エイダ(RE:4)を暫定SS（序盤S）に配置し実践5v5編成2種を公開。BSAAクリス＆シェバをSランクへ調整しました。',
+            '神話秘宝コスト精密化：Mythic T1〜Mythic+++ T4の16行を検証済みシート基準に是正（6部位合計：破片12,900,000 / 研磨剤145,920 / 設計図28,020 / 上級2,640）。'
+          ]
+        }
+      }
+    ]
+  },
+  {
     id: 'gran-actualizacion-3-fases-wiki',
     date: '09 OCT 2026',
     readTime: '6 min',
@@ -105,7 +320,7 @@ export const NEWS_DATA: NewsArticle[] = [
         }
       }
     ],
-    isFeatured: true,
+    isFeatured: false,
     actionLink: {
       href: '/llaveros',
       label: {

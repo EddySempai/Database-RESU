@@ -10,24 +10,48 @@
    - En UnityPy, **nunca** usar `m_Script.encode('utf-8', errors='ignore')` porque elimina los bytes `>= 0x80` del flujo binario LZ4/MessagePack.
    - Usar siempre `raw = obj.read().m_Script.encode('utf-8', 'surrogateescape')`:
      - Para hojas de datos (`*Sheet`): descomprimir el bloque `ExtType(99)` con `lz4.block.decompress` y desempaquetar con `msgpack.unpackb`.
-     - Para localización (`LocalizeText_*_Spa`, `LocalizeText_*_Eng`): desempaquetar directamente el array `[key, value]` con `msgpack.unpackb(raw, strict_map_key=False)`.
+     - Para localización (`LocalizeText_*_Spa`, `LocalizeText_*_Eng`, `LocalizeText_*_Jpn`): desempaquetar directamente el array `[key, value]` con `msgpack.unpackb(raw, strict_map_key=False)`.
 
-## 2. Historial de Parches Extraídos
+---
+
+## 2. Historial de Parches Extraídos y Despliegues
+
 ### Versión `1.10.1` (`D:\Proyecto de juego\cosas_v1_10_1\Sprite`)
 - **Total de activos nuevos únicos:** 507 imágenes `.webp` y 24 audios `.wav`.
-- **Skins de Base y Marcha:** `SKIN_HQ_34.webp` (y variante `Add`), `SKIN_HQ_35.webp`, `Skin_March_34.webp`, `Skin_March_35.webp`, `Skin_Frame33/34/35`, `Skin_Title34/35`.
-- **Eventos Nuevos:** `Event_BingoSeason01_bg_C.webp`, `Bingo_Bg_Season_01_C.webp`, `Bingo_Bg_Season_02_C.webp`, `SeasonRecharge_Bg_S_C.webp`.
-- **Banners Hot Time:** `Banner_Hottime_Build_Main.webp`, `Banner_Hottime_Research_Main.webp`, `Banner_Hottime_Troop_Main.webp`.
-- **Tienda:** `LinkStore_Item_Roulette_Ticket_Gold.webp`.
-- **Gran Despliegue de las 3 Fases Tácticas:** Integración de Fase 1 (Mansión P1–P10 con recursos comunes y tiempos base, Luminio, Tesoros y Joyas calibradas, y guía en `/guias/mansion-nivel-1-a-30`), Fase 2 (Centro de Conversores Tácticos en `/conversores` con Tienda de Intercambio, Aceleradores y Mochila Segura) y Fase 3 (Base de Datos de 42 Llaveros en `/llaveros`, curva de 193,790 EXP a Nv.30, tabla de CP de 255K y 96 sub-estadísticas con mecánica del 20%). Noticia editorial de portada publicada en `/noticias/gran-actualizacion-3-fases-wiki`.
-- **Iconografía Oficial de Recursos, Aceleradores y Equipamiento:**
-  - `Item_Custom_Box_Equipment_02.webp`: Maletín de Arma Legendaria a Elección (Tier 10+ en `/operativos`).
-  - `Item_Food.webp`: Saco de Comida / Granos (utilizado en `/herramientas` > Mansión y `/conversores`).
-  - `Item_Wood.webp`: Tablones de Madera con precinto de seguridad.
-  - `Item_Iron.webp`: Piezas y engranajes de Hierro / Bloque motor.
-  - `Item_Oil.webp`: Bidón de Gasolina / Petróleo rojo de 20L.
-  - `Item_USB_06.webp`: Acelerador Universal (flechas doradas sin distintivo).
-  - `Item_USB_07.webp`: Acelerador de Construcción (distintivo de martillo).
-  - `Item_USB_01.webp`: Acelerador de Investigación (distintivo de matraz/tubo).
-  - `Item_USB_02.webp`: Acelerador de Entrenamiento de Tropas (distintivo de arma de fuego).
-  - `Item_Therapy.webp`: Acelerador de Curación / Hospital (distintivo de jeringa).
+- **Despliegue de las 3 Fases Tácticas (`/noticias/gran-actualizacion-3-fases-wiki`):** Mansión P1–P10, Centro de Conversores (`/conversores`), Base de Datos de 42 Llaveros (`/llaveros` — curva `v1.10.1` de `1,560,390 EXP` acumulada a Nv.30 y `255,420 CP`), iconos oficiales de recursos y aceleradores.
+
+### Versión `1.12.0` (`D:\Proyecto de juego\cosas_v1_12\Sprite` & `datamine_v1_12/`)
+- **Activos nuevos únicos:** 967 imágenes `.webp` y 27 audios `.wav` (tras purgar 11,996 duplicados), además de **882 tablas JSON** (+50 tablas nuevas respecto a `v1.10.1`).
+- **Auditoría Cruzada con `RESU_Reference_Sheet.xlsx` (16 hojas):**
+  - Verificados al 100% *Joyas* (`5,035/5,350/260` por slot), *Polvo Luminio* (`27,314/81,942`), *Hero EXP 1–80* (`23,842,540`), *Weapon EXP 0–100* (`73,320`), *Conversores* (7 reglas) y *Mansión L1–L10* (`Lumi Lab L8 = 988`).
+  - **Bug detectado y corregido en `src/data/treasures.ts`:** Las 16 filas de `Mythic T1` a `Mythic+++ T4` usaban redondeo del primer sub-paso en vez de `LordTreasureSheet` real (ej. `528/84/8` ➔ **`530/85/10`** en `Mythic T1`; total exacto `×6`: `12,900,000 / 145,920 / 28,020 / 2,640`).
+- **Rectificación Matemática & Rebalanceo de Llaveros (`llaverosProgression.ts`, `llaveros.json`, `llaverosSubstats.json`, `Llaveros.tsx`):**
+  - Aclaración definitiva: `Exp` en `KeyRingLevelSheet` es **por nivel**, por lo que la EXP acumulada Nv.1➔30 es `sum(Exp)` = **`3,049,306 EXP`** en `v1.12.0` (`418,862` en el paso 29➔30; `1,560,390 EXP` en `v1.10.1`).
+  - CP Oficial a Nv. 30: Común `456,851`, Poco Común `1,095,855`, Raro `1,564,459`, Épico `2,628,731`, Legendario **`3,139,200 CP`**.
+  - 12 buffs principales de combate escalados a **`+12.13%–+12.53%`** Legendario (`+9.86%–+10.21%` Épico) y 480 sub-stats actualizadas.
+  - Recalibración (`300006` / `300008`) integrada en `Llaveros.tsx`, `guiasData.ts` (`guia-maestra-llaveros`) y Excel regenerados (`public/Llaveros_EXP_Poder_30_Niveles.xlsx` y `D:\Proyecto de juego\Llaveros_Progression_Niveles_1_a_30.xlsx`).
+- **Operativos Gen 6 (`operativos.json` ES/EN/JA & `OperativoDetalle.tsx`):**
+  - Reemplazados todos los `{0}/{1}` de `albert-wesker`, `agente-leon` y `ada-re4` con valores oficiales Nv.1➔5.
+  - Añadida habilidad VIP de Wesker `Gran Maestro` (`253003`, `3%–18%`, `public/icons/skill/Icon_Vip_Skill_00.webp`).
+  - Copiados fondos (`Character_bg_14.webp`, `Character_bg_15.webp`) y voces (`agente-leon_{en,ja}.wav`, `ada-re4_{en,ja}.wav`). *(Wesker no incluye archivo `cv_hero_*` de voz en el paquete v1.12).*
+- **Tier List & Meta Teams (`tierlistData.ts` & `TierList.tsx`):**
+  - `bsaa-chris` y `sheva` degradados a **`S`** en las tablas PvP/PvE; Gen 6 en **`SS`** (`S` en Early Game); reemplazo del mock team por **META #1 (Trinidad Gen 6)** y **META #2 (Escuadrón BSAA & Control)**.
+- **Editorial, Traducciones & SEO:**
+  - Publicado boletín destacado `/noticias/parche-v1-12-0-wesker-ruinas-llaveros` y píldora en `Hero.tsx` (`/noticias/gran-actualizacion-3-fases-wiki` pasa a archivo).
+  - Publicada guía **`/guias/ruinas-y-villanos-maestros`** (costes de Krauser `541,815`, Excella `840,135`, Wesker `1,954,025` y tasas de Despertar `7505` vs `7506`).
+  - Actualizados `src/locales/{es,en,ja}/translation.json` (`34 operativos`, `v1.12.0`, `3,049,306 EXP`), `SmartText.tsx` y `public/sitemap.xml`.
+- **Activos Copiados a `public/` en `v1.12.0`:**
+  - `public/operativos/bg/Character_bg_14.webp`, `Character_bg_15.webp`
+  - `public/audio/voices/agente-leon_{en,ja}.wav`, `ada-re4_{en,ja}.wav`
+  - `public/icons/skill/Icon_Vip_Skill_00.webp`
+  - `public/noticias/Villain_BG_01_High.webp`, `Event_1st_2nd_BG_01.webp`, `Lucky_Box_Wesker.webp`
+  - `public/guias/T_Villain_Base_01.webp`, `Item_Villain_Awakening_Normal.webp`, `Item_Villain_Awakening_Advanced.webp`, `Item_Villain_Breakthrough_Basic.webp`, `Item_Villain_LevelUp.webp`
+
+### Assets y Módulos Añadidos en Fase 2 (`v1.12.0` + `RESU_Reference_Sheet.xlsx`)
+- **Sprites `.webp` copiados desde `D:\Proyecto de juego\cosas_v1_12\Sprite`:**
+  - `public/recursos/UI_Icon_Hero_Piece_Almighty_Mythic.webp` (`Item 7203`), `UI_Icon_Hero_Mythic_Equip_Kit.webp` (`Item 7304`), `Item_Point_HeroSkin.webp` (`Item 44001`), `Item_Villain_LevelUp.webp` (`7501`), `Item_Villain_Breakthrough_{Basic,Middle,Advanced}.webp` (`7502/7503/7504`).
+  - `public/icons/skill/Icon_Vip_Skill_04.webp`, `Icon_VillainSkill_101.webp`, `Icon_VillainSkill_102.webp`, `Icon_VillainSkill_103.webp`.
+  - `public/portraits/HeroSkin_{CLAIRE,ASHLEY,ADA}_L01.webp`.
+- **Nuevos módulos de datos (`src/data/`) y lógica (`src/utils/`):**
+  - `heroSkins.ts`, `villainsData.ts`, `luminioCpData.ts`, `researchTreesData.ts` (`723` filas), `baseBuildingsData.ts` (`518` filas / `25` edificios), `allianceBondData.ts` (`146` misiones), `exchangeRulesP2.ts`, y extensión de `llaverosSubstats.json` a `550` entradas (`110` sub-stats), `operativos.json` (`ES/EN/JA`), `calculators.ts`, `weaponCalculators.ts` y `calculators.test.ts`.
+- **Nota de Verificación Excel:** En la hoja `'Cheat Sheet'` de `RESU_Reference_Sheet.xlsx`, la celda `R26 C32` mostraba una fórmula de suma incompleta (`15,681,500`); sumando sus filas `R15..R24` y contrastando contra `ResearchLevelSheet.json`, el total real es **`18,004,000` CP por rama** (**`54,012,000` CP** acumulando las 3 ramas), registrado en `luminioCpData.ts`.

@@ -177,10 +177,24 @@ export default function Jewels() {
 
         {/* Global Cost Summary */}
         <div className="bg-black/60 border border-gray-800 rounded-xl p-6 md:p-8">
-          <h3 className="font-bebas text-2xl text-white mb-6 flex items-center gap-2">
-            <Database className="text-neon-red" />
-            {t('jewels.total_resources', 'TOTAL DE RECURSOS')}
-          </h3>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+            <h3 className="font-bebas text-2xl text-white flex items-center gap-2 m-0">
+              <Database className="text-neon-red" />
+              {t('jewels.total_resources', 'TOTAL DE RECURSOS')}
+            </h3>
+            <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
+              {(['Epic', 'Legend', 'Mythic', 'Mythic++++', 'None'] as const).map((tierLabel) => (
+                <button
+                  key={tierLabel}
+                  type="button"
+                  onClick={() => setGems(gems.map(() => ({ current: 'None', target: tierLabel })))}
+                  className="px-2.5 py-1 rounded bg-neutral-900 hover:bg-red-950/60 border border-gray-700 hover:border-red-500/60 text-gray-300 hover:text-white cursor-pointer transition-colors"
+                >
+                  {tierLabel === 'None' ? 'Reset ×18' : `×18 ${tierLabel}`}
+                </button>
+              ))}
+            </div>
+          </div>
           
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6">
             <div className="bg-[#111] border border-gray-800 rounded-lg p-5 flex flex-col items-center justify-center relative overflow-hidden group">

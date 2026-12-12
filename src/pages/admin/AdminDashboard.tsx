@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useAdminAuth } from '../../contexts/AdminAuthContext';
 import { useTheme } from '../../contexts/ThemeContext';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '../../lib/supabase';
+import { getOrFetch, setCached } from '../../lib/adminCache';
 import { useNavigate } from 'react-router-dom';
 import { 
   LogOut, Users, Activity, Shield, LineChart, ChevronDown, 
@@ -10,6 +12,7 @@ import {
   Sun, Moon, Globe, ChevronLeft, ChevronRight, Sparkles
 } from 'lucide-react';
 import { useSound } from '../../contexts/SoundContext';
+import { PulseBeacon, TACTICAL_EASE, TACTICAL_SPRING } from '../../components/MotionPrimitives';
 import MembersPanel from './MembersPanel';
 import ActivityPanel from './ActivityPanel';
 import AnalyticsPanel from './AnalyticsPanel';
@@ -35,15 +38,18 @@ const AdminDashboard = () => {
 
   const fetchAlliances = async () => {
     try {
-      const { data } = await supabase
-        .from('guild_settings')
-        .select('*')
-        .eq('key', 'alliances')
-        .maybeSingle();
-      if (data && data.value && Array.isArray(data.value)) {
-        setAlliances(data.value);
-        if (data.value.length > 0 && !data.value.includes(activeAlliance)) {
-          setActiveAlliance(data.value[0]);
+      const data = await getOrFetch<string[] | null>('admin:alliances', async () => {
+        const { data } = await supabase
+          .from('guild_settings')
+          .select('value')
+          .eq('key', 'alliances')
+          .maybeSingle();
+        return data && Array.isArray(data.value) ? data.value : null;
+      });
+      if (data) {
+        setAlliances(data);
+        if (data.length > 0 && !data.includes(activeAlliance)) {
+          setActiveAlliance(data[0]);
         }
       }
     } catch (err) {
@@ -57,6 +63,7 @@ const AdminDashboard = () => {
       const newList = [...alliances, newName];
       setAlliances(newList);
       setActiveAlliance(newName);
+      setCached('admin:alliances', newList);
       try {
         await supabase
           .from('guild_settings')
@@ -143,7 +150,9 @@ const AdminDashboard = () => {
               <span className="font-bebas text-sm md:text-lg text-emerald-400 tracking-wider">
                 {user?.username?.[0]?.toUpperCase() || 'A'}
               </span>
-              <span className="absolute -bottom-1 -right-1 w-3 h-3 bg-emerald-500 rounded-full border-2 border-[#0c0e14]"></span>
+              <span className="absolute -bottom-1 -right-1">
+                <PulseBeacon colorClass="bg-emerald-500" sizeClass="w-3 h-3" />
+              </span>
             </div>
             <div className={`flex flex-col min-w-0 flex-1 ${isSidebarCollapsed ? 'hidden' : 'flex'}`}>
               <span className="font-bebas tracking-wider text-sm md:text-base leading-none truncate">
@@ -179,150 +188,95 @@ const AdminDashboard = () => {
               <ChevronDown size={12} className={`text-slate-400 transition-transform ${showAllianceMenu ? 'rotate-180' : ''}`} />
             </div>
             
-            {showAllianceMenu && (
-              <div className={`absolute top-full left-0 md:left-3 md:right-3 mt-1 min-w-[200px] border rounded-xl shadow-xl z-50 overflow-y-auto max-h-60 custom-scrollbar ${
-                isDark ? 'bg-[#141824] border-slate-700' : 'bg-white border-black'
-              }`}>
-                {alliances.map(alliance => (
-                  <button
-                    key={alliance}
-                    onClick={() => {
-                      setActiveAlliance(alliance);
-                      setShowAllianceMenu(false);
-                      playClick();
-                    }}
-                    className={`w-full text-left px-3.5 py-2.5 font-mono text-xs uppercase tracking-wider transition-colors flex items-center justify-between ${
-                      activeAlliance === alliance 
-                        ? (isDark ? 'text-rose-400 bg-rose-950/30 font-bold' : 'text-rose-600 bg-rose-50 font-bold') 
-                        : (isDark ? 'text-slate-400 hover:bg-white/5' : 'text-slate-600 hover:bg-slate-100')
-                    }`}
-                  >
-                    <span className="truncate">{alliance}</span>
-                    {activeAlliance === alliance && <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />}
-                  </button>
-                ))}
-                <div className={`border-t ${isDark ? 'border-slate-800' : 'border-black/20'}`}>
-                  <button
-                    onClick={() => {
-                      handleAddAlliance();
-                      setShowAllianceMenu(false);
-                    }}
-                    className="w-full text-left px-3.5 py-2.5 font-mono text-xs uppercase tracking-wider text-emerald-500 hover:bg-emerald-500/10 transition-colors flex items-center gap-2"
-                  >
-                    <Plus size={14} /> {t('admin.sidebar.new_alliance')}
-                  </button>
-                </div>
-              </div>
-            )}
+            <AnimatePresence>
+              {showAllianceMenu && (
+                <motion.div
+                  initial={{ opacity: 0, y: -8, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -6, scale: 0.96 }}
+                  transition={{ duration: 0.18, ease: TACTICAL_EASE }}
+                  className={`absolute top-full left-0 md:left-3 md:right-3 mt-1 min-w-[200px] border rounded-xl shadow-xl z-50 overflow-y-auto max-h-60 custom-scrollbar ${
+                    isDark ? 'bg-[#141824] border-slate-700' : 'bg-white border-black'
+                  }`}
+                >
+                  {alliances.map(alliance => (
+                    <button
+                      key={alliance}
+                      onClick={() => {
+                        setActiveAlliance(alliance);
+                        setShowAllianceMenu(false);
+                        playClick();
+                      }}
+                      className={`w-full text-left px-3.5 py-2.5 font-mono text-xs uppercase tracking-wider transition-colors flex items-center justify-between ${
+                        activeAlliance === alliance 
+                          ? (isDark ? 'text-rose-400 bg-rose-950/30 font-bold' : 'text-rose-600 bg-rose-50 font-bold') 
+                          : (isDark ? 'text-slate-400 hover:bg-white/5' : 'text-slate-600 hover:bg-slate-100')
+                      }`}
+                    >
+                      <span className="truncate">{alliance}</span>
+                      {activeAlliance === alliance && <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />}
+                    </button>
+                  ))}
+                  <div className={`border-t ${isDark ? 'border-slate-800' : 'border-black/20'}`}>
+                    <button
+                      onClick={() => {
+                        handleAddAlliance();
+                        setShowAllianceMenu(false);
+                      }}
+                      className="w-full text-left px-3.5 py-2.5 font-mono text-xs uppercase tracking-wider text-emerald-500 hover:bg-emerald-500/10 transition-colors flex items-center gap-2"
+                    >
+                      <Plus size={14} /> {t('admin.sidebar.new_alliance')}
+                    </button>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </div>
 
         {/* Navigation links */}
         <div className="flex-1 min-h-0 p-2 md:p-3 flex flex-row md:flex-col overflow-x-auto md:overflow-y-auto gap-1.5 custom-scrollbar">
-          <button
-            onMouseEnter={playHover}
-            onClick={() => { playClick(); setActiveTab('activity'); }}
-            className={`shrink-0 flex items-center ${isSidebarCollapsed ? 'justify-center px-0' : 'gap-2 md:gap-3 px-3 md:px-3.5'} py-2 md:py-2.5 font-mono text-[10px] md:text-xs uppercase tracking-wider transition-all rounded-xl border ${
-              activeTab === 'activity' 
-                ? (isDark 
-                    ? 'bg-rose-950/25 border-rose-500/40 text-rose-300 font-bold shadow-sm' 
-                    : 'bg-rose-50 border-rose-300 text-rose-700 font-bold shadow-sm')
-                : (isDark 
-                    ? 'border-transparent text-slate-400 hover:text-slate-100 hover:bg-white/5' 
-                    : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100')
-            }`}
-          >
-            <Activity size={14} className={activeTab === 'activity' ? 'text-rose-500' : 'text-slate-400'} /> 
-            <span className={isSidebarCollapsed ? 'hidden' : 'block whitespace-nowrap'}>{t('admin.sidebar.activity')}</span>
-          </button>
-
-          <button
-            onMouseEnter={playHover}
-            onClick={() => { playClick(); setActiveTab('analytics'); }}
-            className={`shrink-0 flex items-center ${isSidebarCollapsed ? 'justify-center px-0' : 'gap-2 md:gap-3 px-3 md:px-3.5'} py-2 md:py-2.5 font-mono text-[10px] md:text-xs uppercase tracking-wider transition-all rounded-xl border ${
-              activeTab === 'analytics' 
-                ? (isDark 
-                    ? 'bg-rose-950/25 border-rose-500/40 text-rose-300 font-bold shadow-sm' 
-                    : 'bg-rose-50 border-rose-300 text-rose-700 font-bold shadow-sm')
-                : (isDark 
-                    ? 'border-transparent text-slate-400 hover:text-slate-100 hover:bg-white/5' 
-                    : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100')
-            }`}
-          >
-            <LineChart size={14} className={activeTab === 'analytics' ? 'text-rose-500' : 'text-slate-400'} /> 
-            <span className={isSidebarCollapsed ? 'hidden' : 'block whitespace-nowrap'}>{t('admin.sidebar.analytics')}</span>
-          </button>
-          
-          <button
-            onMouseEnter={playHover}
-            onClick={() => { playClick(); setActiveTab('members'); }}
-            className={`shrink-0 flex items-center ${isSidebarCollapsed ? 'justify-center px-0' : 'gap-2 md:gap-3 px-3 md:px-3.5'} py-2 md:py-2.5 font-mono text-[10px] md:text-xs uppercase tracking-wider transition-all rounded-xl border ${
-              activeTab === 'members' 
-                ? (isDark 
-                    ? 'bg-rose-950/25 border-rose-500/40 text-rose-300 font-bold shadow-sm' 
-                    : 'bg-rose-50 border-rose-300 text-rose-700 font-bold shadow-sm')
-                : (isDark 
-                    ? 'border-transparent text-slate-400 hover:text-slate-100 hover:bg-white/5' 
-                    : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100')
-            }`}
-          >
-            <Users size={14} className={activeTab === 'members' ? 'text-rose-500' : 'text-slate-400'} /> 
-            <span className={isSidebarCollapsed ? 'hidden' : 'block whitespace-nowrap'}>{t('admin.sidebar.members')}</span>
-          </button>
-
-          {/* Access Control Tab (Admin Only) */}
-          {isAdmin && (
-            <button
-              onMouseEnter={playHover}
-              onClick={() => { playClick(); setActiveTab('users'); }}
-              className={`shrink-0 flex items-center ${isSidebarCollapsed ? 'justify-center px-0' : 'gap-2 md:gap-3 px-3 md:px-3.5'} py-2 md:py-2.5 font-mono text-[10px] md:text-xs uppercase tracking-wider transition-all rounded-xl border ${
-                activeTab === 'users' 
-                  ? (isDark 
-                      ? 'bg-rose-950/25 border-rose-500/40 text-rose-300 font-bold shadow-sm' 
-                      : 'bg-rose-50 border-rose-300 text-rose-700 font-bold shadow-sm')
-                  : (isDark 
-                      ? 'border-transparent text-slate-400 hover:text-slate-100 hover:bg-white/5' 
-                      : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100')
-              }`}
-            >
-              <ShieldCheck size={14} className={activeTab === 'users' ? 'text-rose-500' : 'text-slate-400'} /> 
-              <span className={isSidebarCollapsed ? 'hidden' : 'block whitespace-nowrap'}>{t('admin.sidebar.access_control')}</span>
-            </button>
-          )}
-
-          <button
-            onMouseEnter={playHover}
-            onClick={() => { playClick(); setActiveTab('news'); }}
-            className={`shrink-0 flex items-center ${isSidebarCollapsed ? 'justify-center px-0' : 'gap-2 md:gap-3 px-3 md:px-3.5'} py-2 md:py-2.5 font-mono text-[10px] md:text-xs uppercase tracking-wider transition-all rounded-xl border ${
-              activeTab === 'news' 
-                ? (isDark 
-                    ? 'bg-rose-950/25 border-rose-500/40 text-rose-300 font-bold shadow-sm' 
-                    : 'bg-rose-50 border-rose-300 text-rose-700 font-bold shadow-sm')
-                : (isDark 
-                    ? 'border-transparent text-slate-400 hover:text-slate-100 hover:bg-white/5' 
-                    : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100')
-            }`}
-          >
-            <Sparkles size={14} className={activeTab === 'news' ? 'text-rose-500' : 'text-slate-400'} /> 
-            <span className={isSidebarCollapsed ? 'hidden' : 'block whitespace-nowrap'}>Noticias & Parches IA</span>
-          </button>
-
-          <button
-            onMouseEnter={playHover}
-            onClick={() => { playClick(); setActiveTab('audit'); }}
-            className={`shrink-0 flex items-center ${isSidebarCollapsed ? 'justify-center px-0' : 'gap-2 md:gap-3 px-3 md:px-3.5'} py-2 md:py-2.5 font-mono text-[10px] md:text-xs uppercase tracking-wider transition-all rounded-xl border ${
-              activeTab === 'audit' 
-                ? (isDark 
-                    ? 'bg-rose-950/25 border-rose-500/40 text-rose-300 font-bold shadow-sm' 
-                    : 'bg-rose-50 border-rose-300 text-rose-700 font-bold shadow-sm')
-                : (isDark 
-                    ? 'border-transparent text-slate-400 hover:text-slate-100 hover:bg-white/5' 
-                    : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100')
-            }`}
-          >
-            <ShieldAlert size={14} className={activeTab === 'audit' ? 'text-rose-500' : 'text-slate-400'} /> 
-            <span className={isSidebarCollapsed ? 'hidden' : 'block whitespace-nowrap'}>{t('admin.sidebar.logs')}</span>
-          </button>
+          {[
+            { id: 'activity' as const, label: t('admin.sidebar.activity'), Icon: Activity, show: true },
+            { id: 'analytics' as const, label: t('admin.sidebar.analytics'), Icon: LineChart, show: true },
+            { id: 'members' as const, label: t('admin.sidebar.members'), Icon: Users, show: true },
+            { id: 'users' as const, label: t('admin.sidebar.access_control'), Icon: ShieldCheck, show: isAdmin },
+            { id: 'news' as const, label: 'Noticias & Parches IA', Icon: Sparkles, show: true },
+            { id: 'audit' as const, label: t('admin.sidebar.logs'), Icon: ShieldAlert, show: true },
+          ].filter(item => item.show).map(({ id, label, Icon }) => {
+            const isActive = activeTab === id;
+            return (
+              <motion.button
+                key={id}
+                whileHover={{ x: isSidebarCollapsed ? 0 : 3 }}
+                whileTap={{ scale: 0.97 }}
+                transition={TACTICAL_SPRING}
+                onMouseEnter={playHover}
+                onClick={() => { playClick(); setActiveTab(id); }}
+                className={`relative overflow-hidden shrink-0 flex items-center ${isSidebarCollapsed ? 'justify-center px-0' : 'gap-2 md:gap-3 px-3 md:px-3.5'} py-2 md:py-2.5 font-mono text-[10px] md:text-xs uppercase tracking-wider transition-colors rounded-xl border ${
+                  isActive
+                    ? (isDark
+                        ? 'border-rose-500/50 text-rose-300 font-bold shadow-[0_0_18px_rgba(244,63,94,0.2)]'
+                        : 'border-rose-300 text-rose-700 font-bold shadow-sm')
+                    : (isDark
+                        ? 'border-transparent text-slate-400 hover:text-slate-100 hover:bg-white/5'
+                        : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100')
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="admin-sidebar-active"
+                    transition={TACTICAL_SPRING}
+                    className={`absolute inset-0 rounded-xl pointer-events-none ${
+                      isDark ? 'bg-rose-950/35' : 'bg-rose-50'
+                    }`}
+                  />
+                )}
+                <Icon size={14} className={`relative z-10 ${isActive ? 'text-rose-500' : 'text-slate-400'}`} />
+                <span className={`relative z-10 ${isSidebarCollapsed ? 'hidden' : 'block whitespace-nowrap'}`}>{label}</span>
+              </motion.button>
+            );
+          })}
         </div>
 
         {/* Bottom Actions */}
@@ -423,12 +377,23 @@ const AdminDashboard = () => {
         </div>
 
         <div className="flex-1 min-h-0 min-w-0 overflow-hidden relative w-full h-full">
-          {activeTab === 'activity' && <ActivityPanel activeAlliance={activeAlliance} />}
-          {activeTab === 'members' && <MembersPanel activeAlliance={activeAlliance} />}
-          {activeTab === 'analytics' && <AnalyticsPanel activeAlliance={activeAlliance} />}
-          {activeTab === 'users' && isAdmin && <UsersPanel />}
-          {activeTab === 'news' && <NewsPanel />}
-          {activeTab === 'audit' && <AuditPanel activeAlliance={activeAlliance} />}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`${activeTab}-${activeAlliance}`}
+              initial={{ opacity: 0, y: 14, scale: 0.992 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -10, scale: 0.992 }}
+              transition={{ duration: 0.24, ease: TACTICAL_EASE }}
+              className="w-full h-full"
+            >
+              {activeTab === 'activity' && <ActivityPanel activeAlliance={activeAlliance} />}
+              {activeTab === 'members' && <MembersPanel activeAlliance={activeAlliance} />}
+              {activeTab === 'analytics' && <AnalyticsPanel activeAlliance={activeAlliance} />}
+              {activeTab === 'users' && isAdmin && <UsersPanel />}
+              {activeTab === 'news' && <NewsPanel />}
+              {activeTab === 'audit' && <AuditPanel activeAlliance={activeAlliance} />}
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </div>
