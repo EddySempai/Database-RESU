@@ -108,6 +108,7 @@
     "must_be_class": "You must select a {{unitType}} class operative",
     "base_performance": "Legendary Max Performance (Lv. 80 / 6★)",
     "max_mythic_perf": "Mythic Max Performance (Lv. 100 / 8★)",
+    "max_lv100_perf": "Max Performance (Lv. 100)",
     "skin_bonus_toggle": "Lv.100 Skin (+50% Troops ATK)",
     "skin_passive_note": "Global Lv. 100 Skin bonus active in comparison: +50.00% All Troops Attack (+1,050,000 BP)",
     "field_percentages": "Field Percentages (Skills)",

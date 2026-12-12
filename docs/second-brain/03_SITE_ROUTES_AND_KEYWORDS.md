@@ -4,8 +4,8 @@
 - `/` — Landing Page por secciones con Parallax 3D multi-capa: `BootPreloader` (intro de sesión), `FacilitySectorNav` (navegación lateral por sectores 01–06), `Hero` (Text Scramble, telemetría y parallax en retícula/primer plano), `KineticMarquee`, `TaglineReveal` (revelado palabra por palabra al hacer scroll), `FeatureShowcase` (3 dioramas alternados con 3 planos de profundidad), `QuickLinks` (6 accesos afilados Umbrella con ritmo parallax), `NewsSection` y `OperativesShowcase`.
 - `/noticias` — Portada del Newsletter y Notas de Parche.
 - `/noticias/:id` — Lectura editorial completa (incluye **`parche-v1-12-0-wesker-ruinas-llaveros`** como artículo destacado `v1.12.0`, `gran-actualizacion-3-fases-wiki`, `patch-1-10-1-datamine`, `tierlist-meta-pvp-pve-update`, etc.).
-- `/heroes` — Base de Datos de los 34 Operativos.
-- `/heroes/:id` — Expediente detallado del operativo (`albert-wesker`, `agente-leon`, `ada-re4`, etc.), habilidades Nv.1–5, VIP, voces y calculadoras.
+- `/heroes` — Base de Datos de los 34 Operativos con fondos oficiales `HeroCardBg_*.webp` (`Rare`, `Epic`, `Legend`, `Mythic`, `ArchVillain_Legend`, `ArchVillain_Mythic`), toggle `Legendario 6★` ↔ `Mítico 7★+`, stats hover Nv.100 y pestaña dedicada **Skins / Aspectos** solo para héroes con skin (`Claire` y `Ashley` activas; `Ada` marcada como *No Activada Aún*, con enlace directo `#skin`).
+- `/heroes/:id` — Expediente detallado del operativo (`albert-wesker`, `agente-leon`, `ada-re4`, etc.), bustos `PortraitBust_*.webp`, habilidades Nv.1–5 con iconos oficiales de arma (`Icon_Skill_143019..21` / `243019..21`), VIP, voces, stats máximos Nv.100 directos, evolución visual reactiva a **Mítico rojo** al pasar de `6★` (7★–8★), aspectos (`HeroSkinView`) y calculadoras.
 - `/llaveros` — Base de Datos de Llaveros `v1.12.0` (curva real `3,049,306 EXP` a Nv.30, `3,139,200 CP`, 12 buffs combate hasta `+12.53%`, 96 sub-stats x3.3, Recalibración `300006`/`300008` y Excel descargable).
 - `/tier-list` — Tier List competitiva `v1.12.0` (Gen 6 en SS, `bsaa-chris`/`sheva` en S) y 2 Equipos Meta 5v5 interactivos.
 - `/comparador` — Comparador cara a cara con análisis de Red Queen IA.

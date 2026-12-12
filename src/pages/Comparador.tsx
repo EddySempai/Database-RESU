@@ -10,6 +10,7 @@ import { useOperativos } from '../hooks/useOperativos';
 import { getRedQueenResponse } from '../services/geminiService';
 import { useOnboarding, OnboardingTour, TutorialButton } from '../components/OnboardingTour';
 import { getUnitIconUrl } from '../utils/unitIcons';
+import { getHeroCardBg, isLegendaryRarity } from '../utils/heroCardBg';
 import type { Step } from 'react-joyride';
 
 interface SkillItem {
@@ -44,7 +45,7 @@ interface Operativo {
 }
 
 const Comparador = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { run, startTour, handleJoyrideCallback, stepIndex, advanceTour } = useOnboarding('comparador_calc');
   const operativosData = useOperativos();
   const [slot1, setSlot1] = useState<Operativo | null>(null);
@@ -55,8 +56,8 @@ const Comparador = () => {
   
   const [aiAnalysis, setAiAnalysis] = useState<string | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
-  const [compareLevelMode, setCompareLevelMode] = useState<'80' | '100'>('80');
   const [applyMaxSkinBuff, setApplyMaxSkinBuff] = useState<boolean>(false);
+  const [mythicCardView, setMythicCardView] = useState<boolean>(false);
 
   // Filter logic for modal
   const getSelectableOperativos = () => {
@@ -306,19 +307,37 @@ const Comparador = () => {
   };
 
   const renderSlot = (slot: 1 | 2, op: Operativo | null) => {
+    const isLeg = op ? isLegendaryRarity(op.rarity) : false;
+    const isMythicSlot = isLeg && mythicCardView;
+    const cardBg = op ? getHeroCardBg(op.id, op.rarity, isMythicSlot) : '';
     return (
-      <div className={`flex-1 bg-[#050505] border border-gray-800 p-6 flex flex-col relative min-h-[400px] tour-comparador-slot-${slot}`}>
+      <div className={`flex-1 bg-[#050505] border p-4 sm:p-6 flex flex-col relative min-h-[340px] sm:min-h-[400px] transition-all duration-300 tour-comparador-slot-${slot} ${
+        isMythicSlot
+          ? 'border-red-500/65 shadow-[0_0_24px_rgba(220,38,38,0.22)]'
+          : 'border-gray-800'
+      }`}>
         {op ? (
           <div className="flex flex-col h-full">
             <button 
               onClick={() => slot === 1 ? setSlot1(null) : setSlot2(null)}
-              className="absolute top-4 right-4 z-20 text-gray-500 hover:text-white bg-black/50 p-1 rounded"
+              className="absolute top-4 right-4 z-20 text-gray-300 hover:text-white bg-black/70 border border-white/10 p-1 rounded"
             >
               <X size={20} />
             </button>
-            <div className="h-64 overflow-hidden relative border-b border-gray-800 mb-6 cursor-pointer group" onClick={() => { setSelectingSlot(slot); if (run && (stepIndex === 0 || stepIndex === 2)) advanceTour(); }}>
-              <div className="absolute inset-0 bg-blood-red/0 group-hover:bg-blood-red/10 transition-colors z-10" />
-              <img src={`/operativos/${op.imageUrl.split('/').pop()}`} alt={op.name} className="w-full h-full object-contain object-bottom group-hover:scale-105 transition-transform duration-500" />
+            <div className="h-56 sm:h-64 overflow-hidden relative border-b border-gray-800 mb-5 sm:mb-6 cursor-pointer group rounded-t-sm" onClick={() => { setSelectingSlot(slot); if (run && (stepIndex === 0 || stepIndex === 2)) advanceTour(); }}>
+              <img
+                src={cardBg}
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover scale-[1.14] group-hover:scale-[1.20] opacity-90 transition-transform duration-500 pointer-events-none select-none z-0"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none z-0" />
+              {isMythicSlot && (
+                <div className="absolute top-3 left-3 z-20 px-2 py-0.5 rounded bg-red-600/90 border border-red-300/70 text-[10px] font-mono font-bold uppercase tracking-widest text-white shadow-[0_0_12px_rgba(239,68,68,0.75)]">
+                  {i18n.language.startsWith('ja') ? '神話 7★+' : i18n.language.startsWith('en') ? 'MYTHIC 7★+' : 'MÍTICO 7★+'}
+                </div>
+              )}
+              <img src={`/operativos/${op.imageUrl.split('/').pop()}`} alt={op.name} className="relative z-10 w-full h-full object-contain object-bottom drop-shadow-[0_8px_16px_rgba(0,0,0,0.9)] group-hover:scale-105 transition-transform duration-500" />
             </div>
             <div className="text-center mb-6">
               <div className="flex items-center justify-center gap-1.5 text-xs font-mono text-blood-red tracking-widest uppercase mb-1">
@@ -329,7 +348,7 @@ const Comparador = () => {
                     className="w-4 h-4 object-contain shrink-0 inline-block" 
                   />
                 )}
-                <span>{op.unitType} / {op.rarity}</span>
+                <span>{op.unitType} / {isMythicSlot ? (i18n.language.startsWith('ja') ? '神話' : i18n.language.startsWith('en') ? 'Mythic' : 'Mítico') : op.rarity}</span>
               </div>
               <h3 className="font-bebas text-3xl tracking-widest text-white">{op.name}</h3>
             </div>
@@ -421,7 +440,7 @@ const Comparador = () => {
         {renderSlot(1, slot1)}
 
         {/* VS Divider */}
-        <div className="flex items-center justify-center lg:w-16 shrink-0 py-6 lg:py-0">
+        <div className="flex items-center justify-center lg:w-16 shrink-0 py-2 lg:py-0">
           <motion.div
             key={`${slot1?.id || 'none'}-${slot2?.id || 'none'}`}
             initial={{ scale: 0.78, rotate: -12 }}
@@ -450,47 +469,38 @@ const Comparador = () => {
           className={`bg-[#050505] border border-gray-800 p-6 md:p-12 mb-12 tour-comparador-stats ${(!slot1 || !slot2) ? "opacity-0 pointer-events-none" : ""}`}
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8 border-b border-gray-800 pb-4">
-            <h3 className="font-bebas text-2xl sm:text-3xl tracking-wider sm:tracking-widest text-white">
-              {compareLevelMode === '100'
-                ? t('comparador.max_mythic_perf', 'Rendimiento Máximo Mítico (Nv. 100 / 8★)')
-                : t('comparador.base_performance', 'Rendimiento Máximo Legendario (Nv. 80 / 6★)')}
-            </h3>
+            <div className="flex items-center gap-3 flex-wrap">
+              <h3 className="font-bebas text-2xl sm:text-3xl tracking-wider sm:tracking-widest text-white">
+                {t('comparador.max_lv100_perf', 'Rendimiento Máximo (Nv. 100)')}
+              </h3>
+              <span className="px-2.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-xs font-mono font-bold text-amber-400">
+                {t('op_detail.lvl_prefix', 'Nv.')} 100
+              </span>
+            </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex p-1 rounded-lg bg-black border border-gray-800 font-mono text-xs">
-                {(['80', '100'] as const).map((mode) => {
-                  const isActive = compareLevelMode === mode;
-                  return (
-                    <motion.button
-                      key={mode}
-                      type="button"
-                      whileTap={{ scale: 0.95 }}
-                      onClick={() => setCompareLevelMode(mode)}
-                      className={`relative px-3 py-1 rounded transition-colors cursor-pointer ${
-                        isActive
-                          ? mode === '80'
-                            ? 'text-white font-bold'
-                            : 'text-black font-bold'
-                          : mode === '80'
-                            ? 'text-gray-400 hover:text-white'
-                            : 'text-gray-400 hover:text-amber-300'
-                      }`}
-                    >
-                      {isActive && (
-                        <motion.span
-                          layoutId="comparador-level-mode"
-                          transition={TACTICAL_SPRING}
-                          className={`absolute inset-0 rounded ${mode === '80' ? 'bg-blood-red' : 'bg-amber-500'}`}
-                        />
-                      )}
-                      <span className="relative z-10">
-                        {mode === '80' ? 'Nv. 80 (6★)' : 'Nv. 100 (8★ Mítico)'}
-                      </span>
-                    </motion.button>
-                  );
-                })}
-              </div>
-
+              {(isLegendaryRarity(slot1?.rarity) || isLegendaryRarity(slot2?.rarity)) && (
+                <div className="inline-flex p-0.5 rounded-lg bg-black border border-gray-800 font-mono text-xs">
+                  <button
+                    type="button"
+                    onClick={() => setMythicCardView(false)}
+                    className={`px-2.5 py-1 rounded transition-colors cursor-pointer ${
+                      !mythicCardView ? 'bg-amber-500 text-black font-bold' : 'text-gray-400 hover:text-amber-300'
+                    }`}
+                  >
+                    {i18n.language.startsWith('ja') ? '伝説 6★' : i18n.language.startsWith('en') ? 'Legend 6★' : 'Legendario 6★'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMythicCardView(true)}
+                    className={`px-2.5 py-1 rounded transition-colors cursor-pointer ${
+                      mythicCardView ? 'bg-red-600 text-white font-bold shadow-[0_0_12px_rgba(239,68,68,0.5)]' : 'text-gray-400 hover:text-red-300'
+                    }`}
+                  >
+                    {i18n.language.startsWith('ja') ? '神話 7★+' : i18n.language.startsWith('en') ? 'Mythic 7★+' : 'Mítico 7★+'}
+                  </button>
+                </div>
+              )}
               {(['claire', 'ashley', 'ada'].includes(slot1?.id || '') || ['claire', 'ashley', 'ada'].includes(slot2?.id || '')) && (
                 <button
                   type="button"
@@ -510,10 +520,9 @@ const Comparador = () => {
 
           {(() => {
             const getDisplayStats = (op: Operativo | null) => {
-              if (!op) return { health: 0, attack: 0, defense: 0, troops: 13470 };
-              const useMythic = compareLevelMode === '100' && op.statsLv100;
-              const base = useMythic ? op.statsLv100! : op.stats;
-              const troops = useMythic ? (op.statsLv100?.troops ?? 14270) : (op.stats.troops ?? 13470);
+              if (!op) return { health: 0, attack: 0, defense: 0, troops: 14270 };
+              const base = op.statsLv100 ?? op.stats;
+              const troops = op.statsLv100?.troops ?? op.stats.troops ?? 14270;
               return { ...base, troops };
             };
             const st1 = getDisplayStats(slot1);

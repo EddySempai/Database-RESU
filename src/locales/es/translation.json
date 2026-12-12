@@ -108,6 +108,7 @@
     "must_be_class": "Debes seleccionar un operativo clase {{unitType}}",
     "base_performance": "Rendimiento Máximo Legendario (Nv. 80 / 6★)",
     "max_mythic_perf": "Rendimiento Máximo Mítico (Nv. 100 / 8★)",
+    "max_lv100_perf": "Rendimiento Máximo (Nv. 100)",
     "skin_bonus_toggle": "Aspecto Nv.100 (+50% ATK Tropas)",
     "skin_passive_note": "Bono global de Aspecto Nv. 100 activo en comparativa: +50.00% Ataque Todas las Tropas (+1,050,000 BP)",
     "field_percentages": "Porcentajes de Campo (Habilidades)",

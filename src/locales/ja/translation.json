@@ -108,6 +108,7 @@
     "must_be_class": "{{unitType}} クラスのオペレーターを選択してください",
     "base_performance": "伝説最大性能 (Lv. 80 / 6★)",
     "max_mythic_perf": "神話最大性能 (Lv. 100 / 8★)",
+    "max_lv100_perf": "最大性能 (Lv. 100)",
     "skin_bonus_toggle": "Lv.100 スキン (+50% 部隊攻撃)",
     "skin_passive_note": "比較適用中：Lv.100 スキン全体ボーナス +50.00% 部隊攻撃力 (+1,050,000 BP)",
     "field_percentages": "フィールド割合バフ（スキル）",

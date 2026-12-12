@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { TACTICAL_SPRING } from '../components/MotionPrimitives';
 import { Helmet } from 'react-helmet-async';
@@ -98,6 +98,7 @@ const OperativoDetalle = () => {
   const { playVoice, playHover, playClick } = useSound();
   const operativosData = useOperativos();
   const { id } = useParams();
+  const location = useLocation();
   const [activeTab, setActiveTab] = useState('skills');
   
   const op = operativosData.find((o: any) => o.id === id);
@@ -108,7 +109,6 @@ const OperativoDetalle = () => {
   const [currentNode, setCurrentNode] = useState(0);
   const [targetStar, setTargetStar] = useState(6);
   const [targetNode, setTargetNode] = useState(0);
-  const [statsMode, setStatsMode] = useState<'80' | '100'>('80');
 
   const [skillsState, setSkillsState] = useState<Record<string, { current: number; target: number }>>({
     c1: { current: 1, target: 5 },
@@ -120,13 +120,22 @@ const OperativoDetalle = () => {
   });
 
   useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const requestedTab = params.get('tab');
+    if (requestedTab === 'skin' || location.hash === '#skin') {
+      if (op && getHeroSkinMeta(op.id)) {
+        setActiveTab('skin');
+      }
+    } else if (requestedTab && ['skills', 'exp', 'stars', 'books', 'equipment'].includes(requestedTab)) {
+      setActiveTab(requestedTab);
+    }
     window.scrollTo(0, 0);
     if (op) {
       setTimeout(() => {
         playVoice(op.id, i18n.language);
       }, 500);
     }
-  }, [op?.id, i18n.language]);
+  }, [op?.id, i18n.language, location.search, location.hash]);
 
   if (!op) {
     return (
@@ -143,7 +152,7 @@ const OperativoDetalle = () => {
   const maxSkills = getMaxSkillsByRarity(rarity);
   const isLegendaryHero = (op as any).maxStars === 8 || /legend/i.test(rarity) || rarity === 'レジェンダリー' || rarity === 'レジェンド';
   const heroMaxStars = isLegendaryHero ? HERO_MAX_STAR_LEGENDARY : HERO_MAX_STAR_STANDARD;
-  const displayedStats = statsMode === '100' && (op as any).statsLv100 ? (op as any).statsLv100 : op.stats;
+  const displayedStats = (op as any).statsLv100 || op.stats;
   const mythicCalc = calculateRequiredMythicFiles(currentStar, currentNode, targetStar, targetNode);
 
   const fieldSkills = (op?.skills || []).filter((s: any) => s.type === 'Campo' || s.type === 'Field' || s.type === 'フィールド');
@@ -173,12 +182,24 @@ const OperativoDetalle = () => {
 
   const localImage = `/operativos/${op.imageUrl.split('/').pop()}`;
 
+  const hasSkin = Boolean(getHeroSkinMeta(op.id));
+
   const tabs = [
     { id: 'skills', label: t('op_detail.tab_skills') },
     { id: 'exp', label: t('op_detail.tab_exp') },
     { id: 'stars', label: t('op_detail.tab_stars') },
     { id: 'books', label: t('op_detail.tab_books') },
-    { id: 'equipment', label: t('op_detail.tab_equipment') }
+    { id: 'equipment', label: t('op_detail.tab_equipment') },
+    ...(hasSkin
+      ? [{
+          id: 'skin',
+          label: i18n.language.startsWith('ja')
+            ? 'スキン'
+            : i18n.language.startsWith('en')
+              ? 'Skin'
+              : 'Skin / Aspecto'
+        }]
+      : [])
   ];
 
   // Drag-to-scroll event handlers for Tab Bar (igual que en Admin)
@@ -260,7 +281,7 @@ const OperativoDetalle = () => {
               }}
               className={`relative shrink-0 whitespace-nowrap font-mono text-[11px] sm:text-xs uppercase tracking-wider px-3.5 py-2 sm:px-4 sm:py-2.5 transition-colors cursor-pointer rounded-t-sm ${
                 isActive
-                  ? (tab.id === 'equipment' ? 'text-yellow-400 font-bold' : 'text-white font-bold')
+                  ? (tab.id === 'equipment' || tab.id === 'skin' ? 'text-yellow-400 font-bold' : 'text-white font-bold')
                   : 'text-gray-400 hover:text-gray-200 hover:bg-white/5'
               }`}
             >
@@ -269,7 +290,7 @@ const OperativoDetalle = () => {
                   layoutId="op-detail-active-tab"
                   transition={TACTICAL_SPRING}
                   className={`absolute inset-0 rounded-t-sm -z-10 ${
-                    tab.id === 'equipment'
+                    tab.id === 'equipment' || tab.id === 'skin'
                       ? 'bg-yellow-500/20 border-b-2 border-yellow-500 shadow-[0_0_15px_rgba(234,179,8,0.3)]'
                       : 'bg-blood-red/20 border-b-2 border-blood-red'
                   }`}
@@ -322,6 +343,12 @@ const OperativoDetalle = () => {
           {renderDraggableTabsBar(true)}
 
           <EquipamientoView op={op} />
+        </div>
+      ) : activeTab === 'skin' && hasSkin ? (
+        <div className="w-full flex flex-col min-w-0">
+          {renderDraggableTabsBar(true)}
+
+          <HeroSkinView heroId={op.id} />
         </div>
       ) : (
         <div className="w-full flex flex-col md:flex-row gap-6 md:gap-8 min-w-0">
@@ -379,26 +406,9 @@ const OperativoDetalle = () => {
                     <h3 className="font-mono text-gray-500 text-xs uppercase tracking-widest">
                       {t('op_detail.max_stats')}
                     </h3>
-                    <div className="inline-flex p-0.5 rounded bg-black/80 border border-gray-800 text-[10px] font-mono">
-                      <button
-                        type="button"
-                        onClick={() => setStatsMode('80')}
-                        className={`px-2 py-0.5 rounded cursor-pointer transition-colors ${
-                          statsMode === '80' ? 'bg-blood-red text-white font-bold' : 'text-gray-400 hover:text-white'
-                        }`}
-                      >
-                        Nv.80 (6★)
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setStatsMode('100')}
-                        className={`px-2 py-0.5 rounded cursor-pointer transition-colors ${
-                          statsMode === '100' ? 'bg-amber-500 text-black font-bold' : 'text-gray-400 hover:text-amber-300'
-                        }`}
-                      >
-                        Nv.100 ({heroMaxStars}★)
-                      </button>
-                    </div>
+                    <span className="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-[10px] font-mono font-bold text-amber-400">
+                      {t('op_detail.lvl_prefix', 'Nv.')} 100
+                    </span>
                   </div>
                   <div className="grid grid-cols-2 bg-black/50 p-2.5 border border-gray-800/50">
                     <div className="flex items-center gap-2 text-green-500"><Heart size={14} /> <span className="font-bebas tracking-wider text-sm">{t('heroes.health')}</span></div>
@@ -1268,11 +1278,6 @@ const OperativoDetalle = () => {
               </motion.div>
             </AnimatePresence>
           </div>
-          {getHeroSkinMeta(op.id) && (
-            <div className="mt-6">
-              <HeroSkinView heroId={op.id} />
-            </div>
-          )}
         </motion.div>
       </div>
     )}

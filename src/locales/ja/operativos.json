@@ -2775,7 +2775,7 @@
   {
     "id": "albert-wesker",
     "name": "アルバート・ウェスカー",
-    "imageUrl": "/operativos/Portrait_ALBERT_L01.webp",
+    "imageUrl": "/operativos/character-AlbertWesker-visual.webp",
     "iconUrl": "/portraits/PortraitBust_ALBERT_L01.webp",
     "stats": {
       "health": 286624,
@@ -2826,7 +2826,7 @@
       {
         "name": "冷徹な視線",
         "description": "アルバート・ウェスカーの受けるダメージが5%–25%減少する 10秒ごとに自分が気絶状態の場合に気絶を解除し、最大体力の4%–20%を回復する",
-        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13019.webp",
+        "iconUrl": "/icons/skill/Icon_Skill_143019.webp",
         "type": "探検",
         "category": "passive",
         "isArmaEspecial": true,
@@ -2862,7 +2862,7 @@
       {
         "name": "防衛戦術指南",
         "description": "この英雄が駐屯リーダーのとき、味方部隊の防衛戦闘時の防御力が5%–25%上昇する",
-        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13019.webp",
+        "iconUrl": "/icons/skill/Icon_Skill_243019.webp",
         "type": "フィールド",
         "category": "passive",
         "isArmaEspecial": true,
@@ -2881,7 +2881,7 @@
     "backgroundUrl": "/operativos/bg/Character_bg_12.webp",
     "specialWeapon": {
       "name": "キラー7ウェスカーカスタム",
-      "imageUrl": "/icons/skill/Item_Hero_Epuip_A_13019.webp"
+      "imageUrl": "/recursos/Item_Hero_Epuip_A_13019.webp"
     },
     "statsLv100": {
       "health": 374501,
@@ -2895,7 +2895,7 @@
   {
     "id": "agente-leon",
     "name": "エージェント レオン・S・ケネディ",
-    "imageUrl": "/operativos/Portrait_LEON_L02.webp",
+    "imageUrl": "/operativos/PortraitBust_LEON_L02.webp",
     "iconUrl": "/portraits/PortraitBust_LEON_L02.webp",
     "stats": {
       "health": 164593,
@@ -2946,7 +2946,7 @@
       {
         "name": "教官の教え",
         "description": "7秒ごとに自分のスキル「特殊スコープ」のクールタイムが1–5秒減少する",
-        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13020.webp",
+        "iconUrl": "/icons/skill/Icon_Skill_143020.webp",
         "type": "探検",
         "category": "passive",
         "isArmaEspecial": true,
@@ -2982,7 +2982,7 @@
       {
         "name": "ハニガンの情報支援",
         "description": "この英雄が集結リーダーのとき、味方部隊の集結戦闘時の防御力が5%–25%上昇する",
-        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13020.webp",
+        "iconUrl": "/icons/skill/Icon_Skill_243020.webp",
         "type": "フィールド",
         "category": "passive",
         "isArmaEspecial": true,
@@ -2992,7 +2992,7 @@
     "backgroundUrl": "/operativos/bg/Character_bg_12.webp",
     "specialWeapon": {
       "name": "スティングレイカスタム",
-      "imageUrl": "/icons/skill/Item_Hero_Epuip_A_13020.webp"
+      "imageUrl": "/recursos/Item_Hero_Epuip_A_13020.webp"
     },
     "statsLv100": {
       "health": 215060,
@@ -3006,7 +3006,7 @@
   {
     "id": "ada-re4",
     "name": "エイダ・ウォン（RE:4）",
-    "imageUrl": "/operativos/Portrait_ADA_L02.webp",
+    "imageUrl": "/operativos/PortraitBust_ADA_L02.webp",
     "iconUrl": "/portraits/PortraitBust_ADA_L02.webp",
     "stats": {
       "health": 143572,
@@ -3057,7 +3057,7 @@
       {
         "name": "エイダ（SP）のチャーム",
         "description": "フックショットのスキルが命中した対象の攻撃力を10秒間5%–25%減少させ、5%–25%の確率で1秒間気絶させる",
-        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13021.webp",
+        "iconUrl": "/icons/skill/Icon_Skill_143021.webp",
         "type": "探検",
         "category": "passive",
         "isArmaEspecial": true,
@@ -3093,7 +3093,7 @@
       {
         "name": "そういうとこ　好きよ",
         "description": "この英雄が駐屯リーダーのとき、味方部隊の防衛戦闘時の体力が5%–25%上昇します",
-        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13021.webp",
+        "iconUrl": "/icons/skill/Icon_Skill_243021.webp",
         "type": "フィールド",
         "category": "passive",
         "isArmaEspecial": true,
@@ -3103,7 +3103,7 @@
     "backgroundUrl": "/operativos/bg/Character_bg_12.webp",
     "specialWeapon": {
       "name": "フックショット",
-      "imageUrl": "/icons/skill/Item_Hero_Epuip_A_13021.webp"
+      "imageUrl": "/recursos/Item_Hero_Epuip_A_13021.webp"
     },
     "statsLv100": {
       "health": 187591,
