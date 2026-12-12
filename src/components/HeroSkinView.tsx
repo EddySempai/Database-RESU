@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { Sparkles, Swords, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Sparkles, Swords, ShieldCheck, ArrowRight, Lock, CheckCircle2 } from 'lucide-react';
 import { calculateSkinUpgradeCost, getHeroSkinMeta } from '../data/heroSkins';
 import { AnimatedNumber, SpotlightCard, TacticalReveal, TACTICAL_SPRING } from './MotionPrimitives';
 
@@ -30,6 +30,7 @@ const HeroSkinView: React.FC<HeroSkinViewProps> = ({ heroId }) => {
   const skinDesc = isJa ? skinMeta.descJa : isEn ? skinMeta.descEn : skinMeta.descEs;
 
   return (
+    <div id="hero-skin-section" className="scroll-mt-28">
     <TacticalReveal accentLine="amber" className="mb-8 rounded-xl border border-amber-500/35 bg-gradient-to-br from-amber-950/25 via-[#0a0a0c] to-black p-4 sm:p-6 shadow-[0_0_30px_rgba(245,158,11,0.14)]">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 mb-5 border-b border-amber-500/20">
         <div className="flex items-center gap-3.5 min-w-0">
@@ -41,7 +42,11 @@ const HeroSkinView: React.FC<HeroSkinViewProps> = ({ heroId }) => {
             onError={(e) => {
               e.currentTarget.src = skinMeta.bustPortrait;
             }}
-            className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover border border-amber-500/50 bg-black/80 shadow-[0_0_20px_rgba(245,158,11,0.25)] shrink-0"
+            className={`w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover border bg-black/80 shrink-0 ${
+              skinMeta.isActive
+                ? 'border-amber-500/50 shadow-[0_0_20px_rgba(245,158,11,0.25)]'
+                : 'border-gray-600/60 grayscale-[35%] opacity-90'
+            }`}
           />
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
@@ -49,6 +54,17 @@ const HeroSkinView: React.FC<HeroSkinViewProps> = ({ heroId }) => {
                 <Sparkles size={11} />
                 {t('op_detail.skin_badge', 'Aspecto Oficial (100 Niveles)')}
               </span>
+              {skinMeta.isActive ? (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/50 text-[10px] font-mono uppercase tracking-widest text-emerald-300 font-bold">
+                  <CheckCircle2 size={11} />
+                  {isJa ? '実装済み' : isEn ? 'Active In-Game' : 'Activa en Juego'}
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-950/70 border border-rose-500/50 text-[10px] font-mono uppercase tracking-widest text-rose-300 font-bold">
+                  <Lock size={11} />
+                  {isJa ? '未実装（近日公開）' : isEn ? 'Not Active Yet' : 'No Activada Aún'}
+                </span>
+              )}
               <span className="px-2 py-0.5 rounded bg-emerald-950/50 border border-emerald-500/40 text-[10px] font-mono text-emerald-300 font-bold">
                 +5.00% ➔ +50.00% {t('op_detail.skin_all_troops_atk', 'Ataque Todas las Tropas')}
               </span>
@@ -210,6 +226,7 @@ const HeroSkinView: React.FC<HeroSkinViewProps> = ({ heroId }) => {
         </SpotlightCard>
       </div>
     </TacticalReveal>
+    </div>
   );
 };
 

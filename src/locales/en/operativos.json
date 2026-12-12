@@ -2775,7 +2775,7 @@
   {
     "id": "albert-wesker",
     "name": "Albert Wesker",
-    "imageUrl": "/operativos/Portrait_ALBERT_L01.webp",
+    "imageUrl": "/operativos/character-AlbertWesker-visual.webp",
     "iconUrl": "/portraits/PortraitBust_ALBERT_L01.webp",
     "stats": {
       "health": 286624,
@@ -2826,7 +2826,7 @@
       {
         "name": "Cold Gaze",
         "description": "Albert Wesker takes 5%–25% reduced damage. Every 10 seconds, if Albert Wesker is stunned, removes the stunned status and recovers HP equal to 4%–20% of his Max HP.",
-        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13019.webp",
+        "iconUrl": "/icons/skill/Icon_Skill_143019.webp",
         "type": "Exploration",
         "category": "passive",
         "isArmaEspecial": true,
@@ -2862,7 +2862,7 @@
       {
         "name": "Defensive Tactical Command",
         "description": "If this hero is the Garrison Leader, increases the Defense of the ally squad by 5%–25% in Garrison Battles.",
-        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13019.webp",
+        "iconUrl": "/icons/skill/Icon_Skill_243019.webp",
         "type": "Field",
         "category": "passive",
         "isArmaEspecial": true,
@@ -2881,7 +2881,7 @@
     "backgroundUrl": "/operativos/bg/Character_bg_12.webp",
     "specialWeapon": {
       "name": "Killer7 (Wesker Custom)",
-      "imageUrl": "/icons/skill/Item_Hero_Epuip_A_13019.webp"
+      "imageUrl": "/recursos/Item_Hero_Epuip_A_13019.webp"
     },
     "statsLv100": {
       "health": 374501,
@@ -2895,7 +2895,7 @@
   {
     "id": "agente-leon",
     "name": "Agent Leon S. Kennedy",
-    "imageUrl": "/operativos/Portrait_LEON_L02.webp",
+    "imageUrl": "/operativos/PortraitBust_LEON_L02.webp",
     "iconUrl": "/portraits/PortraitBust_LEON_L02.webp",
     "stats": {
       "health": 164593,
@@ -2946,7 +2946,7 @@
       {
         "name": "Instructor's Lessons",
         "description": "Every 7 seconds, reduces own \"Biosensor Scope\" skill cooldown by 1s–5s.",
-        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13020.webp",
+        "iconUrl": "/icons/skill/Icon_Skill_143020.webp",
         "type": "Exploration",
         "category": "passive",
         "isArmaEspecial": true,
@@ -2982,7 +2982,7 @@
       {
         "name": "Hunnigan's Intel Support",
         "description": "If this hero is the Rally Leader, increases the Defense of the ally squad by 5%–25% in Rally Battles.",
-        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13020.webp",
+        "iconUrl": "/icons/skill/Icon_Skill_243020.webp",
         "type": "Field",
         "category": "passive",
         "isArmaEspecial": true,
@@ -2992,7 +2992,7 @@
     "backgroundUrl": "/operativos/bg/Character_bg_12.webp",
     "specialWeapon": {
       "name": "Stingray Custom",
-      "imageUrl": "/icons/skill/Item_Hero_Epuip_A_13020.webp"
+      "imageUrl": "/recursos/Item_Hero_Epuip_A_13020.webp"
     },
     "statsLv100": {
       "health": 215060,
@@ -3006,7 +3006,7 @@
   {
     "id": "ada-re4",
     "name": "Ada Wong(RE4)",
-    "imageUrl": "/operativos/Portrait_ADA_L02.webp",
+    "imageUrl": "/operativos/PortraitBust_ADA_L02.webp",
     "iconUrl": "/portraits/PortraitBust_ADA_L02.webp",
     "stats": {
       "health": 143572,
@@ -3057,7 +3057,7 @@
       {
         "name": "Ada Wong (Special) Charm",
         "description": "Reduces the Attack of a target hit by her Grappling Gun skill by 5%–25% for 10 seconds, and has a 5%–25% chance to stun them for 1 second.",
-        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13021.webp",
+        "iconUrl": "/icons/skill/Icon_Skill_143021.webp",
         "type": "Exploration",
         "category": "passive",
         "isArmaEspecial": true,
@@ -3093,7 +3093,7 @@
       {
         "name": "That's Your Charm",
         "description": "If this hero is the Garrison Leader, increases the HP of the ally squad by 5%–25% in Garrison Battles.",
-        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13021.webp",
+        "iconUrl": "/icons/skill/Icon_Skill_243021.webp",
         "type": "Field",
         "category": "passive",
         "isArmaEspecial": true,
@@ -3103,7 +3103,7 @@
     "backgroundUrl": "/operativos/bg/Character_bg_12.webp",
     "specialWeapon": {
       "name": "Grappling Gun",
-      "imageUrl": "/icons/skill/Item_Hero_Epuip_A_13021.webp"
+      "imageUrl": "/recursos/Item_Hero_Epuip_A_13021.webp"
     },
     "statsLv100": {
       "health": 187591,

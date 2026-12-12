@@ -9,7 +9,6 @@ import {
   ChevronDown, 
   ChevronUp, 
   Info, 
-  Download, 
   TrendingUp, 
   ShieldCheck, 
   HelpCircle,
@@ -331,14 +330,6 @@ Fuente: resudb.com/llaveros`;
           >
             {t('keyrings.guide_button', 'LEER GUÍA DE LLAVEROS')}
           </Link>
-          <a
-            href="/Llaveros_EXP_Poder_30_Niveles.xlsx"
-            download="Llaveros_EXP_Poder_30_Niveles.xlsx"
-            className="inline-flex items-center justify-center text-center gap-2 px-5 py-2.5 bg-emerald-500/20 text-emerald-400 border border-emerald-500/50 hover:bg-emerald-500 hover:text-white rounded-full transition-all font-bebas text-sm sm:text-base tracking-wider"
-          >
-            <Download size={16} />
-            {t('keyrings.download_excel', 'DESCARGAR EXCEL (1-30)')}
-          </a>
           <button
             type="button"
             onClick={() => setShowSubStatsExplanation(prev => !prev)}
@@ -619,50 +610,6 @@ Fuente: resudb.com/llaveros`;
           exit={{ opacity: 0, y: -15 }}
           className="space-y-8"
         >
-          {/* TABLA DE PODER DE COMBATE (CP) POR RAREZA */}
-          <div className="p-6 rounded-2xl bg-neutral-950/90 border border-neutral-800 shadow-xl">
-            <div className="mb-4 border-b border-neutral-800 pb-3">
-              <h3 className="text-xl font-bebas tracking-wide text-white flex items-center gap-2">
-                <ShieldCheck size={20} className="text-amber-400" />
-                {t('keyrings.progression.cp_title', 'Poder de Combate (Combat Power - CP) según Rareza y Nivel')}
-              </h3>
-              <p className="text-xs text-gray-400 font-mono">
-                {t('keyrings.progression.cp_desc', 'Poder neto otorgado por cada llavero al alcanzar los hitos clave de nivel.')}
-              </p>
-            </div>
-
-            <div className="overflow-x-auto">
-              <table className="w-full text-left font-mono text-xs">
-                <thead>
-                  <tr className="border-b border-neutral-800 text-gray-400 uppercase">
-                    <th className="py-3 px-3">{t('keyrings.progression.table.rarity', 'Rareza')}</th>
-                    <th className="py-3 px-3">{t('keyrings.progression.table.slots', 'Ranuras Activas')}</th>
-                    <th className="py-3 px-3 text-right">{t('keyrings.progression.table.cp_lv10', 'CP Nivel 10')}</th>
-                    <th className="py-3 px-3 text-right">{t('keyrings.progression.table.cp_lv20', 'CP Nivel 20')}</th>
-                    <th className="py-3 px-3 text-right">{t('keyrings.progression.table.cp_lv30', 'CP Nivel 30 (Máx)')}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-neutral-900">
-                  {KEYRING_COMBAT_POWER.map((row: KeyringCombatPowerStats) => (
-                    <tr key={row.tier} className="hover:bg-neutral-900/50 transition-colors">
-                      <td className="py-3.5 px-3 font-semibold">
-                        <span className={`px-2 py-0.5 rounded text-[11px] border ${row.badge}`}>
-                          {currentLang === 'ja' ? row.tierJa : currentLang === 'en' ? row.tierEn : row.tierEs} ({row.tier})
-                        </span>
-                      </td>
-                      <td className="py-3.5 px-3 text-gray-300">{currentLang === 'ja' ? row.slotsJa : currentLang === 'en' ? row.slotsEn : row.slots}</td>
-                      <td className="py-3.5 px-3 text-right text-gray-300">{row.cpLv10.toLocaleString()}</td>
-                      <td className="py-3.5 px-3 text-right text-amber-300 font-bold">{row.cpLv20.toLocaleString()}</td>
-                      <td className="py-3.5 px-3 text-right font-bold text-emerald-400 text-sm">
-                        {row.cpLv30.toLocaleString()} CP
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
           {/* CALCULADORA DE EXP INTERACTIVA */}
           <div className="relative p-6 sm:p-8 rounded-2xl bg-[#0a0a0a] border border-neutral-800 shadow-[0_4px_30px_rgba(0,0,0,0.8)] overflow-hidden">
             {/* DESTACADO EN LAS ESQUINAS (Resplandor ambiental suave de color en las esquinas, sin recortes rígidos) */}
@@ -912,6 +859,50 @@ Fuente: resudb.com/llaveros`;
                 </p>
               </div>
             ))}
+          </div>
+
+          {/* TABLA DE PODER DE COMBATE (CP) POR RAREZA */}
+          <div className="p-6 rounded-2xl bg-neutral-950/90 border border-neutral-800 shadow-xl">
+            <div className="mb-4 border-b border-neutral-800 pb-3">
+              <h3 className="text-xl font-bebas tracking-wide text-white flex items-center gap-2">
+                <ShieldCheck size={20} className="text-amber-400" />
+                {t('keyrings.progression.cp_title', 'Poder de Combate (Combat Power - CP) según Rareza y Nivel')}
+              </h3>
+              <p className="text-xs text-gray-400 font-mono">
+                {t('keyrings.progression.cp_desc', 'Poder neto otorgado por cada llavero al alcanzar los hitos clave de nivel.')}
+              </p>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left font-mono text-xs">
+                <thead>
+                  <tr className="border-b border-neutral-800 text-gray-400 uppercase">
+                    <th className="py-3 px-3">{t('keyrings.progression.table.rarity', 'Rareza')}</th>
+                    <th className="py-3 px-3">{t('keyrings.progression.table.slots', 'Ranuras Activas')}</th>
+                    <th className="py-3 px-3 text-right">{t('keyrings.progression.table.cp_lv10', 'CP Nivel 10')}</th>
+                    <th className="py-3 px-3 text-right">{t('keyrings.progression.table.cp_lv20', 'CP Nivel 20')}</th>
+                    <th className="py-3 px-3 text-right">{t('keyrings.progression.table.cp_lv30', 'CP Nivel 30 (Máx)')}</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-neutral-900">
+                  {KEYRING_COMBAT_POWER.map((row: KeyringCombatPowerStats) => (
+                    <tr key={row.tier} className="hover:bg-neutral-900/50 transition-colors">
+                      <td className="py-3.5 px-3 font-semibold">
+                        <span className={`px-2 py-0.5 rounded text-[11px] border ${row.badge}`}>
+                          {currentLang === 'ja' ? row.tierJa : currentLang === 'en' ? row.tierEn : row.tierEs} ({row.tier})
+                        </span>
+                      </td>
+                      <td className="py-3.5 px-3 text-gray-300">{currentLang === 'ja' ? row.slotsJa : currentLang === 'en' ? row.slotsEn : row.slots}</td>
+                      <td className="py-3.5 px-3 text-right text-gray-300">{row.cpLv10.toLocaleString()}</td>
+                      <td className="py-3.5 px-3 text-right text-amber-300 font-bold">{row.cpLv20.toLocaleString()}</td>
+                      <td className="py-3.5 px-3 text-right font-bold text-emerald-400 text-sm">
+                        {row.cpLv30.toLocaleString()} CP
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </motion.div>
       )}

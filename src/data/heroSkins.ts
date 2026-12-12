@@ -12,6 +12,7 @@ export interface HeroSkinMeta {
   descJa: string;
   portrait: string;
   bustPortrait: string;
+  isActive: boolean;
 }
 
 export interface HeroSkinLevelRow {
@@ -33,7 +34,8 @@ export const SKIN_HEROES: HeroSkinMeta[] = [
     "descEn": "A costume for Claire Redfield.",
     "descJa": "クレア・レッドフィールドのコスチュームです",
     "portrait": "/portraits/HeroSkin_CLAIRE_L01.webp",
-    "bustPortrait": "/portraits/PortraitBust_CLAIRE_L01_Skin_01.webp"
+    "bustPortrait": "/portraits/PortraitBust_CLAIRE_L01_Skin_01.webp",
+    "isActive": true
   },
   {
     "skinKind": 30102,
@@ -45,7 +47,8 @@ export const SKIN_HEROES: HeroSkinMeta[] = [
     "descEn": "A costume for Ashley Graham.",
     "descJa": "アシュリー・グラハムのコスチュームです",
     "portrait": "/portraits/HeroSkin_ASHLEY_L01.webp",
-    "bustPortrait": "/portraits/PortraitBust_ASHLEY_L01_Skin_01.webp"
+    "bustPortrait": "/portraits/PortraitBust_ASHLEY_L01_Skin_01.webp",
+    "isActive": true
   },
   {
     "skinKind": 30103,
@@ -57,7 +60,8 @@ export const SKIN_HEROES: HeroSkinMeta[] = [
     "descEn": "A costume for Ada Wong.",
     "descJa": "エイダ・ウォンのコスチュームです",
     "portrait": "/portraits/HeroSkin_ADA_L01.webp",
-    "bustPortrait": "/portraits/PortraitBust_ADA_L01_Skin_01.webp"
+    "bustPortrait": "/portraits/PortraitBust_ADA_L01_Skin_01.webp",
+    "isActive": false
   }
 ];
 

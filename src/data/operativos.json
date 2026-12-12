@@ -2735,7 +2735,7 @@
   {
     "id": "albert-wesker",
     "name": "Albert Wesker",
-    "imageUrl": "/operativos/Portrait_ALBERT_L01.webp",
+    "imageUrl": "/operativos/character-AlbertWesker-visual.webp",
     "iconUrl": "/portraits/PortraitBust_ALBERT_L01.webp",
     "stats": {
       "health": 286624,
@@ -2786,7 +2786,7 @@
       {
         "name": "Mirada fría y objetiva",
         "description": "El daño que recibe Albert Wesker se reduce en un 5%–25%. Cada 10 segundos, si está aturdido, quita el aturdimiento y recupera salud equivalente al 4%–20% de su salud máxima.",
-        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13019.webp",
+        "iconUrl": "/icons/skill/Icon_Skill_143019.webp",
         "type": "Exploración",
         "category": "passive",
         "isArmaEspecial": true,
@@ -2822,7 +2822,7 @@
       {
         "name": "Comando estratégico defensivo",
         "description": "Cuando este héroe es líder de guarnición, el poder de defensa de las unidades aliadas aumenta 5%–25% en combates defensivos.",
-        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13019.webp",
+        "iconUrl": "/icons/skill/Icon_Skill_243019.webp",
         "type": "Campo",
         "category": "passive",
         "isArmaEspecial": true,
@@ -2841,7 +2841,7 @@
     "backgroundUrl": "/operativos/bg/Character_bg_12.webp",
     "specialWeapon": {
       "name": "Killer 7 (Personalizar de Wesker)",
-      "imageUrl": "/icons/skill/Item_Hero_Epuip_A_13019.webp"
+      "imageUrl": "/recursos/Item_Hero_Epuip_A_13019.webp"
     },
     "statsLv100": {
       "health": 374501,
@@ -2855,7 +2855,7 @@
   {
     "id": "agente-leon",
     "name": "Agente Leon S. Kennedy",
-    "imageUrl": "/operativos/Portrait_LEON_L02.webp",
+    "imageUrl": "/operativos/PortraitBust_LEON_L02.webp",
     "iconUrl": "/portraits/PortraitBust_LEON_L02.webp",
     "stats": {
       "health": 164593,
@@ -2906,7 +2906,7 @@
       {
         "name": "Enseñanzas del instructor",
         "description": "Cada 7 segundos, reduce el tiempo de reutilización de su propia habilidad \"Mira con biosensor\" en 1s–5s.",
-        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13020.webp",
+        "iconUrl": "/icons/skill/Icon_Skill_143020.webp",
         "type": "Exploración",
         "category": "passive",
         "isArmaEspecial": true,
@@ -2942,7 +2942,7 @@
       {
         "name": "Apoyo de información de Hunnigan",
         "description": "Cuando este héroe es líder de la concentración, el poder de defensa de las unidades aliadas aumenta 5%–25% en combates de concentración.",
-        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13020.webp",
+        "iconUrl": "/icons/skill/Icon_Skill_243020.webp",
         "type": "Campo",
         "category": "passive",
         "isArmaEspecial": true,
@@ -2952,7 +2952,7 @@
     "backgroundUrl": "/operativos/bg/Character_bg_12.webp",
     "specialWeapon": {
       "name": "Stingray Personalizar",
-      "imageUrl": "/icons/skill/Item_Hero_Epuip_A_13020.webp"
+      "imageUrl": "/recursos/Item_Hero_Epuip_A_13020.webp"
     },
     "statsLv100": {
       "health": 215060,
@@ -2966,7 +2966,7 @@
   {
     "id": "ada-re4",
     "name": "Ada Wong(RE4)",
-    "imageUrl": "/operativos/Portrait_ADA_L02.webp",
+    "imageUrl": "/operativos/PortraitBust_ADA_L02.webp",
     "iconUrl": "/portraits/PortraitBust_ADA_L02.webp",
     "stats": {
       "health": 143572,
@@ -3017,7 +3017,7 @@
       {
         "name": "Decoración de Ada Wong (Especial)",
         "description": "Reduce el Poder de ataque de los objetivos alcanzados por la habilidad Pistola con gancho en 5%–25% durante 10 segundos y tiene un 5%–25% de probabilidad de aturdirlos durante 1 segundo.",
-        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13021.webp",
+        "iconUrl": "/icons/skill/Icon_Skill_143021.webp",
         "type": "Exploración",
         "category": "passive",
         "isArmaEspecial": true,
@@ -3053,7 +3053,7 @@
       {
         "name": "Eso es lo que me gusta de ti.",
         "description": "Cuando este héroe es líder de guarnición, la salud de las unidades aliadas aumenta 5%–25% en combates defensivos.",
-        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13021.webp",
+        "iconUrl": "/icons/skill/Icon_Skill_243021.webp",
         "type": "Campo",
         "category": "passive",
         "isArmaEspecial": true,
@@ -3063,7 +3063,7 @@
     "backgroundUrl": "/operativos/bg/Character_bg_12.webp",
     "specialWeapon": {
       "name": "Pistola con gancho",
-      "imageUrl": "/icons/skill/Item_Hero_Epuip_A_13021.webp"
+      "imageUrl": "/recursos/Item_Hero_Epuip_A_13021.webp"
     },
     "statsLv100": {
       "health": 187591,

@@ -53,7 +53,10 @@ const characterWeaponCodeMap: Record<string, string> = {
   'cazador': '13015', // Cazador (Hunter M)
   'sheva': '13016', // Sheva Alomar
   'bsaa-chris': '13017', // BSAA Chris
-  'excella': '13018' // Excella Gionne
+  'excella': '13018', // Excella Gionne
+  'albert-wesker': '13019', // Albert Wesker
+  'agente-leon': '13020', // Agente Leon S. Kennedy
+  'ada-re4': '13021' // Ada Wong (RE4)
 };
 
 const getNormalWeaponIcon = (unitType: string, slotId: string) => {
