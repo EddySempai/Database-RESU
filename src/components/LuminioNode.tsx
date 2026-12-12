@@ -1,7 +1,9 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import type { LuminioNodeConfig } from '../data/luminio';
 import * as LucideIcons from 'lucide-react';
+import { TACTICAL_SPRING } from './MotionPrimitives';
 
 interface LuminioNodeProps {
   node: LuminioNodeConfig;
@@ -41,12 +43,22 @@ const LuminioNode: React.FC<LuminioNodeProps> = ({ node, baseLevel, targetLevel,
   }
 
   return (
-    <div 
+    <motion.div
+      whileHover={{ scale: 1.12, y: -3 }}
+      whileTap={{ scale: 0.92 }}
+      transition={TACTICAL_SPRING}
       className="relative flex items-center justify-center cursor-pointer group z-20"
       onClick={onClick}
     >
-      <div className={`relative flex items-center justify-center w-12 h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 rounded-full border-2 transition-all duration-300
-        ${bgColor} ${borderColor} ${glowColor} group-hover:scale-110`}
+      {isMax && (
+        <motion.span
+          animate={{ scale: [1, 1.38], opacity: [0.65, 0] }}
+          transition={{ duration: 2, repeat: Infinity, ease: 'easeOut' }}
+          className="pointer-events-none absolute inset-0 rounded-full border-2 border-yellow-400/70"
+        />
+      )}
+      <div className={`relative flex items-center justify-center w-12 h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 rounded-full border-2 transition-colors duration-300
+        ${bgColor} ${borderColor} ${glowColor}`}
       >
         {node.icon.endsWith('.webp') || node.icon.endsWith('.png') ? (
           <div className="absolute inset-0 rounded-full overflow-hidden">
@@ -60,21 +72,26 @@ const LuminioNode: React.FC<LuminioNodeProps> = ({ node, baseLevel, targetLevel,
           <IconComponent size={24} className={iconColor} strokeWidth={isActive ? 2.5 : 1.5} />
         )}
         {/* Level Badge */}
-        <div className={`absolute -bottom-2 px-2 py-0.5 rounded-full border text-[10px] md:text-xs font-mono font-bold whitespace-nowrap
+        <motion.div
+          key={`${baseLevel}-${targetLevel}`}
+          initial={{ scale: 1.25 }}
+          animate={{ scale: 1 }}
+          transition={TACTICAL_SPRING}
+          className={`absolute -bottom-2 px-2 py-0.5 rounded-full border text-[10px] md:text-xs font-mono font-bold whitespace-nowrap
           ${isActive ? 'bg-black border-gray-600 text-white' : 'bg-gray-900 border-gray-800 text-gray-500'}
-          ${isMax ? 'text-yellow-400 border-yellow-600/50 shadow-[0_0_5px_rgba(234,179,8,0.3)]' : ''}
+          ${isMax ? 'text-yellow-400 border-yellow-600/50 shadow-[0_0_8px_rgba(234,179,8,0.45)]' : ''}
         `}>
           {baseLevel === targetLevel ? `${targetLevel}/${node.maxLevel}` : `${baseLevel} ➔ ${targetLevel}/${node.maxLevel}`}
-        </div>
+        </motion.div>
       </div>
       
       {/* Persistent Wrapping Label */}
       <div className="absolute top-full mt-3 w-20 md:w-24 flex flex-col items-center pointer-events-none">
-        <p className="text-[9px] md:text-[10px] leading-tight text-center text-gray-400 font-medium font-sans drop-shadow-md">
+        <p className="text-[9px] md:text-[10px] leading-tight text-center text-gray-400 group-hover:text-white transition-colors font-medium font-sans drop-shadow-md">
           {t(node.nameKey, node.defaultName)}
         </p>
       </div>
-    </div>
+    </motion.div>
   );
 };
 

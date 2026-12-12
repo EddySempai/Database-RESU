@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { TACTICAL_EASE, TACTICAL_SPRING } from '../components/MotionPrimitives';
 import { Trophy, Swords, Star, Filter } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { useOperativos } from '../hooks/useOperativos';
 import { Link } from 'react-router-dom';
 import { PvP_MidGame_TierList, PvP_EarlyGame_TierList, PvP_LateGame_TierList, PvE_MidGame_TierList, PvE_LateGame_TierList } from '../data/tierlistData';
+import { getUnitIconUrl } from '../utils/unitIcons';
 
 const TIER_COLORS: Record<string, string> = {
   SS: 'bg-red-900 border-red-500 text-red-200',
@@ -19,15 +21,10 @@ const TIER_COLORS: Record<string, string> = {
 const MODES = ['PvP Arena', 'PvE Campaign'];
 const PHASES = ['Early Game', 'Mid Game', 'Late Game'];
 
-const isDefender = (type: string) => type?.toLowerCase().includes('defen') || type?.includes('ディフェン');
-const isAttacker = (type: string) => type?.toLowerCase().includes('atac') || type?.toLowerCase().includes('attack') || type?.includes('アタッカー');
-const isRanger = (type: string) => type?.toLowerCase().includes('rang') || type?.includes('レンジャー');
-
 const getUnitIcon = (type: string) => {
-  if (isDefender(type)) return <img src="/icons/units/UI_Hero_Infantry.webp" alt="Defensor" className="w-3.5 h-3.5 object-contain inline-block shrink-0" />;
-  if (isAttacker(type)) return <img src="/icons/units/UI_Hero_Heavy.webp" alt="Atacante" className="w-3.5 h-3.5 object-contain inline-block shrink-0" />;
-  if (isRanger(type)) return <img src="/icons/units/UI_Hero_Rifle.webp" alt="Ranger" className="w-3.5 h-3.5 object-contain inline-block shrink-0" />;
-  return null;
+  const iconUrl = getUnitIconUrl(type);
+  if (!iconUrl) return null;
+  return <img src={iconUrl} alt={type} className="w-3.5 h-3.5 object-contain inline-block shrink-0" />;
 };
 
 export default function TierList() {
@@ -81,15 +78,16 @@ export default function TierList() {
   const renderGeneralTierList = () => {
     return (
       <div className="flex flex-col gap-4">
-        {Object.entries(TIER_COLORS).map(([tier, colorClass]) => {
+        {Object.entries(TIER_COLORS).map(([tier, colorClass], tierIdx) => {
           const opsInTier = operativosData.filter(op => getOperativeTier(op.id, activeMode, activePhase) === tier);
           
           return (
             <motion.div 
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, x: -24, scale: 0.985 }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              transition={{ duration: 0.38, delay: tierIdx * 0.07, ease: TACTICAL_EASE }}
               key={tier} 
-              className="flex border border-gray-800 bg-[#050505] overflow-hidden rounded-sm"
+              className="flex border border-gray-800 hover:border-gray-700 bg-[#050505] overflow-hidden rounded-sm transition-colors"
             >
               {/* Etiqueta del Tier */}
               <div className={`w-14 sm:w-20 md:w-24 shrink-0 flex items-center justify-center font-bebas text-2xl sm:text-3xl md:text-5xl border-r ${colorClass}`}>
@@ -109,6 +107,8 @@ export default function TierList() {
                     <Link to={`/heroes/${op.id}`} key={op.id}>
                       <motion.div 
                         whileHover={{ scale: 1.15, y: -4, zIndex: 30 }}
+                        whileTap={{ scale: 0.92 }}
+                        transition={TACTICAL_SPRING}
                         className={`relative w-12 md:w-16 border-2 ${borderClass} rounded-xl overflow-hidden bg-[#0a0a0a] cursor-pointer shadow-lg`}
                         title={op.name}
                       >
@@ -129,112 +129,154 @@ export default function TierList() {
   };
 
   const renderMetaTeams = () => {
-    // Equipo mock para demostración
-    const mockTeam = operativosData.slice(0, 5);
+    const metaCompositions = [
+      {
+        badge: 'META #1',
+        rating: '99.2/100',
+        titleKey: 'tierlist.meta1_title',
+        titleDefault: 'Trinidad Gen 6 — Sinergia Letal',
+        descKey: 'tierlist.meta1_desc',
+        descDefault: 'Albert Wesker y Leon S. Kennedy sellan la vanguardia mientras Agente Leon y Ada Wong (RE4) activan sus escudos cruzados y limpiadores de aturdimiento en retaguardia junto a Excella para castigar defensas enemigas.',
+        dps: t('tierlist.extreme'),
+        dpsColor: 'text-neon-red',
+        support: t('tierlist.high'),
+        supportColor: 'text-blue-400',
+        tanks: t('tierlist.extreme'),
+        tanksColor: 'text-yellow-500',
+        vanguardIds: ['albert-wesker', 'leon'],
+        rearguardIds: ['agente-leon', 'ada-re4', 'excella'],
+      },
+      {
+        badge: 'META #2',
+        rating: '96.8/100',
+        titleKey: 'tierlist.meta2_title',
+        titleDefault: 'Escuadrón BSAA & Control Táctico',
+        descKey: 'tierlist.meta2_desc',
+        descDefault: 'Dúo clásico de BSAA Chris y Sheva en sinergia directa de ataque/curación, escoltados por Jack Krauser en vanguardia y la precisión de Piers y Ashley en retaguardia para combates sostenidos de PvP y PvE.',
+        dps: t('tierlist.high'),
+        dpsColor: 'text-orange-400',
+        support: t('tierlist.extreme'),
+        supportColor: 'text-blue-400',
+        tanks: t('tierlist.high'),
+        tanksColor: 'text-yellow-500',
+        vanguardIds: ['jack', 'sheva'],
+        rearguardIds: ['bsaa-chris', 'piers', 'ashley'],
+      },
+    ];
+
+    const resolveOps = (ids: string[]) =>
+      ids.map((id) => operativosData.find((op: any) => op.id === id)).filter(Boolean);
 
     return (
       <div className="space-y-8">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="bg-[#050505] border border-gray-800/50 rounded-xl p-6 relative overflow-hidden shadow-2xl"
-        >
-          {/* Fondo estético */}
-          <div className="absolute top-0 right-0 w-64 h-64 bg-blood-red/5 rounded-full blur-[80px] pointer-events-none" />
-          
-          <div className="flex justify-between items-start mb-6 border-b border-gray-800 pb-4 relative z-10">
-            <div>
-              <h3 className="font-bebas text-3xl text-white tracking-wider flex items-center gap-2">
-                <Trophy className="text-yellow-500" size={24} /> 
-                {t('tierlist.abs_competition')}
-              </h3>
-              <p className="font-mono text-gray-400 text-xs mt-2 uppercase tracking-widest">Team Rating: <span className="text-neon-red">98.5/100</span></p>
-            </div>
-            <div className="bg-blood-red text-white px-3 py-1 font-mono text-xs font-bold rounded-sm">META #1</div>
-          </div>
-
-          <div className="flex flex-col lg:flex-row items-center lg:items-stretch gap-8 relative z-10">
-            {/* Izquierda: Formación */}
-            <div className="flex-1 flex flex-col items-center gap-2 md:gap-4 w-full">
-              {/* Vanguardia (Frente) */}
-              <div className="flex justify-center gap-8 md:gap-12 mb-2 w-full">
-                {mockTeam.slice(0, 2).map((op: any) => {
-                  const localImage = op.iconUrl || `/operativos/${op.imageUrl.split('/').pop()}`;
-                  return (
-                    <div key={op.id} className="flex flex-col items-center group cursor-pointer w-20 md:w-28">
-                      <motion.div 
-                        whileHover={{ scale: 1.05 }}
-                        className="w-full border border-gray-800/60 rounded-lg bg-[#0a0a0a] overflow-hidden mb-2 relative group-hover:border-gray-500 transition-colors duration-300 shadow-xl"
-                      >
-                        <div className="absolute top-1 left-1 bg-black/80 rounded-full p-1 border border-gray-600/50 z-20 text-gray-300">
-                          {getUnitIcon(op.unitType)}
-                        </div>
-                        <img src={localImage} alt={op.name} className="w-full h-auto block scale-110 origin-bottom" />
-                        <div className="absolute bottom-0 w-full bg-blue-900/90 text-center py-0.5 border-t border-blue-500/50">
-                          <span className="font-mono text-[9px] text-white uppercase tracking-wider">{t('tierlist.vanguard')}</span>
-                        </div>
-                      </motion.div>
-                      <span className="text-white font-inter text-xs text-center line-clamp-1">{op.name}</span>
-                    </div>
-                  )
-                })}
+        {metaCompositions.map((comp) => {
+          const vanguardOps = resolveOps(comp.vanguardIds);
+          const rearguardOps = resolveOps(comp.rearguardIds);
+          return (
+            <motion.div 
+              key={comp.badge}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="bg-[#050505] border border-gray-800/50 rounded-xl p-6 relative overflow-hidden shadow-2xl"
+            >
+              {/* Fondo estético */}
+              <div className="absolute top-0 right-0 w-64 h-64 bg-blood-red/5 rounded-full blur-[80px] pointer-events-none" />
+              
+              <div className="flex justify-between items-start mb-6 border-b border-gray-800 pb-4 relative z-10">
+                <div>
+                  <h3 className="font-bebas text-3xl text-white tracking-wider flex items-center gap-2">
+                    <Trophy className="text-yellow-500" size={24} /> 
+                    {t(comp.titleKey, comp.titleDefault)}
+                  </h3>
+                  <p className="font-mono text-gray-400 text-xs mt-2 uppercase tracking-widest">Team Rating: <span className="text-neon-red">{comp.rating}</span></p>
+                </div>
+                <div className="bg-blood-red text-white px-3 py-1 font-mono text-xs font-bold rounded-sm">{comp.badge}</div>
               </div>
 
-              {/* Retaguardia (Atrás) */}
-              <div className="flex justify-center gap-4 md:gap-8 w-full">
-                {mockTeam.slice(2, 5).map((op: any) => {
-                  const localImage = op.iconUrl || `/operativos/${op.imageUrl.split('/').pop()}`;
-                  return (
-                    <div key={op.id} className="flex flex-col items-center group cursor-pointer w-20 md:w-28">
-                      <motion.div 
-                        whileHover={{ scale: 1.05 }}
-                        className="w-full border border-gray-800/60 rounded-lg bg-[#0a0a0a] overflow-hidden mb-2 relative group-hover:border-gray-500 transition-colors duration-300 shadow-xl"
-                      >
-                        <div className="absolute top-1 left-1 bg-black/80 rounded-full p-1 border border-gray-600/50 z-20 text-gray-300">
-                          {getUnitIcon(op.unitType)}
-                        </div>
-                        <img src={localImage} alt={op.name} className="w-full h-auto block scale-110 origin-bottom" />
-                        <div className="absolute bottom-0 w-full bg-red-900/90 text-center py-0.5 border-t border-red-500/50">
-                          <span className="font-mono text-[9px] text-white uppercase tracking-wider">{t('tierlist.rearguard')}</span>
-                        </div>
-                      </motion.div>
-                      <span className="text-white font-inter text-xs text-center line-clamp-1">{op.name}</span>
+              <div className="flex flex-col lg:flex-row items-center lg:items-stretch gap-8 relative z-10">
+                {/* Izquierda: Formación */}
+                <div className="flex-1 flex flex-col items-center gap-2 md:gap-4 w-full">
+                  {/* Vanguardia (Frente) */}
+                  <div className="flex justify-center gap-8 md:gap-12 mb-2 w-full">
+                    {vanguardOps.map((op: any) => {
+                      const localImage = op.iconUrl || `/operativos/${op.imageUrl.split('/').pop()}`;
+                      return (
+                        <Link to={`/heroes/${op.id}`} key={op.id} className="flex flex-col items-center group cursor-pointer w-20 md:w-28">
+                          <motion.div 
+                            whileHover={{ scale: 1.05 }}
+                            className="w-full border border-gray-800/60 rounded-lg bg-[#0a0a0a] overflow-hidden mb-2 relative group-hover:border-gray-500 transition-colors duration-300 shadow-xl"
+                          >
+                            <div className="absolute top-1 left-1 bg-black/80 rounded-full p-1 border border-gray-600/50 z-20 text-gray-300">
+                              {getUnitIcon(op.unitType)}
+                            </div>
+                            <img src={localImage} alt={op.name} className="w-full h-auto block scale-110 origin-bottom" />
+                            <div className="absolute bottom-0 w-full bg-blue-900/90 text-center py-0.5 border-t border-blue-500/50">
+                              <span className="font-mono text-[9px] text-white uppercase tracking-wider">{t('tierlist.vanguard')}</span>
+                            </div>
+                          </motion.div>
+                          <span className="text-white font-inter text-xs text-center line-clamp-1 group-hover:text-neon-red transition-colors">{op.name}</span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+
+                  {/* Retaguardia (Atrás) */}
+                  <div className="flex justify-center gap-4 md:gap-8 w-full">
+                    {rearguardOps.map((op: any) => {
+                      const localImage = op.iconUrl || `/operativos/${op.imageUrl.split('/').pop()}`;
+                      return (
+                        <Link to={`/heroes/${op.id}`} key={op.id} className="flex flex-col items-center group cursor-pointer w-20 md:w-28">
+                          <motion.div 
+                            whileHover={{ scale: 1.05 }}
+                            className="w-full border border-gray-800/60 rounded-lg bg-[#0a0a0a] overflow-hidden mb-2 relative group-hover:border-gray-500 transition-colors duration-300 shadow-xl"
+                          >
+                            <div className="absolute top-1 left-1 bg-black/80 rounded-full p-1 border border-gray-600/50 z-20 text-gray-300">
+                              {getUnitIcon(op.unitType)}
+                            </div>
+                            <img src={localImage} alt={op.name} className="w-full h-auto block scale-110 origin-bottom" />
+                            <div className="absolute bottom-0 w-full bg-red-900/90 text-center py-0.5 border-t border-red-500/50">
+                              <span className="font-mono text-[9px] text-white uppercase tracking-wider">{t('tierlist.rearguard')}</span>
+                            </div>
+                          </motion.div>
+                          <span className="text-white font-inter text-xs text-center line-clamp-1 group-hover:text-neon-red transition-colors">{op.name}</span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+                
+                {/* Derecha: INFO */}
+                <div className="w-full lg:w-1/3 bg-black/40 rounded-lg p-6 flex flex-col border border-gray-800/50">
+                  <div className="mb-6">
+                    <h4 className="font-bebas text-2xl text-white tracking-widest mb-4 flex items-center gap-2 border-b border-gray-800 pb-2">
+                      {t('tierlist.information')}
+                    </h4>
+                    <div className="space-y-3 font-mono text-xs uppercase tracking-wider text-gray-400">
+                      <div className="flex justify-between border-b border-gray-800/50 pb-1">
+                        <span>DPS:</span> <span className={`${comp.dpsColor} font-bold`}>{comp.dps}</span>
+                      </div>
+                      <div className="flex justify-between border-b border-gray-800/50 pb-1">
+                        <span>{t('tierlist.support')}</span> <span className={`${comp.supportColor} font-bold`}>{comp.support}</span>
+                      </div>
+                      <div className="flex justify-between border-b border-gray-800/50 pb-1">
+                        <span>{t('tierlist.tanks')}</span> <span className={`${comp.tanksColor} font-bold`}>{comp.tanks}</span>
+                      </div>
                     </div>
-                  )
-                })}
-              </div>
-            </div>
-            
-            {/* Derecha: INFO */}
-            <div className="w-full lg:w-1/3 bg-black/40 rounded-lg p-6 flex flex-col border border-gray-800/50">
-              <div className="mb-6">
-                <h4 className="font-bebas text-2xl text-white tracking-widest mb-4 flex items-center gap-2 border-b border-gray-800 pb-2">
-                  {t('tierlist.information')}
-                </h4>
-                <div className="space-y-3 font-mono text-xs uppercase tracking-wider text-gray-400">
-                  <div className="flex justify-between border-b border-gray-800/50 pb-1">
-                    <span>DPS:</span> <span className="text-neon-red font-bold">{t('tierlist.extreme')}</span>
                   </div>
-                  <div className="flex justify-between border-b border-gray-800/50 pb-1">
-                    <span>{t('tierlist.support')}</span> <span className="text-blue-400 font-bold">{t('tierlist.moderate')}</span>
-                  </div>
-                  <div className="flex justify-between border-b border-gray-800/50 pb-1">
-                    <span>{t('tierlist.tanks')}</span> <span className="text-yellow-500 font-bold">{t('tierlist.high')}</span>
+                  
+                  <div className="mt-auto">
+                    <h4 className="font-mono text-white text-xs uppercase tracking-widest mb-2 flex items-center gap-2">
+                      <Star size={12} className="text-yellow-500" /> {t('tierlist.team_synergy')}
+                    </h4>
+                    <p className="text-sm text-gray-400 font-inter leading-relaxed">
+                      {t(comp.descKey, comp.descDefault)}
+                    </p>
                   </div>
                 </div>
               </div>
-              
-              <div className="mt-auto">
-                <h4 className="font-mono text-white text-xs uppercase tracking-widest mb-2 flex items-center gap-2">
-                  <Star size={12} className="text-yellow-500" /> {t('tierlist.team_synergy')}
-                </h4>
-                <p className="text-sm text-gray-400 font-inter leading-relaxed">
-                  {t('tierlist.synergy_desc')}
-                </p>
-              </div>
-            </div>
-          </div>
-        </motion.div>
+            </motion.div>
+          );
+        })}
       </div>
     );
   };
@@ -300,9 +342,16 @@ export default function TierList() {
           <button
             key={tabObj.id}
             onClick={() => setActiveTab(tabObj.id)}
-            className={`font-bebas text-lg px-4 py-2 border transition-all whitespace-nowrap ${activeTab === tabObj.id ? 'border-neon-red bg-blood-red/10 text-white' : 'border-gray-800 text-gray-500 bg-[#050505]'}`}
+            className={`relative font-bebas text-lg px-4 py-2 border transition-colors whitespace-nowrap ${activeTab === tabObj.id ? 'border-neon-red text-white' : 'border-gray-800 text-gray-500 bg-[#050505]'}`}
           >
-            {tabObj.label}
+            {activeTab === tabObj.id && (
+              <motion.span
+                layoutId="tier-mobile-tab"
+                transition={TACTICAL_SPRING}
+                className="absolute inset-0 bg-blood-red/15 -z-10"
+              />
+            )}
+            <span className="relative z-10">{tabObj.label}</span>
           </button>
         ))}
       </div>
@@ -320,9 +369,16 @@ export default function TierList() {
               <button
                 key={mode}
                 onClick={() => setActiveMode(mode)}
-                className={`flex-1 sm:flex-none px-3 py-1.5 font-mono text-[10px] uppercase transition-colors rounded-sm ${activeMode === mode ? 'bg-white/10 text-white' : 'text-gray-500 hover:text-gray-300'}`}
+                className={`relative flex-1 sm:flex-none px-3 py-1.5 font-mono text-[10px] uppercase transition-colors rounded-sm cursor-pointer ${activeMode === mode ? 'text-white' : 'text-gray-500 hover:text-gray-300'}`}
               >
-                {mode}
+                {activeMode === mode && (
+                  <motion.span
+                    layoutId="tier-mode-pill"
+                    transition={TACTICAL_SPRING}
+                    className="absolute inset-0 bg-white/10 rounded-sm -z-10"
+                  />
+                )}
+                <span className="relative z-10">{mode}</span>
               </button>
             ))}
           </div>
@@ -333,9 +389,16 @@ export default function TierList() {
               <button
                 key={phase}
                 onClick={() => setActivePhase(phase)}
-                className={`flex-1 sm:flex-none px-3 py-1.5 font-mono text-[10px] uppercase transition-colors rounded-sm ${activePhase === phase ? 'bg-blood-red text-white' : 'text-gray-500 hover:text-gray-300'}`}
+                className={`relative flex-1 sm:flex-none px-3 py-1.5 font-mono text-[10px] uppercase transition-colors rounded-sm cursor-pointer ${activePhase === phase ? 'text-white' : 'text-gray-500 hover:text-gray-300'}`}
               >
-                {phase}
+                {activePhase === phase && (
+                  <motion.span
+                    layoutId="tier-phase-pill"
+                    transition={TACTICAL_SPRING}
+                    className="absolute inset-0 bg-blood-red rounded-sm shadow-[0_0_12px_rgba(220,38,38,0.4)] -z-10"
+                  />
+                )}
+                <span className="relative z-10">{phase}</span>
               </button>
             ))}
           </div>
@@ -345,11 +408,11 @@ export default function TierList() {
       {/* Content Area */}
       <AnimatePresence mode="wait">
         <motion.div
-          key={activeTab}
+          key={`${activeTab}-${activeMode}-${activePhase}`}
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
-          transition={{ duration: 0.2 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.2, ease: TACTICAL_EASE }}
         >
           {activeTab === 'ranking' ? renderGeneralTierList() : renderMetaTeams()}
         </motion.div>

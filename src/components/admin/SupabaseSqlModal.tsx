@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Database, Copy, Check, X, AlertTriangle } from 'lucide-react';
 import { useSound } from '../../contexts/SoundContext';
+import { TACTICAL_EASE } from '../MotionPrimitives';
 
 interface SupabaseSqlModalProps {
   isOpen: boolean;
@@ -39,8 +41,6 @@ export const SupabaseSqlModal: React.FC<SupabaseSqlModalProps> = ({ isOpen, onCl
   const { playClick } = useSound();
   const [copied, setCopied] = useState(false);
 
-  if (!isOpen) return null;
-
   const handleCopy = () => {
     playClick();
     navigator.clipboard.writeText(SQL_MIGRATION_SCRIPT);
@@ -49,8 +49,22 @@ export const SupabaseSqlModal: React.FC<SupabaseSqlModalProps> = ({ isOpen, onCl
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-fade-in overflow-y-auto">
-      <div className="bg-[#0c0c0c] border border-gray-800 w-full max-w-2xl shadow-[0_0_50px_rgba(255,42,42,0.15)] flex flex-col max-h-[92vh] rounded-sm relative">
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md overflow-y-auto"
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.93, y: 18 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 12 }}
+            transition={{ duration: 0.28, ease: TACTICAL_EASE }}
+            className="bg-[#0c0c0c] border border-gray-800 w-full max-w-2xl shadow-[0_0_50px_rgba(255,42,42,0.18)] flex flex-col max-h-[92vh] rounded-sm relative"
+          >
         
         {/* Header */}
         <div className="p-4 sm:p-5 border-b border-gray-800 flex items-center justify-between bg-black/50">
@@ -124,7 +138,9 @@ export const SupabaseSqlModal: React.FC<SupabaseSqlModalProps> = ({ isOpen, onCl
             </button>
           </div>
         </div>
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };

@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { supabase } from '../../lib/supabase';
 import { useSound } from '../../contexts/SoundContext';
 import { useTheme } from '../../contexts/ThemeContext';
 import { AdminModal, type AdminModalType } from '../../components/admin/AdminModal';
+import { TACTICAL_EASE, TACTICAL_SPRING } from '../../components/MotionPrimitives';
 import { Search, Loader2, Cpu, FileText, Bot } from 'lucide-react';
 import { getAuditReport } from '../../services/geminiService';
 
@@ -96,34 +98,46 @@ const AuditPanel = ({ activeAlliance }: { activeAlliance: string }) => {
           Bitácora de seguridad y análisis de IA
         </p>
         
-        <button
+        <motion.button
+          whileHover={{ scale: 1.04, y: -1 }}
+          whileTap={{ scale: 0.95 }}
+          transition={TACTICAL_SPRING}
           onClick={handleGenerateReport}
           onMouseEnter={playHover}
           disabled={generating}
           className={`px-4 py-2 font-mono text-xs uppercase tracking-widest flex items-center gap-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed border rounded-xl ${
             isDark 
-              ? 'bg-blood-red/20 border-blood-red text-neon-red hover:bg-blood-red hover:text-white'
+              ? 'bg-blood-red/20 border-blood-red text-neon-red hover:bg-blood-red hover:text-white shadow-[0_0_18px_rgba(220,38,38,0.2)]'
               : 'bg-rose-100 border-black text-rose-700 hover:bg-rose-600 hover:text-white shadow-sm'
           }`}
         >
           {generating ? <Loader2 size={16} className="animate-spin" /> : <Bot size={16} />}
           {generating ? 'PROCESANDO...' : 'REPORTE RED QUEEN'}
-        </button>
+        </motion.button>
       </div>
 
-      {aiReport && (
-        <div className={`border p-6 rounded-2xl relative overflow-hidden ${isDark ? 'bg-[#0a0a0a] border-blood-red/50' : 'bg-rose-50 border-black shadow-sm'}`}>
-          <div className="absolute top-0 right-0 p-4 opacity-10">
-            <Cpu size={120} />
-          </div>
-          <h3 className={`font-bebas text-xl mb-4 flex items-center gap-2 ${isDark ? 'text-neon-red' : 'text-rose-600'}`}>
-            <Bot size={20} /> INFORME TÁCTICO GENERADO
-          </h3>
-          <div className={`font-mono text-sm whitespace-pre-wrap leading-relaxed relative z-10 custom-scrollbar max-h-64 overflow-y-auto pr-4 ${isDark ? 'text-gray-300' : 'text-slate-700'}`}>
-            {aiReport}
-          </div>
-        </div>
-      )}
+      <AnimatePresence>
+        {aiReport && (
+          <motion.div
+            initial={{ opacity: 0, y: 18, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.35, ease: TACTICAL_EASE }}
+            className={`border p-6 rounded-2xl relative overflow-hidden ${isDark ? 'bg-[#0a0a0a] border-blood-red/50 shadow-[0_0_30px_rgba(220,38,38,0.14)]' : 'bg-rose-50 border-black shadow-sm'}`}
+          >
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-neon-red/10 to-transparent animate-tactical-scanline" />
+            <div className="absolute top-0 right-0 p-4 opacity-10">
+              <Cpu size={120} />
+            </div>
+            <h3 className={`font-bebas text-xl mb-4 flex items-center gap-2 ${isDark ? 'text-neon-red' : 'text-rose-600'}`}>
+              <Bot size={20} /> INFORME TÁCTICO GENERADO
+            </h3>
+            <div className={`font-mono text-sm whitespace-pre-wrap leading-relaxed relative z-10 custom-scrollbar max-h-64 overflow-y-auto pr-4 ${isDark ? 'text-gray-300' : 'text-slate-700'}`}>
+              {aiReport}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* List */}
       <div className={`flex-1 rounded-2xl overflow-hidden shadow-sm flex flex-col border ${isDark ? 'bg-[#0a0a0a] border-gray-800' : 'bg-white border-black'}`}>

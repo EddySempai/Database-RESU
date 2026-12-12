@@ -345,12 +345,12 @@ export const GUIAS_DATA: GuideDossier[] = [
     slug: 'guia-maestra-llaveros',
     category: 'optimization',
     categoryLabel: 'Optimización y Equipo',
-    badge: 'KEYRINGS',
+    badge: 'KEYRINGS V1.12.0',
     badgeColor: 'bg-yellow-500/20 text-yellow-400 border-yellow-500/40',
-    title: 'Guía Maestra: Sistema de Llaveros (Keyrings)',
-    desc: 'Descubre cómo maximizar el potencial de tus llaveros, cómo desbloquear las 3 ranuras y cómo funcionan las estadísticas base vs las sub-estadísticas equipadas.',
+    title: 'Guía Maestra: Sistema de Llaveros (Keyrings v1.12.0)',
+    desc: 'Domina el rebalanceo v1.12.0: curva real de 3,049,306 EXP a Nv.30, salto a 3,139,200 CP (+12.53%), ranuras activas y herramientas de recalibración.',
     image: '/llaveros/Item_KeyRing_42.webp',
-    readTime: '5 min',
+    readTime: '6 min',
     difficulty: 'Avanzado',
     difficultyLevel: 'Avanzado',
     color: 'from-yellow-950/40 via-[#0e0a05] to-[#050505]',
@@ -360,40 +360,42 @@ export const GUIAS_DATA: GuideDossier[] = [
     iconName: 'Key',
     gridSpan: 'col-span-12 sm:col-span-6 lg:col-span-6 min-h-[240px]',
     takeaways: [
-      'Los efectos principales son pasivos y permanentes una vez obtenidos.',
-      'Solo necesitas equipar un llavero para activar sus sub-estadísticas.',
-      'El progreso requiere jugar el nuevo modo 5v5 (Oleadas) y alcanzar el Nivel 200.'
+      'Los efectos principales Épicos y Legendarios aplican pasivamente sin equipar (solo cuenta el valor más alto entre repetidos).',
+      'Solo los 3 llaveros equipados activan sus sub-estadísticas (110 totales: 96 de combate x3.3 en v1.12.0 + 14 de economía).',
+      'Nivel 30 requiere 3,049,306 EXP acumulada y otorga hasta 3,139,200 CP en rareza Legendaria.',
+      'Recalibra valores porcentuales con la Herramienta de Recalibración o cambia el tipo de buff con el Cupón de Reroll.'
     ],
     sections: [
       {
-        title: 'Desbloqueo de Ranuras (Slots)',
+        title: '1. Desbloqueo de Ranuras (Slots) y Duplicados',
         points: [
-          '**Ranura 1:** Se desbloquea automáticamente al completar el primer nivel del nuevo modo de juego de oleadas (2 equipos de 5 operativos).',
+          '**Ranura 1:** Se desbloquea automáticamente al completar el primer nivel del modo oleadas 5v5 (2 equipos de 5 operativos).',
           '**Ranura 2:** Se desbloquea al superar el nivel 200 en las mecánicas principales.',
-          '**Ranura 3:** Es premium. Se desbloquea al adquirir el paquete específico de $5 USD en la tienda del juego.'
+          '**Ranura 3:** Es premium. Se desbloquea al adquirir el paquete específico de $5 USD en la tienda del juego.',
+          '**Regla Oficial de Duplicados:** En tu inventario, si posees varios llaveros idénticos, **solo aplica el 1 potenciador con el valor más alto** entre los que tengan el mismo nombre.'
         ]
       },
       {
-        title: 'Efectos Principales vs Sub-estadísticas',
+        title: '2. Efectos Principales vs Sub-estadísticas (Parche v1.12.0)',
         points: [
-          '**Efectos Principales (Pasivos):** Se activan automáticamente solo por tener el llavero en tu inventario. **NO necesitas equiparlo** para recibir este beneficio.',
-          '**Restricción de Duplicados:** Los efectos principales de los llaveros idénticos no se acumulan. Solo puedes tener repetidos si son de diferente tipo (diferente rareza/variante).',
-          '**Sub-estadísticas (Activas):** Son las ÚNICAS que requieren que el llavero esté equipado en una de tus 3 ranuras para funcionar. Estas varían drásticamente dependiendo del nivel y la calidad del llavero.'
+          '**Efectos Principales (Pasivos):** Exclusivos de Épicos y Legendarios; se activan desde el inventario sin equiparlos. Tras el rebalanceo **v1.12.0**, los 12 buffs principales de combate subieron de +4.30% hasta **+12.13% – +12.53% en Legendario** (+9.86%–+10.21% en Épico).',
+          '**Curva de EXP y CP Nv.1–30:** Los niveles 1–10 mantienen 27,000 EXP acumuladas y Nv.20 alcanza 419,460 EXP, pero Nv.11–30 escaló a **3,049,306 EXP totales** (418,862 EXP en el paso 29➔30), premiando con **3,139,200 CP** (Legendario) y **2,628,731 CP** (Épico).',
+          '**Sub-estadísticas (Activas):** Son las ÚNICAS que exigen llevar el llavero equipado. Las 96 sub-stats de combate escalaron ~3.3x (ej. hasta +48.20% en ataques/defensas de base), mientras que las 14 de economía conservaron su escala base.'
         ]
       },
       {
-        title: 'Estrategia de Equipamiento',
+        title: '3. Sistema de Recalibración y Estrategia',
         points: [
-          'Dado que los efectos principales ya están activos de forma pasiva, elige qué llavero equipar basándote **exclusivamente en sus sub-estadísticas**.',
-          'Intenta buscar sub-estadísticas que complementen la clase de tus operativos principales (Daño para Rangers, Salud para Defensores, etc.).',
-          'Mantén siempre tu inventario de llaveros diversificado para acumular la mayor cantidad de efectos principales pasivos posibles.'
+          '**Herramienta para cambiar potenciadores de llavero:** Recalibra únicamente el **valor numérico** de una sub-estadística sorteada dentro de sus 5 candidatos oficiales (20% c/u) sin perder el tipo de buff.',
+          '**Cupón para cambiar el valor de los Potenciadores:** Realiza un **reroll completo** cambiando el tipo de sub-potenciador equipado (ideal para reemplazar stats situacionales por bonos de Rally o Daño de Tropas).',
+          'Planifica tu inversión exacta de EXP y compara los 5 rolls en nuestra **Base de Datos de Llaveros** en /llaveros.'
         ]
       }
     ],
     mistakes: [
-      'Equipar un llavero solo por su efecto principal (recuerda que el efecto principal siempre está activo, lo equipes o no).',
-      'Ignorar el modo de oleadas 5v5 perdiendo la oportunidad de desbloquear el primer slot gratuito.',
-      'Intentar acumular el mismo llavero exacto esperando que el efecto principal se duplique.'
+      'Equipar un llavero solo por su efecto principal en posesión en lugar de priorizar sus sub-estadísticas activas.',
+      'Usar la guía antigua de v1.10.1 (1.56M EXP) creyendo que el umbral a Nv.30 cuesta menos que los 3,049,306 EXP reales de v1.12.0.',
+      'Gastar Cupones Reroll cuando ya tenías el tipo de sub-stat correcto y solo necesitabas mejorar su roll con la Herramienta de Recalibración.'
     ]
   },
   {
@@ -454,6 +456,68 @@ export const GUIAS_DATA: GuideDossier[] = [
       'Subir edificios secundarios aleatorios antes de asegurar el Centro de Alianza del nivel correspondiente.',
       'No acumular reservas masivas de Hierro y Petróleo a partir de Nivel 22, donde el coste en decenas de millones de recursos se dispara exponencialmente.',
       'Gastar aceleradores universales en edificios que no son requisitos previos directos para el siguiente nivel de Mansión.'
+    ]
+  },
+  {
+    id: 14,
+    slug: 'ruinas-y-villanos-maestros',
+    category: 'optimization',
+    categoryLabel: 'Sistemas Avanzados & Villanos',
+    badge: 'PARCHE V1.12.0',
+    badgeColor: 'bg-purple-500/20 text-purple-400 border-purple-500/40',
+    title: 'Guía Maestra: Sistema de Ruinas y Villanos Maestros',
+    desc: 'Tabla exacta de costes en Mejoradores, Pociones de Avance I/II/III para Krauser, Excella y Albert Wesker, además de las probabilidades oficiales de Despertar.',
+    image: '/guias/T_Villain_Base_01.webp',
+    readTime: '6 min',
+    difficulty: 'Experto',
+    difficultyLevel: 'Experto',
+    color: 'from-purple-950/50 via-[#0d0810] to-[#050505]',
+    borderColor: 'border-purple-500/40 hover:border-purple-400',
+    glowColor: 'group-hover:shadow-[0_0_35px_rgba(168,85,247,0.22)]',
+    iconBg: 'bg-purple-500/20 text-purple-400 border-purple-500/40',
+    iconName: 'Skull',
+    gridSpan: 'col-span-12 lg:col-span-12 min-h-[260px]',
+    isHero: true,
+    takeaways: [
+      'Las Ruinas habilitan el progreso de Villanos Maestros para Jack Krauser (Nv.70), Excella Gionne (Nv.80) y Albert Wesker (Nv.100).',
+      'Maxear a Albert Wesker al 100 consume 1,954,025 Mejoradores y 6,161 / 1,251 / 698 Pociones I, II y III.',
+      'Cada rango de Despertar tiene un tope de multiplicador (0.15 Común hasta 1.00 Legendario en Nv.50).',
+      'El Catalizador Avanzado más que duplica la probabilidad de éxito inmediato en rareza Legendaria (35% vs 15%).'
+    ],
+    sections: [
+      {
+        title: '1. Costes Exactos de Habilidades y Ruptura por Villano (v1.12.0)',
+        points: [
+          '**Jack Krauser (Villano Tipo 1 — Tope Nv.70 / Skill 7):** Requiere **541,815** *Mejoradores de habilidad*, **1,993** *Poción de avance I*, **425** *Poción de avance II* y **128** *Poción de avance III*.',
+          '**Excella Gionne (Villano Tipo 1 — Tope Nv.80 / Skill 8):** Requiere **840,135** *Mejoradores de habilidad*, **2,873** *Poción I*, **625** *Poción II* y **248** *Poción III*.',
+          '**Albert Wesker (Arch-Villano Maestro Tipo 2 — Tope Nv.100 / Skill 10):** El mayor techo de combate del parche consume **1,954,025** *Mejoradores de habilidad*, **6,161** *Poción I*, **1,251** *Poción II* y **698** *Poción III*.'
+        ]
+      },
+      {
+        title: '2. Mecánica de Despertar y Catalizadores (Estándar vs Avanzado)',
+        points: [
+          'El Despertar mejora el multiplicador de calidad desde Grado 1 (*Común*, tope **0.15** en Nv.1) hasta Grado 5 (*Legendario*, tope **1.00** en Nv.50).',
+          'En cada intento con *Catalizador de despertar normal* vs *Catalizador de despertar avanzado*, las probabilidades oficiales (**Sube / Igual / Baja**) son:',
+          '• **Común (Tope 0.15 / Nv.1):** Normal `70% / 25% / 5%` — Avanzado `90% / 5% / 5%`.',
+          '• **Poco Común (Tope 0.30 / Nv.20):** Normal `55% / 40% / 5%` — Avanzado `80% / 15% / 5%`.',
+          '• **Raro (Tope 0.50 / Nv.30):** Normal `40% / 55% / 5%` — Avanzado `65% / 30% / 5%`.',
+          '• **Épico (Tope 0.75 / Nv.40):** Normal `25% / 70% / 5%` — Avanzado `50% / 45% / 5%`.',
+          '• **Legendario (Tope 1.00 / Nv.50):** Normal `15% / 80% / 5%` — Avanzado `35% / 60% / 5%`.'
+        ]
+      },
+      {
+        title: '3. Prioridad Táctica de Inversión',
+        points: [
+          '**Prioriza a Albert Wesker como Arch-Villano:** Su techo a Nv.100 y su habilidad VIP global *Gran Maestro* ofrecen el retorno más duradero en PvP de guarnición y campo abierto.',
+          '**Guarda Catalizadores Avanzados para Raro–Legendario:** Usar catalizadores avanzados en Común o Poco Común desperdicia su bono de éxito cuando el catalizador normal ya tiene 55%–70%. Resérvalos para cruzar el umbral de **Épico (50%)** y **Legendario (35%)**.',
+          '**Gestión de Pociones II y III:** Las Pociones III son el cuello de botella real a partir de Nv.70; planifica eventos y tiendas semanales antes de saltar al umbral Nv.80–100 de Albert Wesker.'
+        ]
+      }
+    ],
+    mistakes: [
+      'Gastar Catalizadores de despertar avanzado en niveles iniciales (Común o Poco Común) en vez de guardarlos para Épico/Legendario.',
+      'Invertir Pociones II y III repartidas por igual entre Krauser y Excella antes de asegurar los tramos críticos de Albert Wesker.',
+      'Intentar alcanzar Nv.50 de Despertar sin tener reservas suficientes para absorber el 60%–80% de tiradas sin subida en rango Legendario.'
     ]
   }
 ];

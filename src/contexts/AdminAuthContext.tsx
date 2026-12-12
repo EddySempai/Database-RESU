@@ -105,17 +105,28 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     }
   };
 
-  // Fetch users & master password hash
+  // Fetch users & master password hash (on demand for /admin routes only)
+  const [hasLoadedSettings, setHasLoadedSettings] = useState(false);
+
   const loadUsersAndSettings = useCallback(async () => {
     setLoadingUsers(true);
     let loadedUsers: OrganizerUser[] = [];
 
     try {
-      // 1. Try loading from dedicated guild_users table
-      const { data: tableData, error: tableError } = await supabase
-        .from('guild_users')
-        .select('*')
-        .order('created_at', { ascending: true });
+      // 1. Try loading from dedicated guild_users table + master password in parallel
+      const [usersRes, masterRes] = await Promise.all([
+        supabase
+          .from('guild_users')
+          .select('*')
+          .order('created_at', { ascending: true }),
+        supabase
+          .from('guild_settings')
+          .select('value')
+          .eq('key', MASTER_PASSWORD_KEY)
+          .maybeSingle(),
+      ]);
+
+      const { data: tableData, error: tableError } = usersRes;
 
       if (!tableError && tableData && tableData.length > 0) {
         loadedUsers = tableData.map(u => ({
@@ -131,7 +142,7 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           lastLogin: u.last_login || u.lastLogin,
         }));
       } else {
-        // 2. Fallback to guild_settings
+        // 2. Fallback to guild_settings only when dedicated table is empty/missing
         const { data: settingsData } = await supabase
           .from('guild_settings')
           .select('value')
@@ -143,16 +154,10 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         }
       }
 
-      // 3. Load custom master password if saved
-      const { data: masterSetting } = await supabase
-        .from('guild_settings')
-        .select('value')
-        .eq('key', MASTER_PASSWORD_KEY)
-        .maybeSingle();
-
-      if (masterSetting?.value?.hash) {
-        setMasterPasswordHash(masterSetting.value.hash);
+      if (masterRes.data?.value?.hash) {
+        setMasterPasswordHash(masterRes.data.value.hash);
       }
+      setHasLoadedSettings(true);
     } catch (err) {
       console.error('Error loading users/settings:', err);
     } finally {
@@ -161,10 +166,15 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     }
   }, []);
 
-  // On initial mount: fetch users
+  // Solo consultar Supabase en rutas /admin (evita 2-3 queries innecesarias en toda la wiki pública)
   useEffect(() => {
-    loadUsersAndSettings();
-  }, [loadUsersAndSettings]);
+    const isAdminPath = typeof window !== 'undefined' && window.location.pathname.startsWith('/admin');
+    if (isAdminPath && !hasLoadedSettings) {
+      loadUsersAndSettings();
+    } else if (!isAdminPath) {
+      setLoadingUsers(false);
+    }
+  }, [loadUsersAndSettings, hasLoadedSettings]);
 
   // Login handler
   const login = async (usernameOrPassword: string, password?: string): Promise<{ success: boolean; error?: string }> => {

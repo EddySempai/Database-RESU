@@ -1,4 +1,4 @@
-# 🎮 Contexto del Juego, Sistemas y Eventos (Resident Evil: Survival Unit)
+﻿# 🎮 Contexto del Juego, Sistemas y Eventos (Resident Evil: Survival Unit)
 
 ## 1. Tipos de Unidades y Clases de Héroes
 En *Resident Evil: Survival Unit*, cada operativo comanda un tipo específico de tropa:
@@ -6,66 +6,105 @@ En *Resident Evil: Survival Unit*, cada operativo comanda un tipo específico de
 - **Atacante (Armamento Pesado):** Daño sostenido y de área desde la línea media/trasera. Icono: `UI_Hero_Heavy.webp`.
 - **Ranger (Rifle / Francotirador):** Letalidad explosiva a objetivo único y control desde la retaguardia. Icono: `UI_Hero_Rifle.webp`.
 
-## 2. Sistemas de Progresión y Optimización
-- **Llaveros (`/llaveros`):** Accesorios tácticos del *Maletín Attaché* divididos por rareza (*Común*, *Poco Común*, *Raro*, *Épico*, *Legendario*).
-  - **Potenciador en Posesión (Estadística Principal):** Exclusivo de rarezas **Épica** y **Legendaria** (`KeyRingMainBuffSetSheet`). Aplica pasivamente desde el inventario sin necesidad de equiparlo (no se acumulan duplicados del mismo modelo).
-  - **Fórmula de Porcentajes Mín–Máx (`v1.10.1`):** Cada estadística suma dos tablas de `BuffLevelKindSheet`:
-    1. `CreationBuffkind` (termina en `1`): **5 candidatos iniciales** al fabricar/obtener el llavero, cada uno con **20% de probabilidad exacta** (`KeyRingCreationProbSheet`: `[20, 20, 20, 20, 20]`).
-    2. `Buffkind` (termina en `2`): **Crecimiento fijo por nivel** hasta el Nivel Máximo actual (**Nv. 30**).
-    - *Rangos Máx Nv. 30 principales (Legendario / Épico):* Combate y Vel. Despliegue (`+3.90%–4.30%` Leg / `+3.27%–3.62%` Épico); Construcción e Investigación (`+4.68%–5.16%` Leg / `+4.04%–4.46%` Épico); Entrenamiento (`+5.85%–6.45%` Leg / `+4.90%–5.43%` Épico); Recolección General (`+6.24%–6.88%` Leg / `+5.29%–5.85%` Épico); Hospital, Caza de Criaturas y Recolección Específica (`+7.80%–8.60%` Leg / `+6.54%–7.24%` Épico); Tropas por sesión (`+42–46` Leg / `+39–42` Épico).
-  - **Progresión de EXP a Nivel 30:**
-    - Nivel 1 a 10: `6,480 EXP acumulada`.
-    - Nivel 11 a 20: `43,600 EXP acumulada` (`+37,120 EXP`).
-    - Nivel 21 a 30: `193,790 EXP acumulada` (`+150,190 EXP`).
-    - *Calculadora Táctica de EXP:* Hub interactivo con selector numérico táctico de nivel actual y deseado (`[ Nv. Actual ] ──► [ Nv. Deseado ]`), controles paso a paso `[-]` / `[+]`, accesos directos de hitos (Nv.10, 20, 30), barra de progreso hacia Nv.30 e ilustración de cabecera con el elenco de llaveros subiendo de nivel, flechas verdes tácticas y retroiluminación roja ambiental (`keyrings_upgrade_showcase.png`).
-  - **Poder de Combate (CP) por Rareza y Hito:**
-    - *Común:* Nv.10 = `18,660` | Nv.20 = `27,660` | Nv.30 = `36,660 CP` (1 ranura).
-    - *Poco Común (Advanced):* Nv.10 = `44,760` | Nv.20 = `65,160` | Nv.30 = `85,560 CP` (2 ranuras).
-    - *Raro:* Nv.10 = `63,900` | Nv.20 = `93,900` | Nv.30 = `123,900 CP` (2 a 3 ranuras).
-    - *Épico:* Nv.10 = `107,370` | Nv.20 = `160,170` | Nv.30 = `212,970 CP` (3 a 4 ranuras).
-    - *Legendario:* Nv.10 = `128,220` | Nv.20 = `191,820` | Nv.30 = `255,420 CP` (3 a 4 ranuras).
-  - **Catálogo de 96 Sub-Estadísticas Equipables:** 96 sub-stats por rareza (480 registros totales en `KeyringEquippedBuffs`) divididos en categorías: *Concentración (Rally)*, *Ataque a Base*, *Defensa de Base*, *Guerra de Hierbas (In Search of Herbs)*, *Lab. de Vacunas (Vaccine Lab)* y *Saint Vale*. Cada sub-stat tiene probabilidad de aparición fija (*Appearance Chance*, ej. `0.82%` o `0.99%`) y 5 candidatos iniciales y finales (con 20% de probabilidad cada uno).
-  - **Soporte Internacional 100% (i18n ES/EN/JA):** Toda la sección `/llaveros` (catálogo, filtros, tooltips, calculadora de EXP interactiva, tabla de CP, hitos de evolución y sub-stats con copiado dinámico) cuenta con localización completa y reactiva en Español, Inglés y Japonés.
-  - **Despertar de Operativos (Hero Files):** Reclutar (10 archivos), 1★ (2), 2★ (5), 3★ (15), 4★ (40), 5★ (100) y 6★ Maxed (1,075 archivos acumulados).
-  - **Nota de Bug Visual (`v1.10.1`):** El popup in-game *"Candidatos de Potenciadores en posesión"* muestra valores inflados (ej. `+12,13%` a `+12,53%`) por sumar erróneamente sub-stats al tooltip.
-- **Tesoros Míticos (`/herramientas`):** Artefactos que se mejoran usando *Fragmentos Dorados (Gold Frag)*, *Polish*, *Blueprints* y *Advance Polish*. Calibrados oficialmente hasta *Mythic ++++ T4* (`180,000` Gold Frag, `1,950` Polish, `325` Blueprints, `40` Advance Polish).
-- **Joyas y Gemas (`/herramientas`):** Se refinan hasta rango `Mythic++++` utilizando *Joyas en Bruto (Rough Jewel)*, *Herramientas de Tallado (Jewel Tool)* y *Herramientas Avanzadas (Advance Tool)*. Calibrados oficialmente: *Legend++* (`420`), *Legend+++* (`560`), *Mythic* y *Mythic+* (`580`), *Mythic++* y *Mythic+++* (`600`) y *Mythic++++* (`650` Rough Jewels).
-- **Mansión y Edificios de Prestigio P1–P10 (`/herramientas` & `/guias/mansion-nivel-1-a-30`):** Al alcanzar el Nivel 30 Base (`Nv. 30`), los edificios del asentamiento (*Mansion*, *Lumi Lab*, los 3 *Training* de tropas: *Infantería*, *Atacantes*, *Rangers*, *Alliance*, *Helipad / Centro de Héroes*, *Command*, *Hospital*) ascienden por niveles de Luminio (`Lumi Level 1` a `Lumi Level 10` / `P1`–`P10`) divididos en 5 sub-etapas cada uno. Para ascender la Mansión a cada rango, el juego exige obligatoriamente **2 edificios previos**: el primero es invariablemente el **Centro de la Alianza (Alliance Center)** en `Lv.(N-1)`, y el segundo es un edificio rotativo que alterna los 3 edificios de tropas (tras el Laboratorio inicial):
-  - `P1`: Centro de Alianza Nv.30 + Laboratorio de Investigación (Lumi Lab) Nv.30
-  - `P2`: Centro de Alianza P1 + Campo de Tiro (Rangers / Shooting Range) P1
-  - `P3`: Centro de Alianza P2 + Cuartel de Infantería (Barracks) P2
-  - `P4`: Centro de Alianza P3 + Taller Pesado (Garage / Atacantes) P3
-  - `P5`: Centro de Alianza P4 + Campo de Tiro (Rangers) P4
-  - `P6`: Centro de Alianza P5 + Cuartel de Infantería (Barracks) P5
-  - `P7`: Centro de Alianza P6 + Taller Pesado (Garage) P6
-  - `P8`: Centro de Alianza P7 + Campo de Tiro (Rangers) P7
-  - `P9`: Centro de Alianza P8 + Cuartel de Infantería (Barracks) P8
-  - `P10`: Centro de Alianza P9 + Taller Pesado (Garage) P9
-  *(Además, el Centro de Mando / Command Center exige Mansión Lv.N + Centro de Alianza Lv.N).*
-  - **Materiales Comunes y Tiempos Base:** Además de Luminio y Composite, cada nivel P1–P10 consume millones de recursos comunes (Comida, Madera, Hierro, Petróleo) y cientos de horas base de construcción sin aceleradores. Los iconos oficiales del juego están integrados en `/recursos/Item_Food.webp` (saco de grano), `/recursos/Item_Wood.webp` (tablones con precinto), `/recursos/Item_Iron.webp` (bloque motor con engranajes) y `/recursos/Item_Oil.webp` (bidón rojo de 20L). La calculadora en `/herramientas` suma automáticamente estos recursos en tiempo real tanto a nivel global como por fase y por paso.
-  - **Lógica de Requisitos Previos:** Al seleccionar un nivel actual N (ej. P3), los edificios sin nivel personalizado asumen por defecto el nivel base `N - 1` (ej. P2), evitando que la hoja de ruta pida de forma redundante pasos ya completados de prestigios inferiores (como P1 o P2).
-  - **Soporte Trilingüe Completo (i18n ES/EN/JA):** La suite completa de herramientas en `/herramientas` (Mapa y Calculadora de Mansión de Luminio P1–P10, Calculadora de Entrenamiento y Aceleradores con autofill OCR, Simulador de Tesoros Míticos, Calculadora de Refinado de Joyas, Árbol de Investigación de Luminio y Consola de IA Táctica Red Queen) cuenta con localización integral e interactiva en Español, Inglés y Japonés sin fallbacks en texto duro.
-  - **Guía Dedicada 1 a 30 (`/guias/mansion-nivel-1-a-30`):** Dossier táctico completo con tabla interactiva filtrable por rangos (1-10, 11-20, 21-30), buscador por requisitos, poder de combate (CP) ganado y enlace directo a la calculadora.
-- **Investigación de Luminio (`/herramientas`):** Árbol tecnológico de 3 ramas (Atacante, Defensor, Ranger) que consume *Polvo de Luminio (Luminium Powder)* y *Piedras de Luminio (Lumi Stones)*. Los niveles de investigación se desbloquean según el nivel del *Laboratorio de Luminio (Lumi Lab)* (que a su vez requiere Mansión). Total de investigación por rama: 27,314 de Polvo (x3 ramas = 81,942 Polvo) y 21,010 Piedras (x3 ramas = 63,032 Piedras, ratio exacto `Polvo / 1.3`).
-- **Equipamiento y Armas Exclusivas (/heroes/:id):** Cada operativo equipa 4 piezas (*Arma Grande*, *Pistola*, *Revólver*, *Cuchillo*) más un **Arma Exclusiva** (nivel 0 a 10) para operativos Legendarios que desbloquea habilidades únicas. Subir equipo de +1 a +20 consume un total de 2,100 partes de mejora (+1=10, +2=20, ..., +20=200). A partir de Tier 10+ (+11 a +20), se exigen **Armas Legendarias** (representadas por el *Maletín de Arma Legendaria a Elección* Item_Custom_Box_Equipment_02.webp): +11=1, +12=2, +13=3, +14=4, +15=5, +16=6, +17=7, +18=8, +19=9, +20=10 (subtotal de 55 armas legendarias por ranura militar, 220 totales por operativo). Las armas exclusivas consumen 275 fragmentos de nivel 1 al 10.
-- **Centro de Conversores Tácticos (`/conversores`):** Hub especializado de conversión y gestión de inventario:
-  - **Tienda de Intercambio de Tesoros (*Treasure Exchange*):** Ratios oficiales con cupos semanales (*Weekly Cap*):
-    - `10 Planos (Blueprints)` ➔ `1 Pulidor Avanzado (Advance Polish)` (Límite: 500/sem)
-    - `1 Plano` ➔ `3 Pulidores (Polish)` (Límite: 500/sem)
-    - `1 Plano` ➔ `300 Fragmentos Dorados (Gold Frags)` (Límite: 500/sem)
-    - `10 Pulidores` ➔ `1 Plano` (Límite: 50/sem)
-    - `1 Pulidor` ➔ `50 Fragmentos Dorados` (Límite: 1,000/sem)
-    - `1,000 Fragmentos Dorados` ➔ `1 Plano` (Límite: 50/sem)
-    - `200 Fragmentos Dorados` ➔ `1 Pulidor` (Límite: 500/sem)
-    - Calculadora bidireccional que proyecta el número exacto de reseteos semanales (lunes 00:00 UTC) necesarios si se excede el cupo.
-  - **Calculadora de Aceleradores (*Speedup Converter*):** Desglose y suma de aceleradores en 10 denominaciones (1m a 3d) en 5 categorías (Universal, Construcción, Investigación, Tropa, Hospital), cálculo en días/horas/minutos, puntos estimados para Cumbre de Ases (~30 pts/min) y comprobador inverso de tiempo para proyectos.
-  - **Mochila de Recursos Seguros (*Safe Resource Packs*):** Cuantificador de cajas de inventario (1K, 10K, 50K, 150K, 500K, 1.5M, 5M) para Comida, Madera, Hierro, Petróleo y Maletines de Selección. Blindaje táctico: los recursos en mochila son inmunes a saqueos enemigos en ataques a la base.
-  - **Conversor de Luminio (*Luminio Powder ⇄ Stones*):** Conversión bidireccional con ratio exacto 1.3 (`Piedras = Polvo / 1.3` | `Polvo = Piedras * 1.3`).
-  - **Soporte Trilingüe Completo (i18n ES/EN/JA):** La sección `/conversores` cuenta con localización integral e interactiva en Español, Inglés y Japonés (cabecera SEO, pestañas, modo de cálculo de tesoros, notas de eficiencia, aceleradores, mochila de recursos seguros, comprobador inverso y copiado en portapapeles).
+---
 
-## 3. Eventos Principales del Juego
-- **Repeler a Mortem (`/guias/repeler-a-mortem`):** Jefe mundial de alianza con 3 formas evolutivas. Día 1-2: misiones de radar (Huellas de Mortem). Combate: Fase de Escudo (solo se rompe con Rallies/Concentraciones) y Fase de Aturdimiento/Stun (ventana para ataques individuales rápidos).
-- **Cumbre de Ases / Ace Summit (`/guias/cumbre-de-ases`):** Evento competitivo por fases diarias donde se puntúa entrenando tropas, usando aceleradores, recolectando recursos y mejorando equipo.
-- **Guerra de Hierbas (`/guias/guerra-de-hierbas`):** Evento PvP/Alianza de control de zonas y recolección táctica de hierbas (Verdes, Rojas, Amarillas).
-- **Bingo de Temporada & Recarga de Temporada (`v1.10.1`):** Tableros de recompensas progresivas por temporada (Season 01 y Season 02) y bonificaciones de recarga.
-- **Eventos Hot Time (`v1.10.1`):** Ventanas de bonificación global para *Construcción*, *Investigación* y *Entrenamiento de Tropas*.
+## 2. Sistemas de Progresión y Optimización
+
+### A. Llaveros del Maletín Attaché (`/llaveros` — Rebalanceo `v1.12.0`)
+Accesorios tácticos divididos por rareza (*Común*, *Poco Común*, *Raro*, *Épico*, *Legendario*). Hasta 3 ranuras equipables:
+- **Potenciador en Posesión (Estadística Principal):** Exclusivo de rarezas **Épica** y **Legendaria** (`KeyRingMainBuffSetSheet`). Aplica pasivamente desde el inventario sin necesidad de equiparlo.
+  - *Regla Oficial de Duplicados (`UI_LORD_KEY_RING_BUFF_LIST_POPUP_DESC`):* De los potenciadores en posesión con el mismo nombre, solo se aplica **1 con el valor más alto**.
+- **Fórmula de Porcentajes Mín–Máx (`v1.12.0`):** Cada estadística suma dos tablas de `BuffLevelKindSheet`:
+  1. `CreationBuffkind`: **5 candidatos iniciales** al obtener el llavero, cada uno con **20% de probabilidad exacta** (`KeyRingCreationProbSheet`: `[20, 20, 20, 20, 20]`).
+  2. `Buffkind`: **Crecimiento fijo por nivel** hasta el Nivel Máximo actual (**Nv. 30**).
+  - *Salto `v1.12.0` en Llaveros de Combate (~3.3x):* Los **12 Llaveros principales de combate** escalaron a **`+12.13%–+12.53%`** en Legendario Nv. 30 (y **`+9.86%–+10.21%`** en Épico Nv. 30), frente al antiguo `+3.90%–+4.30%` de `v1.10.1`. Construcción, Investigación, Entrenamiento, Hospital y Recolección mantuvieron sus escalas base (`+4.68%–+8.60%` Leg).
+- **Curva Oficial de EXP Nv. 1 ➔ 30 (`KeyRingLevelSheet` `v1.12.0`):**
+  - La columna `Exp` representa la EXP por paso de nivel; la **EXP acumulada real** es `sum(Exp[1..N])`:
+  - Nivel 1 a 10: **`27,000 EXP` acumuladas** (`6,480` paso 9➔10, idéntico a `v1.10.1`).
+  - Nivel 1 a 20: **`419,460 EXP` acumuladas** (`69,243` paso 19➔20).
+  - Nivel 1 a 30: **`3,049,306 EXP` acumuladas** (`418,862` paso 29➔30; en `v1.10.1` el total acumulado era `1,560,390 EXP`).
+- **Poder de Combate (CP) a Nv. 30 (`v1.12.0` vs `v1.10.1`):**
+  - *Común (1 ranura):* Nv.10 = `18,660` | Nv.20 = `87,128` | Nv.30 = **`456,851 CP`** (`36,660` en `v1.10.1`).
+  - *Poco Común (2 ranuras):* Nv.10 = `44,760` | Nv.20 = `209,012` | Nv.30 = **`1,095,855 CP`** (`85,560` en `v1.10.1`).
+  - *Raro (2–3 ranuras):* Nv.10 = `63,900` | Nv.20 = `298,373` | Nv.30 = **`1,564,459 CP`** (`123,900` en `v1.10.1`).
+  - *Épico (3–4 ranuras):* Nv.10 = `107,370` | Nv.20 = `501,341` | Nv.30 = **`2,628,731 CP`** (`212,970` en `v1.10.1`).
+  - *Legendario (3–4 ranuras):* Nv.10 = `128,220` | Nv.20 = `598,693` | Nv.30 = **`3,139,200 CP`** (`255,420` en `v1.10.1`).
+- **Catálogo de 96 Sub-Estadísticas Equipables (`480` registros en `llaverosSubstats.json`):**
+  - Categorías: *Rally*, *Ataque a Base*, *Defensa de Base*, *Guerra de Hierbas*, *Lab. de Vacunas* y *Saint Vale*.
+  - En `v1.12.0`, las 96 sub-stats de combate escalaron ~3.3x (ej. `+13.39%–+14.45%` ➔ **`+47.14%–+48.20%`**), mientras las 14 sub-stats de economía/recolección mantuvieron su escala base.
+- **Sistema de Recalibración y Reroll (`v1.12.0`):**
+  - **Herramienta para cambiar potenciadores de llavero (`300006` / `Item_Key_Ring_Buff_Change.webp`):** Recalibra el **valor numérico** de una sub-estadística manteniendo el tipo de buff.
+  - **Cupón para cambiar el valor de los Potenciadores del llavero (`300008` / `Item_Key_Ring_Buff_Reroll.webp`):** Cambia aleatoriamente el **tipo de sub-potenciador** equipado.
+
+### B. Tesoros Míticos (`/herramientas` — Calibrados con `LordTreasureSheet` y Excel)
+Artefactos mejorados con *Fragmentos Dorados*, *Pulidores*, *Planos* y *Pulidores Avanzados* desde `Common` hasta `Mythic++++ T4` (`46` niveles por pieza × `6` piezas):
+- **Corrección Auditoría Excel (`treasures.ts`):** Corregidas las 16 filas de `Mythic T1` a `Mythic+++ T4` donde el 4.º sub-paso costaba más que los 3 primeros (ej. `Mythic T1`: `530 / 85 / 10`, `Mythic+++ T4`: `1,070 / 180 / 25`; `Mythic++++ T4`: `180,000 / 1,950 / 325 / 40`).
+- **Total Exacto (×1 pieza / ×6 piezas):** `2,150,000` (`12,900,000`) Fragmentos, `24,320` (`145,920`) Pulidores, `4,670` (`28,020`) Planos y `440` (`2,640`) Pulidores Avanzados.
+
+### C. Joyas y Gemas (`/herramientas`)
+Se refinan hasta `Mythic++++` (`18` slots totales):
+- Coste exacto por slot (`16` rangos verificados): `5,035` *Joyas en Bruto*, `5,350` *Herramientas de Tallado*, `260` *Herramientas Avanzadas* (`×18` slots = `90,630 / 96,300 / 4,680`).
+
+### D. Mansión 1–30 y Prestigio Luminio P1–P10 (`/herramientas` & `/guias/mansion-nivel-1-a-30`)
+Tras alcanzar Nv. 30 base (donde Mansión Nv. 20 y Nv. 30 requieren además `60,000` y `120,000` de *Rare Earth*), los edificios principales ascienden por `P1–P10` (`5` sub-etapas × `20%`):
+- Regla de requisitos para Mansión `P(N)`: **Centro de Alianza `Lv.(N-1)`** + edificio rotativo (*Laboratorio* P1 ➔ *Campo de Tiro* P2/P5/P8 ➔ *Cuartel Infantería* P3/P6/P9 ➔ *Taller Pesado* P4/P7/P10). Desde `P6` exige **Luminium Composite** además de Piedras de Luminio y millones de Comida, Madera, Hierro y Petróleo.
+
+### E. Investigación de Luminio (`/herramientas`)
+Árbol de 3 ramas (*Atacante*, *Defensor*, *Ranger*) vinculado al nivel del *Lumi Lab* (`Lv.8 = 988`):
+- **Coste verificado (1 rama / 3 ramas):** `27,314` (`81,942`) *Polvo de Luminio* y `21,010` (`63,032`) *Piedras de Luminio* (ratio exacto `Polvo / 1.3`).
+- **Requisitos Oficiales por Nivel (`ResearchLevelSheet` `v1.12` — `src/data/luminio.ts`):** No exige subir los nodos padre al máximo para avanzar:
+  - *Entrenamiento de Líder (1–5):* Lab P1.
+  - *Disparo/Golpe/Bombardeo & Salud (1–8):* Nv.1 pide Líder `3`, Nv.2 Lab `P2`, Nv.4 Líder `4`, Nv.5 Lab `P3` + Líder `5`, Nv.7 Lab `P4`, Nv.8 Lab `P5`.
+  - *Unidad de Luminio (1–12):* Nv.1 pide Lab `P4` + ambos padres `6`, Nv.4 Lab `P5`, Nv.7 padres `7`, Nv.8 padres `8`.
+  - *Laterales Concentrado/Armadura/Escudo (1–12):* Nv.1 pide Lab `P3` + padre `6`, Nv.3 Lab `P4`, Nv.7 Lab `P5` + padre `7`, Nv.8 padre `8`.
+  - *Tropa T11 (1/1) & Post-T11 (1–10):* Lab `P5` + los 3 nodos de fila 2 en `12/12`.
+
+### F. Héroes, Equipamiento +20 y Centro de Conversores (`/heroes/:id`, `/conversores`)
+- **Despertar de Operativos (Archivos / Contratos):** Reclutar (`10`) + `0★→6★` (`1,075` archivos acumulados) y EXP Nv. 1➔80 (`23,842,540 EXP`).
+- **Equipamiento Normal (+1 a +20):** Nv. 0➔100 (`73,320 EXP` por slot), `2,100` Piezas de mejora (`+1..+20`) y `55` *Armas Legendarias* (`+11..+20`, ×4 slots = `220`). **Arma Exclusiva Nv. 1–10:** `275` fragmentos.
+- **Conversores Tácticos (`/conversores`):** 7 reglas de *Intercambio de Tesoros* con cupo semanal (`50/500/1,000`), Aceleradores (`~30 pts/min` Cumbre de Ases), *Mochila de Recursos Seguros* y *Luminio (1.3)*.
+
+---
+
+## 3. Sistema de Ruinas y Villanos Maestros (`v1.12.0` — `/guias/ruinas-y-villanos-maestros`)
+- **Nuevo Edificio de Asentamiento:** **Ruinas** (`T_Villain_Base_01.webp`, `Villain_BG_01_High.webp`).
+- **Costes Exactos de Habilidad (`7501` *Mejorador de habilidad*) y Ruptura (`7502/7503/7504` *Poción de avance I / II / III*):**
+  - **Jack Krauser (Villano Tipo 1 — Tope Nv. 70 / Skill 7):** `541,815` Mejoradores | `1,993` Poción I | `425` Poción II | `128` Poción III.
+  - **Excella Gionne (Villano Tipo 1 — Tope Nv. 80 / Skill 8):** `840,135` Mejoradores | `2,873` Poción I | `625` Poción II | `248` Poción III.
+  - **Albert Wesker (Arch-Villano Maestro Tipo 2 — Tope Nv. 100 / Skill 10):** `1,954,025` Mejoradores | `6,161` Poción I | `1,251` Poción II | `698` Poción III.
+- **Mecánica de Despertar (`Catalizador normal 7505` vs `Catalizador avanzado 7506`):** Probabilidades oficiales (`Sube / Igual / Baja`):
+  - **Común (Tope `0.15`, Nv. 1):** `70% / 25% / 5%` Normal — `90% / 5% / 5%` Avanzado.
+  - **Poco Común (Tope `0.30`, Nv. 20):** `55% / 40% / 5%` Normal — `80% / 15% / 5%` Avanzado.
+  - **Raro (Tope `0.50`, Nv. 30):** `40% / 55% / 5%` Normal — `65% / 30% / 5%` Avanzado.
+  - **Épico (Tope `0.75`, Nv. 40):** `25% / 70% / 5%` Normal — `50% / 45% / 5%` Avanzado.
+  - **Legendario (Tope `1.00`, Nv. 50):** `15% / 80% / 5%` Normal — `35% / 60% / 5%` Avanzado.
+
+---
+
+## 4. Sistema de Aspectos de Héroe (`HeroSkin` — `v1.12.0`)
+- **Aspectos Oficiales (100 niveles c/u, bonos +5%–+50% en stat de tropa y estadísticas globales):**
+  - Claire Redfield: `Elza Walker` (`Portrait_CLAIRE_L01_SKIN_01.webp`)
+  - Ashley Graham: `Armadura de Caballero` (`Portrait_ASHLEY_L01_SKIN_01.webp`)
+  - Ada Wong: `Vestido de noche` (`Portrait_ADA_L01_SKIN_01.webp`)
+- **Moneda:** *Puntos de aspecto de héroe* (`Item_Point_HeroSkin.webp`).
+
+---
+
+## 5. Eventos Principales del Juego
+- **Repeler a Mortem (`/guias/repeler-a-mortem`):** Jefe mundial de alianza (Fases de Radar, Escudo vs Rallies y Aturdimiento).
+- **Cumbre de Ases / Ace Summit Remodelado 7 Días (`/guias/cumbre-de-ases`, `/herramientas?tab=training`):** 7 días oficiales (`EventPointsCalculator.tsx` & `eventPointsData.ts`): D1 Poder/Luminio (`15,000` Compuesto, `1,000` Piedra, `600` Polvo, `10` CP Const/Inv, `1` CP Tropas), D2 Ruleta (`3,000`) + Archivos (`1k/2k/10k/150k`) + Recolección (`4 pts`), D3 Entrenar Tropas T1–T11 (`6..103 pts/ud` + OCR), D4 Kits Míticos (`20,000`) + Joyas (`50/pt`) + Recolección/Inv, D5 Poder/Luminio + Comp. Equipamiento (`5,000`) + Frag. Exclusiva (`10,000`), D6 Tesoros (`25/pt`) + Infectados (`600`) + B.O.W. (`1,500`) + Pociones I/II/III (`600/3k/6k`) + Catalizadores (`1k/12k`), D7 Luminio + Archivos + Aceleradores (`30 pts/min`).
+- **Guerra de Hierbas (`/guias/guerra-de-hierbas`):** Control de zonas y hierbas Verdes/Rojas/Amarillas.
+- **Copa Lab. Vacunas, 1er Aniversario, Minijuego Plinko, Bingo de Temporada y Hot Time (`v1.10.1`–`v1.12.0`).**
+
+---
+
+## 6. Estado de Sistemas Fase 2 (v1.12.0 — Implementados + QA Visual)
+Todos los sistemas de progresión mítica y calculadoras de **Fase 2** derivados de `v1.12.0` y `RESU_Reference_Sheet.xlsx` quedaron integrados (detalle técnico completo en `docs/second-brain/05_PHASE2_MYTHIC_SYSTEMS_V1_12.md`):
+0. **Estado del QA Visual:**
+   - *Resuelto (`src/utils/unitIcons.ts`):* Mapeo unificado de clases (`Atacante`, `Ranger`, `Defensor`) en `Operativos.tsx`, `OperativoDetalle.tsx`, `TierList.tsx`, `Comparador.tsx` y `LuminioTree.tsx`, además de `initReactI18next` en `AdminDashboard.test.tsx`.
+   - *Único Pendiente Externo (`P2-0` — Artes verticales cuerpo completo Gen 6):* Sustituir `Portrait_*.webp` (`128×128`) de `albert-wesker`, `agente-leon` y `ada-re4` en `imageUrl` cuando se ensamblen/capturen sus renders Spine `2048×2048` en `public/operativos/`.
+1. **Equipamiento Mítico `Nv. 101–200` (IMPLEMENTADO en `EquipamientoView.tsx` & `weaponCalculators.ts`):** Soporte completo hasta `Nv. 200` (`1,568,474` EXP total `0→200`, `+20` sync, `150` Kits Míticos ID `7304`, `35` armas legendarias extra, hitos `120/140/160/180/200`) + **Explorador de 25 Edificios Nv. 1–30, Sub-etapas `.1–.5` y `Rare Earth`** en `MansionCalculator.tsx`.
+2. **Aspectos / Skins de Héroe `HeroSkin` Lv. 1–100 (IMPLEMENTADO en `HeroSkinView.tsx` & `heroSkins.ts`):** Tarjeta interactiva en `/heroes/claire`, `/heroes/ashley` y `/heroes/ada` (`+5% → +50%` ATK Todas las Tropas, `49,690` Monedas `44001`, `950` Archivos, `105,000 → 1,050,000` BP).
+3. **Calculadora de Villanos y Simulador de Despertar (IMPLEMENTADO en `VillainsCalculator.tsx` & `/herramientas?tab=villains`):** Curvas completas de Krauser (`1–70`), Excella (`1–80`) y Wesker (`1–100`) + matriz de Despertar Normal (`7505`) y Avanzado (`7506`).
+4. **Crecimiento Mítico `Hero Lv. 80→100` & `6★→8★` (IMPLEMENTADO en `OperativoDetalle.tsx`, `Comparador.tsx`, `calculators.ts` & `operativos.json`):** `107,182,540` EXP (`1→100`), `2,100` archivos (`6★→8★`), `145` Archivos Míticos (`Item 7203` / `50:1`), Pasiva Mítica `5% → 100%` (`Icon_Vip_Skill_04.webp`) y toggle comparativo `Nv. 80 vs Nv. 100` + `Aspecto +50%` en `/comparador`.
+5. **Economía y Meta Fase 2 (IMPLEMENTADO):** `723` Investigaciones Base (`WAR/DEVELOPMENT/ECONOMY`) + CP real de Luminio (`54,012,000` total ×3 ramas) en `Calculadoras.tsx` & `LuminioTree.tsx`; Conversor de Joyas `2:1 / 40:1` y Archivos `50:1` en `Conversores.tsx` (`jewels_files`) con presets `×1 / ×3 / ×6 / ×18`; `14` Sub-stats de Economía (`550` filas totales / `110` sub-stats) en `/llaveros`; y Checklist de `146` Misiones `Alliance Bond` en `/guias/cumbre-de-ases`.

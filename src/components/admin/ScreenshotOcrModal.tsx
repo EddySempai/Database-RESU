@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
+import { TACTICAL_EASE } from '../MotionPrimitives';
 import { 
   Camera, Upload, Sparkles, Check, AlertCircle, Trash2, Plus, 
   Key, RefreshCw, X, CheckCircle2, Shield, Edit3, FileSpreadsheet,
@@ -475,8 +477,18 @@ export const ScreenshotOcrModal: React.FC<ScreenshotOcrModalProps> = ({
   const matchedCount = extractedRows.filter(r => Boolean(r.memberId)).length;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-fade-in overflow-y-auto">
-      <div className="bg-[#0c0c0c] border border-gray-800 w-full max-w-4xl shadow-[0_0_50px_rgba(255,42,42,0.15)] flex flex-col max-h-[92vh] rounded-sm relative">
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.2 }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md overflow-y-auto"
+    >
+      <motion.div
+        initial={{ opacity: 0, scale: 0.94, y: 18 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.28, ease: TACTICAL_EASE }}
+        className="bg-[#0c0c0c] border border-gray-800 w-full max-w-4xl shadow-[0_0_50px_rgba(255,42,42,0.18)] flex flex-col max-h-[92vh] rounded-sm relative overflow-hidden"
+      >
         
         {/* Header */}
         <div className="p-4 sm:p-5 border-b border-gray-800 flex flex-col sm:flex-row items-start sm:items-center justify-between bg-black/50 gap-4 sm:gap-0">
@@ -1108,7 +1120,7 @@ export const ScreenshotOcrModal: React.FC<ScreenshotOcrModalProps> = ({
             </div>
           )}
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 };

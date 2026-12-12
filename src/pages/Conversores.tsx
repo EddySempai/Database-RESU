@@ -2,6 +2,7 @@
 import React, { useState, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion, AnimatePresence } from 'framer-motion';
+import { TACTICAL_SPRING } from '../components/MotionPrimitives';
 import { 
   ArrowRightLeft, 
   Clock, 
@@ -25,7 +26,7 @@ import { useTranslation } from 'react-i18next';
 import { useSound } from '../contexts/SoundContext';
 import { 
   TREASURE_ITEMS, 
-  TREASURE_EXCHANGE_RULES, 
+  TREASURE_EXCHANGE_RULES,
   SPEEDUP_CATEGORIES,
   SPEEDUP_DENOMINATIONS,
   formatMinutesToDuration,
@@ -44,11 +45,16 @@ import type {
 } from '../data/conversoresData';
 import { MANSION_LUMI_STATS } from '../data/mansionData';
 import type { PrestigeLevel } from '../data/mansionData';
+import { PHASE2_EXCHANGE_RULES } from '../data/exchangeRulesP2';
 
 const Conversores: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { playHover, playClick } = useSound();
-  const [activeTab, setActiveTab] = useState<'treasures' | 'speedups' | 'resources' | 'luminio' | 'equipment'>('treasures');
+  const [activeTab, setActiveTab] = useState<'treasures' | 'speedups' | 'resources' | 'luminio' | 'equipment' | 'jewels_files'>('treasures');
+  const [selectedP2RuleId, setSelectedP2RuleId] = useState<string>(PHASE2_EXCHANGE_RULES[0].id);
+  const [p2Mode, setP2Mode] = useState<'input' | 'output'>('input');
+  const [p2Amount, setP2Amount] = useState<number>(100);
+  const currentLang = (i18n.language || 'es').slice(0, 2);
 
   // Helpers de localización
   const getItemName = (itemKey: TreasureItemType) => {
@@ -386,66 +392,121 @@ ${t('converters.clipboard.source')}`;
           <button
             onClick={() => { playClick(); setActiveTab('treasures'); }}
             onMouseEnter={playHover}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs sm:text-sm transition-all duration-200 cursor-pointer ${
+            className={`relative flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs sm:text-sm transition-colors duration-200 cursor-pointer ${
               activeTab === 'treasures'
-                ? 'bg-purple-600 text-white shadow-[0_0_15px_rgba(168,85,247,0.4)] border border-purple-400/40'
+                ? 'text-white'
                 : 'text-gray-400 hover:text-white hover:bg-neutral-900 border border-transparent'
             }`}
           >
-            <ArrowRightLeft size={16} />
-            <span>{t('converters.tabs.treasures')}</span>
+            {activeTab === 'treasures' && (
+              <motion.span
+                layoutId="conversores-active-tab"
+                transition={TACTICAL_SPRING}
+                className="absolute inset-0 rounded-xl bg-purple-600 shadow-[0_0_15px_rgba(168,85,247,0.4)] border border-purple-400/40 -z-10"
+              />
+            )}
+            <ArrowRightLeft size={16} className="relative z-10" />
+            <span className="relative z-10">{t('converters.tabs.treasures')}</span>
           </button>
 
           <button
             onClick={() => { playClick(); setActiveTab('speedups'); }}
             onMouseEnter={playHover}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs sm:text-sm transition-all duration-200 cursor-pointer ${
+            className={`relative flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs sm:text-sm transition-colors duration-200 cursor-pointer ${
               activeTab === 'speedups'
-                ? 'bg-amber-600 text-white shadow-[0_0_15px_rgba(217,119,6,0.4)] border border-amber-400/40'
+                ? 'text-white'
                 : 'text-gray-400 hover:text-white hover:bg-neutral-900 border border-transparent'
             }`}
           >
-            <Clock size={16} />
-            <span>{t('converters.tabs.speedups')}</span>
+            {activeTab === 'speedups' && (
+              <motion.span
+                layoutId="conversores-active-tab"
+                transition={TACTICAL_SPRING}
+                className="absolute inset-0 rounded-xl bg-amber-600 shadow-[0_0_15px_rgba(217,119,6,0.4)] border border-amber-400/40 -z-10"
+              />
+            )}
+            <Clock size={16} className="relative z-10" />
+            <span className="relative z-10">{t('converters.tabs.speedups')}</span>
           </button>
 
           <button
             onClick={() => { playClick(); setActiveTab('resources'); }}
             onMouseEnter={playHover}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs sm:text-sm transition-all duration-200 cursor-pointer ${
+            className={`relative flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs sm:text-sm transition-colors duration-200 cursor-pointer ${
               activeTab === 'resources'
-                ? 'bg-emerald-600 text-white shadow-[0_0_15px_rgba(16,185,129,0.4)] border border-emerald-400/40'
+                ? 'text-white'
                 : 'text-gray-400 hover:text-white hover:bg-neutral-900 border border-transparent'
             }`}
           >
-            <Package size={16} />
-            <span>{t('converters.tabs.resources')}</span>
+            {activeTab === 'resources' && (
+              <motion.span
+                layoutId="conversores-active-tab"
+                transition={TACTICAL_SPRING}
+                className="absolute inset-0 rounded-xl bg-emerald-600 shadow-[0_0_15px_rgba(16,185,129,0.4)] border border-emerald-400/40 -z-10"
+              />
+            )}
+            <Package size={16} className="relative z-10" />
+            <span className="relative z-10">{t('converters.tabs.resources')}</span>
           </button>
 
           <button
             onClick={() => { playClick(); setActiveTab('luminio'); }}
             onMouseEnter={playHover}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs sm:text-sm transition-all duration-200 cursor-pointer ${
+            className={`relative flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs sm:text-sm transition-colors duration-200 cursor-pointer ${
               activeTab === 'luminio'
-                ? 'bg-yellow-600 text-white shadow-[0_0_15px_rgba(202,138,4,0.4)] border border-yellow-400/40'
+                ? 'text-white'
                 : 'text-gray-400 hover:text-white hover:bg-neutral-900 border border-transparent'
             }`}
           >
-            <Gem size={16} />
-            <span>{t('converters.tabs.luminio')}</span>
+            {activeTab === 'luminio' && (
+              <motion.span
+                layoutId="conversores-active-tab"
+                transition={TACTICAL_SPRING}
+                className="absolute inset-0 rounded-xl bg-yellow-600 shadow-[0_0_15px_rgba(202,138,4,0.4)] border border-yellow-400/40 -z-10"
+              />
+            )}
+            <Gem size={16} className="relative z-10" />
+            <span className="relative z-10">{t('converters.tabs.luminio')}</span>
           </button>
 
           <button
             onClick={() => { playClick(); setActiveTab('equipment'); }}
             onMouseEnter={playHover}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs sm:text-sm transition-all duration-200 cursor-pointer ${
+            className={`relative flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs sm:text-sm transition-colors duration-200 cursor-pointer ${
               activeTab === 'equipment'
-                ? 'bg-blood-red text-white shadow-[0_0_15px_rgba(255,0,0,0.4)] border border-red-500/40'
+                ? 'text-white'
                 : 'text-gray-400 hover:text-white hover:bg-neutral-900 border border-transparent'
             }`}
           >
-            <Crosshair size={16} />
-            <span>{t('converters.tabs.equipment')}</span>
+            {activeTab === 'equipment' && (
+              <motion.span
+                layoutId="conversores-active-tab"
+                transition={TACTICAL_SPRING}
+                className="absolute inset-0 rounded-xl bg-blood-red shadow-[0_0_15px_rgba(255,0,0,0.4)] border border-red-500/40 -z-10"
+              />
+            )}
+            <Crosshair size={16} className="relative z-10" />
+            <span className="relative z-10">{t('converters.tabs.equipment')}</span>
+          </button>
+
+          <button
+            onClick={() => { playClick(); setActiveTab('jewels_files'); }}
+            onMouseEnter={playHover}
+            className={`relative flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs sm:text-sm transition-colors duration-200 cursor-pointer ${
+              activeTab === 'jewels_files'
+                ? 'text-white'
+                : 'text-gray-400 hover:text-white hover:bg-neutral-900 border border-transparent'
+            }`}
+          >
+            {activeTab === 'jewels_files' && (
+              <motion.span
+                layoutId="conversores-active-tab"
+                transition={TACTICAL_SPRING}
+                className="absolute inset-0 rounded-xl bg-indigo-600 shadow-[0_0_15px_rgba(99,102,241,0.4)] border border-indigo-400/40 -z-10"
+              />
+            )}
+            <Layers size={16} className="relative z-10" />
+            <span className="relative z-10">{t('converters.tabs.jewels_files', 'Joyas & Archivos Míticos')}</span>
           </button>
         </div>
       </div>
@@ -453,6 +514,182 @@ ${t('converters.clipboard.source')}`;
       {/* CONTENT TABS */}
       <div className="max-w-6xl mx-auto px-4">
         <AnimatePresence mode="wait">
+          {/* ============================================================ */}
+          {/* TAB 6: INTERCAMBIO DE JOYAS (2:1 / 40:1) Y ARCHIVOS MÍTICOS (50:1) */}
+          {/* ============================================================ */}
+          {activeTab === 'jewels_files' && (() => {
+            const p2Rule = PHASE2_EXCHANGE_RULES.find(r => r.id === selectedP2RuleId) || PHASE2_EXCHANGE_RULES[0];
+            const ratio = p2Rule.inputAmount / p2Rule.outputAmount;
+            const consumedInput = p2Mode === 'input' ? p2Amount : p2Amount * ratio;
+            const producedOutput = p2Mode === 'input' ? Math.floor(p2Amount / ratio) : p2Amount;
+            const tradesUsed = Math.ceil(producedOutput / p2Rule.outputAmount);
+            const weeksNeeded = p2Rule.weeklyLimit > 0 ? Math.ceil(tradesUsed / p2Rule.weeklyLimit) : 0;
+            const getRuleIn = (r: typeof p2Rule) => currentLang === 'ja' ? r.inputLabelJa : currentLang === 'en' ? r.inputLabelEn : r.inputLabelEs;
+            const getRuleOut = (r: typeof p2Rule) => currentLang === 'ja' ? r.outputLabelJa : currentLang === 'en' ? r.outputLabelEn : r.outputLabelEs;
+            const getRuleNote = (r: typeof p2Rule) => currentLang === 'ja' ? r.noteJa : currentLang === 'en' ? r.noteEn : r.noteEs;
+
+            return (
+              <motion.div
+                key="jewels-files-tab"
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -15 }}
+                className="bg-neutral-950/90 border border-indigo-500/30 rounded-2xl p-4 sm:p-8 backdrop-blur-md shadow-2xl space-y-6"
+              >
+                <div className="border-b border-neutral-800 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <h2 className="text-xl sm:text-2xl font-bebas tracking-wide text-white flex items-center gap-2">
+                      <Layers className="text-indigo-400" size={22} />
+                      {t('converters.p2.title', 'Intercambio de Joyas (2:1 / 40:1) y Archivos Míticos (50:1)')}
+                    </h2>
+                    <p className="text-xs sm:text-sm text-gray-400 font-inter">
+                      {t('converters.p2.desc', 'Calcula exactamente los materiales semanales necesarios para tallar Joyas Míticas y canjear Archivos Míticos.')}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {PHASE2_EXCHANGE_RULES.map(rule => {
+                    const isSel = rule.id === selectedP2RuleId;
+                    return (
+                      <button
+                        key={rule.id}
+                        type="button"
+                        onClick={() => {
+                          playClick();
+                          setSelectedP2RuleId(rule.id);
+                          setP2Amount(rule.category === 'hero_file' ? (p2Mode === 'output' ? 145 : 7250) : rule.inputAmount * 10);
+                        }}
+                        className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
+                          isSel
+                            ? 'bg-indigo-950/40 border-indigo-400 shadow-[0_0_15px_rgba(99,102,241,0.25)]'
+                            : 'bg-neutral-900/60 border-neutral-800 hover:border-neutral-600'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2 mb-2">
+                          <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-black/60 border border-indigo-500/30 text-indigo-300">
+                            {rule.category === 'jewel' ? 'Joya' : 'Héroe Mítico'}
+                          </span>
+                          <span className="text-[10px] font-mono text-amber-300">
+                            Máx. {rule.weeklyLimit}/sem
+                          </span>
+                        </div>
+                        <div className="text-xs font-mono font-bold text-white flex items-center gap-1.5 flex-wrap">
+                          <span>{getRuleIn(rule)}</span>
+                          <ArrowRight size={12} className="text-gray-500" />
+                          <span className="text-indigo-300">{getRuleOut(rule)}</span>
+                        </div>
+                        <div className="text-[11px] font-mono text-gray-400 mt-1">
+                          Tasa <strong className="text-amber-300">{rule.inputAmount}</strong> ➔ <strong className="text-emerald-300">{rule.outputAmount}</strong>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 p-4 sm:p-6 rounded-2xl bg-neutral-900/50 border border-neutral-800">
+                  <div className="lg:col-span-6 space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-mono text-gray-400 uppercase">{t('converters.treasures.calc_mode')}</span>
+                      <div className="inline-flex p-1 rounded-lg bg-black/60 border border-neutral-800 text-xs font-mono">
+                        <button
+                          type="button"
+                          onClick={() => setP2Mode('input')}
+                          className={`px-3 py-1 rounded-md cursor-pointer ${p2Mode === 'input' ? 'bg-indigo-600 text-white' : 'text-gray-400'}`}
+                        >
+                          {t('converters.treasures.mode_have')}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setP2Mode('output')}
+                          className={`px-3 py-1 rounded-md cursor-pointer ${p2Mode === 'output' ? 'bg-indigo-600 text-white' : 'text-gray-400'}`}
+                        >
+                          {t('converters.treasures.mode_need')}
+                        </button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-mono text-gray-300 mb-1.5">
+                        {p2Mode === 'input' ? getRuleIn(p2Rule) : getRuleOut(p2Rule)}
+                      </label>
+                      <input
+                        type="number"
+                        min={1}
+                        value={p2Amount}
+                        onChange={e => setP2Amount(Math.max(1, Number(e.target.value) || 0))}
+                        className="w-full px-4 py-3 bg-neutral-950 border border-neutral-700 rounded-xl font-mono text-lg text-white focus:outline-none focus:border-indigo-400"
+                      />
+                    </div>
+
+                    <div className="flex flex-wrap gap-2">
+                      {p2Rule.category === 'hero_file' ? (
+                        [
+                          { label: '1 Sem (5 Míticos)', mode: 'output' as const, val: 5 },
+                          { label: '6★➔7★ (16 Míticos)', mode: 'output' as const, val: 16 },
+                          { label: '6★➔8★ (145 Míticos)', mode: 'output' as const, val: 145 },
+                        ].map(b => (
+                          <button
+                            key={b.label}
+                            type="button"
+                            onClick={() => { setP2Mode(b.mode); setP2Amount(b.val); }}
+                            className="px-2.5 py-1 rounded bg-indigo-950/50 border border-indigo-500/40 text-xs font-mono text-indigo-300 cursor-pointer hover:bg-indigo-900/50"
+                          >
+                            {b.label}
+                          </button>
+                        ))
+                      ) : (
+                        [50, 200, 1000, 2000].map(val => (
+                          <button
+                            key={val}
+                            type="button"
+                            onClick={() => { setP2Mode('input'); setP2Amount(val); }}
+                            className="px-2.5 py-1 rounded bg-neutral-950 border border-neutral-800 hover:border-indigo-400 text-xs font-mono text-gray-300 cursor-pointer"
+                          >
+                            {val.toLocaleString()} {t('converters.p2.input_unit', 'uds')}
+                          </button>
+                        ))
+                      )}
+                    </div>
+
+                    <div className="p-3 rounded-xl bg-neutral-950/70 border border-neutral-800 text-xs text-gray-400 font-inter flex items-start gap-2">
+                      <Info size={16} className="text-indigo-400 shrink-0 mt-0.5" />
+                      <span>{getRuleNote(p2Rule)}</span>
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-6 bg-black/40 p-4 sm:p-5 rounded-xl border border-neutral-800/80 space-y-3 flex flex-col justify-center">
+                    <div className="flex items-center justify-between p-3.5 rounded-xl bg-neutral-950 border border-neutral-800">
+                      <div className="flex items-center gap-3">
+                        <img src={p2Rule.inputIcon} alt="" className="w-9 h-9 object-contain shrink-0" />
+                        <div>
+                          <div className="text-xs font-mono text-gray-400">{t('converters.treasures.will_consume')}</div>
+                          <div className="text-xl font-mono font-bold text-amber-400">{consumedInput.toLocaleString()}</div>
+                          <div className="text-[11px] text-gray-500">{getRuleIn(p2Rule)}</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between p-3.5 rounded-xl bg-indigo-950/25 border border-indigo-500/40">
+                      <div className="flex items-center gap-3">
+                        <img src={p2Rule.outputIcon} alt="" className="w-9 h-9 object-contain shrink-0" />
+                        <div>
+                          <div className="text-xs font-mono text-indigo-300">{t('converters.treasures.will_receive', 'Recibirás')}</div>
+                          <div className="text-2xl font-mono font-bold text-emerald-400">{producedOutput.toLocaleString()}</div>
+                          <div className="text-[11px] text-gray-400">{getRuleOut(p2Rule)}</div>
+                        </div>
+                      </div>
+                      <div className="text-right font-mono">
+                        <span className="text-[10px] text-gray-400 block uppercase">Cupo semanal ({p2Rule.weeklyLimit}/sem)</span>
+                        <span className="text-lg font-bebas text-amber-300">{weeksNeeded} semanas</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })()}
+
           {/* ============================================================ */}
           {/* TAB 1: TIENDA DE INTERCAMBIO DE TESOROS                      */}
           {/* ============================================================ */}
@@ -578,7 +815,7 @@ ${t('converters.clipboard.source')}`;
                       </div>
                     </div>
 
-                    {/* PRESETS RÁPIDOS */}
+                    {/* PRESETS RÁPIDOS (Cantidades + Presets x1/x3/x6) */}
                     <div className="flex flex-wrap gap-2 pt-1">
                       <span className="text-[11px] font-mono text-gray-500 self-center">{t('converters.treasures.quick_add')}</span>
                       {[10, 50, 100, 500, 1000].map(val => (
@@ -588,6 +825,20 @@ ${t('converters.clipboard.source')}`;
                           className="px-2.5 py-1 rounded bg-neutral-950 border border-neutral-800 hover:border-neutral-700 text-xs font-mono text-gray-300 transition-colors cursor-pointer"
                         >
                           +{val}
+                        </button>
+                      ))}
+                      {[
+                        { label: '×1 Base', mult: 1 },
+                        { label: '×3 Tesoros', mult: 3 },
+                        { label: '×6 Tesoros', mult: 6 },
+                      ].map(m => (
+                        <button
+                          key={m.label}
+                          type="button"
+                          onClick={() => setExchangeAmount(currentRule.inputAmount * m.mult * 10)}
+                          className="px-2.5 py-1 rounded bg-purple-950/40 border border-purple-500/30 hover:border-purple-400 text-xs font-mono text-purple-300 transition-colors cursor-pointer"
+                        >
+                          {m.label}
                         </button>
                       ))}
                       <button

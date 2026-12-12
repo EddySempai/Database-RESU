@@ -95,7 +95,15 @@
         "isArmaEspecial": false,
         "isVipSkill": true
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 228632,
+      "attack": 5982,
+      "defense": 2596,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "claire",
@@ -185,7 +193,15 @@
         "isArmaEspecial": true,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 114337,
+      "attack": 12049,
+      "defense": 814,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "jill",
@@ -283,7 +299,15 @@
         "isArmaEspecial": false,
         "isVipSkill": true
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 114337,
+      "attack": 13929,
+      "defense": 1012,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "carlos",
@@ -373,7 +397,15 @@
         "isArmaEspecial": true,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 177215,
+      "attack": 4420,
+      "defense": 2596,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "ada",
@@ -463,7 +495,15 @@
         "isArmaEspecial": true,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 157185,
+      "attack": 8394,
+      "defense": 1012,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "mikhail",
@@ -529,7 +569,15 @@
         "isArmaEspecial": false,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 82930,
+      "attack": 6454,
+      "defense": 4884,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "marvin",
@@ -595,7 +643,15 @@
         "isArmaEspecial": false,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 97575,
+      "attack": 4824,
+      "defense": 1045,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "becca",
@@ -661,7 +717,15 @@
         "isArmaEspecial": false,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 82930,
+      "attack": 6906,
+      "defense": 429,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "tyrone",
@@ -727,7 +791,15 @@
         "isArmaEspecial": false,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 112200,
+      "attack": 1891,
+      "defense": 2200,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "murphy",
@@ -793,7 +865,15 @@
         "isArmaEspecial": false,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 68305,
+      "attack": 5364,
+      "defense": 286,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "alyssa",
@@ -859,7 +939,15 @@
         "isArmaEspecial": false,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 78069,
+      "attack": 6439,
+      "defense": 990,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "katherine",
@@ -925,7 +1013,15 @@
         "isArmaEspecial": false,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 46347,
+      "attack": 9839,
+      "defense": 396,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "mark",
@@ -991,7 +1087,15 @@
         "isArmaEspecial": false,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 131707,
+      "attack": 1891,
+      "defense": 1232,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "barry",
@@ -1057,7 +1161,15 @@
         "isArmaEspecial": false,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 73166,
+      "attack": 7565,
+      "defense": 506,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "tyrell",
@@ -1123,7 +1235,15 @@
         "isArmaEspecial": false,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 78069,
+      "attack": 6821,
+      "defense": 748,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "robert",
@@ -1189,7 +1309,15 @@
         "isArmaEspecial": false,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 102436,
+      "attack": 3782,
+      "defense": 1474,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "brad",
@@ -1255,7 +1383,15 @@
         "isArmaEspecial": false,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 58540,
+      "attack": 6146,
+      "defense": 281,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "chris",
@@ -1345,7 +1481,15 @@
         "isArmaEspecial": true,
         "isVipSkill": true
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 200724,
+      "attack": 6552,
+      "defense": 2195,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "rebecca",
@@ -1435,7 +1579,15 @@
         "isArmaEspecial": true,
         "isVipSkill": true
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 109916,
+      "attack": 15195,
+      "defense": 1133,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "billy",
@@ -1525,7 +1677,15 @@
         "isArmaEspecial": true,
         "isVipSkill": true
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 120816,
+      "attack": 14985,
+      "defense": 752,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "ashley",
@@ -1615,7 +1775,15 @@
         "isArmaEspecial": true,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 120561,
+      "attack": 14695,
+      "defense": 2656,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "luis",
@@ -1705,7 +1873,15 @@
         "isArmaEspecial": true,
         "isVipSkill": true
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 132308,
+      "attack": 13222,
+      "defense": 2925,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "jack",
@@ -1795,7 +1971,15 @@
         "isArmaEspecial": true,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 146989,
+      "attack": 8826,
+      "defense": 5870,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "jake",
@@ -1885,7 +2069,15 @@
         "isArmaEspecial": true,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 197022,
+      "attack": 12541,
+      "defense": 4054,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "sherry",
@@ -1975,7 +2167,15 @@
         "isArmaEspecial": true,
         "isVipSkill": false
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 149357,
+      "attack": 15875,
+      "defense": 3970,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "piers",
@@ -2065,7 +2265,15 @@
         "isArmaEspecial": true,
         "isVipSkill": true
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 130290,
+      "attack": 19220,
+      "defense": 3899,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "cazador",
@@ -2163,7 +2371,15 @@
         "isArmaEspecial": false,
         "isVipSkill": true
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 214373,
+      "attack": 11570,
+      "defense": 3147,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "cazadora",
@@ -2261,7 +2477,15 @@
         "isArmaEspecial": false,
         "isVipSkill": true
       }
-    ]
+    ],
+    "statsLv100": {
+      "health": 188396,
+      "attack": 13656,
+      "defense": 2563,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "bsaa-chris",
@@ -2348,7 +2572,15 @@
     "specialWeapon": {
       "name": "Tactical Pistol",
       "imageUrl": "/recursos/Item_Hero_Epuip_A_13017.webp"
-    }
+    },
+    "statsLv100": {
+      "health": 229958,
+      "attack": 5997,
+      "defense": 2585,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "sheva",
@@ -2435,7 +2667,15 @@
     "specialWeapon": {
       "name": "Longbow",
       "imageUrl": "/recursos/Item_Hero_Epuip_A_13016.webp"
-    }
+    },
+    "statsLv100": {
+      "health": 229968,
+      "attack": 5996,
+      "defense": 2579,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "excella",
@@ -2522,6 +2762,356 @@
     "specialWeapon": {
       "name": "Toxicity Syringe",
       "imageUrl": "/recursos/Item_Hero_Epuip_A_13018.webp"
-    }
+    },
+    "statsLv100": {
+      "health": 229966,
+      "attack": 5998,
+      "defense": 2586,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
+  },
+  {
+    "id": "albert-wesker",
+    "name": "Albert Wesker",
+    "imageUrl": "/operativos/Portrait_ALBERT_L01.webp",
+    "iconUrl": "/portraits/PortraitBust_ALBERT_L01.webp",
+    "stats": {
+      "health": 286624,
+      "attack": 18277,
+      "defense": 5936,
+      "troops": 13470
+    },
+    "fieldStats": [
+      {
+        "label": "Defender ATK Power",
+        "value": "715.58%"
+      },
+      {
+        "label": "Defender DEF Power",
+        "value": "715.58%"
+      }
+    ],
+    "unitType": "Defender",
+    "rarity": "Legendary",
+    "skills": [
+      {
+        "name": "Palm Strike",
+        "description": "Albert Wesker thrusts his hand forward to attack enemies in range, dealing damage equal to 100%–304% of Attack 1 time. This attack ignores the enemy's Defense, stuns them for 2 seconds, and knocks them back.",
+        "iconUrl": "/icons/skill/Icon_Skill_113019.webp",
+        "type": "Exploration",
+        "category": "active",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Critical Impact",
+        "description": "Takes aim at an enemy in range and deals damage equal to 450%–810% of Attack, stunning them for 1 second and reducing their Defense by 6%–30% for 10 seconds.",
+        "iconUrl": "/icons/skill/Icon_Skill_123019.webp",
+        "type": "Exploration",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Predict & Dodge",
+        "description": "When taking damage equal to or above 5%–25% of Max HP, dodge damage. Once triggered, the effect will go on cooldown for 12 seconds. (However, cannot dodge damage from attacks that ignore dodging or grab attacks.)",
+        "iconUrl": "/icons/skill/Icon_Skill_133019.webp",
+        "type": "Exploration",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Cold Gaze",
+        "description": "Albert Wesker takes 5%–25% reduced damage. Every 10 seconds, if Albert Wesker is stunned, removes the stunned status and recovers HP equal to 4%–20% of his Max HP.",
+        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13019.webp",
+        "type": "Exploration",
+        "category": "passive",
+        "isArmaEspecial": true,
+        "isVipSkill": false
+      },
+      {
+        "name": "Complete Control",
+        "description": "When an ally squad containing this hero is in battle, the squad has a 5%–25% chance to reduce damage taken from the enemy by 4%–20% and increase damage dealt to the enemy by 4%–20% for 1 turn.",
+        "iconUrl": "/icons/skill/Icon_Skill_213019.webp",
+        "type": "Field",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Null Weakness",
+        "description": "When an ally squad containing this hero is in battle, reduces the Penetration of the enemy by 5%–25%.",
+        "iconUrl": "/icons/skill/Icon_Skill_223019.webp",
+        "type": "Field",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Double Tap",
+        "description": "When an ally squad containing this hero is in battle, after attacking 3 times, ally Defenders deal 4%–20% bonus damage to enemy Attackers.",
+        "iconUrl": "/icons/skill/Icon_Skill_233019.webp",
+        "type": "Field",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Defensive Tactical Command",
+        "description": "If this hero is the Garrison Leader, increases the Defense of the ally squad by 5%–25% in Garrison Battles.",
+        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13019.webp",
+        "type": "Field",
+        "category": "passive",
+        "isArmaEspecial": true,
+        "isVipSkill": false
+      },
+      {
+        "type": "Field",
+        "name": "Grandmaster",
+        "description": "Albert Wesker increases the Penetration and HP of ally squads in battle by 3%–18% even when not deployed.",
+        "iconUrl": "/icons/skill/Icon_Vip_Skill_00.webp",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": true
+      }
+    ],
+    "backgroundUrl": "/operativos/bg/Character_bg_12.webp",
+    "specialWeapon": {
+      "name": "Killer7 (Wesker Custom)",
+      "imageUrl": "/icons/skill/Item_Hero_Epuip_A_13019.webp"
+    },
+    "statsLv100": {
+      "health": 374501,
+      "attack": 23883,
+      "defense": 7758,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
+  },
+  {
+    "id": "agente-leon",
+    "name": "Agent Leon S. Kennedy",
+    "imageUrl": "/operativos/Portrait_LEON_L02.webp",
+    "iconUrl": "/portraits/PortraitBust_LEON_L02.webp",
+    "stats": {
+      "health": 164593,
+      "attack": 17509,
+      "defense": 4367,
+      "troops": 13470
+    },
+    "fieldStats": [
+      {
+        "label": "Attacker ATK Power",
+        "value": "540.44%"
+      },
+      {
+        "label": "Attacker DEF Power",
+        "value": "540.44%"
+      }
+    ],
+    "unitType": "Attacker",
+    "rarity": "Legendary",
+    "skills": [
+      {
+        "name": "Biosensor Scope",
+        "description": "Takes aim with a sniper rifle equipped with a biosensor scope and fires on the target, dealing damage equal to 510%–900% of Attack and stunning them for 2 seconds. If the target has a shield, the shield is removed.",
+        "iconUrl": "/icons/skill/Icon_Skill_113020.webp",
+        "type": "Exploration",
+        "category": "active",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Counter Kick",
+        "description": "Unleashes a roundhouse kick on a nearby enemy, dealing damage equal to 300%–720% of Attack, knocking them back and stunning them for 3 seconds. Becomes immune to damage while the skill is in use.",
+        "iconUrl": "/icons/skill/Icon_Skill_123020.webp",
+        "type": "Exploration",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Unbreakable Bond",
+        "description": "Removes the stunned status from a stunned ally. When used on Ada Wong(RE4), additionally grants her a shield equal to 20%–40% of Agent Leon S. Kennedy's Attack.",
+        "iconUrl": "/icons/skill/Icon_Skill_133020.webp",
+        "type": "Exploration",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Instructor's Lessons",
+        "description": "Every 7 seconds, reduces own \"Biosensor Scope\" skill cooldown by 1s–5s.",
+        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13020.webp",
+        "type": "Exploration",
+        "category": "passive",
+        "isArmaEspecial": true,
+        "isVipSkill": false
+      },
+      {
+        "name": "Survival Combat Techniques",
+        "description": "When an ally squad containing this hero is in battle, after attacking 3 times, ally Attackers increase the Attack of Attackers by 1%–5% on the next turn. This effect stacks and lasts until the end of battle.",
+        "iconUrl": "/icons/skill/Icon_Skill_213020.webp",
+        "type": "Field",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Condor One",
+        "description": "When an ally squad containing this hero is in battle, increases damage taken by the enemy by 6%–30%.",
+        "iconUrl": "/icons/skill/Icon_Skill_223020.webp",
+        "type": "Field",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Agent Shot",
+        "description": "When an ally squad containing this hero is in battle, increases the Attack of the squad by 4%–20% and Penetration by 4%–20%.",
+        "iconUrl": "/icons/skill/Icon_Skill_233020.webp",
+        "type": "Field",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Hunnigan's Intel Support",
+        "description": "If this hero is the Rally Leader, increases the Defense of the ally squad by 5%–25% in Rally Battles.",
+        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13020.webp",
+        "type": "Field",
+        "category": "passive",
+        "isArmaEspecial": true,
+        "isVipSkill": false
+      }
+    ],
+    "backgroundUrl": "/operativos/bg/Character_bg_12.webp",
+    "specialWeapon": {
+      "name": "Stingray Custom",
+      "imageUrl": "/icons/skill/Item_Hero_Epuip_A_13020.webp"
+    },
+    "statsLv100": {
+      "health": 215060,
+      "attack": 22870,
+      "defense": 5706,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
+  },
+  {
+    "id": "ada-re4",
+    "name": "Ada Wong(RE4)",
+    "imageUrl": "/operativos/Portrait_ADA_L02.webp",
+    "iconUrl": "/portraits/PortraitBust_ADA_L02.webp",
+    "stats": {
+      "health": 143572,
+      "attack": 21206,
+      "defense": 4288,
+      "troops": 13470
+    },
+    "fieldStats": [
+      {
+        "label": "Ranger ATK Power",
+        "value": "540.44%"
+      },
+      {
+        "label": "Ranger DEF Power",
+        "value": "540.44%"
+      }
+    ],
+    "unitType": "Ranger",
+    "rarity": "Legendary",
+    "skills": [
+      {
+        "name": "Grappling Gun",
+        "description": "Shoots her grappling gun above to become airborne before using her TMP to deal damage equal to 30%–60% of Attack to enemies in a wide area 10 times, then returns to her original position. Cannot be attacked while in the air.",
+        "iconUrl": "/icons/skill/Icon_Skill_113021.webp",
+        "type": "Exploration",
+        "category": "active",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "I.R.I.S.",
+        "description": "Leaves a mark on the closest enemy that lasts for 10 seconds. Ada Wong deals bonus damage equal to 5%–25% of Attack when attacking a marked target.",
+        "iconUrl": "/icons/skill/Icon_Skill_123021.webp",
+        "type": "Exploration",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Unbreakable Connection",
+        "description": "Removes the stunned status from a stunned ally. When used on Agent Leon S. Kennedy, additionally grants him a shield equal to 20%–40% of Ada Wong(RE4)'s Attack.",
+        "iconUrl": "/icons/skill/Icon_Skill_133021.webp",
+        "type": "Exploration",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Ada Wong (Special) Charm",
+        "description": "Reduces the Attack of a target hit by her Grappling Gun skill by 5%–25% for 10 seconds, and has a 5%–25% chance to stun them for 1 second.",
+        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13021.webp",
+        "type": "Exploration",
+        "category": "passive",
+        "isArmaEspecial": true,
+        "isVipSkill": false
+      },
+      {
+        "name": "Extra Charge",
+        "description": "When an ally squad containing this hero is in battle, the squad has a 4%–20% chance to increase damage dealt to the enemy by 6%–30% for 1 turn.",
+        "iconUrl": "/icons/skill/Icon_Skill_213021.webp",
+        "type": "Field",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Client's Support",
+        "description": "When an ally squad containing this hero is in battle, increases damage dealt by ally Rangers to the enemy by 4%–20% and reduces the Defense of enemy Defenders by 2%–10%.",
+        "iconUrl": "/icons/skill/Icon_Skill_223021.webp",
+        "type": "Field",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Stealth Approach",
+        "description": "When an ally squad containing this hero is in battle, ally Rangers have a 4%–20% chance to dodge the enemy's attack.",
+        "iconUrl": "/icons/skill/Icon_Skill_233021.webp",
+        "type": "Field",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "That's Your Charm",
+        "description": "If this hero is the Garrison Leader, increases the HP of the ally squad by 5%–25% in Garrison Battles.",
+        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13021.webp",
+        "type": "Field",
+        "category": "passive",
+        "isArmaEspecial": true,
+        "isVipSkill": false
+      }
+    ],
+    "backgroundUrl": "/operativos/bg/Character_bg_12.webp",
+    "specialWeapon": {
+      "name": "Grappling Gun",
+      "imageUrl": "/icons/skill/Item_Hero_Epuip_A_13021.webp"
+    },
+    "statsLv100": {
+      "health": 187591,
+      "attack": 27722,
+      "defense": 5608,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   }
 ]

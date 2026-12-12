@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { supabase } from '../../lib/supabase';
+import { getOrFetch, invalidateCache, invalidateCachePrefix } from '../../lib/adminCache';
 import { useSound } from '../../contexts/SoundContext';
 import { useAdminAuth } from '../../contexts/AdminAuthContext';
 import { useTheme } from '../../contexts/ThemeContext';
@@ -161,33 +162,64 @@ const ActivityPanel = ({ activeAlliance }: { activeAlliance: string }) => {
     setLoading(true);
     setHasChanges(false);
     try {
-      // 1. Fetch active members
-      const { data: memData, error: memErr } = await supabase
-        .from('members')
-        .select('*')
-        .eq('alliance_name', activeAlliance)
-        .order('rank', { ascending: false })
-        .order('nickname', { ascending: true });
-        
-      if (memErr) throw memErr;
-      const validMembers = (memData || []).filter(m => m.status !== 'kicked' && (m.status === 'active' || m.is_active !== false));
+      // Ventana acotada de 30 días (cubre el ciclo actual, el ciclo previo para deltas y la ventana semanal de 7 días en 1 sola query)
+      const selectedObj = new Date(selectedDate);
+      selectedObj.setUTCHours(0, 0, 0, 0);
+      const sevenDaysObj = new Date(selectedObj);
+      sevenDaysObj.setDate(sevenDaysObj.getDate() - 6);
+      const sevenDaysAgo = sevenDaysObj.toISOString().split('T')[0];
+
+      const lookbackObj = new Date(selectedObj);
+      lookbackObj.setDate(lookbackObj.getDate() - 30);
+      const thirtyDaysAgo = lookbackObj.toISOString().split('T')[0];
+
+      const settingKeys = [
+        'member_aliases',
+        `vacunas_teams_${activeAlliance}`,
+        `mortem_${activeAlliance}_${selectedDate}`,
+        'security_centers',
+      ];
+
+      // Ejecutar las 3 consultas en paralelo (antes eran 8 consultas secuenciales con full-table scan)
+      const [memData, cyclesRes, settingsRes] = await Promise.all([
+        getOrFetch(`admin:members:${activeAlliance}`, async () => {
+          const { data, error } = await supabase
+            .from('members')
+            .select('*')
+            .eq('alliance_name', activeAlliance)
+            .order('rank', { ascending: false })
+            .order('nickname', { ascending: true });
+          if (error) throw error;
+          return data || [];
+        }),
+        supabase
+          .from('guild_activity_cycles')
+          .select('*')
+          .lte('cycle_date', selectedDate)
+          .gte('cycle_date', thirtyDaysAgo)
+          .order('cycle_date', { ascending: false }),
+        supabase
+          .from('guild_settings')
+          .select('key, value')
+          .in('key', settingKeys),
+      ]);
+
+      if (cyclesRes.error) throw cyclesRes.error;
+
+      const validMembers = (memData || []).filter((m: Member) => m.status !== 'kicked' && (m.status === 'active' || (m as any).is_active !== false));
       setMembers(validMembers);
 
-      // 2. Fetch cycle activities
-      const { data: actData, error: actErr } = await supabase
-        .from('guild_activity_cycles')
-        .select('*')
-        .eq('cycle_date', selectedDate);
-        
-      if (actErr) throw actErr;
-      
+      const allCycles = cyclesRes.data || [];
+      const actData = allCycles.filter((r: any) => r.cycle_date === selectedDate);
+      const prevActData = allCycles.filter((r: any) => r.cycle_date < selectedDate);
+      const historicalActs = allCycles.filter((r: any) => r.cycle_date !== selectedDate && r.cycle_date >= sevenDaysAgo);
+
       const actMap: Record<string, ActivityRecord> = {};
       const mortMap: Record<string, MortemMemberData> = {};
       const vacMap: Record<string, VacunasRole> = {};
 
-      (actData || []).forEach(record => {
+      actData.forEach((record: any) => {
         actMap[record.member_id] = record;
-        // If Postgres already has mortem columns populated
         if (record.mortem_damage || record.mortem_shield_damage || record.mortem_prep_points) {
           mortMap[record.member_id] = {
             prep_points: record.mortem_prep_points || 0,
@@ -201,121 +233,65 @@ const ActivityPanel = ({ activeAlliance }: { activeAlliance: string }) => {
       });
       setActivities(actMap);
 
-      // 3. Fetch aliases from guild_settings
-      const { data: aliasData } = await supabase
-        .from('guild_settings')
-        .select('*')
-        .eq('key', 'member_aliases')
-        .maybeSingle();
+      // Mapear las 4 llaves de guild_settings obtenidas en una sola petición
+      const settingsMap = new Map<string, any>();
+      (settingsRes.data || []).forEach((row: any) => {
+        settingsMap.set(row.key, row.value);
+      });
 
-      if (aliasData && aliasData.value && typeof aliasData.value === 'object') {
-        setKnownAliases(aliasData.value);
-      } else {
-        setKnownAliases({});
-      }
+      const aliasVal = settingsMap.get('member_aliases');
+      setKnownAliases(aliasVal && typeof aliasVal === 'object' ? aliasVal : {});
 
-      // 4. Fetch Vacunas team assignments (sync with guild_settings fallback)
-      const { data: vacunasData } = await supabase
-        .from('guild_settings')
-        .select('*')
-        .eq('key', `vacunas_teams_${activeAlliance}`)
-        .maybeSingle();
+      const vacunasVal = settingsMap.get(`vacunas_teams_${activeAlliance}`);
+      setVacunasTeams(vacunasVal && typeof vacunasVal === 'object' ? { ...vacMap, ...vacunasVal } : vacMap);
 
-      if (vacunasData && vacunasData.value && typeof vacunasData.value === 'object') {
-        setVacunasTeams({ ...vacMap, ...vacunasData.value });
-      } else {
-        setVacunasTeams(vacMap);
-      }
-
-      // 5. Fetch Mortem cycle data from guild_settings fallback
-      const { data: mortemSetting } = await supabase
-        .from('guild_settings')
-        .select('*')
-        .eq('key', `mortem_${activeAlliance}_${selectedDate}`)
-        .maybeSingle();
-
-      if (mortemSetting && mortemSetting.value) {
-        if (mortemSetting.value.members) {
-          setMortemData({ ...mortMap, ...mortemSetting.value.members });
-        } else {
-          setMortemData(mortMap);
-        }
-        if (mortemSetting.value.meta) setMortemMeta(mortemSetting.value.meta);
+      const mortemVal = settingsMap.get(`mortem_${activeAlliance}_${selectedDate}`);
+      if (mortemVal) {
+        setMortemData(mortemVal.members ? { ...mortMap, ...mortemVal.members } : mortMap);
+        if (mortemVal.meta) setMortemMeta(mortemVal.meta);
       } else {
         setMortemData(mortMap);
       }
 
-      // 6. Fetch security centers
-      const { data: settingsData } = await supabase
-        .from('guild_settings')
-        .select('*')
-        .eq('key', 'security_centers')
-        .maybeSingle();
-
-      if (settingsData && settingsData.value) {
-        setActiveCenters(settingsData.value);
+      const centersVal = settingsMap.get('security_centers');
+      if (centersVal) {
+        setActiveCenters(centersVal);
       }
 
-      // 7. Fetch previous cycle for delta comparisons
-      const { data: prevActData } = await supabase
-        .from('guild_activity_cycles')
-        .select('*')
-        .lt('cycle_date', selectedDate)
-        .order('cycle_date', { ascending: false });
-
+      // Ciclo previo más reciente por miembro (ya viene ordenado descendente por cycle_date)
       const prevActMap: Record<string, ActivityRecord> = {};
-      if (prevActData) {
-        prevActData.forEach(record => {
-          if (!prevActMap[record.member_id]) {
-            prevActMap[record.member_id] = record;
-          }
-        });
-      }
+      prevActData.forEach((record: any) => {
+        if (!prevActMap[record.member_id]) {
+          prevActMap[record.member_id] = record;
+        }
+      });
       setPrevActivities(prevActMap);
 
-      // 8. Calculate weekly score for the strict 7-day chronological window ending on selectedDate
-      const selectedObj = new Date(selectedDate);
-      selectedObj.setUTCHours(0, 0, 0, 0);
-      selectedObj.setDate(selectedObj.getDate() - 6);
-      const sevenDaysAgo = selectedObj.toISOString().split('T')[0];
+      // Puntaje semanal de 7 días derivado en memoria
+      const scoreMap: Record<string, { total: number; items: { name: string; pts: number }[] }> = {};
+      validMembers.forEach((m: Member) => {
+        let score = 0;
+        const itemTotals: Record<string, number> = {};
 
-      const { data: allActData } = await supabase
-        .from('guild_activity_cycles')
-        .select('*')
-        .lte('cycle_date', selectedDate)
-        .gte('cycle_date', sevenDaysAgo);
-
-      if (allActData) {
-        // Exclude the currently selected date so we can add its live version dynamically
-        const historicalActs = allActData.filter(a => a.cycle_date !== selectedDate);
-        const scoreMap: Record<string, { total: number; items: { name: string; pts: number }[] }> = {};
-        
-        validMembers.forEach(m => {
-          let score = 0;
-          const itemTotals: Record<string, number> = {};
-
-          historicalActs.filter(a => a.member_id === m.id).forEach(act => {
-            if (act.crocodile_damage > 0) { score += 1; itemTotals['Cocodrilo'] = (itemTotals['Cocodrilo'] || 0) + 1; }
-            if (act.saint_valley) { score += 5; itemTotals['Saint Vale'] = (itemTotals['Saint Vale'] || 0) + 5; }
-            if (act.security_centers || (act as any).security_centers_data?.length > 0) { score += 2; itemTotals['Centros Seg.'] = (itemTotals['Centros Seg.'] || 0) + 2; }
-            if (act.tac_joined || act.tac_power > 0) { score += 2; itemTotals['T.A.C.'] = (itemTotals['T.A.C.'] || 0) + 2; }
-            if ((act.mortem_damage && act.mortem_damage > 0) || (act.mortem_shield_damage && act.mortem_shield_damage > 0) || (act.mortem_prep_points && act.mortem_prep_points > 0)) { score += 3; itemTotals['Mortem'] = (itemTotals['Mortem'] || 0) + 3; }
-            if (act.wesker_points > 0) { score += 4; itemTotals['Wesker'] = (itemTotals['Wesker'] || 0) + 4; }
-            if (act.lab_joined || act.lab_points > 0) { score += 5; itemTotals['Vacunas'] = (itemTotals['Vacunas'] || 0) + 5; }
-            const unionScore = Math.min(4, Math.floor((act.alliance_points || 0) / 1000));
-            if (unionScore > 0) { score += unionScore; itemTotals['Unión'] = (itemTotals['Unión'] || 0) + unionScore; }
-            if (Number(act.nemesis_level) >= 50) { score += 2; itemTotals['Némesis'] = (itemTotals['Némesis'] || 0) + 2; }
-          });
-          
-          scoreMap[m.id] = {
-            total: score,
-            items: Object.entries(itemTotals).map(([name, pts]) => ({ name, pts }))
-          };
+        historicalActs.filter((a: any) => a.member_id === m.id).forEach((act: any) => {
+          if (act.crocodile_damage > 0) { score += 1; itemTotals['Cocodrilo'] = (itemTotals['Cocodrilo'] || 0) + 1; }
+          if (act.saint_valley) { score += 5; itemTotals['Saint Vale'] = (itemTotals['Saint Vale'] || 0) + 5; }
+          if (act.security_centers || (act as any).security_centers_data?.length > 0) { score += 2; itemTotals['Centros Seg.'] = (itemTotals['Centros Seg.'] || 0) + 2; }
+          if (act.tac_joined || act.tac_power > 0) { score += 2; itemTotals['T.A.C.'] = (itemTotals['T.A.C.'] || 0) + 2; }
+          if ((act.mortem_damage && act.mortem_damage > 0) || (act.mortem_shield_damage && act.mortem_shield_damage > 0) || (act.mortem_prep_points && act.mortem_prep_points > 0)) { score += 3; itemTotals['Mortem'] = (itemTotals['Mortem'] || 0) + 3; }
+          if (act.wesker_points > 0) { score += 4; itemTotals['Wesker'] = (itemTotals['Wesker'] || 0) + 4; }
+          if (act.lab_joined || act.lab_points > 0) { score += 5; itemTotals['Vacunas'] = (itemTotals['Vacunas'] || 0) + 5; }
+          const unionScore = Math.min(4, Math.floor((act.alliance_points || 0) / 1000));
+          if (unionScore > 0) { score += unionScore; itemTotals['Unión'] = (itemTotals['Unión'] || 0) + unionScore; }
+          if (Number(act.nemesis_level) >= 50) { score += 2; itemTotals['Némesis'] = (itemTotals['Némesis'] || 0) + 2; }
         });
-        setWeeklyScores(scoreMap);
-      } else {
-        setWeeklyScores({});
-      }
+
+        scoreMap[m.id] = {
+          total: score,
+          items: Object.entries(itemTotals).map(([name, pts]) => ({ name, pts }))
+        };
+      });
+      setWeeklyScores(scoreMap);
 
     } catch (err) {
       console.error('Error fetching activity data:', err);
@@ -548,30 +524,30 @@ const ActivityPanel = ({ activeAlliance }: { activeAlliance: string }) => {
         await Promise.all(memberUpdates);
       }
 
-      // 3. Always persist Vacunas teams and Mortem data in guild_settings for guaranteed persistence
-      await supabase
-        .from('guild_settings')
-        .upsert({ key: `vacunas_teams_${activeAlliance}`, value: vacunasTeams });
-
-      await supabase
-        .from('guild_settings')
-        .upsert({
-          key: `mortem_${activeAlliance}_${selectedDate}`,
-          value: {
-            members: mortemData,
-            meta: mortemMeta
-          }
-        });
-      
-      // 3. Log the action to audit_logs
+      // 3. Batch upsert de Vacunas y Mortem en 1 sola petición + registro de auditoría en paralelo
       const adminName = user ? user.displayName : 'Sistema';
-      await supabase.from('audit_logs').insert([{
-        alliance_name: activeAlliance,
-        admin_name: adminName,
-        action_type: 'UPDATED_CYCLE',
-        target_name: `Ciclo: ${selectedDate}`,
-        details: `Actualizó o registró los datos del ciclo de actividades.`
-      }]);
+      await Promise.all([
+        supabase.from('guild_settings').upsert([
+          { key: `vacunas_teams_${activeAlliance}`, value: vacunasTeams },
+          {
+            key: `mortem_${activeAlliance}_${selectedDate}`,
+            value: {
+              members: mortemData,
+              meta: mortemMeta
+            }
+          }
+        ]),
+        supabase.from('audit_logs').insert([{
+          alliance_name: activeAlliance,
+          admin_name: adminName,
+          action_type: 'UPDATED_CYCLE',
+          target_name: `Ciclo: ${selectedDate}`,
+          details: `Actualizó o registró los datos del ciclo de actividades.`
+        }])
+      ]);
+
+      invalidateCache(`admin:members:${activeAlliance}`);
+      invalidateCachePrefix(`admin:analytics:${activeAlliance}`);
 
       setHasChanges(false);
 

@@ -1,5 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
 import { supabase } from '../../lib/supabase';
+import { getOrFetch } from '../../lib/adminCache';
+import { AnimatedNumber, StaggerGrid, StaggerItem, TACTICAL_SPRING } from '../../components/MotionPrimitives';
 import { 
   TrendingUp, TrendingDown, Loader2, Activity, Zap, Target, Swords,
   FlaskConical, Skull, Shield, Boxes, Flame, Biohazard, Award, Crown, Medal,
@@ -207,26 +210,38 @@ const AnalyticsPanel = ({ activeAlliance }: { activeAlliance: string }) => {
   const fetchData = async () => {
     setLoading(true);
     try {
-      // 1. Fetch members of active alliance
-      const { data: memData, error: memErr } = await supabase
-        .from('members')
-        .select('*')
-        .eq('alliance_name', activeAlliance)
-        .order('rank', { ascending: false })
-        .order('nickname', { ascending: true });
-      if (memErr) throw memErr;
+      // Ejecutar las 3 consultas en paralelo y filtrar guild_settings (antes descargaba toda la tabla)
+      const [memData, actRes, settingsRes] = await Promise.all([
+        getOrFetch(`admin:members:${activeAlliance}`, async () => {
+          const { data, error } = await supabase
+            .from('members')
+            .select('*')
+            .eq('alliance_name', activeAlliance)
+            .order('rank', { ascending: false })
+            .order('nickname', { ascending: true });
+          if (error) throw error;
+          return data || [];
+        }),
+        getOrFetch(`admin:analytics:${activeAlliance}:cycles`, async () => {
+          const { data, error } = await supabase
+            .from('guild_activity_cycles')
+            .select('*')
+            .order('cycle_date', { ascending: false })
+            .limit(1500);
+          if (error) throw error;
+          return data || [];
+        }),
+        getOrFetch(`admin:analytics:${activeAlliance}:settings`, async () => {
+          const { data } = await supabase
+            .from('guild_settings')
+            .select('key, value')
+            .or(`key.eq.member_aliases,key.like.mortem_${activeAlliance}_%`);
+          return data || [];
+        }),
+      ]);
 
-      // 2. Fetch cycle activities
-      const { data: actData, error: actErr } = await supabase
-        .from('guild_activity_cycles')
-        .select('*')
-        .order('cycle_date', { ascending: false });
-      if (actErr) throw actErr;
-
-      // 3. Fetch settings for aliases & Mortem fallback data
-      const { data: settingsData } = await supabase
-        .from('guild_settings')
-        .select('*');
+      const actData = actRes;
+      const settingsData = settingsRes;
 
       const aliasObj: Record<string, string[]> = {};
       const mortemFallbackMap: Record<string, Record<string, any>> = {};
@@ -545,86 +560,102 @@ const AnalyticsPanel = ({ activeAlliance }: { activeAlliance: string }) => {
         </div>
 
         {/* Global Key Impact Metrics Strip */}
-        <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t ${
+        <StaggerGrid className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t ${
           isDark ? 'border-slate-800/80' : 'border-black/20'
         }`}>
           
           {/* Card 1: Delta Global */}
-          <div 
-            className={`p-3 rounded-2xl border transition-all cursor-help flex flex-col justify-center ${
-              isDark ? 'bg-[#10131d]/60 border-slate-800/80 hover:bg-[#141824]' : 'bg-white border-black shadow-sm hover:shadow-md'
-            }`}
-            title="Suma de variaciones del clan"
-          >
-            <span className={`font-mono text-[10px] uppercase tracking-widest block mb-1 ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>
-              Delta Global Alianza
-            </span>
-            <div className="flex items-center gap-2">
-              <Activity className={totalGrowth >= 0 ? "text-emerald-500" : "text-rose-500"} size={18} />
-              <span className={`font-mono text-xl sm:text-2xl font-bold tracking-tight ${totalGrowth >= 0 ? 'text-emerald-500' : 'text-rose-500'}`}>
-                {totalGrowth > 0 ? '+' : ''}{config.format(totalGrowth)}
+          <StaggerItem>
+            <motion.div
+              whileHover={{ y: -3, scale: 1.015 }}
+              transition={TACTICAL_SPRING}
+              className={`p-3 rounded-2xl border transition-colors cursor-help flex flex-col justify-center h-full ${
+                isDark ? 'bg-[#10131d]/60 border-slate-800/80 hover:bg-[#141824] hover:border-emerald-500/40' : 'bg-white border-black shadow-sm hover:shadow-md'
+              }`}
+              title="Suma de variaciones del clan"
+            >
+              <span className={`font-mono text-[10px] uppercase tracking-widest block mb-1 ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>
+                Delta Global Alianza
               </span>
-            </div>
-          </div>
+              <div className="flex items-center gap-2">
+                <Activity className={totalGrowth >= 0 ? "text-emerald-500" : "text-rose-500"} size={18} />
+                <span className={`font-mono text-xl sm:text-2xl font-bold tracking-tight ${totalGrowth >= 0 ? 'text-emerald-500' : 'text-rose-500'}`}>
+                  <AnimatedNumber value={totalGrowth} prefix={totalGrowth > 0 ? '+' : ''} format={(v) => config.format(Math.round(v))} />
+                </span>
+              </div>
+            </motion.div>
+          </StaggerItem>
 
           {/* Card 2: Total Ciclo Actual */}
-          <div 
-            className={`p-3 rounded-2xl border transition-all cursor-help flex flex-col justify-center ${
-              isDark ? 'bg-[#10131d]/60 border-slate-800/80 hover:bg-[#141824]' : 'bg-white border-black shadow-sm hover:shadow-md'
-            }`}
-            title="Puntaje acumulado activo"
-          >
-            <span className={`font-mono text-[10px] uppercase tracking-widest block mb-1 ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>
-              Puntuación Total Ciclo
-            </span>
-            <div className="flex items-center gap-2">
-              <IconComponent className={isDark ? "text-rose-400" : "text-rose-500"} size={18} />
-              <span className={`font-mono text-xl sm:text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                {config.format(totalNewVal)}
+          <StaggerItem>
+            <motion.div
+              whileHover={{ y: -3, scale: 1.015 }}
+              transition={TACTICAL_SPRING}
+              className={`p-3 rounded-2xl border transition-colors cursor-help flex flex-col justify-center h-full ${
+                isDark ? 'bg-[#10131d]/60 border-slate-800/80 hover:bg-[#141824] hover:border-rose-500/40' : 'bg-white border-black shadow-sm hover:shadow-md'
+              }`}
+              title="Puntaje acumulado activo"
+            >
+              <span className={`font-mono text-[10px] uppercase tracking-widest block mb-1 ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>
+                Puntuación Total Ciclo
               </span>
-            </div>
-          </div>
+              <div className="flex items-center gap-2">
+                <IconComponent className={isDark ? "text-rose-400" : "text-rose-500"} size={18} />
+                <span className={`font-mono text-xl sm:text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                  <AnimatedNumber value={totalNewVal} format={(v) => config.format(Math.round(v))} />
+                </span>
+              </div>
+            </motion.div>
+          </StaggerItem>
 
           {/* Card 3: Balance de Operativos */}
-          <div 
-            className={`p-3 rounded-2xl border transition-all cursor-help flex flex-col justify-center ${
-              isDark ? 'bg-[#10131d]/60 border-slate-800/80 hover:bg-[#141824]' : 'bg-white border-black shadow-sm hover:shadow-md'
-            }`}
-            title={`${data.length} de ${members.length} operativos activos`}
-          >
-            <span className={`font-mono text-[10px] uppercase tracking-widest block mb-1 ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>
-              Dinámica Crecimiento
-            </span>
-            <div className="flex items-center gap-3 mt-1">
-              <div className="flex items-center gap-1 text-emerald-500 font-mono text-sm font-bold">
-                <TrendingUp size={15} />
-                <span>{positiveOperatives}</span>
+          <StaggerItem>
+            <motion.div
+              whileHover={{ y: -3, scale: 1.015 }}
+              transition={TACTICAL_SPRING}
+              className={`p-3 rounded-2xl border transition-colors cursor-help flex flex-col justify-center h-full ${
+                isDark ? 'bg-[#10131d]/60 border-slate-800/80 hover:bg-[#141824] hover:border-slate-600' : 'bg-white border-black shadow-sm hover:shadow-md'
+              }`}
+              title={`${data.length} de ${members.length} operativos activos`}
+            >
+              <span className={`font-mono text-[10px] uppercase tracking-widest block mb-1 ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>
+                Dinámica Crecimiento
+              </span>
+              <div className="flex items-center gap-3 mt-1">
+                <div className="flex items-center gap-1 text-emerald-500 font-mono text-sm font-bold">
+                  <TrendingUp size={15} />
+                  <AnimatedNumber value={positiveOperatives} />
+                </div>
+                <div className="flex items-center gap-1 text-rose-500 font-mono text-sm font-bold">
+                  <TrendingDown size={15} />
+                  <AnimatedNumber value={negativeOperatives} />
+                </div>
               </div>
-              <div className="flex items-center gap-1 text-rose-500 font-mono text-sm font-bold">
-                <TrendingDown size={15} />
-                <span>{negativeOperatives}</span>
-              </div>
-            </div>
-          </div>
+            </motion.div>
+          </StaggerItem>
 
           {/* Card 4: Promedio por Miembro */}
-          <div 
-            className={`p-3 rounded-2xl border transition-all cursor-help flex flex-col justify-center ${
-              isDark ? 'bg-[#10131d]/60 border-slate-800/80 hover:bg-[#141824]' : 'bg-white border-black shadow-sm hover:shadow-md'
-            }`}
-            title="Media de variación por miembro"
-          >
-            <span className={`font-mono text-[10px] uppercase tracking-widest block mb-1 ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>
-              Promedio Operativo
-            </span>
-            <div className="flex items-center gap-2">
-              <Users className={isDark ? "text-sky-400" : "text-sky-600"} size={18} />
-              <span className={`font-mono text-lg sm:text-xl font-bold ${avgGrowth >= 0 ? (isDark ? 'text-sky-400' : 'text-sky-600') : 'text-rose-500'}`}>
-                {avgGrowth > 0 ? '+' : ''}{config.format(avgGrowth)}
+          <StaggerItem>
+            <motion.div
+              whileHover={{ y: -3, scale: 1.015 }}
+              transition={TACTICAL_SPRING}
+              className={`p-3 rounded-2xl border transition-colors cursor-help flex flex-col justify-center h-full ${
+                isDark ? 'bg-[#10131d]/60 border-slate-800/80 hover:bg-[#141824] hover:border-sky-500/40' : 'bg-white border-black shadow-sm hover:shadow-md'
+              }`}
+              title="Media de variación por miembro"
+            >
+              <span className={`font-mono text-[10px] uppercase tracking-widest block mb-1 ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>
+                Promedio Operativo
               </span>
-            </div>
-          </div>
-        </div>
+              <div className="flex items-center gap-2">
+                <Users className={isDark ? "text-sky-400" : "text-sky-600"} size={18} />
+                <span className={`font-mono text-lg sm:text-xl font-bold ${avgGrowth >= 0 ? (isDark ? 'text-sky-400' : 'text-sky-600') : 'text-rose-500'}`}>
+                  <AnimatedNumber value={avgGrowth} prefix={avgGrowth > 0 ? '+' : ''} format={(v) => config.format(Math.round(v))} />
+                </span>
+              </div>
+            </motion.div>
+          </StaggerItem>
+        </StaggerGrid>
 
         {/* ------------------------------------------------------------- */}
         {/* EVENT SELECTOR (ALL 10 EVENTS, ZERO EMOJIS, DRAG-TO-SCROLL) */}

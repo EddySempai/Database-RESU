@@ -1,6 +1,8 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Heart, ExternalLink } from 'lucide-react';
+import { TACTICAL_EASE, TACTICAL_SPRING } from './MotionPrimitives';
 
 const GithubIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
   <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -26,7 +28,13 @@ const Footer: React.FC = () => {
       <div className="max-w-4xl mx-auto flex flex-col items-center">
         
         {/* Support Section - Highlighted Card */}
-        <div className="w-full mb-10 p-6 md:p-8 rounded-2xl border border-blood-red/40 bg-gradient-to-b from-[#180909]/90 via-[#0d0505]/95 to-[#050505] shadow-[0_0_30px_rgba(220,38,38,0.18)] relative overflow-hidden text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.45, ease: TACTICAL_EASE }}
+          className="w-full mb-10 p-6 md:p-8 rounded-2xl border border-blood-red/40 bg-gradient-to-b from-[#180909]/90 via-[#0d0505]/95 to-[#050505] shadow-[0_0_30px_rgba(220,38,38,0.18)] relative overflow-hidden text-center"
+        >
           {/* Subtle Ambient Glow */}
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-1 bg-gradient-to-r from-transparent via-blood-red to-transparent opacity-80" />
           
@@ -52,11 +60,14 @@ const Footer: React.FC = () => {
           {/* Action Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-stretch sm:items-center max-w-lg mx-auto">
             {/* Buy Me a Coffee Button */}
-            <a
+            <motion.a
+              whileHover={{ scale: 1.03, y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              transition={TACTICAL_SPRING}
               href="https://buymeacoffee.com/eddsempai"
               target="_blank"
               rel="noreferrer"
-              className="group relative flex items-center justify-center gap-3 px-6 py-3 rounded-xl bg-[#FFDD00] hover:bg-[#FFE338] text-black font-semibold text-sm transition-all duration-300 shadow-[0_0_20px_rgba(255,221,0,0.35)] hover:shadow-[0_0_28px_rgba(255,221,0,0.55)] hover:-translate-y-0.5 active:translate-y-0"
+              className="group relative flex items-center justify-center gap-3 px-6 py-3 rounded-xl bg-[#FFDD00] hover:bg-[#FFE338] text-black font-semibold text-sm transition-colors duration-300 shadow-[0_0_20px_rgba(255,221,0,0.35)] hover:shadow-[0_0_28px_rgba(255,221,0,0.55)]"
             >
               <BuyMeACoffeeIcon className="w-5 h-5 transition-transform duration-300 group-hover:scale-110" />
               <div className="flex flex-col text-left">
@@ -67,14 +78,17 @@ const Footer: React.FC = () => {
                   {t('footer.buymeacoffee_sub', 'Invítanos un café')}
                 </span>
               </div>
-            </a>
+            </motion.a>
 
             {/* GitHub Repository Button */}
-            <a
+            <motion.a
+              whileHover={{ scale: 1.03, y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              transition={TACTICAL_SPRING}
               href="https://github.com/EddySempai/Database-RESU"
               target="_blank"
               rel="noreferrer"
-              className="group relative flex items-center justify-center gap-3 px-6 py-3 rounded-xl bg-[#111318] hover:bg-[#1a1e27] text-white font-medium text-sm border border-gray-700 hover:border-gray-500 transition-all duration-300 shadow-md hover:shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:-translate-y-0.5 active:translate-y-0"
+              className="group relative flex items-center justify-center gap-3 px-6 py-3 rounded-xl bg-[#111318] hover:bg-[#1a1e27] text-white font-medium text-sm border border-gray-700 hover:border-gray-500 transition-colors duration-300 shadow-md hover:shadow-[0_0_20px_rgba(255,255,255,0.1)]"
             >
               <GithubIcon className="w-5 h-5 transition-transform duration-300 group-hover:scale-110 text-gray-200" />
               <div className="flex flex-col text-left">
@@ -86,9 +100,9 @@ const Footer: React.FC = () => {
                   {t('footer.github_sub', 'Ver repositorio y aportar')}
                 </span>
               </div>
-            </a>
+            </motion.a>
           </div>
-        </div>
+        </motion.div>
 
         {/* Divider with tactical touch */}
         <div className="w-full max-w-xs h-px bg-gradient-to-r from-transparent via-gray-800 to-transparent mb-6" />

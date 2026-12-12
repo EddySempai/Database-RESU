@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { TACTICAL_SPRING } from '../components/MotionPrimitives';
 import { 
   Target, 
   Zap, 
@@ -272,13 +273,20 @@ export default function Guias() {
                       setSpotlightIndex(idx);
                     }}
                     onMouseEnter={playHover}
-                    className={`font-mono text-[10px] px-3 py-0.5 rounded-full uppercase tracking-wider transition-all duration-150 cursor-pointer ${
+                    className={`relative font-mono text-[10px] px-3 py-0.5 rounded-full uppercase tracking-wider transition-colors duration-150 cursor-pointer ${
                       spotlightIndex === idx
-                        ? 'bg-red-600 text-white font-bold shadow-[0_0_10px_rgba(255,42,42,0.4)]'
+                        ? 'text-white font-bold'
                         : 'text-gray-400 hover:text-white bg-white/[0.03]'
                     }`}
                   >
-                    0{idx + 1} {guide.title.split(':')[0]}
+                    {spotlightIndex === idx && (
+                      <motion.span
+                        layoutId="guias-spotlight-pill"
+                        transition={TACTICAL_SPRING}
+                        className="absolute inset-0 rounded-full bg-red-600 shadow-[0_0_10px_rgba(255,42,42,0.4)] -z-10"
+                      />
+                    )}
+                    <span className="relative z-10">0{idx + 1} {guide.title.split(':')[0]}</span>
                   </button>
                 ))}
               </div>
@@ -575,7 +583,7 @@ export default function Guias() {
               to="/calculadoras"
               onClick={playClick}
               onMouseEnter={playHover}
-              className="group relative rounded-xl bg-[#08080a] hover:bg-[#0c0d12] border border-white/[0.06] hover:border-cyan-500/50 transition-all p-5 flex flex-col justify-between overflow-hidden shadow-lg"
+              className="group relative rounded-xl bg-[#08080a] hover:bg-[#0c0d12] border border-white/[0.06] hover:border-cyan-500/60 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_14px_30px_rgba(34,211,238,0.16)] active:scale-[0.985] p-5 flex flex-col justify-between overflow-hidden shadow-lg"
             >
               <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent" />
               <div className="absolute -top-10 -right-10 w-24 h-24 rounded-full bg-cyan-500/10 blur-xl pointer-events-none group-hover:bg-cyan-500/20 transition-all" />
@@ -605,7 +613,7 @@ export default function Guias() {
               to="/calculadoras"
               onClick={playClick}
               onMouseEnter={playHover}
-              className="group relative rounded-xl bg-[#08080a] hover:bg-[#100e08] border border-white/[0.06] hover:border-yellow-500/50 transition-all p-5 flex flex-col justify-between overflow-hidden shadow-lg"
+              className="group relative rounded-xl bg-[#08080a] hover:bg-[#100e08] border border-white/[0.06] hover:border-yellow-500/60 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_14px_30px_rgba(234,179,8,0.16)] active:scale-[0.985] p-5 flex flex-col justify-between overflow-hidden shadow-lg"
             >
               <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-yellow-400/40 to-transparent" />
               <div className="absolute -top-10 -right-10 w-24 h-24 rounded-full bg-yellow-500/10 blur-xl pointer-events-none group-hover:bg-yellow-500/20 transition-all" />
@@ -635,7 +643,7 @@ export default function Guias() {
               to="/calculadoras"
               onClick={playClick}
               onMouseEnter={playHover}
-              className="group relative rounded-xl bg-[#08080a] hover:bg-[#08100a] border border-white/[0.06] hover:border-emerald-500/50 transition-all p-5 flex flex-col justify-between overflow-hidden shadow-lg"
+              className="group relative rounded-xl bg-[#08080a] hover:bg-[#08100a] border border-white/[0.06] hover:border-emerald-500/60 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_14px_30px_rgba(16,185,129,0.16)] active:scale-[0.985] p-5 flex flex-col justify-between overflow-hidden shadow-lg"
             >
               <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-emerald-400/40 to-transparent" />
               <div className="absolute -top-10 -right-10 w-24 h-24 rounded-full bg-emerald-500/10 blur-xl pointer-events-none group-hover:bg-emerald-500/20 transition-all" />

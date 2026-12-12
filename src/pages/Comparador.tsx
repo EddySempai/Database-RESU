@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Shield, Crosshair, Heart, Zap, Search, X, Loader2, Compass, Sparkles } from 'lucide-react';
+import { TACTICAL_EASE, TACTICAL_SPRING } from '../components/MotionPrimitives';
+import { Shield, Crosshair, Heart, Zap, Search, X, Loader2, Compass, Sparkles, Users } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -8,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { useOperativos } from '../hooks/useOperativos';
 import { getRedQueenResponse } from '../services/geminiService';
 import { useOnboarding, OnboardingTour, TutorialButton } from '../components/OnboardingTour';
+import { getUnitIconUrl } from '../utils/unitIcons';
 import type { Step } from 'react-joyride';
 
 interface SkillItem {
@@ -29,6 +31,13 @@ interface Operativo {
     health: number;
     attack: number;
     defense: number;
+    troops?: number;
+  };
+  statsLv100?: {
+    health: number;
+    attack: number;
+    defense: number;
+    troops?: number;
   };
   fieldStats?: { label: string, value: string }[];
   skills?: SkillItem[];
@@ -46,6 +55,8 @@ const Comparador = () => {
   
   const [aiAnalysis, setAiAnalysis] = useState<string | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [compareLevelMode, setCompareLevelMode] = useState<'80' | '100'>('80');
+  const [applyMaxSkinBuff, setApplyMaxSkinBuff] = useState<boolean>(false);
 
   // Filter logic for modal
   const getSelectableOperativos = () => {
@@ -144,9 +155,11 @@ const Comparador = () => {
 
           {/* Left Bar (Slot 1) */}
           <div className="flex-1 bg-gray-950/90 border border-gray-800/90 rounded-sm h-3 sm:h-3.5 overflow-hidden flex justify-end">
-            <div 
-              style={{ width: `${pct1}%` }} 
-              className={`h-full rounded-sm transition-all duration-500 ${leftBarGradient}`} 
+            <motion.div
+              initial={{ width: 0 }}
+              animate={{ width: `${pct1}%` }}
+              transition={{ duration: 0.55, ease: TACTICAL_EASE }}
+              className={`h-full rounded-sm ${leftBarGradient}`}
             />
           </div>
 
@@ -171,9 +184,11 @@ const Comparador = () => {
 
           {/* Right Bar (Slot 2) */}
           <div className="flex-1 bg-gray-950/90 border border-gray-800/90 rounded-sm h-3 sm:h-3.5 overflow-hidden flex justify-start">
-            <div 
-              style={{ width: `${pct2}%` }} 
-              className={`h-full rounded-sm transition-all duration-500 ${rightBarGradient}`} 
+            <motion.div
+              initial={{ width: 0 }}
+              animate={{ width: `${pct2}%` }}
+              transition={{ duration: 0.55, ease: TACTICAL_EASE }}
+              className={`h-full rounded-sm ${rightBarGradient}`}
             />
           </div>
 
@@ -307,13 +322,9 @@ const Comparador = () => {
             </div>
             <div className="text-center mb-6">
               <div className="flex items-center justify-center gap-1.5 text-xs font-mono text-blood-red tracking-widest uppercase mb-1">
-                {op.unitType && (
+                {op.unitType && getUnitIconUrl(op.unitType) && (
                   <img 
-                    src={
-                      op.unitType.toLowerCase().includes('defen') ? '/icons/units/UI_Hero_Infantry.webp' :
-                      op.unitType.toLowerCase().includes('rang') ? '/icons/units/UI_Hero_Rifle.webp' :
-                      '/icons/units/UI_Hero_Heavy.webp'
-                    } 
+                    src={getUnitIconUrl(op.unitType)!} 
                     alt={op.unitType} 
                     className="w-4 h-4 object-contain shrink-0 inline-block" 
                   />
@@ -411,9 +422,20 @@ const Comparador = () => {
 
         {/* VS Divider */}
         <div className="flex items-center justify-center lg:w-16 shrink-0 py-6 lg:py-0">
-          <div className="w-16 h-16 rounded-full border border-gray-700 bg-black flex items-center justify-center shadow-[0_0_20px_rgba(255,42,42,0.2)]">
+          <motion.div
+            key={`${slot1?.id || 'none'}-${slot2?.id || 'none'}`}
+            initial={{ scale: 0.78, rotate: -12 }}
+            animate={{ scale: 1, rotate: 0 }}
+            transition={TACTICAL_SPRING}
+            className="relative w-16 h-16 rounded-full border border-blood-red/60 bg-black flex items-center justify-center shadow-[0_0_28px_rgba(255,42,42,0.35)]"
+          >
+            <motion.span
+              animate={{ scale: [1, 1.4], opacity: [0.55, 0] }}
+              transition={{ duration: 2.2, repeat: Infinity, ease: 'easeOut' }}
+              className="pointer-events-none absolute inset-0 rounded-full border border-neon-red/60"
+            />
             <span className="font-bebas text-2xl text-blood-red tracking-widest">VS</span>
-          </div>
+          </motion.div>
         </div>
 
         {/* SLOT 2 */}
@@ -427,33 +449,123 @@ const Comparador = () => {
           animate={{ opacity: 1, y: 0 }}
           className={`bg-[#050505] border border-gray-800 p-6 md:p-12 mb-12 tour-comparador-stats ${(!slot1 || !slot2) ? "opacity-0 pointer-events-none" : ""}`}
         >
-          <h3 className="font-bebas text-2xl sm:text-3xl tracking-wider sm:tracking-widest text-center mb-6 sm:mb-8 border-b border-gray-800 pb-4">{t('comparador.base_performance', 'Desempeño Base (Nivel 1)')}</h3>
-          
-          <div className="space-y-4 sm:space-y-6">
-            {/* Health */}
-            {renderBaseStatComparison(
-              t('heroes.health', 'Salud'),
-              <Heart size={18} />,
-              slot1?.stats.health ?? 0,
-              slot2?.stats.health ?? 0
-            )}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8 border-b border-gray-800 pb-4">
+            <h3 className="font-bebas text-2xl sm:text-3xl tracking-wider sm:tracking-widest text-white">
+              {compareLevelMode === '100'
+                ? t('comparador.max_mythic_perf', 'Rendimiento Máximo Mítico (Nv. 100 / 8★)')
+                : t('comparador.base_performance', 'Rendimiento Máximo Legendario (Nv. 80 / 6★)')}
+            </h3>
 
-            {/* Attack */}
-            {renderBaseStatComparison(
-              t('heroes.attack', 'Ataque'),
-              <Crosshair size={18} />,
-              slot1?.stats.attack ?? 0,
-              slot2?.stats.attack ?? 0
-            )}
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex p-1 rounded-lg bg-black border border-gray-800 font-mono text-xs">
+                {(['80', '100'] as const).map((mode) => {
+                  const isActive = compareLevelMode === mode;
+                  return (
+                    <motion.button
+                      key={mode}
+                      type="button"
+                      whileTap={{ scale: 0.95 }}
+                      onClick={() => setCompareLevelMode(mode)}
+                      className={`relative px-3 py-1 rounded transition-colors cursor-pointer ${
+                        isActive
+                          ? mode === '80'
+                            ? 'text-white font-bold'
+                            : 'text-black font-bold'
+                          : mode === '80'
+                            ? 'text-gray-400 hover:text-white'
+                            : 'text-gray-400 hover:text-amber-300'
+                      }`}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="comparador-level-mode"
+                          transition={TACTICAL_SPRING}
+                          className={`absolute inset-0 rounded ${mode === '80' ? 'bg-blood-red' : 'bg-amber-500'}`}
+                        />
+                      )}
+                      <span className="relative z-10">
+                        {mode === '80' ? 'Nv. 80 (6★)' : 'Nv. 100 (8★ Mítico)'}
+                      </span>
+                    </motion.button>
+                  );
+                })}
+              </div>
 
-            {/* Defense */}
-            {renderBaseStatComparison(
-              t('heroes.defense', 'Defensa'),
-              <Shield size={18} />,
-              slot1?.stats.defense ?? 0,
-              slot2?.stats.defense ?? 0
-            )}
+              {(['claire', 'ashley', 'ada'].includes(slot1?.id || '') || ['claire', 'ashley', 'ada'].includes(slot2?.id || '')) && (
+                <button
+                  type="button"
+                  onClick={() => setApplyMaxSkinBuff(prev => !prev)}
+                  className={`px-3 py-1.5 rounded-lg font-mono text-xs border transition-all cursor-pointer flex items-center gap-1.5 ${
+                    applyMaxSkinBuff
+                      ? 'bg-amber-500/20 border-amber-400 text-amber-300 font-bold'
+                      : 'bg-black border-gray-800 text-gray-400 hover:text-white'
+                  }`}
+                >
+                  <Sparkles size={13} />
+                  <span>{t('comparador.skin_bonus_toggle', 'Aspecto Nv.100 (+50% ATK Tropas)')}</span>
+                </button>
+              )}
+            </div>
           </div>
+
+          {(() => {
+            const getDisplayStats = (op: Operativo | null) => {
+              if (!op) return { health: 0, attack: 0, defense: 0, troops: 13470 };
+              const useMythic = compareLevelMode === '100' && op.statsLv100;
+              const base = useMythic ? op.statsLv100! : op.stats;
+              const troops = useMythic ? (op.statsLv100?.troops ?? 14270) : (op.stats.troops ?? 13470);
+              return { ...base, troops };
+            };
+            const st1 = getDisplayStats(slot1);
+            const st2 = getDisplayStats(slot2);
+
+            return (
+              <div className="space-y-4 sm:space-y-6">
+                {applyMaxSkinBuff && (
+                  <div className="p-3 rounded-lg bg-amber-950/20 border border-amber-500/30 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-amber-200">
+                    <span>{t('comparador.skin_passive_note', 'Bono global de Aspecto Nv. 100 activo en comparativa: +50.00% Ataque Todas las Tropas (+1,050,000 BP)')}</span>
+                    <div className="flex gap-3">
+                      <span>{slot1?.name}: {['claire', 'ashley', 'ada'].includes(slot1?.id || '') ? '+50% ATK' : '0%'}</span>
+                      <span>|</span>
+                      <span>{slot2?.name}: {['claire', 'ashley', 'ada'].includes(slot2?.id || '') ? '+50% ATK' : '0%'}</span>
+                    </div>
+                  </div>
+                )}
+
+                {/* Health */}
+                {renderBaseStatComparison(
+                  t('heroes.health', 'Salud'),
+                  <Heart size={18} />,
+                  st1.health,
+                  st2.health
+                )}
+
+                {/* Attack */}
+                {renderBaseStatComparison(
+                  t('heroes.attack', 'Ataque'),
+                  <Crosshair size={18} />,
+                  st1.attack,
+                  st2.attack
+                )}
+
+                {/* Defense */}
+                {renderBaseStatComparison(
+                  t('heroes.defense', 'Defensa'),
+                  <Shield size={18} />,
+                  st1.defense,
+                  st2.defense
+                )}
+
+                {/* Troops */}
+                {renderBaseStatComparison(
+                  t('op_detail.base_troops', 'Capacidad de Tropas'),
+                  <Users size={18} />,
+                  st1.troops,
+                  st2.troops
+                )}
+              </div>
+            );
+          })()}
 
           {/* Field Stats */}
           <div className="mt-10 border-t border-gray-800 pt-8">
@@ -1078,13 +1190,9 @@ const Comparador = () => {
                         </div>
                         <div className="p-3">
                           <div className="flex items-center gap-1 text-[9px] font-mono text-gray-500 uppercase tracking-widest truncate">
-                            {op.unitType && (
+                            {op.unitType && getUnitIconUrl(op.unitType) && (
                               <img 
-                                src={
-                                  op.unitType.toLowerCase().includes('defen') ? '/icons/units/UI_Hero_Infantry.webp' :
-                                  op.unitType.toLowerCase().includes('rang') ? '/icons/units/UI_Hero_Rifle.webp' :
-                                  '/icons/units/UI_Hero_Heavy.webp'
-                                } 
+                                src={getUnitIconUrl(op.unitType)!} 
                                 alt="" 
                                 className="w-2.5 h-2.5 object-contain shrink-0 inline-block" 
                               />

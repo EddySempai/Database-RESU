@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatedNumber, TACTICAL_SPRING } from '../components/MotionPrimitives';
 import { 
   Search, 
   Key, 
@@ -8,7 +9,6 @@ import {
   ChevronDown, 
   ChevronUp, 
   Info, 
-  AlertTriangle, 
   Download, 
   TrendingUp, 
   ShieldCheck, 
@@ -34,7 +34,9 @@ import llaverosData from '../data/llaveros.json';
 import llaverosSubstatsData from '../data/llaverosSubstats.json';
 import { 
   KEYRING_COMBAT_POWER, 
-  KEYRING_EXP_MILESTONES 
+  KEYRING_EXP_MILESTONES,
+  KEYRING_LEVEL_CURVE,
+  KEYRING_TOTAL_EXP_V112
 } from '../data/llaverosProgression';
 import type { KeyringCombatPowerStats } from '../data/llaverosProgression';
 
@@ -232,19 +234,17 @@ const Llaveros: React.FC = () => {
     });
   }, [substats, selectedSubstatTier, selectedSubstatCategory, substatSearch]);
 
-  // Cálculo de EXP requerida interactivo
+  // Cálculo de EXP requerida interactivo exacto según curva oficial v1.12.0 (KeyRingLevelSheet)
   const expCalculation = useMemo(() => {
     const getCumulativeExp = (lvl: number): number => {
-      if (lvl <= 1) return 0;
-      if (lvl <= 10) return Math.round((6480 / 9) * (lvl - 1));
-      if (lvl <= 20) return Math.round(6480 + ((43600 - 6480) / 10) * (lvl - 10));
-      return Math.round(43600 + ((193790 - 43600) / 10) * (lvl - 20));
+      const clamped = Math.max(1, Math.min(30, lvl));
+      return KEYRING_LEVEL_CURVE[clamped - 1]?.cumulativeExp ?? 0;
     };
 
     const currentExp = getCumulativeExp(currentExpLevel);
     const targetExp = getCumulativeExp(Math.max(currentExpLevel, targetExpLevel));
     const expNeeded = Math.max(0, targetExp - currentExp);
-    const pctTo30 = Math.min(100, Math.round((currentExp / 193790) * 100));
+    const pctTo30 = Math.min(100, Math.round((currentExp / KEYRING_TOTAL_EXP_V112) * 100));
 
     return {
       currentExp,
@@ -320,7 +320,7 @@ Fuente: resudb.com/llaveros`;
           {t('keyrings.title', 'BASE DE DATOS: LLAVEROS')}
         </h1>
         <p className="text-gray-400 max-w-2xl mx-auto font-mono text-xs sm:text-sm mb-6 leading-relaxed px-1">
-          {t('keyrings.subtitle', 'Catálogo del Maletín Attaché (KeyRing) v1.10.1 (Máx: Nv. 30). Equipa hasta 3 llaveros a la vez. Los efectos de rareza Épica y Legendaria aplican pasivamente desde el inventario.')}
+          {t('keyrings.subtitle', 'Catálogo oficial del Maletín Attaché (KeyRing) v1.12.0 (Máx: Nv. 30). Equipa hasta 3 llaveros a la vez. Rebalanceo Nv. 11–30 aplicado: 3,139,200 CP Legendario y +12.53% en pasivas de combate.')}
         </p>
 
         {/* ACCESOS RÁPIDOS */}
@@ -372,14 +372,24 @@ Fuente: resudb.com/llaveros`;
                   </p>
                 </div>
 
-                <div className="bg-red-950/20 border border-red-800/40 rounded-lg p-3.5">
-                  <div className="flex items-center gap-2 text-red-400 font-bebas text-lg tracking-wider mb-1.5">
-                    <AlertTriangle size={16} />
-                    {t('keyrings.bug_title', 'BUG VISUAL DEL POPUP EN EL JUEGO (v1.10.1)')}
+                <div className="bg-cyan-950/20 border border-cyan-500/40 rounded-lg p-3.5">
+                  <div className="flex items-center gap-2 text-cyan-300 font-bebas text-lg tracking-wider mb-1.5">
+                    <Sparkles size={16} />
+                    {t('keyrings.bug_title', 'RECALIBRACIÓN Y REBALANCEO v1.12.0')}
                   </div>
-                  <p className="text-gray-300 font-mono text-xs leading-relaxed">
-                    {t('keyrings.bug_desc', 'El popup interno del juego muestra erróneamente valores inflados (ej. +12,13% en lugar de +3,90% a +4,30%) porque suma sub-stats al tooltip. Los valores de esta web son los datos reales de combate del juego.')}
+                  <p className="text-gray-300 font-mono text-xs leading-relaxed mb-2.5">
+                    {t('keyrings.bug_desc', 'En v1.12.0, los niveles 11–30 escalaron oficialmente a +12.13%–+12.53% (Legendario) y 3,139,200 CP (con 3,049,306 EXP acumulada frente a 1,560,390 de v1.10.1). Además llegan las herramientas para reasignar sub-estadísticas y sus valores.')}
                   </p>
+                  <div className="flex flex-wrap items-center gap-3 pt-1">
+                    <div className="flex items-center gap-1.5 bg-black/50 border border-cyan-500/30 rounded px-2 py-1 text-[10px] font-mono text-cyan-200">
+                      <img src="/llaveros/Item_Key_Ring_Buff_Change.webp" alt="Cambio" className="w-5 h-5 object-contain" />
+                      <span>{t('keyrings.recal_change', 'Cambiar Potenciador')}</span>
+                    </div>
+                    <div className="flex items-center gap-1.5 bg-black/50 border border-amber-500/30 rounded px-2 py-1 text-[10px] font-mono text-amber-200">
+                      <img src="/llaveros/Item_Key_Ring_Buff_Reroll.webp" alt="Valor" className="w-5 h-5 object-contain" />
+                      <span>{t('keyrings.recal_reroll', 'Reajustar Valor')}</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -453,13 +463,20 @@ Fuente: resudb.com/llaveros`;
                 <button
                   key={tItem.id}
                   onClick={() => setFilterType(tItem.id)}
-                  className={`px-3 sm:px-4 py-1.5 sm:py-2 font-mono text-xs uppercase border transition-all duration-300 rounded-sm cursor-pointer ${
+                  className={`relative px-3 sm:px-4 py-1.5 sm:py-2 font-mono text-xs uppercase border transition-colors duration-200 rounded-sm cursor-pointer ${
                     filterType === tItem.id 
-                      ? 'bg-blood-red text-white border-blood-red shadow-[0_0_10px_rgba(220,38,38,0.4)] font-semibold' 
+                      ? 'text-white border-blood-red font-semibold' 
                       : 'bg-black text-gray-400 border-gray-700 hover:border-gray-500'
                   }`}
                 >
-                  {tItem.label}
+                  {filterType === tItem.id && (
+                    <motion.span
+                      layoutId="llaveros-filter-pill"
+                      transition={TACTICAL_SPRING}
+                      className="absolute inset-0 bg-blood-red shadow-[0_0_10px_rgba(220,38,38,0.4)] -z-10"
+                    />
+                  )}
+                  <span className="relative z-10">{tItem.label}</span>
                 </button>
               ))}
             </div>
@@ -783,9 +800,12 @@ Fuente: resudb.com/llaveros`;
                   <div className="flex items-center justify-center gap-2 mt-4 pt-3 border-t border-neutral-800/80">
                     <span className="text-[10px] font-mono text-gray-500 uppercase mr-1">{t('keyrings.progression.quick', 'Rápido:')}</span>
                     {[10, 20, 30].map(lvl => (
-                      <button
+                      <motion.button
                         key={lvl}
                         type="button"
+                        whileHover={{ scale: 1.06 }}
+                        whileTap={{ scale: 0.92 }}
+                        transition={TACTICAL_SPRING}
                         onClick={() => {
                           setTargetExpLevel(lvl);
                           if (currentExpLevel > lvl) setCurrentExpLevel(Math.max(1, lvl - 5));
@@ -797,7 +817,7 @@ Fuente: resudb.com/llaveros`;
                         }`}
                       >
                         {currentLang === 'es' ? `Nv. ${lvl}` : `Lv. ${lvl}`}
-                      </button>
+                      </motion.button>
                     ))}
                   </div>
                 </div>
@@ -819,7 +839,7 @@ Fuente: resudb.com/llaveros`;
                   </div>
                   <div className="flex items-baseline gap-3">
                     <span className="text-4xl sm:text-5xl font-mono font-bold text-amber-400 tracking-tight drop-shadow-[0_0_15px_rgba(245,158,11,0.3)]">
-                      {expCalculation.expNeeded.toLocaleString()}
+                      <AnimatedNumber value={expCalculation.expNeeded} />
                     </span>
                     <span className="text-xl font-mono text-gray-400 font-bold">EXP</span>
                   </div>
@@ -846,25 +866,25 @@ Fuente: resudb.com/llaveros`;
                     <span className="text-[10px] text-gray-500 block uppercase">
                       {t('keyrings.progression.milestone_title', { level: 10, defaultValue: 'Hito Nv. 10' })}
                     </span>
-                    <strong className="text-gray-200">6,480</strong>
+                    <strong className="text-gray-200">27,000</strong>
                   </div>
                   <div className="p-2 rounded-lg bg-neutral-950/80 border border-neutral-800">
                     <span className="text-[10px] text-gray-500 block uppercase">
                       {t('keyrings.progression.milestone_title', { level: 20, defaultValue: 'Hito Nv. 20' })}
                     </span>
-                    <strong className="text-gray-200">43,600</strong>
+                    <strong className="text-gray-200">419,460</strong>
                   </div>
                   <div className="p-2 rounded-lg bg-neutral-950/80 border border-amber-500/30">
                     <span className="text-[10px] text-amber-400/80 block uppercase">
                       {t('keyrings.progression.milestone_title', { level: 30, defaultValue: 'Hito Nv. 30' })}
                     </span>
-                    <strong className="text-amber-300">193,790</strong>
+                    <strong className="text-amber-300">3,049,306</strong>
                   </div>
                 </div>
 
                 {/* Nota táctica */}
                 <p className="text-[11px] font-mono text-gray-500 leading-relaxed italic">
-                  💡 {t('keyrings.progression.calc_formula', 'Calculada según la curva oficial de 193,790 EXP acumulada a Nv.30.')}
+                  💡 {t('keyrings.progression.calc_formula', 'Calculada nivel a nivel según KeyRingLevelSheet v1.12.0: 3,049,306 EXP acumulada total a Nv.30 (paso final 29→30: 418,862 EXP; en v1.10.1 era 1,560,390 acum.).')}
                 </p>
 
               </div>
@@ -897,7 +917,7 @@ Fuente: resudb.com/llaveros`;
       )}
 
       {/* ========================================================================= */}
-      {/* TAB 3: CATÁLOGO DE SUB-ESTADÍSTICAS (96 BUFFS DE RANURA)                 */}
+      {/* TAB 3: CATÁLOGO DE SUB-ESTADÍSTICAS (110 BUFFS: 96 COMBATE + 14 ECON.)   */}
       {/* ========================================================================= */}
       {mainTab === 'substats' && (
         <motion.div
@@ -958,7 +978,8 @@ Fuente: resudb.com/llaveros`;
                   { id: 'defend_base', label: t('keyrings.substats.categories.defend_base', 'Defender Base') },
                   { id: 'event_herbs', label: t('keyrings.substats.categories.herbs', 'Hierbas') },
                   { id: 'event_vaccine', label: t('keyrings.substats.categories.vaccine', 'Vacunas') },
-                  { id: 'event_saint_vale', label: t('keyrings.substats.categories.saint_vale', 'Saint Vale') }
+                  { id: 'event_saint_vale', label: t('keyrings.substats.categories.saint_vale', 'Saint Vale') },
+                  { id: 'economy', label: t('keyrings.substats.categories.economy', 'Economía y Base') }
                 ].map(cat => (
                   <button
                     key={cat.id}
@@ -995,9 +1016,9 @@ Fuente: resudb.com/llaveros`;
                       <div className="flex items-center gap-2">
                         <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-purple-500/20 text-purple-300 border border-purple-500/30">
                           {currentLang === 'ja'
-                            ? (s.category === 'rally' ? '集結' : s.category === 'attack_base' ? '拠点攻撃' : s.category === 'defend_base' ? '拠点防衛' : s.category === 'event_herbs' ? 'ハーブを求めて' : s.category === 'event_vaccine' ? 'ワクチン研究所' : 'SAINT VALE')
+                            ? (s.category === 'rally' ? '集結' : s.category === 'attack_base' ? '拠点攻撃' : s.category === 'defend_base' ? '拠点防衛' : s.category === 'event_herbs' ? 'ハーブを求めて' : s.category === 'event_vaccine' ? 'ワクチン研究所' : s.category === 'economy' ? '経済' : 'SAINT VALE')
                             : currentLang === 'en'
-                            ? (s.category === 'rally' ? 'Rally' : s.category === 'attack_base' ? 'Base Attack' : s.category === 'defend_base' ? 'Base Defense' : s.category === 'event_herbs' ? 'In Search of Herbs' : s.category === 'event_vaccine' ? 'Vaccine Lab' : 'Saint Vale')
+                            ? (s.category === 'rally' ? 'Rally' : s.category === 'attack_base' ? 'Base Attack' : s.category === 'defend_base' ? 'Base Defense' : s.category === 'event_herbs' ? 'In Search of Herbs' : s.category === 'event_vaccine' ? 'Vaccine Lab' : s.category === 'economy' ? 'Economy' : 'Saint Vale')
                             : s.categoryLabel}
                         </span>
                         <span className="text-[11px] font-mono text-gray-400">
@@ -1015,10 +1036,14 @@ Fuente: resudb.com/llaveros`;
                     <div className="flex items-center gap-3 shrink-0">
                       <div className="text-right font-mono">
                         <div className="text-[11px] text-gray-400">
-                          {t('keyrings.substats.lv1_label', 'Nv. 1:')} <strong className="text-gray-200">+{s.startV1}% ~ +{s.startV5}%</strong>
+                          {t('keyrings.substats.lv1_label', 'Nv. 1:')}{' '}
+                          <strong className="text-gray-200">
+                            +{(s as any).valueType === 'flat' ? s.startV1.toLocaleString() : `${s.startV1}%`} ~ +{(s as any).valueType === 'flat' ? s.startV5.toLocaleString() : `${s.startV5}%`}
+                          </strong>
                         </div>
                         <div className="text-xs text-amber-300 font-bold">
-                          {t('keyrings.substats.lv30_label', 'Nv. 30:')} +{s.lv30V1}% ~ +{s.lv30V5}%
+                          {t('keyrings.substats.lv30_label', 'Nv. 30:')}{' '}
+                          +{(s as any).valueType === 'flat' ? s.lv30V1.toLocaleString() : `${s.lv30V1}%`} ~ +{(s as any).valueType === 'flat' ? s.lv30V5.toLocaleString() : `${s.lv30V5}%`}
                         </div>
                       </div>
 
@@ -1058,7 +1083,7 @@ Fuente: resudb.com/llaveros`;
                               {s.startCandidates.map((val, idx) => (
                                 <div key={idx} className="p-1 rounded bg-neutral-950 border border-neutral-800/60">
                                   <span className="text-[9px] text-gray-500 block">V{idx + 1}</span>
-                                  <span className="text-gray-200 font-bold">+{val}%</span>
+                                  <span className="text-gray-200 font-bold">+{(s as any).valueType === 'flat' ? val.toLocaleString() : `${val}%`}</span>
                                 </div>
                               ))}
                             </div>
@@ -1072,7 +1097,7 @@ Fuente: resudb.com/llaveros`;
                               {s.lv30Candidates.map((val, idx) => (
                                 <div key={idx} className="p-1 rounded bg-neutral-950 border border-amber-500/20">
                                   <span className="text-[9px] text-amber-400/60 block">V{idx + 1}</span>
-                                  <span className="text-amber-300 font-bold">+{val}%</span>
+                                  <span className="text-amber-300 font-bold">+{(s as any).valueType === 'flat' ? val.toLocaleString() : `${val}%`}</span>
                                 </div>
                               ))}
                             </div>

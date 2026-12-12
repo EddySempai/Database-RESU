@@ -102,7 +102,26 @@
     "no_skills": "No skill records found",
     "ai_analysis": "Red Queen Tactical Analysis",
     "btn_evaluate": "Request Evaluation",
-    "analyzing": "Processing data..."
+    "analyzing": "Processing data...",
+    "title_main": "Comparative Analysis",
+    "subtitle_main": "Direct combat simulation. Only operatives from the same tactical class can be compared.",
+    "must_be_class": "You must select a {{unitType}} class operative",
+    "base_performance": "Legendary Max Performance (Lv. 80 / 6★)",
+    "max_mythic_perf": "Mythic Max Performance (Lv. 100 / 8★)",
+    "skin_bonus_toggle": "Lv.100 Skin (+50% Troops ATK)",
+    "skin_passive_note": "Global Lv. 100 Skin bonus active in comparison: +50.00% All Troops Attack (+1,050,000 BP)",
+    "field_percentages": "Field Percentages (Skills)",
+    "no_field_stats": "No field stats recorded",
+    "field_stat": "Stat",
+    "tactical_resolution": "Tactical Resolution",
+    "all_skills": "All Skills",
+    "skill_archives_subtitle": "Side-by-side breakdown of active and passive skills across both combat contexts.",
+    "skills_count": "Skills",
+    "field_skills_title": "Field Section (Tactical Combat)",
+    "battle_bonuses": "Battle Bonuses",
+    "explore_skills_title": "Exploration Section (Adventure & Map)",
+    "adventure_effects": "Adventure Effects",
+    "no_vip_skills": "No VIP skill"
   },
   "heroes": {
     "showing": "SHOWING: ",
@@ -118,7 +137,11 @@
     "defense": "Defense",
     "no_results": "No operatives found matching the specified parameters.",
     "page_title": "Combat Operatives Database | Resident Evil: Survival Unit Wiki",
-    "meta_description": "Complete tactical database of all 31 operatives in Resident Evil: Survival Unit. Check combat stats, field and exploration skills, talents, and exclusive weapons."
+    "meta_description": "Complete tactical database of all 34 operatives in Resident Evil: Survival Unit. Check combat stats, field and exploration skills, talents, and exclusive weapons.",
+    "exploration": "Exploration",
+    "field": "Field",
+    "field_attack": "Attack Power",
+    "field_defense": "Defense Power"
   },
   "op_detail": {
     "play_voice": "Play Voice",
@@ -212,7 +235,20 @@
     "legendary_weapon_box": "Legendary Weapon Choice Chest",
     "total_legendary_weapons_cost": "TOTAL LEGENDARY WEAPONS COST (+10+)",
     "legendary_weapons_abbr": "Legend Guns",
-    "legendary_weapons_note": "Tier 10+ (+11 to +20) requires legendary weapons"
+    "legendary_weapons_note": "Tier 10+ (+11 to +20) requires legendary weapons",
+    "skin_badge": "Official Hero Skin (100 Levels)",
+    "skin_all_troops_atk": "All Troops Attack",
+    "skin_coins": "Skin Points",
+    "skin_files": "Hero Files",
+    "skin_buff_gain": "Global Troops ATK",
+    "skin_bp_gain": "BP Gained",
+    "mythic_files_req": "Mythic Hero Files",
+    "mythic_passive": "Mythic Passive (6★.1 ➔ 8★)",
+    "mythic_passive_note": "Auto-scales 5% ➔ 100% with mythic stars (0 skill books)",
+    "mythic_kits": "MYTHIC KITS",
+    "mythic_kits_note": "Breakthroughs Lv. 120 to 200",
+    "special_weapon": "Special Weapon",
+    "vip_stars_unlock": "Unlocked by Stars"
   },
   "footer": {
     "support_badge": "COMMUNITY INITIATIVE // OPEN SOURCE",
@@ -252,13 +288,15 @@
     "badge_new": "NEW",
     "reset_all": "RESET ALL",
     "page_title": "Tactical Calculators (Troops, Luminium, Treasures, Mansion) | Resident Evil: Survival Unit Wiki",
-    "page_desc": "Tactical calculators and simulators for Resident Evil: Survival Unit. Simulate troop speedups for Ace Commander, Mansion P1-P10 roadmap, Luminium research tree, and jewels."
+    "page_desc": "Tactical calculators and simulators for Resident Evil: Survival Unit. Simulate troop speedups for Ace Commander, Mansion P1-P10 roadmap, Luminium research tree, and jewels.",
+    "tab_villains": "Villains & Ruins"
   },
   "common": {
     "restricted": "RESTRICTED",
     "area": "AREA",
     "restricted_desc": "THIS SECTION OF THE DATABASE IS CURRENTLY UNDER CONSTRUCTION OR REQUIRES A HIGHER CLEARANCE LEVEL. CHECK BACK LATER FOR UPDATES.",
-    "back_home": "BACK TO HOME"
+    "back_home": "BACK TO HOME",
+    "all": "All"
   },
   "treasures": {
     "current_tier": "CURRENT T.",
@@ -274,7 +312,8 @@
     "levels_gained": "LEVELS GAINED:",
     "title_simulator": "TREASURE SIMULATOR",
     "click_current": "CLICK (CURRENT)",
-    "click_target": "CLICK (TARGET)"
+    "click_target": "CLICK (TARGET)",
+    "quick_presets": "Quick Presets (×1 / ×3 / ×6 Treasures ➔ Mythic++++):"
   },
   "jewels": {
     "title": "GEM CALCULATOR",
@@ -305,7 +344,11 @@
     "moderate": "Moderate",
     "high": "High",
     "support": "Support:",
-    "tanks": "Tanks:"
+    "tanks": "Tanks:",
+    "meta1_title": "Gen 6 Trinity — Lethal Synergy",
+    "meta1_desc": "Albert Wesker and Leon S. Kennedy anchor the vanguard while Agent Leon and Ada Wong (RE4) trigger cross-shields and stun cleanses in the rearguard alongside Excella to melt enemy defenses.",
+    "meta2_title": "BSAA Squad & Tactical Control",
+    "meta2_desc": "Classic BSAA Chris and Sheva direct attack/heal pairing, escorted by Jack Krauser up front and Piers + Ashley precision support in the rear for sustained PvP & PvE fights."
   },
   "guides": {
     "title": "GUIDES CENTER",
@@ -330,7 +373,10 @@
     "no_results_title": "No matches found in archives",
     "no_results_desc": "No dossiers matched your current filters. Try changing your search or resetting parameters.",
     "clear_filters": "Clear Filters",
-    "suggested_searches": "Frequent searches:"
+    "suggested_searches": "Frequent searches:",
+    "alliance_bond_title": "ALLIANCE BOND QUESTS CHECKLIST",
+    "alliance_bond_pts": "Selected points",
+    "alliance_bond_search": "Filter quest (Gems, Luminium, Speed Up, B.O.W.)..."
   },
   "luminio": {
     "title_prefix": "LUMINIUM RESEARCH",
@@ -379,7 +425,9 @@
     "branch_ranger": "RANGER",
     "level_prefix": "Lv.",
     "max_label": "MAX:",
-    "btn_done": "Done"
+    "btn_done": "Done",
+    "cp_gain": "Combat Power (CP) Gained",
+    "node_cp_gain": "Node CP gain:"
   },
   "tour": {
     "button": "Tutorial",
@@ -399,7 +447,11 @@
     "luminio_step1": "Click any node to configure its current level and target level. You can follow the three branches: Attacker, Defender, and Ranger.",
     "luminio_step2": "Here you will see the total calculated cost automatically.",
     "comparador_step1": "Select the two operatives you want to compare. They must be of the same tactical class.",
-    "comparador_step2": "Compare their base stats and combat scaling side by side."
+    "comparador_step2": "Compare their base stats and combat scaling side by side.",
+    "comparador_step1_modal": "Select any operative from the list to begin.",
+    "comparador_step2_modal": "Choose a second operative to pair up and compare stats.",
+    "comparador_step3": "Here you can compare base HP, Attack, and Defense stats side by side.",
+    "comparador_step4": "For deeper tactical insight, Red Queen AI can generate a combat synergy report between both operatives."
   },
   "admin": {
     "command_center": "Command Center",
@@ -509,7 +561,7 @@
     "title": "KEYRINGS DATABASE",
     "meta_title": "Keyrings & Sub-Stats Database | Resident Evil: Survival Unit Wiki",
     "meta_desc": "Resident Evil: Survival Unit keyrings catalog with passive effects, equippable sub-stats by rarity, and Lv. 30 EXP calculator.",
-    "subtitle": "Attaché Case (KeyRing) Catalog v1.10.1 (Max: Lv. 30). Equip up to 3 keyrings at once. Epic and Legendary rarity effects apply passively from inventory.",
+    "subtitle": "Attaché Case (KeyRing) Catalog v1.12.0 (Max: Lv. 30). Lv.11–30 scaled to 3,049,306 cumulative EXP & 3,139,200 Legendary CP (+12.53%).",
     "importance": "Important:",
     "importance_desc": "Keyring main effects apply automatically without needing to equip them, but do not stack if you have duplicates of the exact same type. Sub-stats do require keyrings to be equipped to activate and scale with level.",
     "guide_button": "READ KEYRING GUIDE",
@@ -518,8 +570,8 @@
     "mechanics_toggle_hide": "HIDE 20% GUIDE",
     "mechanics_title": "THE 5 CANDIDATES (20% PROBABILITY EACH)",
     "mechanics_desc": "When obtaining a keyring, 1 of 5 initial candidate rolls is selected (each with a fixed 20% probability). When upgrading to Lv. 30, growth per level is identical, so the initial candidate defines the min or max final stat.",
-    "bug_title": "IN-GAME POPUP VISUAL BUG (v1.10.1)",
-    "bug_desc": "The in-game tooltip mistakenly shows inflated values (e.g. +12.13% instead of +3.90% to +4.30%) due to adding sub-stats to the display. The values here reflect actual in-game combat values.",
+    "bug_title": "V1.12.0 REBALANCE & SUB-STAT RECALIBRATION",
+    "bug_desc": "In v1.12.0, levels 11–30 officially scaled up to +12.13%–+12.53% (Legendary) and 3,139,200 CP (~3.3x combat substats). Recalibrate values with the Changer Tool or swap stat types using the Reroll Ticket.",
     "tabs": {
       "catalog": "Keyrings",
       "progression": "EXP & Power (CP)",
@@ -558,9 +610,9 @@
       "quick": "Quick:",
       "exp_needed": "Required EXP to level up:",
       "from_to": "(From Lv. {{from}} to Lv. {{to}})",
-      "calc_formula": "Calculated based on the official curve of 193,790 cumulative EXP at Lv. 30.",
+      "calc_formula": "Calculated step-by-step from KeyRingLevelSheet v1.12.0: 3,049,306 total cumulative EXP at Lv. 30 (up from 1,560,390 in v1.10.1).",
       "progress": "Progress toward Lv. 30:",
-      "total_exp": "Total EXP for Lv. 30: 193,790",
+      "total_exp": "Total EXP for Lv. 30: 3,049,306",
       "milestone_title": "Milestone Lv. {{level}}",
       "milestone_badge": "MILESTONE LV. {{level}}",
       "milestone_total": "{{exp}} Total EXP"
@@ -597,9 +649,12 @@
         "defend_base": "Defend Base",
         "herbs": "Herbs",
         "vaccine": "Vaccine",
-        "saint_vale": "Saint Vale"
+        "saint_vale": "Saint Vale",
+        "economy": "Economy & Base"
       }
-    }
+    },
+    "recal_change": "Change Substat Buff",
+    "recal_reroll": "Recalibrate Value"
   },
   "red_queen": {
     "uplink_title": "Uplink Established",
@@ -733,10 +788,16 @@
       "p8": "Unlocks Lumi Level 8 (P8). Requires Alliance Center P7 and Shooting Range P7.",
       "p9": "Unlocks Lumi Level 9 (P9). Requires Alliance Center P8 and Barracks P8.",
       "p10": "Unlocks Lumi Level 10 (P10). Requires Alliance Center P9 and Garage P9."
-    }
+    },
+    "show_substages": "▸ Stage .1–.5 Breakdown",
+    "hide_substages": "▾ Hide Sub-stages (.1–.5)",
+    "all_buildings_title": "Full Explorer: 25 Buildings (Lv. 1–30) & Rare Earth",
+    "all_buildings_desc": "Inspect timers, common resources, prerequisites and Rare Earth costs (Mansion 20/30 & Helipad 15/25/30).",
+    "btn_show_all_25": "View 25 Buildings",
+    "rare_earth_title": "Official Rare Earth Milestones"
   },
   "converters": {
-    "badge": "V1.10.1 // INVENTORY TOOLS & CONVERTERS",
+    "badge": "V1.12.0 // INVENTORY TOOLS & CONVERTERS",
     "title": "Tactical Converters Hub",
     "description": "Optimize your settlement's economy. Calculate official artifact exchanges with weekly caps, project your speedup duration, quantify your protected resource reserves, and calculate Luminium equivalencies.",
     "seo_title": "Tactical Converters Hub (Treasures, Speedups, Resources) | Resident Evil: Survival Unit Wiki",
@@ -748,7 +809,8 @@
       "speedups": "Speedups",
       "resources": "Safe Resource Packs",
       "luminio": "Luminium (Powder ⇄ Stones)",
-      "equipment": "Gear & Weapons"
+      "equipment": "Gear & Weapons",
+      "jewels_files": "Jewels & Mythic Files"
     },
     "treasures": {
       "title": "Treasure Exchange Shop",
@@ -779,7 +841,8 @@
       "th_ratio": "Rate / Ratio",
       "th_weekly_limit": "Weekly Limit",
       "th_evaluation": "Tactical Evaluation",
-      "ops_per_week": "{{count}} ops"
+      "ops_per_week": "{{count}} ops",
+      "will_receive": "You will receive"
     },
     "speedups": {
       "title": "Speedup Calculator & Optimizer",
@@ -844,7 +907,7 @@
     },
     "equipment": {
       "title": "Equipment Upgrade (+1 to +20) & Exclusive Weapons",
-      "desc": "Every single one of the game's 31 operatives features a full interactive simulator for weapon gear slots and exclusive weapons.",
+      "desc": "Every single one of the game's 34 operatives features a full interactive simulator for weapon gear slots and exclusive weapons.",
       "btn_explore": "Explore Operatives",
       "normal_title": "Standard Equipment Upgrade (+1 to +20)",
       "normal_desc": "Each operative possesses 4 military equipment slots (Heavy Weapon, Handgun, Revolver, Knife) spanning levels 1 to 100.",
@@ -928,6 +991,43 @@
       "resource_header": "[RE:SU Protected Backpack Reserves]",
       "resource_safe_total": "Total Unlootable Safe Resources: {{total}}",
       "source": "Source: resudb.com/conversores"
+    },
+    "p2": {
+      "title": "Jewel Exchange (2:1 / 40:1) & Mythic Files (50:1)",
+      "desc": "Calculate exact weekly materials needed to craft Mythic Jewels and redeem Mythic Hero Files.",
+      "input_unit": "qty"
     }
+  },
+  "villains": {
+    "badge": "Ruins & Master Villains v1.12",
+    "title": "VILLAINS & AWAKENING CALCULATOR",
+    "guide_link": "Read Ruins Guide ➔",
+    "enhancers": "Ability Enhancers",
+    "drug_basic": "Drug I (Basic)",
+    "drug_middle": "Drug II (Middle)",
+    "drug_advanced": "Drug III (Advanced)",
+    "passive_atk_def": "Passive Level ATK & DEF",
+    "active_skill": "Unlocked Active Skill",
+    "breakthrough_table": "Breakthrough Breakdown (every 10 levels)",
+    "awakening_title": "MASTER VILLAIN AWAKENING (ALBERT WESKER)",
+    "std_7505": "Standard",
+    "adv_7506": "Advanced",
+    "sim_roll": "Simulate Awakening",
+    "sim_up": "▲ Increase",
+    "sim_down": "▼ Decrease",
+    "sim_same": "= Unchanged"
+  },
+  "research_trees": {
+    "badge": "723 Base Research Levels",
+    "title": "RESEARCH TREES: WAR / DEVELOPMENT / ECONOMY",
+    "search": "Search research (e.g. Assault Formation)...",
+    "war": "War",
+    "dev": "Development",
+    "eco": "Economy",
+    "levels_unit": "levels",
+    "showing": "Showing {{count}} research levels",
+    "all": "View all 723",
+    "th_name": "Research",
+    "th_time": "Base Time"
   }
 }

@@ -51,24 +51,20 @@ describe('ActivityPanel Component', () => {
     const mockOrder1 = vi.fn().mockReturnValue({ order: mockOrder2 });
     const mockEqMem = vi.fn().mockReturnValue({ order: mockOrder1 });
     
-    const mockEqEmpty = vi.fn().mockResolvedValue({ data: [], error: null });
-    const mockEqSettings = vi.fn().mockReturnValue({ maybeSingle: vi.fn().mockResolvedValue({ data: null }) });
-    
-    const mockLte = vi.fn().mockReturnValue({ gte: vi.fn().mockResolvedValue({ data: [] }) });
-    const mockLt = vi.fn().mockReturnValue({ order: vi.fn().mockResolvedValue({ data: [] }) });
+    const mockCyclesOrder = vi.fn().mockResolvedValue({ data: [], error: null });
+    const mockLte = vi.fn().mockReturnValue({ gte: vi.fn().mockReturnValue({ order: mockCyclesOrder }) });
+    const mockInSettings = vi.fn().mockResolvedValue({ data: [], error: null });
 
     mockSupabase.from.mockImplementation((table) => {
       if (table === 'members') return { select: vi.fn().mockReturnValue({ eq: mockEqMem }) };
       if (table === 'guild_activity_cycles') {
         return { 
           select: vi.fn().mockReturnValue({ 
-            eq: mockEqEmpty,
-            lt: mockLt,
             lte: mockLte
           }) 
         };
       }
-      if (table === 'guild_settings') return { select: vi.fn().mockReturnValue({ eq: mockEqSettings }) };
+      if (table === 'guild_settings') return { select: vi.fn().mockReturnValue({ in: mockInSettings }) };
       return { select: vi.fn(), insert: vi.fn() };
     });
 
@@ -90,10 +86,8 @@ describe('ActivityPanel Component', () => {
       if (table === 'members') return { select: vi.fn().mockReturnValue({ eq: mockEqMem }) };
       // other calls will just return null/empty to simulate failure cascade
       return { select: vi.fn().mockReturnValue({ 
-        eq: vi.fn().mockResolvedValue({ data: [], error: new Error('Error') }),
-        lt: vi.fn().mockReturnValue({ order: vi.fn().mockResolvedValue({ data: [] }) }),
-        lte: vi.fn().mockReturnValue({ gte: vi.fn().mockResolvedValue({ data: [] }) }),
-        maybeSingle: vi.fn().mockResolvedValue({ data: null })
+        in: vi.fn().mockResolvedValue({ data: [], error: null }),
+        lte: vi.fn().mockReturnValue({ gte: vi.fn().mockReturnValue({ order: vi.fn().mockResolvedValue({ data: [], error: new Error('Error') }) }) }),
       }) };
     });
 

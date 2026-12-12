@@ -136,6 +136,35 @@ export default function Treasures() {
           <TutorialButton onClick={startTour} className="relative z-20 flex items-center gap-2 bg-black/60 hover:bg-blood-red/20 border border-gray-700 hover:border-blood-red text-gray-400 hover:text-white px-3 py-1.5 rounded-full transition-colors cursor-pointer group text-xs sm:text-sm" />
         </div>
 
+        {/* Presets rápidos x1 / x3 / x6 */}
+        <div className="mb-5 p-3 rounded-xl bg-black/50 border border-gray-800/80 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+          <span className="text-gray-400 uppercase tracking-wider">
+            {t('treasures.quick_presets', 'Presets Rápidos (×1 / ×3 / ×6 Tesoros ➔ Mítico++++):')}
+          </span>
+          <div className="flex flex-wrap gap-1.5">
+            {[
+              { label: '×1 Máx', count: 1, tierIdx: TREASURE_TIERS.length - 1 },
+              { label: '×3 Máx', count: 3, tierIdx: TREASURE_TIERS.length - 1 },
+              { label: '×6 Máx', count: 6, tierIdx: TREASURE_TIERS.length - 1 },
+              { label: '×6 Legend+ T4', count: 6, tierIdx: TREASURE_TIERS.findIndex(x => x.id === 'Legend+ T4') },
+              { label: '×6 Mythic T4', count: 6, tierIdx: TREASURE_TIERS.findIndex(x => x.id === 'Mythic T4') },
+              { label: 'Reset', count: 0, tierIdx: 0 },
+            ].map((p) => (
+              <button
+                key={p.label}
+                type="button"
+                onClick={() => {
+                  const safeTier = Math.max(0, p.tierIdx);
+                  setSlots(slots.map((_, idx) => ({ current: 0, target: idx < p.count ? safeTier : 0 })));
+                }}
+                className="px-2.5 py-1 rounded bg-neutral-900 hover:bg-amber-500/20 border border-gray-700 hover:border-amber-400 text-gray-300 hover:text-amber-300 cursor-pointer transition-colors"
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
         {/* The 6 Slots Grid */}
         <div className="flex flex-col md:flex-row gap-6 mb-12 tour-treasures-slots">
           {slots.map((slot, idx) => {

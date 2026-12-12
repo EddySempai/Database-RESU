@@ -88,6 +88,21 @@ const KEYWORD_RULES: KeywordRule[] = [
     title: 'Ver Guía de Mansión Nivel 1 a 30'
   },
   {
+    terms: ['ruinas y villanos maestros', 'villanos maestros', 'sistema de ruinas', 'ruinas', 'ruins & master villains', 'master villains', 'catalizador de despertar', 'catalizadores de despertar', 'awakening catalyst'],
+    href: '/guias/ruinas-y-villanos-maestros',
+    title: 'Ver Guía de Ruinas y Villanos Maestros'
+  },
+  {
+    terms: ['parche v1.12.0', 'v1.12.0', 'parche v1.12'],
+    href: '/noticias/parche-v1-12-0-wesker-ruinas-llaveros',
+    title: 'Ver Boletín Oficial del Parche v1.12.0'
+  },
+  {
+    terms: ['recalibración', 'herramienta para cambiar potenciadores', 'cupón para cambiar el valor', 'reroll de sub-stats', 'recalibration'],
+    href: '/llaveros',
+    title: 'Ver Recalibración y Llaveros v1.12.0'
+  },
+  {
     terms: ['centro de guías', 'dossiers tácticos', 'guía de supervivencia', 'primeros 7 días'],
     href: '/guias',
     title: 'Abrir Centro de Guías'
@@ -123,7 +138,87 @@ const KEYWORD_RULES: KeywordRule[] = [
   { terms: ['murphy seeker', 'murphy'], href: '/heroes/murphy', title: 'Ver ficha de Murphy Seeker' },
   { terms: ['brad vickers', 'brad'], href: '/heroes/brad', title: 'Ver ficha de Brad Vickers' },
   { terms: ['cazadora'], href: '/heroes/cazadora', title: 'Ver ficha de Cazadora' },
-  { terms: ['cazador'], href: '/heroes/cazador', title: 'Ver ficha de Cazador' }
+  { terms: ['cazador'], href: '/heroes/cazador', title: 'Ver ficha de Cazador' },
+  { terms: ['albert wesker', 'wesker'], href: '/heroes/albert-wesker', title: 'Ver ficha de Albert Wesker' },
+  { terms: ['agente leon s. kennedy', 'agente leon', 'agent leon'], href: '/heroes/agente-leon', title: 'Ver ficha de Agente Leon' },
+  { terms: ['ada wong (re4)', 'ada wong(re4)', 'ada re4'], href: '/heroes/ada-re4', title: 'Ver ficha de Ada Wong (RE4)' },
+  // Fase 2 v1.12.0: Nivel 100/8★, Equipamiento Mítico 200, Skins, Villanos, Investigaciones y Bond
+  {
+    terms: [
+      'aspectos de héroe',
+      'aspecto oficial',
+      'monedas de aspecto',
+      'puntos de aspecto',
+      'hero skins',
+      'hero skin',
+      'skin coins',
+      'archivos míticos',
+      'archivo mítico',
+      'mythic hero files',
+      '8 estrellas',
+      'nivel 100',
+      'nv. 100',
+      'lv. 100',
+      'pasiva mítica',
+      'rango 40',
+      'rank 40',
+      'crecimiento mítico',
+      'equipamiento mítico',
+      'equipo mítico',
+      'kits míticos',
+      'kit de equipamiento mítico',
+      'mythic equipment',
+      'mythic equip kit',
+      'nivel 200',
+      'nv. 200',
+      'lv. 200'
+    ],
+    href: '/heroes',
+    title: 'Abrir Base de Operativos (Nv. 100, 8★, Skins y Armas Nv. 200)'
+  },
+  {
+    terms: [
+      'calculadora de villanos',
+      'simulador de despertar',
+      'villains calculator',
+      'awakening simulator',
+      'drug iii',
+      'drug ii',
+      'drug i'
+    ],
+    href: '/herramientas?tab=villains',
+    title: 'Abrir Calculadora de Villanos y Despertar'
+  },
+  {
+    terms: [
+      'árboles de investigación',
+      'investigaciones base',
+      'research trees',
+      'rare earth',
+      'tierra rara',
+      'cp de luminio',
+      'luminio cp',
+      '25 edificios'
+    ],
+    href: '/herramientas',
+    title: 'Abrir Calculadoras de Mansión, Investigaciones y Luminio'
+  },
+  {
+    terms: [
+      'intercambio de joyas',
+      'intercambio de archivos',
+      'jewel exchange',
+      'mythic file exchange',
+      'conversor de joyas'
+    ],
+    href: '/conversores',
+    title: 'Abrir Conversores e Intercambio de Joyas y Archivos Míticos'
+  },
+  {
+    terms: ['alliance bond', 'vínculo de alianza', 'misiones de alianza'],
+    href: '/guias/cumbre-de-ases',
+    title: 'Ver Cumbre de Ases y Checklist Alliance Bond'
+  }
 ];
 
 function escapeRegExp(str: string) {

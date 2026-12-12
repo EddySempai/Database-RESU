@@ -1,48 +1,56 @@
-# 🗺️ Mapa de Rutas y Enlazado Inteligente de Palabras Clave
+﻿# 🗺️ Mapa de Rutas y Enlazado Inteligente de Palabras Clave
 
 ## 1. Rutas Principales de la Web (`resudb.com`)
-- `/` — Página de Inicio (Hero, Últimas Noticias, Accesos Rápidos, Operativos Destacados).
+- `/` — Landing Page por secciones con Parallax 3D multi-capa: `BootPreloader` (intro de sesión), `FacilitySectorNav` (navegación lateral por sectores 01–06), `Hero` (Text Scramble, telemetría y parallax en retícula/primer plano), `KineticMarquee`, `TaglineReveal` (revelado palabra por palabra al hacer scroll), `FeatureShowcase` (3 dioramas alternados con 3 planos de profundidad), `QuickLinks` (6 accesos afilados Umbrella con ritmo parallax), `NewsSection` y `OperativesShowcase`.
 - `/noticias` — Portada del Newsletter y Notas de Parche.
-- `/noticias/:id` — Vista de lectura completa estilo Newsletter / Editorial de cada noticia o parche (incluye `gran-actualizacion-3-fases-wiki`, `patch-1-10-1-datamine`, `tierlist-meta-pvp-pve-update`, etc.).
-- `/heroes` — Base de Datos de Operativos.
-- `/heroes/:id` — Expediente detallado del operativo, habilidades y calculadoras de nivel/ascenso/armas.
-- `/llaveros` — Base de Datos interactiva de Llaveros por rareza con calculadora de EXP a Nivel 30, tabla de CP y 96 sub-stats.
-- `/tier-list` — Tier List competitiva (PvP Arena y PvE Campaign: Early, Mid, Late Game) y Equipos Meta 5v5.
-- `/comparador` — Comparador cara a cara de operativos de la misma clase con análisis de Red Queen IA.
-- `/herramientas` — Calculadoras Tácticas (Mapa & Calculadora de Mansión de Luminio P1–P10, Puntos de Entrenamiento/Aceleradores con OCR, Simulador de Árbol de Luminio, Calculadora de Tesoros Míticos, Joyas y Consola de IA Red Queen). Totalmente localizada en ES, EN y JA.
-- `/conversores` — Centro de Conversores Tácticos (Tienda de Intercambio de Tesoros Míticos con cupos semanales, Calculadora y Optimizador de Aceleradores, Mochila de Recursos Seguros y Conversor de Polvo/Piedras de Luminio). Totalmente localizada en ES, EN y JA.
-- `/guias` — Centro de Guías y Dossiers Tácticos.
-- `/guias/:slug` — Lectura interactiva de guías (`repeler-a-mortem`, `cumbre-de-ases`, `guerra-de-hierbas`, `dominar-llaveros`, `primeros-7-dias`, `mansion-nivel-1-a-30`).
+- `/noticias/:id` — Lectura editorial completa (incluye **`parche-v1-12-0-wesker-ruinas-llaveros`** como artículo destacado `v1.12.0`, `gran-actualizacion-3-fases-wiki`, `patch-1-10-1-datamine`, `tierlist-meta-pvp-pve-update`, etc.).
+- `/heroes` — Base de Datos de los 34 Operativos.
+- `/heroes/:id` — Expediente detallado del operativo (`albert-wesker`, `agente-leon`, `ada-re4`, etc.), habilidades Nv.1–5, VIP, voces y calculadoras.
+- `/llaveros` — Base de Datos de Llaveros `v1.12.0` (curva real `3,049,306 EXP` a Nv.30, `3,139,200 CP`, 12 buffs combate hasta `+12.53%`, 96 sub-stats x3.3, Recalibración `300006`/`300008` y Excel descargable).
+- `/tier-list` — Tier List competitiva `v1.12.0` (Gen 6 en SS, `bsaa-chris`/`sheva` en S) y 2 Equipos Meta 5v5 interactivos.
+- `/comparador` — Comparador cara a cara con análisis de Red Queen IA.
+- `/herramientas` — Calculadoras Tácticas (*Puntos de Eventos AS 7 Días & SvS + Entrenamiento/OCR* en `EventPointsCalculator.tsx`, *Mansión P1–P10*, *Luminio con límites reales `ResearchLevelSheet` P1–P5 y dependencias parciales*, *Tesoros Míticos calibrados*, *Joyas*, *Villanos* y *Red Queen*).
+- `/conversores` — Centro de Conversores Tácticos (*Intercambio de Tesoros*, *Aceleradores*, *Mochila Segura*, *Polvo/Piedras de Luminio*).
+- `/guias` — Centro de Guías y Dossiers Tácticos (Spotlight con *Repeler a Mortem*, *Cumbre de Ases* y *Ruinas y Villanos Maestros*).
+- `/guias/:slug` — Guías interactivas (`repeler-a-mortem`, `cumbre-de-ases`, `asalto-laboratorio-vacunas`, `defensa-de-la-alianza`, `en-busca-de-hierbas`, `protocolo-primeros-7-dias`, `optimizacion-equipamiento`, **`guia-maestra-llaveros`**, `mansion-nivel-1-a-30`, **`ruinas-y-villanos-maestros`**).
 
-## 2. Diccionario de Auto-Enlazado (`SmartText`)
+*Todas las rutas anteriores están indexadas en `public/sitemap.xml`.*
+
+---
+
+## 2. Diccionario de Auto-Enlazado (`src/components/SmartText.tsx`)
 Cualquier mención en el cuerpo de una noticia o guía a estos términos se resalta automáticamente y enlaza a su sección:
-- **Llaveros / Keyrings / Keychains / キーリング / キーホルダー** ➔ `/llaveros`
+- **Parche v1.12.0 / Parche v1.12 / v1.12.0** ➔ `/noticias/parche-v1-12-0-wesker-ruinas-llaveros`
+- **Llaveros / Keyrings / Keychains / Recalibración / Herramienta para cambiar potenciadores / Cupón para cambiar el valor / Reroll de sub-stats / キーリング / キーホルダー** ➔ `/llaveros`
+- **Ruinas y Villanos Maestros / Villanos Maestros / Sistema de Ruinas / Ruinas / Catalizador de Despertar / Master Villains / Awakening Catalyst** ➔ `/guias/ruinas-y-villanos-maestros`
 - **Tier List / Meta PvP / Meta PvE** ➔ `/tier-list`
 - **Mansión / Mansión de Luminio / Tesoros Míticos / Joyas / Luminio / Aceleradores / Calculadoras** ➔ `/herramientas`
-- **Conversores / Conversores Tácticos / Tienda de Intercambio / Intercambio de Tesoros / Maletines de Recursos / Bolsas de Recursos / Recursos Seguros** ➔ `/conversores`
+- **Conversores / Conversores Tácticos / Tienda de Intercambio / Intercambio de Tesoros / Maletines de Recursos / Recursos Seguros** ➔ `/conversores`
 - **Hoja de Ruta de Mansión / Mansión Nivel 1 a 30 / Requisitos de Mansión** ➔ `/guias/mansion-nivel-1-a-30`
 - **Comparador** ➔ `/comparador`
 - **Mortem / Repeler a Mortem** ➔ `/guias/repeler-a-mortem`
 - **Cumbre de Ases / Ace Summit** ➔ `/guias/cumbre-de-ases`
 - **Guerra de Hierbas / Herb War** ➔ `/guias/guerra-de-hierbas`
-- **Nombres de Operativos (Leon, Sheva, Jill, Krauser, Ashley, etc.)** ➔ `/heroes/:id`
+- **Nombres de Operativos (los 34 incluyendo Albert Wesker, Agente Leon S. Kennedy, Ada Wong RE4, etc.)** ➔ `/heroes/:id`
 
-## 3. Estándar Visual de `/noticias` y `/noticias/:id`
-- **Diseño Minimalista (Sin estrés visual):** La portada `/noticias` (`src/pages/Noticias.tsx`) y la lectura de boletines `/noticias/:id` (`src/pages/NoticiaDetalle.tsx`) mantienen un diseño editorial limpio (`max-w-4xl` / `max-w-3xl`), sin partículas rojas flotantes al azar en `/noticias/:id`.
-- **Fondo Táctico con Grid Animado hacia Abajo (`/noticias/:id`):** Combina una escena del juego difuminada (`backdrop-blur-[20px]` bajo una capa `#080809/88`), cuadrícula milimétrica animada en caída vertical (`@keyframes tacticalGridDown` de `0px` a `32px` cada `3s`) con máscara radial suave y un degradado de horizonte superior + viñeta perimetral oscura.
-- **Etiquetas Inline (`SmartText.tsx`):** Los enlaces automáticos usan texto rojo carmesí vivo (`#ff3333`), fondo semitransparente (`bg-[#ff3333]/10`), borde sutil (`border-[#ff3333]/20`), `padding: 2px 8px` y `rounded-[5px]`.
-- **Separación de Cabecera (`Navbar.tsx`):** Usa `bg-[#0a0a0c]/80` con `backdrop-blur-[12px]` y borde inferior `border-white/[0.06]` únicamente en el `<Navbar />` principal, mientras que los botones `Volver a noticias` y `Compartir` se integran de forma limpia y transparente sobre el contenedor del artículo sin una franja negra adicional.
-- **Panel "Data HUD" para Puntos Clave (`/noticias/:id`):** Contenedor con esquinas superiores biseladas (`clip-path`), acentos angulares en `#ff3333`, bordes en gris grafito (`#26262b`) e indicador de estado activo (`SYS.HUD // MONITOREO ACTIVO`).
-- **Carrusel Automático Superior (`/noticias`):** La tarjeta principal de `/noticias` rota automáticamente cada 5.5 segundos entre las últimas noticias (se pausa al pasar el ratón), integrando la imagen de fondo a la derecha con un degradado transparente (`mask-image: linear-gradient(to left, ...)`).
-- **Tarjetas con Etiquetas de Color e Imagen Difuminada a la Izquierda (`/noticias`):** Cada tarjeta del listado inferior conserva su etiqueta de categoría con color (`badgeColor`) para identificar rápido el tema y muestra su imagen como fondo difuminado en el lado izquierdo (`mask-image: linear-gradient(to right, ...)`), fundiéndose de forma transparente hacia el texto sin parecer un recuadro pegado.
-- **Barra de Progreso de Lectura (`Navbar.tsx`):** La barra de progreso de scroll se renderiza en el borde inferior (`bottom-0`) de `src/components/Navbar.tsx` cuando el usuario está en `/noticias/:id` o `/guias/:slug`, evitando que el header fijo (`z-50`) la cubra al hacer scroll.
+---
 
-## 4. Transición de Portal Táctico (Cierre y Apertura de Compuertas de Seguridad)
-- **Mecánica de Cierre y Apertura Completa:** Entre rutas generales de la aplicación, el portal de seguridad de Umbrella ejecuta un ciclo físico completo:
-  1. **Fase de Cierre (Exit):** Las compuertas blindadas superior e inferior se deslizan hacia el centro (`y: 0%` en 0.38s con curva acelerada `[0.76, 0, 0.24, 1]`), sellando la pantalla con franjas de advertencia de peligro rojas/negras y bordes carmesí mientras la página saliente permanece congelada y visible debajo.
-  2. **Bloqueo Central (Seam Lock):** Al colisionar en el centro (`50vh + 50vh`), los sellos tácticos se alinean (`UMBRELLA FACILITY // SECURITY PORTAL` y `TRANSIT VERIFIED // ACCESS AUTHORIZED`). En este instante de pantalla sellada se produce el cambio de ruta y `window.scrollTo(0, 0)` restaura el scroll.
-  3. **Fase de Apertura (Enter):** Las compuertas inician cerradas en `0%` y se deslizan hacia el exterior (`-100%` y `100%` en 0.42s con curva decelerada `[0.22, 1, 0.36, 1]`), revelando la nueva página cargada sin saltos ni destellos.
+## 3. Estándar Visual de `/noticias`, `/noticias/:id` y Portal Táctico
+- **Diseño Editorial Limpio (`Noticias.tsx` / `NoticiaDetalle.tsx`):** `max-w-4xl`/`max-w-3xl`, fondo con grid animado (`@keyframes tacticalGridDown`), etiquetas inline `SmartText` (`#ff3333`), panel Data HUD biselado (`SYS.HUD // MONITOREO ACTIVO`) y barra de progreso en `Navbar.tsx` (`bottom-0`).
+- **Motion System (`MotionPrimitives.tsx`, `MotionContext.tsx` & `PageTransition.tsx`):** `MotionContext` controla `reducedMotion={animationsEnabled ? 'never' : 'always'}` (funciona en cualquier PC sin WebGPU ni bloqueo por `prefers-reduced-motion` del SO) con botón toggle de Modo Rendimiento en `Navbar.tsx`, indicadores `layoutId` compartidos, transición de compuertas blindadas de Umbrella (`0.38s` salida / `0.46s` entrada) y primitivos GPU-only (`AnimatedNumber`, `TacticalReveal`, `SpotlightCard`, `AnimatedProgressBar`, `PulseBeacon`) aplicados en todas las rutas públicas y en `/admin`.
+- **Regla Permanente de UI (Sin IDs Internos):** Prohibido mostrar IDs internos de ítems/iconos/héroes (`7304`, `7203`, `7501`–`7506`, `300006`, `300008`, `106301`–`106303`) en cualquier texto visible de la interfaz, guías, noticias o traducciones (solo permitidos en comentarios de código y `docs/second-brain/*.md`).
+- **Optimización de Base de Datos (`src/lib/adminCache.ts`):** Caché en memoria con TTL y deduplicación en vuelo para `useNews` (3 min) y paneles de `/admin` (90s); `AdminAuthContext` solo consulta Supabase en rutas `/admin/*`; `ActivityPanel` unificado de 8 queries secuenciales a 3 paralelas con ventana acotada de 30 días y batch `upsert`; `AnalyticsPanel` con filtro selectivo de `guild_settings` en `Promise.all`.
 
+---
 
-
-
+## Ampliación Fase 2 (Rutas, Módulos y Palabras Clave `SmartText.tsx`)
+- **Parámetro Deep-Link `/herramientas?tab=villains`:** Abre directamente la **Calculadora de Villanos y Despertar (`VillainsCalculator.tsx`)** dentro de `/herramientas`. También integra `ResearchTreesExplorer` (`723` investigaciones) dentro de la pestaña Luminio, **CP Ganado (`LuminioTree.tsx`)** y **Explorador de 25 Edificios + Rare Earth + desglose `.1–.5` (`MansionCalculator.tsx`)**.
+- **`/conversores` (`Conversores.tsx`):** Incorporada la pestaña **`jewels_files` (`Joyas & Archivos Míticos`)** (`2:1 / 40:1 / 50:1`) y presets rápidos **`×1 / ×3 / ×6`** en Tesoros (`×18` en Joyas).
+- **`/llaveros` (`Llaveros.tsx`):** Ampliado a **`110` sub-estadísticas (`550` registros)** incluyendo la categoría filtrable **`economy` (`Economía y Base`)** con renderizado entero (`flat`) vs porcentual (`%`).
+- **`/guias/cumbre-de-ases` (`GuiaDetalle.tsx`):** Incorporado **`AllianceBondChecklist.tsx`** con `146` misiones y persistencia local.
+- **Nuevos términos auto-enlazados en `src/components/SmartText.tsx` (`KEYWORD_RULES`):**
+  - `/heroes`: `aspectos de héroe`, `monedas de aspecto`, `hero skins`, `archivos míticos`, `8 estrellas`, `nivel 100` (`nv. 100`/`lv. 100`), `pasiva mítica`, `rango 40`, `equipamiento mítico`, `kits míticos`, `nivel 200` (`nv. 200`/`lv. 200`).
+  - `/herramientas?tab=villains`: `calculadora de villanos`, `simulador de despertar`, `drug i`, `drug ii`, `drug iii`.
+  - `/herramientas`: `árboles de investigación`, `investigaciones base`, `research trees`, `rare earth`, `tierra rara`, `cp de luminio`, `25 edificios`.
+  - `/conversores`: `intercambio de joyas`, `intercambio de archivos`, `jewel exchange`, `mythic file exchange`, `conversor de joyas`.
+  - `/guias/cumbre-de-ases`: `alliance bond`, `vínculo de alianza`, `misiones de alianza`.

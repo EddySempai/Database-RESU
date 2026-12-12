@@ -95,7 +95,15 @@
         "isVipSkill": true
       }
     ],
-    "iconUrl": "/portraits/PortraitBust_LEON_L01.webp"
+    "iconUrl": "/portraits/PortraitBust_LEON_L01.webp",
+    "statsLv100": {
+      "health": 228632,
+      "attack": 5982,
+      "defense": 2596,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "claire",
@@ -185,7 +193,15 @@
         "isVipSkill": false
       }
     ],
-    "iconUrl": "/portraits/PortraitBust_CLAIRE_L01.webp"
+    "iconUrl": "/portraits/PortraitBust_CLAIRE_L01.webp",
+    "statsLv100": {
+      "health": 114337,
+      "attack": 12049,
+      "defense": 814,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "jill",
@@ -283,7 +299,15 @@
         "isVipSkill": true
       }
     ],
-    "iconUrl": "/portraits/PortraitBust_JILL_L01.webp"
+    "iconUrl": "/portraits/PortraitBust_JILL_L01.webp",
+    "statsLv100": {
+      "health": 114337,
+      "attack": 13929,
+      "defense": 1012,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "carlos",
@@ -373,7 +397,15 @@
         "isVipSkill": false
       }
     ],
-    "iconUrl": "/portraits/PortraitBust_CARLOS_L01.webp"
+    "iconUrl": "/portraits/PortraitBust_CARLOS_L01.webp",
+    "statsLv100": {
+      "health": 177215,
+      "attack": 4420,
+      "defense": 2596,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "ada",
@@ -463,7 +495,15 @@
         "isVipSkill": false
       }
     ],
-    "iconUrl": "/portraits/PortraitBust_ADA_L01.webp"
+    "iconUrl": "/portraits/PortraitBust_ADA_L01.webp",
+    "statsLv100": {
+      "health": 157185,
+      "attack": 8394,
+      "defense": 1012,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "mikhail",
@@ -524,7 +564,15 @@
         "isArmaEspecial": false
       }
     ],
-    "iconUrl": "/portraits/PortraitBust_MIKHAIL_E01.webp"
+    "iconUrl": "/portraits/PortraitBust_MIKHAIL_E01.webp",
+    "statsLv100": {
+      "health": 82930,
+      "attack": 6454,
+      "defense": 4884,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "marvin",
@@ -585,7 +633,15 @@
         "isArmaEspecial": false
       }
     ],
-    "iconUrl": "/portraits/PortraitBust_MARVIN_E01.webp"
+    "iconUrl": "/portraits/PortraitBust_MARVIN_E01.webp",
+    "statsLv100": {
+      "health": 97575,
+      "attack": 4824,
+      "defense": 1045,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "becca",
@@ -646,7 +702,15 @@
         "isArmaEspecial": false
       }
     ],
-    "iconUrl": "/portraits/PortraitBust_BECCA_E01.webp"
+    "iconUrl": "/portraits/PortraitBust_BECCA_E01.webp",
+    "statsLv100": {
+      "health": 82930,
+      "attack": 6906,
+      "defense": 429,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "tyrone",
@@ -707,7 +771,15 @@
         "isArmaEspecial": false
       }
     ],
-    "iconUrl": "/portraits/PortraitBust_TYRONE_E01.webp"
+    "iconUrl": "/portraits/PortraitBust_TYRONE_E01.webp",
+    "statsLv100": {
+      "health": 112200,
+      "attack": 1891,
+      "defense": 2200,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "murphy",
@@ -768,7 +840,15 @@
         "isArmaEspecial": false
       }
     ],
-    "iconUrl": "/portraits/PortraitBust_MURPHY_R01.webp"
+    "iconUrl": "/portraits/PortraitBust_MURPHY_R01.webp",
+    "statsLv100": {
+      "health": 68305,
+      "attack": 5364,
+      "defense": 286,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "alyssa",
@@ -829,7 +909,15 @@
         "isArmaEspecial": false
       }
     ],
-    "iconUrl": "/portraits/PortraitBust_ALYSSA_E01.webp"
+    "iconUrl": "/portraits/PortraitBust_ALYSSA_E01.webp",
+    "statsLv100": {
+      "health": 78069,
+      "attack": 6439,
+      "defense": 990,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "katherine",
@@ -890,7 +978,15 @@
         "isArmaEspecial": false
       }
     ],
-    "iconUrl": "/portraits/PortraitBust_KATHERINE_E01.webp"
+    "iconUrl": "/portraits/PortraitBust_KATHERINE_E01.webp",
+    "statsLv100": {
+      "health": 46347,
+      "attack": 9839,
+      "defense": 396,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "mark",
@@ -951,7 +1047,15 @@
         "isArmaEspecial": false
       }
     ],
-    "iconUrl": "/portraits/PortraitBust_MARK_E01.webp"
+    "iconUrl": "/portraits/PortraitBust_MARK_E01.webp",
+    "statsLv100": {
+      "health": 131707,
+      "attack": 1891,
+      "defense": 1232,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "barry",
@@ -1012,7 +1116,15 @@
         "isArmaEspecial": false
       }
     ],
-    "iconUrl": "/portraits/PortraitBust_BARRY_E01.webp"
+    "iconUrl": "/portraits/PortraitBust_BARRY_E01.webp",
+    "statsLv100": {
+      "health": 73166,
+      "attack": 7565,
+      "defense": 506,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "tyrell",
@@ -1073,7 +1185,15 @@
         "isArmaEspecial": false
       }
     ],
-    "iconUrl": "/portraits/PortraitBust_TYRELL_E01.webp"
+    "iconUrl": "/portraits/PortraitBust_TYRELL_E01.webp",
+    "statsLv100": {
+      "health": 78069,
+      "attack": 6821,
+      "defense": 748,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "robert",
@@ -1134,7 +1254,15 @@
         "isArmaEspecial": false
       }
     ],
-    "iconUrl": "/portraits/PortraitBust_ROBERT_R01.webp"
+    "iconUrl": "/portraits/PortraitBust_ROBERT_R01.webp",
+    "statsLv100": {
+      "health": 102436,
+      "attack": 3782,
+      "defense": 1474,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "brad",
@@ -1195,7 +1323,15 @@
         "isArmaEspecial": false
       }
     ],
-    "iconUrl": "/portraits/PortraitBust_BRAD_R01.webp"
+    "iconUrl": "/portraits/PortraitBust_BRAD_R01.webp",
+    "statsLv100": {
+      "health": 58540,
+      "attack": 6146,
+      "defense": 281,
+      "troops": 14270
+    },
+    "maxStars": 6,
+    "maxRank": 30
   },
   {
     "id": "chris",
@@ -1279,7 +1415,15 @@
         "isVipSkill": true
       }
     ],
-    "iconUrl": "/portraits/PortraitBust_CHRIS_L01.webp"
+    "iconUrl": "/portraits/PortraitBust_CHRIS_L01.webp",
+    "statsLv100": {
+      "health": 200724,
+      "attack": 6552,
+      "defense": 2195,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "rebecca",
@@ -1363,7 +1507,15 @@
         "isVipSkill": true
       }
     ],
-    "iconUrl": "/portraits/PortraitBust_REBECCA_L01.webp"
+    "iconUrl": "/portraits/PortraitBust_REBECCA_L01.webp",
+    "statsLv100": {
+      "health": 109916,
+      "attack": 15195,
+      "defense": 1133,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "billy",
@@ -1447,7 +1599,15 @@
         "isVipSkill": true
       }
     ],
-    "iconUrl": "/portraits/PortraitBust_BILLY_L01.webp"
+    "iconUrl": "/portraits/PortraitBust_BILLY_L01.webp",
+    "statsLv100": {
+      "health": 120816,
+      "attack": 14985,
+      "defense": 752,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "ashley",
@@ -1537,7 +1697,15 @@
         "isVipSkill": false
       }
     ],
-    "iconUrl": "/portraits/PortraitBust_ASHLEY_L01.webp"
+    "iconUrl": "/portraits/PortraitBust_ASHLEY_L01.webp",
+    "statsLv100": {
+      "health": 120561,
+      "attack": 14695,
+      "defense": 2656,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "luis",
@@ -1621,7 +1789,15 @@
         "isVipSkill": true
       }
     ],
-    "iconUrl": "/portraits/PortraitBust_LUIS_L01.webp"
+    "iconUrl": "/portraits/PortraitBust_LUIS_L01.webp",
+    "statsLv100": {
+      "health": 132308,
+      "attack": 13222,
+      "defense": 2925,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "jack",
@@ -1711,7 +1887,15 @@
         "isVipSkill": false
       }
     ],
-    "iconUrl": "/portraits/PortraitBust_JACK_L01.webp"
+    "iconUrl": "/portraits/PortraitBust_JACK_L01.webp",
+    "statsLv100": {
+      "health": 146989,
+      "attack": 8826,
+      "defense": 5870,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "jake",
@@ -1801,7 +1985,15 @@
         "isVipSkill": false
       }
     ],
-    "iconUrl": "/portraits/PortraitBust_JAKE_L01.webp"
+    "iconUrl": "/portraits/PortraitBust_JAKE_L01.webp",
+    "statsLv100": {
+      "health": 197022,
+      "attack": 12541,
+      "defense": 4054,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "sherry",
@@ -1891,7 +2083,15 @@
         "isVipSkill": false
       }
     ],
-    "iconUrl": "/portraits/PortraitBust_SHERRY_L01.webp"
+    "iconUrl": "/portraits/PortraitBust_SHERRY_L01.webp",
+    "statsLv100": {
+      "health": 149357,
+      "attack": 15875,
+      "defense": 3970,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "piers",
@@ -1975,7 +2175,15 @@
         "isVipSkill": true
       }
     ],
-    "iconUrl": "/portraits/PortraitBust_PIERS_L01.webp"
+    "iconUrl": "/portraits/PortraitBust_PIERS_L01.webp",
+    "statsLv100": {
+      "health": 130290,
+      "attack": 19220,
+      "defense": 3899,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "cazador",
@@ -2074,7 +2282,15 @@
       }
     ],
     "iconUrl": "/portraits/PortraitBust_HUNTER_M_L01.webp",
-    "image": "/recursos/MH_Rathalos.webp"
+    "image": "/recursos/MH_Rathalos.webp",
+    "statsLv100": {
+      "health": 214373,
+      "attack": 11570,
+      "defense": 3147,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "cazadora",
@@ -2173,7 +2389,15 @@
       }
     ],
     "iconUrl": "/portraits/PortraitBust_HUNTER_WM_L01.webp",
-    "image": "/recursos/MH_SilverSol.webp"
+    "image": "/recursos/MH_SilverSol.webp",
+    "statsLv100": {
+      "health": 188396,
+      "attack": 13656,
+      "defense": 2563,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "bsaa-chris",
@@ -2276,7 +2500,15 @@
     "specialWeapon": {
       "name": "Tactical Pistol",
       "imageUrl": "/recursos/Item_Hero_Epuip_A_13017.webp"
-    }
+    },
+    "statsLv100": {
+      "health": 179231,
+      "attack": 19067,
+      "defense": 4763,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "sheva",
@@ -2379,7 +2611,15 @@
     "specialWeapon": {
       "name": "Longbow",
       "imageUrl": "/recursos/Item_Hero_Epuip_A_13016.webp"
-    }
+    },
+    "statsLv100": {
+      "health": 236443,
+      "attack": 15059,
+      "defense": 4925,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   },
   {
     "id": "excella",
@@ -2482,6 +2722,356 @@
     "specialWeapon": {
       "name": "Toxicity Syringe",
       "imageUrl": "/recursos/Item_Hero_Epuip_A_13018.webp"
-    }
+    },
+    "statsLv100": {
+      "health": 156356,
+      "attack": 23073,
+      "defense": 4669,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
+  },
+  {
+    "id": "albert-wesker",
+    "name": "Albert Wesker",
+    "imageUrl": "/operativos/Portrait_ALBERT_L01.webp",
+    "iconUrl": "/portraits/PortraitBust_ALBERT_L01.webp",
+    "stats": {
+      "health": 286624,
+      "attack": 18277,
+      "defense": 5936,
+      "troops": 13470
+    },
+    "fieldStats": [
+      {
+        "label": "Poder de ataque de Defensor",
+        "value": "715.58%"
+      },
+      {
+        "label": "Poder de defensa de Defensor",
+        "value": "715.58%"
+      }
+    ],
+    "unitType": "Defensor",
+    "rarity": "Legendario",
+    "skills": [
+      {
+        "name": "Golpe potente",
+        "description": "Albert Wesker extiende la mano e inflige 1 vez daño equivalente al 100%–304% del Poder de ataque a los Enemigos dentro del alcance. Este ataque ignora el Poder de defensa del objetivo, lo aturde durante 2 segundos y lo empuja.",
+        "iconUrl": "/icons/skill/Icon_Skill_113019.webp",
+        "type": "Exploración",
+        "category": "active",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Impacto Crítico",
+        "description": "Apunta a un enemigo dentro del alcance, le inflige daño equivalente al 450%–810% del poder de ataque, lo aturde durante 1 segundo y reduce su poder de defensa en 6%–30% durante 10 segundos.",
+        "iconUrl": "/icons/skill/Icon_Skill_123019.webp",
+        "type": "Exploración",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Evasión predictiva",
+        "description": "Al recibir daño igual o superior al 5%–25% de su salud máxima, esquiva dicho daño. Este efecto no vuelve a activarse durante 12 segundos después de activarse.(Sin embargo, no puede esquivar los ataques que ignoran la evasión ni los ataques de agarre.)",
+        "iconUrl": "/icons/skill/Icon_Skill_133019.webp",
+        "type": "Exploración",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Mirada fría y objetiva",
+        "description": "El daño que recibe Albert Wesker se reduce en un 5%–25%. Cada 10 segundos, si está aturdido, quita el aturdimiento y recupera salud equivalente al 4%–20% de su salud máxima.",
+        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13019.webp",
+        "type": "Exploración",
+        "category": "passive",
+        "isArmaEspecial": true,
+        "isVipSkill": false
+      },
+      {
+        "name": "Control absoluto",
+        "description": "En combate, las unidades aliadas que incluyen a este héroe tienen una probabilidad de 5%–25% de que, durante 1 turno, el daño que reciben de los enemigos se reduzca 4%–20% y el daño que infligen a los enemigos aumente 4%–20%.",
+        "iconUrl": "/icons/skill/Icon_Skill_213019.webp",
+        "type": "Campo",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Anulación de puntos débiles",
+        "description": "Las unidades aliadas que incluyen a este héroe reducen 5%–25% el poder de penetración de los enemigos en combate.",
+        "iconUrl": "/icons/skill/Icon_Skill_223019.webp",
+        "type": "Campo",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Doble toque",
+        "description": "Cada vez que los defensores aliados de la unidad que incluye a este héroe atacan 3 veces, infligen 4%–20% de daño adicional a los atacantes enemigos.",
+        "iconUrl": "/icons/skill/Icon_Skill_233019.webp",
+        "type": "Campo",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Comando estratégico defensivo",
+        "description": "Cuando este héroe es líder de guarnición, el poder de defensa de las unidades aliadas aumenta 5%–25% en combates defensivos.",
+        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13019.webp",
+        "type": "Campo",
+        "category": "passive",
+        "isArmaEspecial": true,
+        "isVipSkill": false
+      },
+      {
+        "type": "Campo",
+        "name": "Gran Maestro",
+        "description": "Independientemente de si Albert Wesker es desplegado o no, el poder de penetración y la salud de las unidades aliadas aumentan 3%–18% en combate.",
+        "iconUrl": "/icons/skill/Icon_Vip_Skill_00.webp",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": true
+      }
+    ],
+    "backgroundUrl": "/operativos/bg/Character_bg_12.webp",
+    "specialWeapon": {
+      "name": "Killer 7 (Personalizar de Wesker)",
+      "imageUrl": "/icons/skill/Item_Hero_Epuip_A_13019.webp"
+    },
+    "statsLv100": {
+      "health": 374501,
+      "attack": 23883,
+      "defense": 7758,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
+  },
+  {
+    "id": "agente-leon",
+    "name": "Agente Leon S. Kennedy",
+    "imageUrl": "/operativos/Portrait_LEON_L02.webp",
+    "iconUrl": "/portraits/PortraitBust_LEON_L02.webp",
+    "stats": {
+      "health": 164593,
+      "attack": 17509,
+      "defense": 4367,
+      "troops": 13470
+    },
+    "fieldStats": [
+      {
+        "label": "Poder de ataque de Atacante",
+        "value": "540.44%"
+      },
+      {
+        "label": "Poder de defensa de Atacante",
+        "value": "540.44%"
+      }
+    ],
+    "unitType": "Atacante",
+    "rarity": "Legendario",
+    "skills": [
+      {
+        "name": "Mira con biosensor",
+        "description": "Ataca al objetivo con un rifle de precisión equipado con una mira de detección biométrica, inflige daño equivalente al 510%–900% del Poder de ataque y lo aturde durante 2 segundos. Si el objetivo tiene un Escudo, lo quita.",
+        "iconUrl": "/icons/skill/Icon_Skill_113020.webp",
+        "type": "Exploración",
+        "category": "active",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Patada de contraataque",
+        "description": "Ataca a un enemigo cercano con una Patada giratoria, le inflige daño equivalente al 300%–720% del Poder de ataque, lo empuja y lo aturde durante 3 segundos. Se vuelve inmune al daño mientras usa Habilidades.",
+        "iconUrl": "/icons/skill/Icon_Skill_123020.webp",
+        "type": "Exploración",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Lazo Inquebrantable",
+        "description": "Quita el aturdimiento de un aliado aturdido. Si el objetivo es Ada Wong(RE4), le otorga además un Escudo equivalente al 20%–40% de su propio Poder de ataque.",
+        "iconUrl": "/icons/skill/Icon_Skill_133020.webp",
+        "type": "Exploración",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Enseñanzas del instructor",
+        "description": "Cada 7 segundos, reduce el tiempo de reutilización de su propia habilidad \"Mira con biosensor\" en 1s–5s.",
+        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13020.webp",
+        "type": "Exploración",
+        "category": "passive",
+        "isArmaEspecial": true,
+        "isVipSkill": false
+      },
+      {
+        "name": "Técnicas de Combate de Supervivencia",
+        "description": "Cada vez que los atacantes aliados de la unidad que incluye a este héroe ataquen 3 veces, el poder de ataque de los atacantes aumenta 1%–5% en el siguiente turno. Este efecto se acumula y dura hasta el final del combate.",
+        "iconUrl": "/icons/skill/Icon_Skill_213020.webp",
+        "type": "Campo",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Condor Uno",
+        "description": "El daño que reciben los enemigos de las unidades aliadas que incluyen a este héroe aumenta 6%–30% en combate.",
+        "iconUrl": "/icons/skill/Icon_Skill_223020.webp",
+        "type": "Campo",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Disparo del agente",
+        "description": "El Poder de ataque de las Unidades aliadas que incluyen a este Héroes aumenta 4%–20% y su Poder de penetración aumenta 4%–20% en Combate.",
+        "iconUrl": "/icons/skill/Icon_Skill_233020.webp",
+        "type": "Campo",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Apoyo de información de Hunnigan",
+        "description": "Cuando este héroe es líder de la concentración, el poder de defensa de las unidades aliadas aumenta 5%–25% en combates de concentración.",
+        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13020.webp",
+        "type": "Campo",
+        "category": "passive",
+        "isArmaEspecial": true,
+        "isVipSkill": false
+      }
+    ],
+    "backgroundUrl": "/operativos/bg/Character_bg_12.webp",
+    "specialWeapon": {
+      "name": "Stingray Personalizar",
+      "imageUrl": "/icons/skill/Item_Hero_Epuip_A_13020.webp"
+    },
+    "statsLv100": {
+      "health": 215060,
+      "attack": 22870,
+      "defense": 5706,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
+  },
+  {
+    "id": "ada-re4",
+    "name": "Ada Wong(RE4)",
+    "imageUrl": "/operativos/Portrait_ADA_L02.webp",
+    "iconUrl": "/portraits/PortraitBust_ADA_L02.webp",
+    "stats": {
+      "health": 143572,
+      "attack": 21206,
+      "defense": 4288,
+      "troops": 13470
+    },
+    "fieldStats": [
+      {
+        "label": "Poder de ataque de Ranger",
+        "value": "540.44%"
+      },
+      {
+        "label": "Poder de defensa de Ranger",
+        "value": "540.44%"
+      }
+    ],
+    "unitType": "Ranger",
+    "rarity": "Legendario",
+    "skills": [
+      {
+        "name": "Pistola con gancho",
+        "description": "Dispara la Pistola con gancho hacia arriba para elevarse por los aires, luego inflige 10 veces 30%–60% de daño de Poder de ataque con la TMP a los Enemigos en un área amplia y Regresa a la Ubicación original. Mientras está en el aire, no recibe ataques de los Enemigos.",
+        "iconUrl": "/icons/skill/Icon_Skill_113021.webp",
+        "type": "Exploración",
+        "category": "active",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "I.R.I.S.",
+        "description": "Deja un Estigma que dura 10 segundos en uno de los Enemigos más cercanos. Cada vez que Ada Wong ataca al objetivo con el Estigma, inflige daño adicional equivalente a 5%–25% de su Poder de ataque.",
+        "iconUrl": "/icons/skill/Icon_Skill_123021.webp",
+        "type": "Exploración",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Lazos inquebrantables",
+        "description": "Quita el aturdimiento de un aliado aturdido. Si el objetivo es el Agente Leon S. Kennedy, le otorga además un Escudo equivalente al 20%–40% de su propio Poder de ataque.",
+        "iconUrl": "/icons/skill/Icon_Skill_133021.webp",
+        "type": "Exploración",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Decoración de Ada Wong (Especial)",
+        "description": "Reduce el Poder de ataque de los objetivos alcanzados por la habilidad Pistola con gancho en 5%–25% durante 10 segundos y tiene un 5%–25% de probabilidad de aturdirlos durante 1 segundo.",
+        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13021.webp",
+        "type": "Exploración",
+        "category": "passive",
+        "isArmaEspecial": true,
+        "isVipSkill": false
+      },
+      {
+        "name": "Carga extra",
+        "description": "Las unidades aliadas que incluyen a este héroe tienen una probabilidad de 4%–20% de aumentar 6%–30% el daño infligido a los enemigos durante 1 turno en combate.",
+        "iconUrl": "/icons/skill/Icon_Skill_213021.webp",
+        "type": "Campo",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Apoyo al cliente",
+        "description": "El daño que infligen a los Enemigos los soldados Ranger aliados de las Unidades que incluyen a este Héroe aumenta 4%–20% en Combate y reduce 2%–10% el Poder de defensa de los soldados Defensor enemigos.",
+        "iconUrl": "/icons/skill/Icon_Skill_223021.webp",
+        "type": "Campo",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Pasos sigilosos",
+        "description": "Los Rangers aliados de la unidad que incluye a este héroe tienen un 4%–20% de probabilidad de evadir los ataques enemigos en combate.",
+        "iconUrl": "/icons/skill/Icon_Skill_233021.webp",
+        "type": "Campo",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Eso es lo que me gusta de ti.",
+        "description": "Cuando este héroe es líder de guarnición, la salud de las unidades aliadas aumenta 5%–25% en combates defensivos.",
+        "iconUrl": "/icons/skill/Item_Hero_Epuip_A_13021.webp",
+        "type": "Campo",
+        "category": "passive",
+        "isArmaEspecial": true,
+        "isVipSkill": false
+      }
+    ],
+    "backgroundUrl": "/operativos/bg/Character_bg_12.webp",
+    "specialWeapon": {
+      "name": "Pistola con gancho",
+      "imageUrl": "/icons/skill/Item_Hero_Epuip_A_13021.webp"
+    },
+    "statsLv100": {
+      "health": 187591,
+      "attack": 27722,
+      "defense": 5608,
+      "troops": 14270
+    },
+    "maxStars": 8,
+    "maxRank": 40
   }
 ]

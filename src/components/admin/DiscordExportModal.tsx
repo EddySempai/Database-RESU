@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Share2, Copy, Check, X, Swords, Shield, Building2, Trophy, Users, Award, Skull } from 'lucide-react';
 import { useSound } from '../../contexts/SoundContext';
+import { TACTICAL_EASE, TACTICAL_SPRING } from '../MotionPrimitives';
 
 export interface ClanMember {
   id: string;
@@ -487,8 +489,18 @@ export const DiscordExportModal: React.FC<DiscordExportModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-fade-in overflow-y-auto">
-      <div className="bg-[#0c0c0c] border border-gray-800 w-full max-w-3xl shadow-[0_0_50px_rgba(255,42,42,0.15)] flex flex-col max-h-[92vh] rounded-sm relative">
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.2 }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md overflow-y-auto"
+    >
+      <motion.div
+        initial={{ opacity: 0, scale: 0.94, y: 18 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.28, ease: TACTICAL_EASE }}
+        className="bg-[#0c0c0c] border border-gray-800 w-full max-w-3xl shadow-[0_0_50px_rgba(255,42,42,0.18)] flex flex-col max-h-[92vh] rounded-sm relative"
+      >
         
         {/* Header */}
         <div className="p-4 sm:p-5 border-b border-gray-800 flex items-center justify-between bg-black/50">
@@ -559,9 +571,12 @@ export const DiscordExportModal: React.FC<DiscordExportModalProps> = ({
             >
               Cerrar
             </button>
-            <button
+            <motion.button
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.95 }}
+              transition={TACTICAL_SPRING}
               onClick={handleCopy}
-              className={`px-6 py-2 font-mono text-xs uppercase tracking-widest flex items-center gap-2 transition-all ${copied ? 'bg-green-700 text-white border border-green-500' : 'bg-blood-red/30 border border-blood-red text-neon-red hover:bg-blood-red hover:text-white shadow-[0_0_15px_rgba(255,42,42,0.3)]'}`}
+              className={`px-6 py-2 font-mono text-xs uppercase tracking-widest flex items-center gap-2 transition-colors ${copied ? 'bg-green-700 text-white border border-green-500' : 'bg-blood-red/30 border border-blood-red text-neon-red hover:bg-blood-red hover:text-white shadow-[0_0_15px_rgba(255,42,42,0.3)]'}`}
             >
               {copied ? (
                 <>
@@ -574,10 +589,10 @@ export const DiscordExportModal: React.FC<DiscordExportModalProps> = ({
                   Copiar Código para Discord
                 </>
               )}
-            </button>
+            </motion.button>
           </div>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 };

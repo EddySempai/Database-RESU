@@ -57,28 +57,28 @@ export const TREASURE_TIERS: TreasureTier[] = [
   { id: 'Legend++ T4', rarity: 'Legend++', level: 4, index: 26, cost: { goldFrag: 50000, polish: 500, bluePrint: 100, advancePolish: 0 } },
 
   // MYTHIC
-  { id: 'Mythic T1', rarity: 'Mythic', level: 1, index: 27, cost: { goldFrag: 50000, polish: 528, bluePrint: 84, advancePolish: 8 } },
-  { id: 'Mythic T2', rarity: 'Mythic', level: 2, index: 28, cost: { goldFrag: 52000, polish: 560, bluePrint: 88, advancePolish: 8 } },
-  { id: 'Mythic T3', rarity: 'Mythic', level: 3, index: 29, cost: { goldFrag: 54000, polish: 588, bluePrint: 92, advancePolish: 8 } },
-  { id: 'Mythic T4', rarity: 'Mythic', level: 4, index: 30, cost: { goldFrag: 56000, polish: 620, bluePrint: 100, advancePolish: 8 } },
+  { id: 'Mythic T1', rarity: 'Mythic', level: 1, index: 27, cost: { goldFrag: 50000, polish: 530, bluePrint: 85, advancePolish: 10 } },
+  { id: 'Mythic T2', rarity: 'Mythic', level: 2, index: 28, cost: { goldFrag: 52000, polish: 560, bluePrint: 90, advancePolish: 10 } },
+  { id: 'Mythic T3', rarity: 'Mythic', level: 3, index: 29, cost: { goldFrag: 54000, polish: 590, bluePrint: 95, advancePolish: 10 } },
+  { id: 'Mythic T4', rarity: 'Mythic', level: 4, index: 30, cost: { goldFrag: 56000, polish: 620, bluePrint: 100, advancePolish: 10 } },
 
   // MYTHIC+
-  { id: 'Mythic+ T1', rarity: 'Mythic+', level: 1, index: 31, cost: { goldFrag: 59000, polish: 668, bluePrint: 108, advancePolish: 12 } },
-  { id: 'Mythic+ T2', rarity: 'Mythic+', level: 2, index: 32, cost: { goldFrag: 61000, polish: 700, bluePrint: 112, advancePolish: 12 } },
-  { id: 'Mythic+ T3', rarity: 'Mythic+', level: 3, index: 33, cost: { goldFrag: 63000, polish: 728, bluePrint: 116, advancePolish: 12 } },
-  { id: 'Mythic+ T4', rarity: 'Mythic+', level: 4, index: 34, cost: { goldFrag: 65000, polish: 760, bluePrint: 124, advancePolish: 12 } },
+  { id: 'Mythic+ T1', rarity: 'Mythic+', level: 1, index: 31, cost: { goldFrag: 59000, polish: 670, bluePrint: 110, advancePolish: 15 } },
+  { id: 'Mythic+ T2', rarity: 'Mythic+', level: 2, index: 32, cost: { goldFrag: 61000, polish: 700, bluePrint: 115, advancePolish: 15 } },
+  { id: 'Mythic+ T3', rarity: 'Mythic+', level: 3, index: 33, cost: { goldFrag: 63000, polish: 730, bluePrint: 120, advancePolish: 15 } },
+  { id: 'Mythic+ T4', rarity: 'Mythic+', level: 4, index: 34, cost: { goldFrag: 65000, polish: 760, bluePrint: 125, advancePolish: 15 } },
 
   // MYTHIC++
-  { id: 'Mythic++ T1', rarity: 'Mythic++', level: 1, index: 35, cost: { goldFrag: 68000, polish: 808, bluePrint: 132, advancePolish: 20 } },
-  { id: 'Mythic++ T2', rarity: 'Mythic++', level: 2, index: 36, cost: { goldFrag: 70000, polish: 840, bluePrint: 136, advancePolish: 20 } },
-  { id: 'Mythic++ T3', rarity: 'Mythic++', level: 3, index: 37, cost: { goldFrag: 72000, polish: 868, bluePrint: 140, advancePolish: 20 } },
-  { id: 'Mythic++ T4', rarity: 'Mythic++', level: 4, index: 38, cost: { goldFrag: 74000, polish: 900, bluePrint: 148, advancePolish: 20 } },
+  { id: 'Mythic++ T1', rarity: 'Mythic++', level: 1, index: 35, cost: { goldFrag: 68000, polish: 810, bluePrint: 135, advancePolish: 20 } },
+  { id: 'Mythic++ T2', rarity: 'Mythic++', level: 2, index: 36, cost: { goldFrag: 70000, polish: 840, bluePrint: 140, advancePolish: 20 } },
+  { id: 'Mythic++ T3', rarity: 'Mythic++', level: 3, index: 37, cost: { goldFrag: 72000, polish: 870, bluePrint: 145, advancePolish: 20 } },
+  { id: 'Mythic++ T4', rarity: 'Mythic++', level: 4, index: 38, cost: { goldFrag: 74000, polish: 900, bluePrint: 150, advancePolish: 20 } },
 
   // MYTHIC+++
-  { id: 'Mythic+++ T1', rarity: 'Mythic+++', level: 1, index: 39, cost: { goldFrag: 77000, polish: 948, bluePrint: 160, advancePolish: 24 } },
-  { id: 'Mythic+++ T2', rarity: 'Mythic+++', level: 2, index: 40, cost: { goldFrag: 80000, polish: 988, bluePrint: 164, advancePolish: 24 } },
-  { id: 'Mythic+++ T3', rarity: 'Mythic+++', level: 3, index: 41, cost: { goldFrag: 83000, polish: 1028, bluePrint: 168, advancePolish: 24 } },
-  { id: 'Mythic+++ T4', rarity: 'Mythic+++', level: 4, index: 42, cost: { goldFrag: 86000, polish: 1068, bluePrint: 180, advancePolish: 24 } },
+  { id: 'Mythic+++ T1', rarity: 'Mythic+++', level: 1, index: 39, cost: { goldFrag: 77000, polish: 950, bluePrint: 160, advancePolish: 25 } },
+  { id: 'Mythic+++ T2', rarity: 'Mythic+++', level: 2, index: 40, cost: { goldFrag: 80000, polish: 990, bluePrint: 165, advancePolish: 25 } },
+  { id: 'Mythic+++ T3', rarity: 'Mythic+++', level: 3, index: 41, cost: { goldFrag: 83000, polish: 1030, bluePrint: 170, advancePolish: 25 } },
+  { id: 'Mythic+++ T4', rarity: 'Mythic+++', level: 4, index: 42, cost: { goldFrag: 86000, polish: 1070, bluePrint: 180, advancePolish: 25 } },
 
   // MYTHIC++++
   { id: 'Mythic++++ T1', rarity: 'Mythic++++', level: 1, index: 43, cost: { goldFrag: 120000, polish: 1500, bluePrint: 250, advancePolish: 40 } },

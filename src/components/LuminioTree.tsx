@@ -1,8 +1,15 @@
 import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
-import { LUMINIO_NODES } from '../data/luminio';
+import { LUMINIO_NODES, getLuminioRequiredLabPrestige, getLuminioMinDepLevel } from '../data/luminio';
 import type { LuminioNodeConfig, LuminioBranch } from '../data/luminio';
+import {
+  getLuminioNodeCpDelta,
+  LUMINIO_BRANCH_MAX_CP,
+  LUMINIO_ALL_BRANCHES_MAX_CP,
+  LUMINIO_T11_BRANCH_CP
+} from '../data/luminioCpData';
 import LuminioNode from './LuminioNode';
+import { AnimatedNumber, SpotlightCard } from './MotionPrimitives';
 import { useTranslation } from 'react-i18next';
 import type { Step } from 'react-joyride';
 import { X, Shield, Crosshair, Droplet, Check } from 'lucide-react';
@@ -22,9 +29,9 @@ const LuminioTree: React.FC<LuminioTreeProps> = ({ baseLevels, targetLevels, onB
   const [selectedNode, setSelectedNode] = useState<LuminioNodeConfig | null>(null);
 
   const branches: { id: LuminioBranch, title: string, color: string, icon: any, imageIcon: string }[] = [
-    { id: 'blue', title: t('luminio.branch_attacker', 'ATACANTE'), color: 'blue', icon: Droplet, imageIcon: 'UI_Hero_Heavy.webp' },
+    { id: 'blue', title: t('luminio.branch_attacker', 'ATACANTE'), color: 'blue', icon: Droplet, imageIcon: 'UI_Hero_Rifle.webp' },
     { id: 'green', title: t('luminio.branch_defender', 'DEFENSOR'), color: 'green', icon: Shield, imageIcon: 'UI_Hero_Infantry.webp' },
-    { id: 'red', title: t('luminio.branch_ranger', 'RANGER'), color: 'red', icon: Crosshair, imageIcon: 'UI_Hero_Rifle.webp' },
+    { id: 'red', title: t('luminio.branch_ranger', 'RANGER'), color: 'red', icon: Crosshair, imageIcon: 'UI_Hero_Heavy.webp' },
   ];
 
   const calculateTotalPowder = () => {
@@ -195,22 +202,52 @@ const LuminioTree: React.FC<LuminioTreeProps> = ({ baseLevels, targetLevels, onB
         <div className="flex flex-wrap justify-center gap-4 sm:gap-6 md:gap-12 w-full max-w-4xl">
           
           {/* Powder */}
-          <div className="bg-gray-900/80 border border-yellow-500/40 rounded-2xl p-6 flex flex-col items-center flex-1 min-w-[200px] shadow-[0_0_30px_rgba(234,179,8,0.15)] relative overflow-hidden group hover:shadow-[0_0_40px_rgba(234,179,8,0.25)] transition-all">
-            <div className="absolute inset-0 bg-gradient-to-br from-yellow-500/5 to-transparent pointer-events-none" />
-            <span className="text-sm font-mono text-yellow-300 mb-2 drop-shadow-[0_0_5px_rgba(253,224,71,0.5)]">{t('luminio.powder', 'Polvo de Luminio')}</span>
-            <span className="text-3xl md:text-5xl font-bebas text-transparent bg-clip-text bg-gradient-to-b from-white to-yellow-300 tracking-widest drop-shadow-[0_2px_10px_rgba(234,179,8,0.5)]">
-              {calculateTotalPowder().toLocaleString()}
-            </span>
-          </div>
+          <SpotlightCard glowColor="rgba(234, 179, 8, 0.28)" className="bg-gray-900/80 border border-yellow-500/40 rounded-2xl p-6 flex-1 min-w-[200px] shadow-[0_0_30px_rgba(234,179,8,0.15)] hover:shadow-[0_0_40px_rgba(234,179,8,0.28)] transition-shadow">
+            <div className="flex flex-col items-center">
+              <span className="text-sm font-mono text-yellow-300 mb-2 drop-shadow-[0_0_5px_rgba(253,224,71,0.5)]">{t('luminio.powder', 'Polvo de Luminio')}</span>
+              <span className="text-3xl md:text-5xl font-bebas text-transparent bg-clip-text bg-gradient-to-b from-white to-yellow-300 tracking-widest drop-shadow-[0_2px_10px_rgba(234,179,8,0.5)]">
+                <AnimatedNumber value={calculateTotalPowder()} />
+              </span>
+            </div>
+          </SpotlightCard>
 
           {/* Stones */}
-          <div className="bg-gray-900/80 border border-amber-600/40 rounded-2xl p-6 flex flex-col items-center flex-1 min-w-[200px] shadow-[0_0_30px_rgba(217,119,6,0.15)] relative overflow-hidden group hover:shadow-[0_0_40px_rgba(217,119,6,0.25)] transition-all">
-            <div className="absolute inset-0 bg-gradient-to-br from-amber-600/5 to-transparent pointer-events-none" />
-            <span className="text-sm font-mono text-amber-400 mb-2 drop-shadow-[0_0_5px_rgba(245,158,11,0.5)]">{t('luminio.stones', 'Piedras de Luminio')}</span>
-            <span className="text-3xl md:text-5xl font-bebas text-transparent bg-clip-text bg-gradient-to-b from-white to-amber-200 tracking-widest drop-shadow-[0_2px_10px_rgba(217,119,6,0.5)]">
-              {calculateTotalStones().toLocaleString()}
-            </span>
-          </div>
+          <SpotlightCard glowColor="rgba(217, 119, 6, 0.28)" className="bg-gray-900/80 border border-amber-600/40 rounded-2xl p-6 flex-1 min-w-[200px] shadow-[0_0_30px_rgba(217,119,6,0.15)] hover:shadow-[0_0_40px_rgba(217,119,6,0.28)] transition-shadow">
+            <div className="flex flex-col items-center">
+              <span className="text-sm font-mono text-amber-400 mb-2 drop-shadow-[0_0_5px_rgba(245,158,11,0.5)]">{t('luminio.stones', 'Piedras de Luminio')}</span>
+              <span className="text-3xl md:text-5xl font-bebas text-transparent bg-clip-text bg-gradient-to-b from-white to-amber-200 tracking-widest drop-shadow-[0_2px_10px_rgba(217,119,6,0.5)]">
+                <AnimatedNumber value={calculateTotalStones()} />
+              </span>
+            </div>
+          </SpotlightCard>
+
+          {/* Live Combat Power (CP) Gained */}
+          {(() => {
+            const totalCpGain = LUMINIO_NODES.reduce((sum, node) => {
+              return sum + getLuminioNodeCpDelta(
+                node.id,
+                node.defaultName,
+                node.maxLevel,
+                baseLevels[node.id] || 0,
+                targetLevels[node.id] || 0
+              );
+            }, 0);
+            return (
+              <SpotlightCard glowColor="rgba(16, 185, 129, 0.28)" className="bg-gray-900/80 border border-emerald-500/40 rounded-2xl p-6 flex-1 min-w-[220px] shadow-[0_0_30px_rgba(16,185,129,0.15)] hover:shadow-[0_0_40px_rgba(16,185,129,0.28)] transition-shadow">
+                <div className="flex flex-col items-center">
+                  <span className="text-sm font-mono text-emerald-300 mb-2 drop-shadow-[0_0_5px_rgba(16,185,129,0.5)]">
+                    {t('luminio.cp_gain', 'Poder (CP) Ganado')}
+                  </span>
+                  <span className="text-3xl md:text-5xl font-bebas text-transparent bg-clip-text bg-gradient-to-b from-white to-emerald-300 tracking-widest drop-shadow-[0_2px_10px_rgba(16,185,129,0.5)]">
+                    <AnimatedNumber value={totalCpGain} prefix="+" />
+                  </span>
+                  <span className="text-[10px] font-mono text-gray-400 mt-2 text-center">
+                    T11: {(LUMINIO_T11_BRANCH_CP / 1e6).toFixed(2)}M / rama • Máx ×3: {(LUMINIO_ALL_BRANCHES_MAX_CP / 1e6).toFixed(2)}M ({LUMINIO_BRANCH_MAX_CP.toLocaleString()} c/u)
+                  </span>
+                </div>
+              </SpotlightCard>
+            );
+          })()}
 
         </div>
       </div>
@@ -241,7 +278,7 @@ const LuminioTree: React.FC<LuminioTreeProps> = ({ baseLevels, targetLevels, onB
                       'bg-green-900/20 border-green-500/40 text-green-400 shadow-[0_0_10px_rgba(34,197,94,0.2)]'
                     }`}>
                       <img 
-                        src={`/icons/units/${branches.find(b => b.id === selectedNode.branch)?.imageIcon || 'UI_Hero_Heavy.webp'}`} 
+                        src={`/icons/units/${branches.find(b => b.id === selectedNode.branch)?.imageIcon || 'UI_Hero_Rifle.webp'}`} 
                         alt={selectedNode.branch} 
                         className="w-full h-full object-contain" 
                       />
@@ -267,6 +304,39 @@ const LuminioTree: React.FC<LuminioTreeProps> = ({ baseLevels, targetLevels, onB
                   >
                     <X size={22} />
                   </button>
+                </div>
+
+                {/* Live Node CP Gain & Required Lab Level Banner */}
+                <div className="px-5 py-2.5 bg-emerald-950/25 border-b border-emerald-500/20 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                  <div className="flex items-center gap-2">
+                    <span className="text-gray-400">{t('luminio.node_cp_gain', 'Poder (CP):')}</span>
+                    <span className="text-emerald-300 font-bold">
+                      +{getLuminioNodeCpDelta(
+                        selectedNode.id,
+                        selectedNode.defaultName,
+                        selectedNode.maxLevel,
+                        baseLevels[selectedNode.id] || 0,
+                        targetLevels[selectedNode.id] || 0
+                      ).toLocaleString()}
+                    </span>
+                  </div>
+                  {(() => {
+                    const effectiveLvl = Math.max(targetLevels[selectedNode.id] || 0, baseLevels[selectedNode.id] || 0, 1);
+                    const reqLab = getLuminioRequiredLabPrestige(selectedNode, effectiveLvl);
+                    const minDep = getLuminioMinDepLevel(selectedNode, effectiveLvl);
+                    return (
+                      <div className="flex items-center gap-1.5 text-[10px]">
+                        <span className="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-amber-300 font-semibold">
+                          Lab Luminio P{reqLab} (Nv.{effectiveLvl})
+                        </span>
+                        {minDep > 0 && (
+                          <span className="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/35 text-cyan-300">
+                            Padre ≥ Nv.{minDep}
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })()}
                 </div>
 
                 {/* Controls Body */}
