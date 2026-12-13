@@ -334,7 +334,7 @@ export const ACE_SUMMIT_DAYS: EventDayConfig[] = [
         labelJa: '宝石スコアを1アップ',
         pointsPerUnit: 50,
         unitLabel: 'Puntos de Joya',
-        icon: '/jewels/Item_Jewel_13_1.webp',
+        icon: '/recursos/Icon_Festival_Commander_Jewel.webp',
         category: 'gear',
         helperRoute: '/herramientas?tab=treasures',
         helperLabel: 'Calcular subida de Joyas',
