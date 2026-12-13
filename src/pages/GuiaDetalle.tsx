@@ -779,7 +779,14 @@ export default function GuiaDetalle() {
 
           {/* Detailed Tactical Sections with Interactive Checkboxes */}
           {guide.sections.map((sec, sIdx) => (
-            <div key={sIdx} className="space-y-3 pt-4 border-t border-white/[0.06]">
+            <motion.div
+              key={sIdx}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+              className="space-y-3 pt-4 border-t border-white/[0.06]"
+            >
               <div className="flex items-center gap-2.5">
                 <span className="font-mono text-xs text-red-400 font-bold">
                   [FASE 0{sIdx + 1}]
@@ -816,12 +823,18 @@ export default function GuiaDetalle() {
                   );
                 })}
               </div>
-            </div>
+            </motion.div>
           ))}
 
           {/* Mistakes to Avoid */}
           {guide.mistakes && guide.mistakes.length > 0 && (
-            <div className="pt-4 border-t border-white/[0.06] space-y-3">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+              className="pt-4 border-t border-white/[0.06] space-y-3"
+            >
               <div className="flex items-center gap-2">
                 <AlertTriangle size={18} className="text-blood-red" />
                 <h3 className="font-bebas text-2xl text-blood-red tracking-wider m-0">
@@ -837,7 +850,7 @@ export default function GuiaDetalle() {
                   </div>
                 ))}
               </div>
-            </div>
+            </motion.div>
           )}
 
           {/* Interactive Pro-Tip Reveal Box */}

@@ -84,8 +84,9 @@ export default function TierList() {
           return (
             <motion.div 
               initial={{ opacity: 0, x: -24, scale: 0.985 }}
-              animate={{ opacity: 1, x: 0, scale: 1 }}
-              transition={{ duration: 0.38, delay: tierIdx * 0.07, ease: TACTICAL_EASE }}
+              whileInView={{ opacity: 1, x: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.44, delay: Math.min(tierIdx * 0.06, 0.24), ease: TACTICAL_EASE }}
               key={tier} 
               className="flex border border-gray-800 hover:border-gray-700 bg-[#050505] overflow-hidden rounded-sm transition-colors"
             >
@@ -175,8 +176,10 @@ export default function TierList() {
           return (
             <motion.div 
               key={comp.badge}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 28, scale: 0.98 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.5, ease: TACTICAL_EASE }}
               className="bg-[#050505] border border-gray-800/50 rounded-xl p-6 relative overflow-hidden shadow-2xl"
             >
               {/* Fondo estético */}

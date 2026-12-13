@@ -273,7 +273,13 @@ export default function NoticiaDetalle() {
 
             {/* "Data HUD" Military Monitoring Panel for Key Takeaways (PUNTOS CLAVE) */}
             {article.highlights[lang] && article.highlights[lang].length > 0 && (
-              <div className="relative">
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                className="relative"
+              >
                 {/* Volumetric Radial Glow Behind Key Card */}
                 <div
                   aria-hidden="true"
@@ -339,12 +345,19 @@ export default function NoticiaDetalle() {
                     ))}
                   </ul>
                 </div>
-              </div>
+              </motion.div>
             )}
 
             {/* Structured Sections */}
             {article.sections.map((sec, idx) => (
-              <section key={idx} className="space-y-4 pt-2">
+              <motion.section
+                key={idx}
+                initial={{ opacity: 0, y: 26 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                className="space-y-4 pt-2"
+              >
                 <h2 className="font-bebas text-2xl sm:text-3xl text-white tracking-wide">
                   {sec.title[lang]}
                 </h2>
@@ -396,7 +409,7 @@ export default function NoticiaDetalle() {
                     );
                   })}
                 </ul>
-              </section>
+              </motion.section>
             ))}
 
             {/* Custom Visual Editor Blocks */}

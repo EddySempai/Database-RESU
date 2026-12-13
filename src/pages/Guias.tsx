@@ -460,10 +460,11 @@ export default function Guias() {
                   return (
                     <motion.div
                       key={guide.id}
-                      initial={{ opacity: 0, y: 15 }}
-                      animate={{ opacity: 1, y: 0 }}
+                      initial={{ opacity: 0, y: 24, scale: 0.96 }}
+                      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                      viewport={{ once: true, amount: 0.1 }}
                       exit={{ opacity: 0, scale: 0.95 }}
-                      transition={{ duration: 0.2, delay: index * 0.03 }}
+                      transition={{ duration: 0.44, delay: (index % 3) * 0.06, ease: [0.22, 1, 0.36, 1] }}
                       className="flex flex-col h-full"
                     >
                       <Link
