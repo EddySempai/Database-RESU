@@ -357,9 +357,15 @@ export default function Noticias() {
         </div>
       ) : (
         <div className="space-y-3.5">
-          {filteredNews.map(item => (
-            <Link
+          {filteredNews.map((item, idx) => (
+            <motion.div
               key={item.id}
+              initial={{ opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.44, delay: Math.min(idx * 0.05, 0.2), ease: [0.22, 1, 0.36, 1] }}
+            >
+            <Link
               to={`/noticias/${item.id}`}
               onMouseEnter={playHover}
               onClick={() => {
@@ -443,6 +449,7 @@ export default function Noticias() {
                 </div>
               </div>
             </Link>
+            </motion.div>
           ))}
         </div>
       )}

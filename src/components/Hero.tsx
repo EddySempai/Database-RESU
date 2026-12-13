@@ -2,7 +2,7 @@ import { useEffect, useState, useMemo, useRef } from 'react';
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ChevronRight, ChevronDown } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { useSound } from '../contexts/SoundContext';
 import { useMotion } from '../contexts/MotionContext';
 import { TACTICAL_EASE, TACTICAL_SPRING } from './MotionPrimitives';
@@ -230,35 +230,6 @@ const Hero = () => {
         transition={{ staggerChildren: 0.1, delayChildren: 0.1 }}
         className="relative z-10 my-auto text-center flex flex-col items-center px-4 sm:px-6 max-w-4xl mx-auto w-full py-8 will-change-transform"
       >
-        {/* Major Update Banner Pill */}
-        <motion.div
-          variants={{
-            hidden: { opacity: 0, y: -12 },
-            visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: TACTICAL_EASE } },
-          }}
-          className="mb-4"
-        >
-          <Link
-            to="/noticias/gran-actualizacion-3-fases-wiki"
-            onMouseEnter={playHover}
-            onClick={playClick}
-            className="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/40 hover:border-emerald-400 hover:bg-emerald-500/20 text-emerald-300 font-mono text-[10px] sm:text-xs transition-colors shadow-[0_0_15px_rgba(16,185,129,0.25)]"
-          >
-            <span className="flex h-2 w-2 relative shrink-0">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-            </span>
-            <span className="font-semibold tracking-wide uppercase">
-              {lang === 'ja'
-                ? '⚡ 超大型アップデート：全3大戦術フェーズ配備（邸宅、換算機、キーリング）'
-                : lang === 'en'
-                ? '⚡ MAJOR EXPANSION: All 3 Tactical Phases Deployed (Mansion, Converters & Keyrings)'
-                : '⚡ MEGA-ACTUALIZACIÓN: Despliegue de las 3 Fases (Mansión, Conversores y Llaveros)'}
-            </span>
-            <ChevronRight size={13} className="group-hover:translate-x-1 transition-transform text-emerald-400 shrink-0" />
-          </Link>
-        </motion.div>
-
         {/* Etiqueta decodificada con Text Scramble */}
         <motion.div
           variants={{
