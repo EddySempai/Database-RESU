@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useParams, Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { TACTICAL_SPRING } from '../components/MotionPrimitives';
+import { TACTICAL_EASE, TACTICAL_SPRING } from '../components/MotionPrimitives';
 import { Helmet } from 'react-helmet-async';
 import { BookOpen, Star, Sword, Shield, Heart, ChevronLeft, ChevronRight, Users, Volume2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -401,7 +401,13 @@ const OperativoDetalle = () => {
               </div>
 
               {op.stats && (
-                <div className="space-y-2 border-t border-gray-800 pt-4 sm:pt-6 relative z-10">
+                <motion.div
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.18 }}
+                  transition={{ duration: 0.45, ease: TACTICAL_EASE }}
+                  className="space-y-2 border-t border-gray-800 pt-4 sm:pt-6 relative z-10"
+                >
                   <div className="flex items-center justify-between gap-2 mb-2 flex-wrap">
                     <h3 className="font-mono text-gray-500 text-xs uppercase tracking-widest">
                       {t('op_detail.max_stats')}
@@ -428,11 +434,17 @@ const OperativoDetalle = () => {
                       <span className="font-mono text-amber-300 font-bold text-xs text-right">{displayedStats.troops.toLocaleString()}</span>
                     </div>
                   )}
-                </div>
+                </motion.div>
               )}
 
               {op.fieldStats && op.fieldStats.length > 0 && (
-                <div className="mt-4 sm:mt-6 border-t border-gray-800 pt-4 sm:pt-6 relative z-10">
+                <motion.div
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.18 }}
+                  transition={{ duration: 0.45, delay: 0.06, ease: TACTICAL_EASE }}
+                  className="mt-4 sm:mt-6 border-t border-gray-800 pt-4 sm:pt-6 relative z-10"
+                >
                   <h3 className="font-mono text-blood-red text-xs uppercase tracking-widest mb-3 sm:mb-4 flex items-center gap-2">
                     <Sword size={14} /> {t('op_detail.field_bonuses')}
                   </h3>
@@ -444,12 +456,18 @@ const OperativoDetalle = () => {
                       </div>
                     ))}
                   </div>
-                </div>
+                </motion.div>
               )}
 
               {/* Habilidades VIP / Arma Especial */}
               {((op as any).skills || []).filter((s: any) => s.isVipSkill).length > 0 && (
-                <div className="mt-4 sm:mt-6 border-t border-purple-500/30 pt-4 sm:pt-6 relative z-10">
+                <motion.div
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.18 }}
+                  transition={{ duration: 0.45, delay: 0.08, ease: TACTICAL_EASE }}
+                  className="mt-4 sm:mt-6 border-t border-purple-500/30 pt-4 sm:pt-6 relative z-10"
+                >
                   <h3 className="font-mono text-purple-400 uppercase tracking-widest text-xs flex items-center gap-2 mb-3 sm:mb-4">
                     <span className="w-2 h-2 bg-purple-500 rounded-full shadow-[0_0_8px_rgba(168,85,247,0.8)] shrink-0"></span>
                     {t('op_detail.vip_skill', 'Habilidad VIP')}
@@ -480,7 +498,7 @@ const OperativoDetalle = () => {
                       </div>
                     ))}
                   </div>
-                </div>
+                </motion.div>
               )}
             </div>
           </motion.div>
@@ -524,7 +542,13 @@ const OperativoDetalle = () => {
 
                       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 mt-6 sm:mt-8">
                 {/* Exploración Skills */}
-                <div className="rounded-xl border border-gray-800/80 bg-gradient-to-b from-black/80 to-black/40 p-4 sm:p-5 backdrop-blur-sm shadow-xl">
+                <motion.div
+                  initial={{ opacity: 0, x: -16 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{ duration: 0.48, ease: TACTICAL_EASE }}
+                  className="rounded-xl border border-gray-800/80 bg-gradient-to-b from-black/80 to-black/40 p-4 sm:p-5 backdrop-blur-sm shadow-xl"
+                >
                   <div className="border-b border-emerald-500/20 pb-3 mb-4 sm:mb-5">
                     <h3 className="font-mono text-emerald-500 uppercase tracking-widest text-xs sm:text-sm flex items-center gap-2 sm:gap-3">
                       <span className="w-2 h-2 bg-emerald-500 rounded-full shadow-[0_0_8px_rgba(16,185,129,0.8)] shrink-0"></span>
@@ -533,7 +557,14 @@ const OperativoDetalle = () => {
                   </div>
                   <div className="space-y-4 sm:space-y-5">
                     {((op as any).skills || []).filter((s: any) => (s.type === 'Exploración' || s.type === 'Exploration' || s.type === '探索') && !s.isArmaEspecial && !s.isVipSkill).map((skill: any, idx: number) => (
-                      <div key={idx} className="group flex gap-3 sm:gap-5 items-start p-2.5 sm:p-3 rounded-lg hover:bg-white/[0.03] border border-transparent hover:border-white/10 transition-all duration-300">
+                      <motion.div
+                        key={idx}
+                        initial={{ opacity: 0, y: 16 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.15 }}
+                        transition={{ duration: 0.4, delay: Math.min(idx * 0.07, 0.25), ease: TACTICAL_EASE }}
+                        className="group flex gap-3 sm:gap-5 items-start p-2.5 sm:p-3 rounded-lg hover:bg-white/[0.03] border border-transparent hover:border-white/10 transition-colors duration-300"
+                      >
                         <div className="relative shrink-0 flex items-center justify-center">
                           {skill.iconUrl ? (
                             <img 
@@ -551,12 +582,18 @@ const OperativoDetalle = () => {
                           <h4 className="text-gray-100 font-bebas tracking-widest text-base sm:text-lg group-hover:text-white transition-colors">{skill.name}</h4>
                           <p className="text-xs sm:text-sm text-gray-400 font-inter mt-1 leading-relaxed group-hover:text-gray-300 transition-colors break-words overflow-hidden">{formatSkillDesc(skill.description)}</p>
                         </div>
-                      </div>
+                      </motion.div>
                     ))}
                     
                     {/* Habilidad Especial de Exploración */}
                     {((op as any).skills || []).filter((s: any) => (s.type === 'Exploración' || s.type === 'Exploration' || s.type === '探索') && s.isArmaEspecial).length > 0 && (
-                      <div className="pt-4 mt-2 border-t border-purple-500/20">
+                      <motion.div
+                        initial={{ opacity: 0, y: 16 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.15 }}
+                        transition={{ duration: 0.42, ease: TACTICAL_EASE }}
+                        className="pt-4 mt-2 border-t border-purple-500/20"
+                      >
                         <h4 className="font-mono text-purple-500 text-[10px] uppercase tracking-widest mb-3 flex items-center gap-2">
                           <span className="w-1.5 h-1.5 bg-purple-500 rounded-full shadow-[0_0_6px_rgba(168,85,247,0.8)] shrink-0"></span>
                           {t('op_detail.special_weapon_skill')}
@@ -583,13 +620,19 @@ const OperativoDetalle = () => {
                             </div>
                           </div>
                         ))}
-                      </div>
+                      </motion.div>
                     )}
                   </div>
-                </div>
+                </motion.div>
 
                 {/* Campo Skills */}
-                <div className="rounded-xl border border-gray-800/80 bg-gradient-to-b from-black/80 to-black/40 p-4 sm:p-5 backdrop-blur-sm shadow-xl">
+                <motion.div
+                  initial={{ opacity: 0, x: 16 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{ duration: 0.48, delay: 0.06, ease: TACTICAL_EASE }}
+                  className="rounded-xl border border-gray-800/80 bg-gradient-to-b from-black/80 to-black/40 p-4 sm:p-5 backdrop-blur-sm shadow-xl"
+                >
                   <div className="border-b border-blood-red/20 pb-3 mb-4 sm:mb-5">
                     <h3 className="font-mono text-blood-red uppercase tracking-widest text-xs sm:text-sm flex items-center gap-2 sm:gap-3">
                       <span className="w-2 h-2 bg-blood-red rounded-full shadow-[0_0_8px_#ff0000] shrink-0"></span>
@@ -598,7 +641,14 @@ const OperativoDetalle = () => {
                   </div>
                   <div className="space-y-4 sm:space-y-5">
                     {((op as any).skills || []).filter((s: any) => (s.type === 'Campo' || s.type === 'Field' || s.type === 'フィールド') && !s.isArmaEspecial && !s.isVipSkill).map((skill: any, idx: number) => (
-                      <div key={idx} className="group flex gap-3 sm:gap-5 items-start p-2.5 sm:p-3 rounded-lg hover:bg-white/[0.03] border border-transparent hover:border-white/10 transition-all duration-300">
+                      <motion.div
+                        key={idx}
+                        initial={{ opacity: 0, y: 16 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.15 }}
+                        transition={{ duration: 0.4, delay: Math.min(idx * 0.07, 0.25), ease: TACTICAL_EASE }}
+                        className="group flex gap-3 sm:gap-5 items-start p-2.5 sm:p-3 rounded-lg hover:bg-white/[0.03] border border-transparent hover:border-white/10 transition-colors duration-300"
+                      >
                         <div className="relative shrink-0 flex items-center justify-center">
                           {skill.iconUrl ? (
                             <img 
@@ -616,12 +666,18 @@ const OperativoDetalle = () => {
                           <h4 className="text-gray-100 font-bebas tracking-widest text-base sm:text-lg group-hover:text-white transition-colors">{skill.name}</h4>
                           <p className="text-xs sm:text-sm text-gray-400 font-inter mt-1 leading-relaxed group-hover:text-gray-300 transition-colors break-words overflow-hidden">{formatSkillDesc(skill.description)}</p>
                         </div>
-                      </div>
+                      </motion.div>
                     ))}
                     
                     {/* Habilidad Especial de Campo */}
                     {((op as any).skills || []).filter((s: any) => (s.type === 'Campo' || s.type === 'Field' || s.type === 'フィールド') && s.isArmaEspecial).length > 0 && (
-                      <div className="pt-4 mt-2 border-t border-purple-500/20">
+                      <motion.div
+                        initial={{ opacity: 0, y: 16 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.15 }}
+                        transition={{ duration: 0.42, ease: TACTICAL_EASE }}
+                        className="pt-4 mt-2 border-t border-purple-500/20"
+                      >
                         <h4 className="font-mono text-purple-500 text-[10px] uppercase tracking-widest mb-3 flex items-center gap-2">
                           <span className="w-1.5 h-1.5 bg-purple-500 rounded-full shadow-[0_0_6px_rgba(168,85,247,0.8)] shrink-0"></span>
                           {t('op_detail.special_weapon_skill')}
@@ -648,10 +704,10 @@ const OperativoDetalle = () => {
                             </div>
                           </div>
                         ))}
-                      </div>
+                      </motion.div>
                     )}
                   </div>
-                </div>
+                </motion.div>
 
               </div>
             </div>
