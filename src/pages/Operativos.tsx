@@ -227,9 +227,10 @@ const Heroes = () => {
               return (
                 <motion.div
                   key={skin.skinKind}
-                  initial={{ opacity: 0, y: 18, scale: 0.97 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  transition={{ duration: 0.36, delay: idx * 0.06, ease: TACTICAL_EASE }}
+                  initial={{ opacity: 0, y: 24, scale: 0.96 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  transition={{ duration: 0.45, delay: idx * 0.08, ease: TACTICAL_EASE }}
                 >
                   <SpotlightCard
                     glowColor={skin.isActive ? 'rgba(245, 158, 11, 0.28)' : 'rgba(244, 63, 94, 0.22)'}
@@ -434,9 +435,10 @@ const Heroes = () => {
             <motion.div
               key={op.id}
               layout="position"
-              initial={{ opacity: 0, y: 18, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.38, delay: Math.min(idx * 0.02, 0.28), ease: TACTICAL_EASE }}
+              initial={{ opacity: 0, y: 24, scale: 0.95 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.08 }}
+              transition={{ duration: 0.44, delay: (idx % 5) * 0.045, ease: TACTICAL_EASE }}
             >
               <SpotlightCard
                 glowColor={
