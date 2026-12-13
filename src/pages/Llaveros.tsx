@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
-import { AnimatedNumber, TACTICAL_SPRING } from '../components/MotionPrimitives';
+import { AnimatedNumber, TACTICAL_EASE, TACTICAL_SPRING } from '../components/MotionPrimitives';
 import { 
   Search, 
   Key, 
@@ -502,10 +502,11 @@ Fuente: resudb.com/llaveros`;
               return (
                 <motion.div
                   key={llavero.id}
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: Math.min(idx * 0.02, 0.25) }}
-                  className={`group relative flex flex-col justify-between rounded-xl overflow-hidden border transition-all duration-300 ${
+                  initial={{ opacity: 0, y: 22, scale: 0.96 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 0.08 }}
+                  transition={{ duration: 0.42, delay: (idx % 4) * 0.045, ease: TACTICAL_EASE }}
+                  className={`group relative flex flex-col justify-between rounded-xl overflow-hidden border transition-colors duration-300 ${
                     isUnreleased
                       ? 'bg-[#0d0d0d]/80 border-neutral-800/60 opacity-60'
                       : 'bg-[#0d0d0d] border-neutral-800/80 hover:border-red-500/50 hover:shadow-[0_0_25px_rgba(239,68,68,0.12)]'
@@ -841,8 +842,15 @@ Fuente: resudb.com/llaveros`;
 
           {/* HITOS DE EXP */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {KEYRING_EXP_MILESTONES.map((m) => (
-              <div key={m.level} className="p-4 rounded-xl bg-neutral-900/40 border border-neutral-800">
+            {KEYRING_EXP_MILESTONES.map((m, idx) => (
+              <motion.div
+                key={m.level}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: idx * 0.08, ease: TACTICAL_EASE }}
+                className="p-4 rounded-xl bg-neutral-900/40 border border-neutral-800"
+              >
                 <div className="flex items-center justify-between mb-2">
                   <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
                     {t('keyrings.progression.milestone_badge', { level: m.level, defaultValue: `HITO NV. ${m.level}` })}
@@ -857,12 +865,18 @@ Fuente: resudb.com/llaveros`;
                 <p className="text-xs font-mono text-gray-400 leading-relaxed">
                   {currentLang === 'ja' ? m.descriptionJa : currentLang === 'en' ? m.descriptionEn : m.description}
                 </p>
-              </div>
+              </motion.div>
             ))}
           </div>
 
           {/* TABLA DE PODER DE COMBATE (CP) POR RAREZA */}
-          <div className="p-6 rounded-2xl bg-neutral-950/90 border border-neutral-800 shadow-xl">
+          <motion.div
+            initial={{ opacity: 0, y: 26 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5, ease: TACTICAL_EASE }}
+            className="p-6 rounded-2xl bg-neutral-950/90 border border-neutral-800 shadow-xl"
+          >
             <div className="mb-4 border-b border-neutral-800 pb-3">
               <h3 className="text-xl font-bebas tracking-wide text-white flex items-center gap-2">
                 <ShieldCheck size={20} className="text-amber-400" />
@@ -885,8 +899,15 @@ Fuente: resudb.com/llaveros`;
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-neutral-900">
-                  {KEYRING_COMBAT_POWER.map((row: KeyringCombatPowerStats) => (
-                    <tr key={row.tier} className="hover:bg-neutral-900/50 transition-colors">
+                  {KEYRING_COMBAT_POWER.map((row: KeyringCombatPowerStats, rIdx: number) => (
+                    <motion.tr
+                      key={row.tier}
+                      initial={{ opacity: 0, x: -12 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ duration: 0.36, delay: rIdx * 0.055, ease: TACTICAL_EASE }}
+                      className="hover:bg-neutral-900/50 transition-colors"
+                    >
                       <td className="py-3.5 px-3 font-semibold">
                         <span className={`px-2 py-0.5 rounded text-[11px] border ${row.badge}`}>
                           {currentLang === 'ja' ? row.tierJa : currentLang === 'en' ? row.tierEn : row.tierEs} ({row.tier})
@@ -898,12 +919,12 @@ Fuente: resudb.com/llaveros`;
                       <td className="py-3.5 px-3 text-right font-bold text-emerald-400 text-sm">
                         {row.cpLv30.toLocaleString()} CP
                       </td>
-                    </tr>
+                    </motion.tr>
                   ))}
                 </tbody>
               </table>
             </div>
-          </div>
+          </motion.div>
         </motion.div>
       )}
 
@@ -998,8 +1019,12 @@ Fuente: resudb.com/llaveros`;
             {filteredSubstats.map((s) => {
               const isExpanded = !!expandedSubstats[s.id];
               return (
-                <div
+                <motion.div
                   key={s.id}
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{ duration: 0.34, ease: TACTICAL_EASE }}
                   className="p-3.5 rounded-xl bg-neutral-950 border border-neutral-800/80 hover:border-purple-500/40 transition-colors"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1097,7 +1122,7 @@ Fuente: resudb.com/llaveros`;
                       </motion.div>
                     )}
                   </AnimatePresence>
-                </div>
+                </motion.div>
               );
             })}
 
