@@ -32,6 +32,12 @@ import {
 } from '../data/eventPointsData';
 import { RESEARCH_TREES_DATA } from '../data/researchTreesData';
 import {
+  BUILDING_CP_DATA,
+  BUILDING_CP_MAP,
+  formatBuildingRawLevel,
+  getBuildingCpDelta,
+} from '../data/buildingCpData';
+import {
   LUMINIO_T11_BRANCH_CP,
   LUMINIO_BRANCH_MAX_CP,
   LUMINIO_ALL_BRANCHES_MAX_CP,
@@ -271,8 +277,12 @@ const EventPointsCalculator: React.FC = () => {
   const [isUploading, setIsUploading] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  // Asistente de CP (Poder de Combate)
+  // Asistente de CP (Poder de Combate: Construcciones + Investigaciones)
   const [showCpHelper, setShowCpHelper] = useState(false);
+  const [cpHelperTab, setCpHelperTab] = useState<'build' | 'research'>('build');
+  const [selBuildId, setSelBuildId] = useState<string>('mansion');
+  const [selBuildFrom, setSelBuildFrom] = useState<number>(30);
+  const [selBuildTo, setSelBuildTo] = useState<number>(35);
   const [cpSearch, setCpSearch] = useState('');
   const [cpTreeFilter, setCpTreeFilter] = useState<'ALL' | 'WAR' | 'DEVELOPMENT' | 'ECONOMY'>('ALL');
 
@@ -430,10 +440,20 @@ const EventPointsCalculator: React.FC = () => {
     return groups;
   }, [activeDayConfig]);
 
-  // Detectar si el día activo tiene regla de CP de investigación (para inyectar CP en 1 clic)
+  // Detectar si el día activo tiene regla de CP de investigación o construcción (para inyectar CP en 1 clic)
   const researchCpRuleId = useMemo(
     () => activeDayConfig.rules.find((r) => r.id.includes('power_research'))?.id || null,
     [activeDayConfig]
+  );
+  const buildCpRuleId = useMemo(
+    () => activeDayConfig.rules.find((r) => r.id.includes('power_build'))?.id || null,
+    [activeDayConfig]
+  );
+
+  const selectedBuildCfg = BUILDING_CP_MAP[selBuildId] || BUILDING_CP_DATA[0];
+  const buildingCpDeltaPreview = useMemo(
+    () => getBuildingCpDelta(selectedBuildCfg.id, selBuildFrom, selBuildTo),
+    [selectedBuildCfg.id, selBuildFrom, selBuildTo]
   );
 
   const filteredResearchCp = useMemo(() => {
@@ -1077,11 +1097,12 @@ const EventPointsCalculator: React.FC = () => {
                   </div>
 
                   {/* Botón del Asistente de CP si el día incluye CP */}
-                  {researchCpRuleId && (
+                  {(researchCpRuleId || buildCpRuleId) && (
                     <button
                       type="button"
                       onClick={() => {
                         playClick();
+                        if (!buildCpRuleId && researchCpRuleId) setCpHelperTab('research');
                         setShowCpHelper((v) => !v);
                       }}
                       className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border font-mono text-xs cursor-pointer transition-colors ${
@@ -1097,9 +1118,9 @@ const EventPointsCalculator: React.FC = () => {
                   )}
                 </div>
 
-                {/* ASISTENTE DE PODER (CP) EXPANDIBLE (Investigaciones Base 723 + Luminio CP) */}
+                {/* ASISTENTE DE PODER (CP) EXPANDIBLE (Construcciones 17 Edificios + Investigaciones Base 723 + Luminio CP) */}
                 <AnimatePresence>
-                  {showCpHelper && researchCpRuleId && (
+                  {showCpHelper && (researchCpRuleId || buildCpRuleId) && (
                     <motion.div
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: 'auto' }}
@@ -1114,65 +1135,194 @@ const EventPointsCalculator: React.FC = () => {
                               <span>Asistente de Poder de Combate (CP Real del Juego)</span>
                             </h4>
                             <p className="font-inter text-xs text-gray-400 mt-0.5">
-                              Haz clic en cualquier investigación o hito de Luminio para sumar su CP exacto al Día {activeDayConfig.day} (×10 pts por CP).
+                              Calcula el CP exacto de cualquier edificio (Nv. 1–30 y P1–P10) o investigación y súmalo al Día {activeDayConfig.day} (×10 pts por CP).
                             </p>
                           </div>
-                          <Link
-                            to="/herramientas?tab=luminio"
-                            className="shrink-0 inline-flex items-center gap-1 font-mono text-[11px] text-cyan-300 hover:text-white"
-                          >
-                            <span>Abrir Árbol Luminio</span>
-                            <ArrowUpRight size={13} />
-                          </Link>
-                        </div>
 
-                        {/* Presets rápidos de CP de Luminio */}
-                        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
-                          {LUMINIO_CP_PRESETS.map((preset) => (
-                            <button
-                              key={preset.label}
-                              type="button"
-                              onClick={() => addRuleQty(researchCpRuleId, preset.cp)}
-                              className="p-2.5 rounded-xl bg-black/60 hover:bg-cyan-500/10 border border-white/[0.08] hover:border-cyan-400/50 text-left transition-colors cursor-pointer"
-                            >
-                              <div className="font-inter text-[11px] text-gray-300 leading-tight">{preset.label}</div>
-                              <div className="font-mono text-xs text-cyan-300 font-bold mt-1">
-                                +{preset.cp.toLocaleString()} CP
-                              </div>
-                              <div className="font-mono text-[10px] text-emerald-400">
-                                = +{(preset.cp * 10).toLocaleString()} pts
-                              </div>
-                            </button>
-                          ))}
-                        </div>
-
-                        {/* Buscador de las 723 Investigaciones Base */}
-                        <div className="space-y-2.5">
-                          <div className="flex flex-col sm:flex-row gap-2">
-                            <div className="relative flex-1">
-                              <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
-                              <input
-                                type="text"
-                                value={cpSearch}
-                                onChange={(e) => setCpSearch(e.target.value)}
-                                placeholder="Buscar en las 723 investigaciones (ej. Assault, Medical, Gather)..."
-                                className="w-full rounded-lg bg-black/70 border border-white/[0.1] pl-9 pr-3 py-2 font-mono text-xs text-white outline-none focus:border-cyan-400"
-                              />
+                          {/* Selector Construcciones vs Investigaciones */}
+                          {buildCpRuleId && researchCpRuleId && (
+                            <div className="inline-flex rounded-lg bg-black/70 border border-white/[0.1] p-0.5 self-start shrink-0">
+                              <button
+                                type="button"
+                                onClick={() => setCpHelperTab('build')}
+                                className={`px-3 py-1.5 rounded-md font-mono text-[11px] cursor-pointer transition-colors ${
+                                  cpHelperTab === 'build'
+                                    ? 'bg-amber-500 text-black font-bold'
+                                    : 'text-gray-400 hover:text-amber-300'
+                                }`}
+                              >
+                                Construcciones
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setCpHelperTab('research')}
+                                className={`px-3 py-1.5 rounded-md font-mono text-[11px] cursor-pointer transition-colors ${
+                                  cpHelperTab === 'research'
+                                    ? 'bg-cyan-500 text-black font-bold'
+                                    : 'text-gray-400 hover:text-cyan-300'
+                                }`}
+                              >
+                                Investigaciones
+                              </button>
                             </div>
-                            <div className="inline-flex rounded-lg bg-black/70 border border-white/[0.08] p-0.5 self-start">
-                              {(['ALL', 'WAR', 'DEVELOPMENT', 'ECONOMY'] as const).map((tr) => (
-                                <button
-                                  key={tr}
-                                  type="button"
-                                  onClick={() => setCpTreeFilter(tr)}
-                                  className={`px-2.5 py-1.5 rounded-md font-mono text-[10px] cursor-pointer ${
-                                    cpTreeFilter === tr ? 'bg-cyan-600 text-white' : 'text-gray-400 hover:text-white'
-                                  }`}
+                          )}
+                        </div>
+
+                        {buildCpRuleId && (cpHelperTab === 'build' || !researchCpRuleId) ? (
+                          <div className="space-y-3 rounded-xl bg-black/50 border border-amber-500/25 p-3.5 sm:p-4">
+                            <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                              <div className="sm:col-span-5">
+                                <label className="block font-mono text-[10px] uppercase tracking-wider text-amber-300/90 mb-1">
+                                  Edificio (17 oficiales)
+                                </label>
+                                <select
+                                  value={selectedBuildCfg.id}
+                                  onChange={(e) => {
+                                    const nextId = e.target.value;
+                                    const nextCfg = BUILDING_CP_MAP[nextId] || BUILDING_CP_DATA[0];
+                                    setSelBuildId(nextId);
+                                    const defaultFrom = nextCfg.isLuminioLab ? 1 : Math.min(29, nextCfg.maxLevel - 1);
+                                    const defaultTo = nextCfg.isLuminioLab ? Math.min(6, nextCfg.maxLevel) : Math.min(30, nextCfg.maxLevel);
+                                    setSelBuildFrom(defaultFrom);
+                                    setSelBuildTo(defaultTo);
+                                  }}
+                                  className="w-full rounded-lg bg-[#0c0d12] border border-white/[0.12] px-3 py-2 font-mono text-xs text-white outline-none focus:border-amber-400"
                                 >
-                                  {tr}
+                                  {BUILDING_CP_DATA.map((b) => (
+                                    <option key={b.id} value={b.id}>
+                                      {lang === 'en' ? b.nameEn : lang === 'ja' ? b.nameJa : b.nameEs}
+                                    </option>
+                                  ))}
+                                </select>
+                              </div>
+
+                              <div className="sm:col-span-3">
+                                <label className="block font-mono text-[10px] uppercase tracking-wider text-gray-400 mb-1">
+                                  Nivel Actual
+                                </label>
+                                <select
+                                  value={selBuildFrom}
+                                  onChange={(e) => {
+                                    const val = parseInt(e.target.value, 10);
+                                    setSelBuildFrom(val);
+                                    if (selBuildTo <= val) {
+                                      setSelBuildTo(Math.min(selectedBuildCfg.maxLevel, val + 1));
+                                    }
+                                  }}
+                                  className="w-full rounded-lg bg-[#0c0d12] border border-white/[0.12] px-3 py-2 font-mono text-xs text-white outline-none focus:border-amber-400"
+                                >
+                                  {Array.from({ length: selectedBuildCfg.maxLevel }, (_, idx) => idx).map((lvl) => (
+                                    <option key={lvl} value={lvl}>
+                                      {lvl === 0 ? 'Sin construir (0)' : formatBuildingRawLevel(selectedBuildCfg, lvl)}
+                                    </option>
+                                  ))}
+                                </select>
+                              </div>
+
+                              <div className="sm:col-span-4">
+                                <label className="block font-mono text-[10px] uppercase tracking-wider text-gray-400 mb-1">
+                                  Nivel Objetivo
+                                </label>
+                                <select
+                                  value={selBuildTo}
+                                  onChange={(e) => setSelBuildTo(parseInt(e.target.value, 10))}
+                                  className="w-full rounded-lg bg-[#0c0d12] border border-white/[0.12] px-3 py-2 font-mono text-xs text-white outline-none focus:border-amber-400"
+                                >
+                                  {Array.from(
+                                    { length: Math.max(0, selectedBuildCfg.maxLevel - selBuildFrom) },
+                                    (_, idx) => selBuildFrom + idx + 1
+                                  ).map((lvl) => (
+                                    <option key={lvl} value={lvl}>
+                                      {formatBuildingRawLevel(selectedBuildCfg, lvl)}
+                                    </option>
+                                  ))}
+                                </select>
+                              </div>
+                            </div>
+
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-white/[0.06]">
+                              <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
+                                <span className="text-gray-400">
+                                  CP Ganado:{' '}
+                                  <strong className="text-amber-300 text-sm">
+                                    +{buildingCpDeltaPreview.toLocaleString()} CP
+                                  </strong>
+                                </span>
+                                <span className="text-gray-600">·</span>
+                                <span className="text-emerald-400 font-bold">
+                                  +{(buildingCpDeltaPreview * 10).toLocaleString()} pts evento
+                                </span>
+                              </div>
+                              <button
+                                type="button"
+                                disabled={buildingCpDeltaPreview <= 0}
+                                onClick={() => addRuleQty(buildCpRuleId, buildingCpDeltaPreview)}
+                                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 disabled:opacity-40 text-black font-mono text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors"
+                              >
+                                <Plus size={14} />
+                                <span>Sumar a Construcciones</span>
+                              </button>
+                            </div>
+                          </div>
+                        ) : researchCpRuleId ? (
+                          <>
+                            <div className="flex justify-end">
+                              <Link
+                                to="/herramientas?tab=luminio"
+                                className="shrink-0 inline-flex items-center gap-1 font-mono text-[11px] text-cyan-300 hover:text-white"
+                              >
+                                <span>Abrir Árbol Luminio</span>
+                                <ArrowUpRight size={13} />
+                              </Link>
+                            </div>
+
+                            {/* Presets rápidos de CP de Luminio */}
+                            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+                              {LUMINIO_CP_PRESETS.map((preset) => (
+                                <button
+                                  key={preset.label}
+                                  type="button"
+                                  onClick={() => addRuleQty(researchCpRuleId, preset.cp)}
+                                  className="p-2.5 rounded-xl bg-black/60 hover:bg-cyan-500/10 border border-white/[0.08] hover:border-cyan-400/50 text-left transition-colors cursor-pointer"
+                                >
+                                  <div className="font-inter text-[11px] text-gray-300 leading-tight">{preset.label}</div>
+                                  <div className="font-mono text-xs text-cyan-300 font-bold mt-1">
+                                    +{preset.cp.toLocaleString()} CP
+                                  </div>
+                                  <div className="font-mono text-[10px] text-emerald-400">
+                                    = +{(preset.cp * 10).toLocaleString()} pts
+                                  </div>
                                 </button>
                               ))}
                             </div>
+
+                            {/* Buscador de las 723 Investigaciones Base */}
+                            <div className="space-y-2.5">
+                              <div className="flex flex-col sm:flex-row gap-2">
+                                <div className="relative flex-1">
+                                  <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
+                                  <input
+                                    type="text"
+                                    value={cpSearch}
+                                    onChange={(e) => setCpSearch(e.target.value)}
+                                    placeholder="Buscar en las 723 investigaciones (ej. Assault, Medical, Gather)..."
+                                    className="w-full rounded-lg bg-black/70 border border-white/[0.1] pl-9 pr-3 py-2 font-mono text-xs text-white outline-none focus:border-cyan-400"
+                                  />
+                                </div>
+                                <div className="inline-flex rounded-lg bg-black/70 border border-white/[0.08] p-0.5 self-start">
+                                  {(['ALL', 'WAR', 'DEVELOPMENT', 'ECONOMY'] as const).map((tr) => (
+                                    <button
+                                      key={tr}
+                                      type="button"
+                                      onClick={() => setCpTreeFilter(tr)}
+                                      className={`px-2.5 py-1.5 rounded-md font-mono text-[10px] cursor-pointer ${
+                                        cpTreeFilter === tr ? 'bg-cyan-600 text-white' : 'text-gray-400 hover:text-white'
+                                      }`}
+                                    >
+                                      {tr}
+                                    </button>
+                                  ))}
+                                </div>
                           </div>
 
                           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5 max-h-48 overflow-y-auto pr-1">
@@ -1200,21 +1350,11 @@ const EventPointsCalculator: React.FC = () => {
                           </div>
                         </div>
 
-                        <div className="pt-2 border-t border-white/[0.06] font-inter text-[11px] text-gray-400 space-y-1.5">
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span>
+                            <div className="pt-2 border-t border-white/[0.06] font-inter text-[11px] text-gray-400">
                               💡 <strong>Laboratorio Normal (Tierra Rara):</strong> Estas 723 investigaciones consumen <em>Tierra Rara</em> y otorgan menos CP por nivel que Luminio, pero aquí puedes buscarlas y sumarlas en 1 clic sin necesitar otra calculadora.
-                            </span>
-                          </div>
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span>
-                              🏗️ <strong>Construcciones:</strong> El CP exacto de cada edificio aparece en su ventana de mejora en el juego antes de confirmar.
-                            </span>
-                            <Link to="/herramientas?tab=mansion" className="font-mono text-[11px] text-amber-300 hover:underline">
-                              Ver Mansión & 25 Edificios →
-                            </Link>
-                          </div>
-                        </div>
+                            </div>
+                          </>
+                        ) : null}
                       </div>
                     </motion.div>
                   )}
