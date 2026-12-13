@@ -16,6 +16,12 @@ import {
   type SettlementBuildingConfig
 } from '../data/mansionData';
 import { BASE_BUILDINGS_DATA, BASE_BUILDING_NAMES } from '../data/baseBuildingsData';
+import {
+  getPrestigeBuildingCpDelta,
+  getBuildingCpAtRawLevel,
+  getBuildingCpDelta,
+  mapExcelBuildingToCpId
+} from '../data/buildingCpData';
 import { RARE_EARTH_MILESTONES } from '../data/exchangeRulesP2';
 import {
   Castle,
@@ -351,8 +357,11 @@ const MansionCalculator: React.FC = () => {
     let completedOilSteps = 0;
     let totalHoursAllSteps = 0;
     let completedHoursSteps = 0;
+    let totalCpAllSteps = 0;
+    let completedCpSteps = 0;
 
     const accumulateStep = (s: StepObjectiveItem) => {
+      const stepCp = getPrestigeBuildingCpDelta(s.buildingId, s.fromLevel, s.toLevel);
       totalLuminioAllSteps += s.luminioCost;
       totalCompositeAllSteps += s.compositeCost;
       totalFoodAllSteps += s.foodCost;
@@ -360,6 +369,7 @@ const MansionCalculator: React.FC = () => {
       totalIronAllSteps += s.ironCost;
       totalOilAllSteps += s.oilCost;
       totalHoursAllSteps += s.baseHours;
+      totalCpAllSteps += stepCp;
 
       if (completedStepKeys[s.key]) {
         completedLuminioSteps += s.luminioCost;
@@ -369,6 +379,7 @@ const MansionCalculator: React.FC = () => {
         completedIronSteps += s.ironCost;
         completedOilSteps += s.oilCost;
         completedHoursSteps += s.baseHours;
+        completedCpSteps += stepCp;
       }
     };
 
@@ -393,6 +404,7 @@ const MansionCalculator: React.FC = () => {
     const activeIronNeeded = Math.max(0, totalIronAllSteps - completedIronSteps);
     const activeOilNeeded = Math.max(0, totalOilAllSteps - completedOilSteps);
     const activeHoursNeeded = Math.max(0, totalHoursAllSteps - completedHoursSteps);
+    const activeCpGain = Math.max(0, totalCpAllSteps - completedCpSteps);
 
     const progressPercent =
       activeLuminioNeeded > 0
@@ -418,6 +430,7 @@ const MansionCalculator: React.FC = () => {
       activeIronNeeded,
       activeOilNeeded,
       activeHoursNeeded,
+      activeCpGain,
       progressPercent
     };
   }, [
@@ -870,9 +883,19 @@ const MansionCalculator: React.FC = () => {
                 <Clock className="w-3.5 h-3.5" />
                 {t('mansion.common_resources_title', 'Recursos Comunes Requeridos en tu Plan (P1–P10)')}
               </span>
-              <span className="font-mono text-[10px] text-gray-400">
-                {t('mansion.base_time_total', '⏱️ Tiempo Base Total:')} <strong className="text-cyan-300 font-bold">{formatHoursToDays(calculationResult.activeHoursNeeded)}</strong>{' '}
-                <span className="text-gray-500">({calculationResult.activeHoursNeeded.toLocaleString()}h {t('mansion.without_speedups', 'sin aceleradores')})</span>
+              <span className="font-mono text-[10px] text-gray-400 flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span>
+                  {t('mansion.base_time_total', '⏱️ Tiempo Base Total:')} <strong className="text-cyan-300 font-bold">{formatHoursToDays(calculationResult.activeHoursNeeded)}</strong>{' '}
+                  <span className="text-gray-500">({calculationResult.activeHoursNeeded.toLocaleString()}h {t('mansion.without_speedups', 'sin aceleradores')})</span>
+                </span>
+                {calculationResult.activeCpGain > 0 && (
+                  <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold">
+                    ⚡ +{calculationResult.activeCpGain.toLocaleString()} CP
+                    <span className="text-amber-300 font-normal">
+                      (+{(calculationResult.activeCpGain * 10).toLocaleString()} pts AS)
+                    </span>
+                  </span>
+                )}
               </span>
             </div>
 
@@ -2006,10 +2029,16 @@ const MansionCalculator: React.FC = () => {
                     <th className="py-2.5 px-2 text-right text-slate-300">{t('mansion.th_iron', 'Hierro')}</th>
                     <th className="py-2.5 px-2 text-right text-red-300">{t('mansion.th_oil', 'Petróleo')}</th>
                     <th className="py-2.5 px-3 text-right text-violet-300">Rare Earth</th>
+                    <th className="py-2.5 px-2 text-right text-emerald-300">+CP</th>
+                    <th className="py-2.5 px-3 text-right text-cyan-300">CP Total</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/5">
-                  {BASE_BUILDINGS_DATA.filter((row) => row.building === selectedExplorerBuilding).map((row) => (
+                  {BASE_BUILDINGS_DATA.filter((row) => row.building === selectedExplorerBuilding).map((row) => {
+                    const cpId = mapExcelBuildingToCpId(row.building);
+                    const totalCp = cpId ? getBuildingCpAtRawLevel(cpId, row.level) : 0;
+                    const deltaCp = cpId ? getBuildingCpDelta(cpId, row.level - 1, row.level) : 0;
+                    return (
                     <tr key={`${row.building}-${row.level}`} className="hover:bg-white/[0.02]">
                       <td className="py-2 px-3 font-bold text-amber-300">Nv. {row.level}</td>
                       <td className="py-2 px-3 font-sans text-gray-300 text-xs">{row.reqs}</td>
@@ -2019,8 +2048,11 @@ const MansionCalculator: React.FC = () => {
                       <td className="py-2 px-2 text-right text-gray-400">{row.iron > 0 ? row.iron.toLocaleString() : '—'}</td>
                       <td className="py-2 px-2 text-right text-gray-400">{row.oil > 0 ? row.oil.toLocaleString() : '—'}</td>
                       <td className="py-2 px-3 text-right font-bold text-violet-300">{row.rareEarth > 0 ? row.rareEarth.toLocaleString() : '—'}</td>
+                      <td className="py-2 px-2 text-right font-bold text-emerald-400">{deltaCp > 0 ? `+${deltaCp.toLocaleString()}` : '—'}</td>
+                      <td className="py-2 px-3 text-right text-cyan-300">{totalCp > 0 ? totalCp.toLocaleString() : '—'}</td>
                     </tr>
-                  ))}
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
