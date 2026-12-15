@@ -8,13 +8,12 @@ import PageTransition from './components/PageTransition';
 import LoadingScreen from './components/LoadingScreen';
 import BootPreloader from './components/BootPreloader';
 import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { SoundProvider } from './contexts/SoundContext';
 import { MotionProvider, useMotion } from './contexts/MotionContext';
 import { AdminAuthProvider } from './contexts/AdminAuthContext';
 import { ThemeProvider, useTheme } from './contexts/ThemeContext';
 import ProtectedRoute from './components/ProtectedRoute';
-import Noticias from './pages/Noticias';
-import NoticiaDetalle from './pages/NoticiaDetalle';
 
 // Code Splitting for performance optimization
 const Home = React.lazy(() => import('./pages/Home'));
@@ -28,6 +27,8 @@ const Comparador = React.lazy(() => import('./pages/Comparador'));
 const Llaveros = React.lazy(() => import('./pages/Llaveros'));
 const Guias = React.lazy(() => import('./pages/Guias'));
 const GuiaDetalle = React.lazy(() => import('./pages/GuiaDetalle'));
+const Noticias = React.lazy(() => import('./pages/Noticias'));
+const NoticiaDetalle = React.lazy(() => import('./pages/NoticiaDetalle'));
 const AdminLogin = React.lazy(() => import('./pages/admin/AdminLogin'));
 const AdminDashboard = React.lazy(() => import('./pages/admin/AdminDashboard'));
 
@@ -49,6 +50,7 @@ const AppContent = () => {
         {!isAdmin && animationsEnabled && <BootPreloader />}
         {!isAdmin && !isArticleDetail && animationsEnabled && <Particles />}
         <Analytics />
+        <SpeedInsights />
         {!isAdmin && <Navbar />}
         
         <main className="flex-1">

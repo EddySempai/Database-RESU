@@ -1,20 +1,28 @@
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import EventPointsCalculator from '../components/EventPointsCalculator';
-import Treasures from '../components/Treasures';
-import Jewels from '../components/Jewels';
-import LuminioTree from '../components/LuminioTree';
-import MansionCalculator from '../components/MansionCalculator';
-import VillainsCalculator from '../components/VillainsCalculator';
-import ResearchTreesExplorer from '../components/ResearchTreesModal';
 import { LUMINIO_NODES, getLuminioMinDepLevel } from '../data/luminio';
-import RedQueenAI from '../components/RedQueenAI';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import { TACTICAL_EASE, TACTICAL_SPRING } from '../components/MotionPrimitives';
 import { OnboardingTour, useOnboarding, TutorialButton } from '../components/OnboardingTour';
 import type { Step } from 'react-joyride';
+
+const EventPointsCalculator = React.lazy(() => import('../components/EventPointsCalculator'));
+const Treasures = React.lazy(() => import('../components/Treasures'));
+const Jewels = React.lazy(() => import('../components/Jewels'));
+const LuminioTree = React.lazy(() => import('../components/LuminioTree'));
+const MansionCalculator = React.lazy(() => import('../components/MansionCalculator'));
+const VillainsCalculator = React.lazy(() => import('../components/VillainsCalculator'));
+const ResearchTreesExplorer = React.lazy(() => import('../components/ResearchTreesModal'));
+const RedQueenAI = React.lazy(() => import('../components/RedQueenAI'));
+
+const CalculatorTabFallback = () => (
+  <div className="max-w-5xl mx-auto px-4 py-16 flex flex-col items-center justify-center gap-3 text-gray-400 font-mono text-xs uppercase tracking-widest">
+    <div className="w-8 h-8 rounded-full border-2 border-blood-red/30 border-t-neon-red animate-spin" />
+    <span>Cargando módulo táctico...</span>
+  </div>
+);
 
 const Calculadoras = () => {
   const { t, i18n } = useTranslation();
@@ -310,6 +318,7 @@ const Calculadoras = () => {
       </div>
 
       <div className="tour-tools-content">
+      <Suspense fallback={<CalculatorTabFallback />}>
       <AnimatePresence mode="wait">
         {activeTab === 'mansion' && (
           <motion.div
@@ -378,9 +387,12 @@ const Calculadoras = () => {
           </motion.div>
         )}
       </AnimatePresence>
+      </Suspense>
       </div>
       
-      <RedQueenAI />
+      <Suspense fallback={null}>
+        <RedQueenAI />
+      </Suspense>
     </div>
   );
 };
