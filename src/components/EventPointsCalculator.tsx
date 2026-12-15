@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import {
   ACE_SUMMIT_DAYS,
+  SVS_PREP_DAYS,
   AS_TROOP_POINTS_PER_UNIT,
   SVS_TROOP_POINTS_PER_UNIT,
   type EventPointRule,
@@ -297,18 +298,31 @@ const EventPointsCalculator: React.FC = () => {
     return {};
   });
 
-  const [targetGoal, setTargetGoal] = useState<number>(() => {
+  const [targetGoals, setTargetGoals] = useState<{ as: number; svs: number }>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        return typeof parsed.targetGoal === 'number' ? parsed.targetGoal : 0;
+        if (parsed.targetGoals && typeof parsed.targetGoals === 'object') {
+          return {
+            as: typeof parsed.targetGoals.as === 'number' ? parsed.targetGoals.as : 0,
+            svs: typeof parsed.targetGoals.svs === 'number' ? parsed.targetGoals.svs : 0,
+          };
+        }
+        if (typeof parsed.targetGoal === 'number') {
+          return { as: parsed.targetGoal, svs: 0 };
+        }
       }
     } catch {
       // ignore
     }
-    return 0;
+    return { as: 0, svs: 0 };
   });
+
+  const targetGoal = targetGoals[eventMode];
+  const setTargetGoal = (val: number) => {
+    setTargetGoals((prev) => ({ ...prev, [eventMode]: Math.max(0, val) }));
+  };
 
   const [queues, setQueues] = useState<QueueItem[]>(() => {
     try {
@@ -338,11 +352,11 @@ const EventPointsCalculator: React.FC = () => {
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ quantities, targetGoal, queues, bag }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ quantities, targetGoals, queues, bag }));
     } catch {
       // ignore
     }
-  }, [quantities, targetGoal, queues, bag]);
+  }, [quantities, targetGoals, queues, bag]);
 
   // Simulador de tropas (Día 3 AS o SvS)
   const computeTroopSimulation = (pointsTable: Record<number, number>) => {
@@ -395,30 +409,31 @@ const EventPointsCalculator: React.FC = () => {
   const asTroopSim = useMemo(() => computeTroopSimulation(AS_TROOP_POINTS_PER_UNIT), [queues, bag]);
   const svsTroopSim = useMemo(() => computeTroopSimulation(SVS_TROOP_POINTS_PER_UNIT), [queues, bag]);
 
-  // Totales por día
+  const activeDays = eventMode === 'as' ? ACE_SUMMIT_DAYS : SVS_PREP_DAYS;
+  const activeTroopSim = eventMode === 'as' ? asTroopSim : svsTroopSim;
+  const activeTroopTable = eventMode === 'as' ? AS_TROOP_POINTS_PER_UNIT : SVS_TROOP_POINTS_PER_UNIT;
+
+  // Totales por día (soporta días que combinan reglas + simulador de tropas como SvS Día 4)
   const dayTotals = useMemo(() => {
-    return ACE_SUMMIT_DAYS.map((dayCfg) => {
-      if (dayCfg.hasTroopSimulator) {
-        return {
-          day: dayCfg.day,
-          title: lang === 'en' ? dayCfg.titleEn : lang === 'ja' ? dayCfg.titleJa : dayCfg.title,
-          points: asTroopSim.totalPoints,
-        };
-      }
-      const pts = dayCfg.rules.reduce((sum, rule) => sum + calcRulePoints(rule, quantities[rule.id] || 0), 0);
+    return activeDays.map((dayCfg) => {
+      const rulesPts = dayCfg.rules.reduce(
+        (sum, rule) => sum + calcRulePoints(rule, quantities[rule.id] || 0),
+        0
+      );
+      const troopPts = dayCfg.hasTroopSimulator ? activeTroopSim.totalPoints : 0;
       return {
         day: dayCfg.day,
         title: lang === 'en' ? dayCfg.titleEn : lang === 'ja' ? dayCfg.titleJa : dayCfg.title,
-        points: pts,
+        points: rulesPts + troopPts,
       };
     });
-  }, [quantities, asTroopSim.totalPoints, lang]);
+  }, [activeDays, quantities, activeTroopSim.totalPoints, lang]);
 
   const weeklyTotalPoints = useMemo(() => dayTotals.reduce((acc, d) => acc + d.points, 0), [dayTotals]);
 
   const activeDayConfig = useMemo(
-    () => ACE_SUMMIT_DAYS.find((d) => d.day === selectedDay) || ACE_SUMMIT_DAYS[0],
-    [selectedDay]
+    () => activeDays.find((d) => d.day === selectedDay) || activeDays[0],
+    [activeDays, selectedDay]
   );
 
   const activeDayPoints = useMemo(() => {
@@ -482,28 +497,31 @@ const EventPointsCalculator: React.FC = () => {
   const resetActiveDay = () => {
     playClick();
     if (selectedDay === 'summary') {
-      setQuantities({});
-      setBag(DEFAULT_BAG);
-      setQueues(DEFAULT_QUEUES);
+      resetAllWeek();
       return;
     }
-    const dayCfg = ACE_SUMMIT_DAYS.find((d) => d.day === selectedDay);
+    const dayCfg = activeDays.find((d) => d.day === selectedDay);
     if (!dayCfg) return;
     if (dayCfg.hasTroopSimulator) {
       setBag(DEFAULT_BAG);
       setQueues(DEFAULT_QUEUES);
-      return;
     }
-    setQuantities((prev) => {
-      const next = { ...prev };
-      dayCfg.rules.forEach((r) => delete next[r.id]);
-      return next;
-    });
+    if (dayCfg.rules.length > 0) {
+      setQuantities((prev) => {
+        const next = { ...prev };
+        dayCfg.rules.forEach((r) => delete next[r.id]);
+        return next;
+      });
+    }
   };
 
   const resetAllWeek = () => {
     playClick();
-    setQuantities({});
+    setQuantities((prev) => {
+      const next = { ...prev };
+      activeDays.forEach((d) => d.rules.forEach((r) => delete next[r.id]));
+      return next;
+    });
     setBag(DEFAULT_BAG);
     setQueues(DEFAULT_QUEUES);
     setTargetGoal(0);
@@ -511,12 +529,17 @@ const EventPointsCalculator: React.FC = () => {
 
   const handleCopySummary = () => {
     playClick();
+    const header =
+      eventMode === 'as'
+        ? `🏆 CUMBRE DE ASES (AS 7 DÍAS) — PLAN DE PUNTOS (resudb.com)`
+        : `⚔️ SvS · PREPARACIÓN (5 DÍAS) — PLAN DE PUNTOS (resudb.com)`;
+    const totalLabel = eventMode === 'as' ? 'TOTAL 7 DÍAS' : 'TOTAL 5 DÍAS PREP.';
     const lines = [
-      `🏆 CUMBRE DE ASES (AS 7 DÍAS) — PLAN DE PUNTOS (resudb.com)`,
+      header,
       `━━━━━━━━━━━━━━━━━━━━`,
       ...dayTotals.map((d) => `• Día ${d.day} (${d.title}): ${d.points.toLocaleString()} pts`),
       `━━━━━━━━━━━━━━━━━━━━`,
-      `🔥 TOTAL SEMANAL: ${weeklyTotalPoints.toLocaleString()} pts`,
+      `🔥 ${totalLabel}: ${weeklyTotalPoints.toLocaleString()} pts`,
     ];
     if (targetGoal > 0) {
       const diff = weeklyTotalPoints - targetGoal;
@@ -818,12 +841,12 @@ const EventPointsCalculator: React.FC = () => {
       {/* 1. CABECERA LIMPIA + SELECTOR DE EVENTO */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2">
         <div>
-          <div className="flex items-center gap-2 text-neon-red font-mono text-[11px] uppercase tracking-widest mb-1">
-            <Trophy size={14} />
+          <div className={`flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest mb-1 ${eventMode === 'as' ? 'text-neon-red' : 'text-amber-400'}`}>
+            {eventMode === 'as' ? <Trophy size={14} /> : <Swords size={14} />}
             <span>Planificador Oficial de Eventos</span>
           </div>
           <h2 className="font-bebas text-3xl sm:text-4xl text-white tracking-wider leading-none">
-            {eventMode === 'as' ? 'Cumbre de Ases (AS · 7 Días)' : 'SvS (5 Días + Día de Lucha)'}
+            {eventMode === 'as' ? 'Cumbre de Ases (AS · 7 Días)' : 'SvS · Preparación (5 Días)'}
           </h2>
         </div>
 
@@ -852,6 +875,9 @@ const EventPointsCalculator: React.FC = () => {
             onClick={() => {
               playClick();
               setEventMode('svs');
+              if (typeof selectedDay === 'number' && selectedDay > SVS_PREP_DAYS.length) {
+                setSelectedDay(1);
+              }
             }}
             className={`relative px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider cursor-pointer transition-colors ${
               eventMode === 'svs' ? 'text-white font-semibold' : 'text-gray-400 hover:text-white'
@@ -864,170 +890,186 @@ const EventPointsCalculator: React.FC = () => {
                 className="absolute inset-0 rounded-lg bg-amber-600 -z-10"
               />
             )}
-            <span className="relative z-10">SvS · 5D + Lucha</span>
+            <span className="relative z-10">SvS · 5 Días</span>
           </button>
         </div>
       </div>
 
-      {eventMode === 'as' ? (
-        <>
-          {/* 2. BARRA EJECUTIVA UNIFICADA CON LUZ AMBIENTAL */}
-          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#17080a] via-[#0c0a0f] to-[#07070a] border border-blood-red/30 shadow-[0_0_35px_rgba(220,38,38,0.14)] p-4 sm:p-5 space-y-4">
-            <div className="pointer-events-none absolute -top-20 -left-20 w-64 h-64 rounded-full bg-blood-red/15 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-24 -right-16 w-64 h-64 rounded-full bg-amber-500/10 blur-3xl" />
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-neon-red/60 to-transparent" />
-            <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
-                <div>
-                  <div className="font-mono text-[10px] text-gray-500 uppercase tracking-widest">
-                    Total 7 Días
-                  </div>
-                  <div className="font-bebas text-4xl sm:text-5xl text-white tracking-wide leading-none tabular-nums">
-                    {weeklyTotalPoints.toLocaleString()}
-                    <span className="font-mono text-xs text-gray-500 ml-1.5">pts</span>
-                  </div>
-                </div>
-
-                {selectedDay !== 'summary' && (
-                  <div className="pl-5 border-l border-white/[0.08]">
-                    <div className="font-mono text-[10px] text-gray-500 uppercase tracking-widest">
-                      Día {selectedDay}
-                    </div>
-                    <div className="font-bebas text-3xl text-emerald-400 tracking-wide leading-none tabular-nums">
-                      +{activeDayPoints.toLocaleString()}
-                    </div>
-                  </div>
-                )}
+      {/* 2. BARRA EJECUTIVA UNIFICADA CON LUZ AMBIENTAL */}
+      <div
+        className={`relative overflow-hidden rounded-2xl border p-4 sm:p-5 space-y-4 ${
+          eventMode === 'as'
+            ? 'bg-gradient-to-br from-[#17080a] via-[#0c0a0f] to-[#07070a] border-blood-red/30 shadow-[0_0_35px_rgba(220,38,38,0.14)]'
+            : 'bg-gradient-to-br from-[#171006] via-[#0c0a0f] to-[#07070a] border-amber-500/35 shadow-[0_0_35px_rgba(245,158,11,0.14)]'
+        }`}
+      >
+        <div
+          className={`pointer-events-none absolute -top-20 -left-20 w-64 h-64 rounded-full blur-3xl ${
+            eventMode === 'as' ? 'bg-blood-red/15' : 'bg-amber-500/15'
+          }`}
+        />
+        <div className="pointer-events-none absolute -bottom-24 -right-16 w-64 h-64 rounded-full bg-amber-500/10 blur-3xl" />
+        <div
+          className={`pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent to-transparent ${
+            eventMode === 'as' ? 'via-neon-red/60' : 'via-amber-400/70'
+          }`}
+        />
+        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
+            <div>
+              <div className="font-mono text-[10px] text-gray-500 uppercase tracking-widest">
+                {eventMode === 'as' ? 'Total 7 Días' : 'Total 5 Días (Prep.)'}
               </div>
-
-              {/* Meta + Botones */}
-              <div className="flex flex-wrap items-center gap-2">
-                <div className="flex items-center gap-2 bg-black/70 border border-white/[0.08] rounded-lg px-3 py-1.5">
-                  <Target size={14} className="text-amber-400 shrink-0" />
-                  <input
-                    type="number"
-                    min="0"
-                    step="100000"
-                    value={targetGoal || ''}
-                    onChange={(e) => setTargetGoal(Math.max(0, Number(e.target.value)))}
-                    placeholder="Meta pts..."
-                    className="w-28 bg-transparent font-mono text-xs text-amber-300 placeholder:text-gray-600 outline-none text-right"
-                  />
-                </div>
-
-                <button
-                  type="button"
-                  onClick={handleCopySummary}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] text-gray-200 font-mono text-[11px] cursor-pointer transition-colors"
-                  title="Copiar plan semanal"
-                >
-                  {copied ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
-                  <span className="hidden sm:inline">{copied ? 'Copiado' : 'Copiar'}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={resetActiveDay}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-black/60 hover:bg-white/[0.06] border border-white/[0.08] text-gray-400 hover:text-white font-mono text-[11px] cursor-pointer transition-colors"
-                  title="Limpiar día actual"
-                >
-                  <RotateCcw size={13} />
-                  <span className="hidden sm:inline">Limpiar</span>
-                </button>
-
-                {weeklyTotalPoints > 0 && (
-                  <button
-                    type="button"
-                    onClick={resetAllWeek}
-                    className="px-2.5 py-2 rounded-lg text-gray-500 hover:text-red-400 font-mono text-[11px] cursor-pointer transition-colors"
-                    title="Reiniciar los 7 días"
-                  >
-                    Reset 7D
-                  </button>
-                )}
+              <div className="font-bebas text-4xl sm:text-5xl text-white tracking-wide leading-none tabular-nums">
+                {weeklyTotalPoints.toLocaleString()}
+                <span className="font-mono text-xs text-gray-500 ml-1.5">pts</span>
               </div>
             </div>
 
-            {/* Barra de Meta (solo si el usuario puso una meta) */}
-            {targetGoal > 0 && (
-              <div className="pt-2 border-t border-white/[0.06] space-y-1.5">
-                <div className="flex justify-between font-mono text-[11px]">
-                  <span className="text-gray-400">Meta semanal ({goalPct}%)</span>
-                  {weeklyTotalPoints >= targetGoal ? (
-                    <span className="text-emerald-400 font-semibold">
-                      ✓ Superada (+{(weeklyTotalPoints - targetGoal).toLocaleString()} pts)
-                    </span>
-                  ) : (
-                    <span className="text-amber-300">
-                      Faltan {(targetGoal - weeklyTotalPoints).toLocaleString()} pts
-                    </span>
-                  )}
+            {selectedDay !== 'summary' && (
+              <div className="pl-5 border-l border-white/[0.08]">
+                <div className="font-mono text-[10px] text-gray-500 uppercase tracking-widest">
+                  Día {selectedDay}
                 </div>
-                <div className="w-full h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
-                  <div
-                    style={{ transform: `scaleX(${goalPct / 100})` }}
-                    className={`h-full w-full origin-left transition-transform duration-300 ${
-                      weeklyTotalPoints >= targetGoal ? 'bg-emerald-500' : 'bg-gradient-to-r from-blood-red to-amber-400'
-                    }`}
-                  />
+                <div className="font-bebas text-3xl text-emerald-400 tracking-wide leading-none tabular-nums">
+                  +{activeDayPoints.toLocaleString()}
                 </div>
               </div>
             )}
           </div>
 
-          {/* 3. PESTAÑAS HORIZONTALES DE 7 DÍAS + RESUMEN */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
-            {ACE_SUMMIT_DAYS.map((d) => {
-              const isActive = selectedDay === d.day;
-              const pts = dayTotals.find((dt) => dt.day === d.day)?.points || 0;
-              return (
-                <button
-                  key={d.id}
-                  type="button"
-                  onMouseEnter={playHover}
-                  onClick={() => {
-                    playClick();
-                    setSelectedDay(d.day);
-                  }}
-                  className={`relative shrink-0 px-3.5 py-2 rounded-xl font-mono text-xs transition-colors cursor-pointer flex items-center gap-2 border ${
-                    isActive
-                      ? 'text-white border-blood-red/70 bg-blood-red/15 font-semibold'
-                      : 'text-gray-400 border-white/[0.07] bg-[#0a0a0e] hover:text-white hover:border-white/20'
-                  }`}
-                >
-                  <span>Día {d.day}</span>
-                  {pts > 0 && (
-                    <span className="px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 text-[10px] font-bold">
-                      {formatCompact(pts)}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
+          {/* Meta + Botones */}
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="flex items-center gap-2 bg-black/70 border border-white/[0.08] rounded-lg px-3 py-1.5">
+              <Target size={14} className="text-amber-400 shrink-0" />
+              <input
+                type="number"
+                min="0"
+                step="100000"
+                value={targetGoal || ''}
+                onChange={(e) => setTargetGoal(Math.max(0, Number(e.target.value)))}
+                placeholder="Meta pts..."
+                className="w-28 bg-transparent font-mono text-xs text-amber-300 placeholder:text-gray-600 outline-none text-right"
+              />
+            </div>
 
             <button
+              type="button"
+              onClick={handleCopySummary}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] text-gray-200 font-mono text-[11px] cursor-pointer transition-colors"
+              title={eventMode === 'as' ? 'Copiar plan 7 días' : 'Copiar plan 5 días SvS'}
+            >
+              {copied ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
+              <span className="hidden sm:inline">{copied ? 'Copiado' : 'Copiar'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={resetActiveDay}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-black/60 hover:bg-white/[0.06] border border-white/[0.08] text-gray-400 hover:text-white font-mono text-[11px] cursor-pointer transition-colors"
+              title="Limpiar día actual"
+            >
+              <RotateCcw size={13} />
+              <span className="hidden sm:inline">Limpiar</span>
+            </button>
+
+            {weeklyTotalPoints > 0 && (
+              <button
+                type="button"
+                onClick={resetAllWeek}
+                className="px-2.5 py-2 rounded-lg text-gray-500 hover:text-red-400 font-mono text-[11px] cursor-pointer transition-colors"
+                title={eventMode === 'as' ? 'Reiniciar los 7 días' : 'Reiniciar los 5 días'}
+              >
+                {eventMode === 'as' ? 'Reset 7D' : 'Reset 5D'}
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Barra de Meta (solo si el usuario puso una meta) */}
+        {targetGoal > 0 && (
+          <div className="pt-2 border-t border-white/[0.06] space-y-1.5">
+            <div className="flex justify-between font-mono text-[11px]">
+              <span className="text-gray-400">
+                {eventMode === 'as' ? `Meta semanal (${goalPct}%)` : `Meta SvS Prep. (${goalPct}%)`}
+              </span>
+              {weeklyTotalPoints >= targetGoal ? (
+                <span className="text-emerald-400 font-semibold">
+                  ✓ Superada (+{(weeklyTotalPoints - targetGoal).toLocaleString()} pts)
+                </span>
+              ) : (
+                <span className="text-amber-300">
+                  Faltan {(targetGoal - weeklyTotalPoints).toLocaleString()} pts
+                </span>
+              )}
+            </div>
+            <div className="w-full h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
+              <div
+                style={{ transform: `scaleX(${goalPct / 100})` }}
+                className={`h-full w-full origin-left transition-transform duration-300 ${
+                  weeklyTotalPoints >= targetGoal ? 'bg-emerald-500' : 'bg-gradient-to-r from-blood-red to-amber-400'
+                }`}
+              />
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* 3. PESTAÑAS HORIZONTALES DE DÍAS + RESUMEN */}
+      <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+        {activeDays.map((d) => {
+          const isActive = selectedDay === d.day;
+          const pts = dayTotals.find((dt) => dt.day === d.day)?.points || 0;
+          return (
+            <button
+              key={d.id}
               type="button"
               onMouseEnter={playHover}
               onClick={() => {
                 playClick();
-                setSelectedDay('summary');
+                setSelectedDay(d.day);
               }}
-              className={`relative shrink-0 px-3.5 py-2 rounded-xl font-mono text-xs transition-colors cursor-pointer flex items-center gap-1.5 border ${
-                selectedDay === 'summary'
-                  ? 'text-amber-300 border-amber-500/60 bg-amber-500/15 font-semibold'
+              className={`relative shrink-0 px-3.5 py-2 rounded-xl font-mono text-xs transition-colors cursor-pointer flex items-center gap-2 border ${
+                isActive
+                  ? eventMode === 'as'
+                    ? 'text-white border-blood-red/70 bg-blood-red/15 font-semibold'
+                    : 'text-white border-amber-500/70 bg-amber-500/15 font-semibold'
                   : 'text-gray-400 border-white/[0.07] bg-[#0a0a0e] hover:text-white hover:border-white/20'
               }`}
             >
-              <BarChart3 size={13} />
-              <span>Resumen</span>
+              <span>Día {d.day}</span>
+              {pts > 0 && (
+                <span className="px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 text-[10px] font-bold">
+                  {formatCompact(pts)}
+                </span>
+              )}
             </button>
-          </div>
+          );
+        })}
 
-          {/* 4. PANEL ACTIVO */}
-          <AnimatePresence mode="wait">
-            {selectedDay === 'summary' ? (
-              <motion.div
-                key="as-summary"
+        <button
+          type="button"
+          onMouseEnter={playHover}
+          onClick={() => {
+            playClick();
+            setSelectedDay('summary');
+          }}
+          className={`relative shrink-0 px-3.5 py-2 rounded-xl font-mono text-xs transition-colors cursor-pointer flex items-center gap-1.5 border ${
+            selectedDay === 'summary'
+              ? 'text-amber-300 border-amber-500/60 bg-amber-500/15 font-semibold'
+              : 'text-gray-400 border-white/[0.07] bg-[#0a0a0e] hover:text-white hover:border-white/20'
+          }`}
+        >
+          <BarChart3 size={13} />
+          <span>Resumen</span>
+        </button>
+      </div>
+
+      {/* 4. PANEL ACTIVO */}
+      <AnimatePresence mode="wait">
+        {selectedDay === 'summary' ? (
+          <motion.div
+            key={`${eventMode}-summary`}
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
@@ -1066,7 +1108,7 @@ const EventPointsCalculator: React.FC = () => {
               </motion.div>
             ) : (
               <motion.div
-                key={`as-day-${activeDayConfig.day}`}
+                key={`${eventMode}-day-${activeDayConfig.day}`}
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
@@ -1360,207 +1402,201 @@ const EventPointsCalculator: React.FC = () => {
                   )}
                 </AnimatePresence>
 
-                {/* Contenido Principal: Simulador Día 3 o Lista Limpia Agrupada */}
-                {activeDayConfig.hasTroopSimulator ? (
-                  renderTroopSimulator(asTroopSim, AS_TROOP_POINTS_PER_UNIT, 'AS Remodelado')
-                ) : (
-                  <div className="space-y-4">
-                    {groupedRules.map((group) => {
-                      const groupTitle =
-                        lang === 'en'
-                          ? CATEGORY_LABELS[group.category].en
-                          : lang === 'ja'
-                          ? CATEGORY_LABELS[group.category].ja
-                          : CATEGORY_LABELS[group.category].es;
-                      const catStyle = CATEGORY_STYLES[group.category];
+                {/* Contenido Principal: Reglas Agrupadas y/o Simulador de Tropas (SvS Día 4 combina ambos) */}
+                <div className="space-y-5">
+                  {groupedRules.length > 0 && (
+                    <div className="space-y-4">
+                      {groupedRules.map((group) => {
+                        const groupTitle =
+                          lang === 'en'
+                            ? CATEGORY_LABELS[group.category].en
+                            : lang === 'ja'
+                            ? CATEGORY_LABELS[group.category].ja
+                            : CATEGORY_LABELS[group.category].es;
+                        const catStyle = CATEGORY_STYLES[group.category];
 
-                      return (
-                        <div
-                          key={group.category}
-                          className={`relative rounded-2xl border overflow-hidden ${catStyle.panel}`}
-                        >
-                          <div className={`pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r ${catStyle.topLine}`} />
-                          <div className="px-4 sm:px-5 py-2.5 bg-black/30 border-b border-white/[0.06] flex items-center justify-between">
-                            <span className={`font-mono text-[10px] uppercase tracking-[0.2em] font-bold ${catStyle.headerText}`}>
-                              {groupTitle}
-                            </span>
-                            <span className="font-mono text-[11px] text-gray-300 font-semibold">
-                              {group.items
-                                .reduce((acc, r) => acc + calcRulePoints(r, quantities[r.id] || 0), 0)
-                                .toLocaleString()}{' '}
-                              pts
-                            </span>
-                          </div>
+                        return (
+                          <div
+                            key={group.category}
+                            className={`relative rounded-2xl border overflow-hidden ${catStyle.panel}`}
+                          >
+                            <div className={`pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r ${catStyle.topLine}`} />
+                            <div className="px-4 sm:px-5 py-2.5 bg-black/30 border-b border-white/[0.06] flex items-center justify-between">
+                              <span className={`font-mono text-[10px] uppercase tracking-[0.2em] font-bold ${catStyle.headerText}`}>
+                                {groupTitle}
+                              </span>
+                              <span className="font-mono text-[11px] text-gray-300 font-semibold">
+                                {group.items
+                                  .reduce((acc, r) => acc + calcRulePoints(r, quantities[r.id] || 0), 0)
+                                  .toLocaleString()}{' '}
+                                pts
+                              </span>
+                            </div>
 
-                          <div className="divide-y divide-white/[0.05]">
-                            {group.items.map((rule) => {
-                              const qty = quantities[rule.id] || 0;
-                              const pts = calcRulePoints(rule, qty);
-                              const label =
-                                lang === 'en' ? rule.labelEn : lang === 'ja' ? rule.labelJa : rule.label;
-                              const helperLabel =
-                                lang === 'en'
-                                  ? rule.helperLabelEn
-                                  : lang === 'ja'
-                                  ? rule.helperLabelJa
-                                  : rule.helperLabel;
+                            <div className="divide-y divide-white/[0.05]">
+                              {group.items.map((rule) => {
+                                const qty = quantities[rule.id] || 0;
+                                const pts = calcRulePoints(rule, qty);
+                                const label =
+                                  lang === 'en' ? rule.labelEn : lang === 'ja' ? rule.labelJa : rule.label;
+                                const helperLabel =
+                                  lang === 'en'
+                                    ? rule.helperLabelEn
+                                    : lang === 'ja'
+                                    ? rule.helperLabelJa
+                                    : rule.helperLabel;
 
-                              const spDays = rule.isSpeedupMinutes ? Math.floor(qty / 1440) : 0;
-                              const spHours = rule.isSpeedupMinutes ? Math.floor((qty % 1440) / 60) : 0;
-                              const spMins = rule.isSpeedupMinutes ? qty % 60 : 0;
+                                const spDays = rule.isSpeedupMinutes ? Math.floor(qty / 1440) : 0;
+                                const spHours = rule.isSpeedupMinutes ? Math.floor((qty % 1440) / 60) : 0;
+                                const spMins = rule.isSpeedupMinutes ? qty % 60 : 0;
 
-                              return (
-                                <div
-                                  key={rule.id}
-                                  className={`px-4 sm:px-5 py-3.5 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-3 ${
-                                    pts > 0 ? catStyle.activeRow : 'hover:bg-white/[0.02]'
-                                  }`}
-                                >
-                                  {/* Izquierda: Icono flotante sin caja + Nombre + Tasa + Link a herramienta */}
-                                  <div className="flex items-center gap-3.5 min-w-0 flex-1">
-                                    <div className="w-10 h-10 flex items-center justify-center shrink-0">
-                                      {rule.icon ? (
-                                        <img
-                                          src={rule.icon}
-                                          alt={label}
-                                          loading="lazy"
-                                          className={`w-9 h-9 object-contain ${catStyle.iconGlow}`}
-                                        />
-                                      ) : (
-                                        <Calculator size={20} className={`${catStyle.headerText} ${catStyle.iconGlow}`} />
-                                      )}
-                                    </div>
-
-                                    <div className="min-w-0">
-                                      <div className="font-inter text-sm text-white font-medium leading-snug">
-                                        {label}
-                                      </div>
-                                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-0.5">
-                                        <span className="font-mono text-[11px] text-gray-500">
-                                          {rule.unitSize && rule.unitSize > 1
-                                            ? `${rule.pointsPerUnit.toLocaleString()} pts / ${rule.unitSize.toLocaleString()}`
-                                            : `${rule.pointsPerUnit.toLocaleString()} pts / 1 ${rule.unitLabel || 'ud'}`}
-                                        </span>
-
-                                        {rule.helperRoute && helperLabel && (
-                                          <Link
-                                            to={rule.helperRoute}
-                                            onMouseEnter={playHover}
-                                            onClick={playClick}
-                                            className="inline-flex items-center gap-1 font-mono text-[10px] text-amber-400/90 hover:text-amber-300 transition-colors"
-                                          >
-                                            <span>{helperLabel}</span>
-                                            <ArrowUpRight size={11} />
-                                          </Link>
+                                return (
+                                  <div
+                                    key={rule.id}
+                                    className={`px-4 sm:px-5 py-3.5 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-3 ${
+                                      pts > 0 ? catStyle.activeRow : 'hover:bg-white/[0.02]'
+                                    }`}
+                                  >
+                                    {/* Izquierda: Icono flotante sin caja + Nombre + Tasa + Link a herramienta */}
+                                    <div className="flex items-center gap-3.5 min-w-0 flex-1">
+                                      <div className="w-10 h-10 flex items-center justify-center shrink-0">
+                                        {rule.icon ? (
+                                          <img
+                                            src={rule.icon}
+                                            alt={label}
+                                            loading="lazy"
+                                            className={`w-9 h-9 object-contain ${catStyle.iconGlow}`}
+                                          />
+                                        ) : (
+                                          <Calculator size={20} className={`${catStyle.headerText} ${catStyle.iconGlow}`} />
                                         )}
                                       </div>
-                                    </div>
-                                  </div>
 
-                                  {/* Derecha: Input compacto + Puntos */}
-                                  <div className="flex items-center justify-between md:justify-end gap-3 shrink-0">
-                                    {rule.isSpeedupMinutes ? (
-                                      <div className="flex items-center gap-1.5">
-                                        <div className="flex items-center bg-black/70 border border-white/[0.1] rounded-lg px-2 py-1.5">
-                                          <input
-                                            type="number"
-                                            min="0"
-                                            value={spDays || ''}
-                                            onChange={(e) =>
-                                              handleSpeedupPartsChange(rule.id, Math.max(0, Number(e.target.value)), spHours, spMins)
-                                            }
-                                            placeholder="0"
-                                            className="w-10 bg-transparent text-right font-mono text-xs text-white outline-none"
-                                          />
-                                          <span className="font-mono text-[10px] text-gray-500 ml-1">d</span>
+                                      <div className="min-w-0">
+                                        <div className="font-inter text-sm text-white font-medium leading-snug">
+                                          {label}
                                         </div>
-                                        <div className="flex items-center bg-black/70 border border-white/[0.1] rounded-lg px-2 py-1.5">
-                                          <input
-                                            type="number"
-                                            min="0"
-                                            value={spHours || ''}
-                                            onChange={(e) =>
-                                              handleSpeedupPartsChange(rule.id, spDays, Math.max(0, Number(e.target.value)), spMins)
-                                            }
-                                            placeholder="0"
-                                            className="w-9 bg-transparent text-right font-mono text-xs text-white outline-none"
-                                          />
-                                          <span className="font-mono text-[10px] text-gray-500 ml-1">h</span>
-                                        </div>
-                                        <div className="flex items-center bg-black/70 border border-white/[0.1] rounded-lg px-2 py-1.5">
-                                          <input
-                                            type="number"
-                                            min="0"
-                                            value={spMins || ''}
-                                            onChange={(e) =>
-                                              handleSpeedupPartsChange(rule.id, spDays, spHours, Math.max(0, Number(e.target.value)))
-                                            }
-                                            placeholder="0"
-                                            className="w-9 bg-transparent text-right font-mono text-xs text-white outline-none"
-                                          />
-                                          <span className="font-mono text-[10px] text-gray-500 ml-1">m</span>
+                                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-0.5">
+                                          <span className="font-mono text-[11px] text-gray-500">
+                                            {rule.unitSize && rule.unitSize > 1
+                                              ? `${rule.pointsPerUnit.toLocaleString()} pts / ${rule.unitSize.toLocaleString()}`
+                                              : `${rule.pointsPerUnit.toLocaleString()} pts / 1 ${rule.unitLabel || 'ud'}`}
+                                          </span>
+
+                                          {rule.helperRoute && helperLabel && (
+                                            <Link
+                                              to={rule.helperRoute}
+                                              onMouseEnter={playHover}
+                                              onClick={playClick}
+                                              className="inline-flex items-center gap-1 font-mono text-[10px] text-amber-400/90 hover:text-amber-300 transition-colors"
+                                            >
+                                              <span>{helperLabel}</span>
+                                              <ArrowUpRight size={11} />
+                                            </Link>
+                                          )}
                                         </div>
                                       </div>
-                                    ) : (
-                                      <input
-                                        type="number"
-                                        min="0"
-                                        value={qty || ''}
-                                        onChange={(e) => setRuleQty(rule.id, Math.max(0, Number(e.target.value)))}
-                                        placeholder="0"
-                                        className="w-32 sm:w-36 rounded-lg bg-black/70 border border-white/[0.1] focus:border-neon-red text-white font-mono text-sm px-3 py-1.5 text-right outline-none transition-colors"
-                                      />
-                                    )}
+                                    </div>
 
-                                    <div className="w-24 sm:w-28 text-right">
-                                      <span
-                                        className={`font-mono text-sm font-semibold tabular-nums ${
-                                          pts > 0 ? 'text-emerald-400' : 'text-gray-600'
-                                        }`}
-                                      >
-                                        {pts > 0 ? `+${pts.toLocaleString()}` : '0'}
-                                      </span>
+                                    {/* Derecha: Input compacto + Puntos */}
+                                    <div className="flex items-center justify-between md:justify-end gap-3 shrink-0">
+                                      {rule.isSpeedupMinutes ? (
+                                        <div className="flex items-center gap-1.5">
+                                          <div className="flex items-center bg-black/70 border border-white/[0.1] rounded-lg px-2 py-1.5">
+                                            <input
+                                              type="number"
+                                              min="0"
+                                              value={spDays || ''}
+                                              onChange={(e) =>
+                                                handleSpeedupPartsChange(rule.id, Math.max(0, Number(e.target.value)), spHours, spMins)
+                                              }
+                                              placeholder="0"
+                                              className="w-10 bg-transparent text-right font-mono text-xs text-white outline-none"
+                                            />
+                                            <span className="font-mono text-[10px] text-gray-500 ml-1">d</span>
+                                          </div>
+                                          <div className="flex items-center bg-black/70 border border-white/[0.1] rounded-lg px-2 py-1.5">
+                                            <input
+                                              type="number"
+                                              min="0"
+                                              value={spHours || ''}
+                                              onChange={(e) =>
+                                                handleSpeedupPartsChange(rule.id, spDays, Math.max(0, Number(e.target.value)), spMins)
+                                              }
+                                              placeholder="0"
+                                              className="w-9 bg-transparent text-right font-mono text-xs text-white outline-none"
+                                            />
+                                            <span className="font-mono text-[10px] text-gray-500 ml-1">h</span>
+                                          </div>
+                                          <div className="flex items-center bg-black/70 border border-white/[0.1] rounded-lg px-2 py-1.5">
+                                            <input
+                                              type="number"
+                                              min="0"
+                                              value={spMins || ''}
+                                              onChange={(e) =>
+                                                handleSpeedupPartsChange(rule.id, spDays, spHours, Math.max(0, Number(e.target.value)))
+                                              }
+                                              placeholder="0"
+                                              className="w-9 bg-transparent text-right font-mono text-xs text-white outline-none"
+                                            />
+                                            <span className="font-mono text-[10px] text-gray-500 ml-1">m</span>
+                                          </div>
+                                        </div>
+                                      ) : (
+                                        <input
+                                          type="number"
+                                          min="0"
+                                          value={qty || ''}
+                                          onChange={(e) => setRuleQty(rule.id, Math.max(0, Number(e.target.value)))}
+                                          placeholder="0"
+                                          className="w-32 sm:w-36 rounded-lg bg-black/70 border border-white/[0.1] focus:border-neon-red text-white font-mono text-sm px-3 py-1.5 text-right outline-none transition-colors"
+                                        />
+                                      )}
+
+                                      <div className="w-24 sm:w-28 text-right">
+                                        <span
+                                          className={`font-mono text-sm font-semibold tabular-nums ${
+                                            pts > 0 ? 'text-emerald-400' : 'text-gray-600'
+                                          }`}
+                                        >
+                                          {pts > 0 ? `+${pts.toLocaleString()}` : '0'}
+                                        </span>
+                                      </div>
                                     </div>
                                   </div>
-                                </div>
-                              );
-                            })}
+                                );
+                              })}
+                            </div>
                           </div>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {activeDayConfig.hasTroopSimulator && (
+                    <div className="space-y-3">
+                      {groupedRules.length > 0 && (
+                        <div className="flex items-center justify-between px-1 pt-2">
+                          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-neon-red font-bold flex items-center gap-2">
+                            <Swords size={14} />
+                            <span>Entrenamiento y Ascenso de Tropas (T1–T11)</span>
+                          </span>
+                          <span className="font-mono text-xs font-semibold text-emerald-400 tabular-nums">
+                            +{activeTroopSim.totalPoints.toLocaleString()} pts
+                          </span>
                         </div>
-                      );
-                    })}
-                  </div>
-                )}
+                      )}
+                      {renderTroopSimulator(
+                        activeTroopSim,
+                        activeTroopTable,
+                        eventMode === 'as' ? 'AS Remodelado' : 'SvS Oficial'
+                      )}
+                    </div>
+                  )}
+                </div>
               </motion.div>
             )}
           </AnimatePresence>
-        </>
-      ) : (
-        /* MODO SVS */
-        <div className="space-y-5">
-          <div className="rounded-2xl bg-[#0a0a0e] border border-amber-500/30 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-start gap-3">
-              <Swords size={20} className="text-amber-400 shrink-0 mt-0.5" />
-              <div>
-                <h3 className="font-inter text-sm font-semibold text-white">
-                  SvS · 5 Días de Preparación + Día de Lucha
-                </h3>
-                <p className="font-inter text-xs text-gray-400 mt-0.5">
-                  Simulador de tropas SvS (2 → 75 pts) y escáner OCR activos. Listo para añadir las tablas oficiales de los 5 días.
-                </p>
-              </div>
-            </div>
-            <div className="text-right shrink-0">
-              <div className="font-mono text-[10px] text-amber-400 uppercase">Tropas SvS</div>
-              <div className="font-bebas text-3xl text-white leading-none tabular-nums">
-                {svsTroopSim.totalPoints.toLocaleString()}
-              </div>
-            </div>
-          </div>
-
-          {renderTroopSimulator(svsTroopSim, SVS_TROOP_POINTS_PER_UNIT, 'SvS Oficial')}
-        </div>
-      )}
     </div>
   );
 };
