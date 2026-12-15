@@ -14,7 +14,7 @@
 - `/guias` — Centro de Guías y Dossiers Tácticos (Spotlight con *Repeler a Mortem*, *Cumbre de Ases* y *Ruinas y Villanos Maestros*).
 - `/guias/:slug` — Guías interactivas (`repeler-a-mortem`, `cumbre-de-ases`, `asalto-laboratorio-vacunas`, `defensa-de-la-alianza`, `en-busca-de-hierbas`, `protocolo-primeros-7-dias`, `optimizacion-equipamiento`, **`guia-maestra-llaveros`**, `mansion-nivel-1-a-30`, **`ruinas-y-villanos-maestros`**).
 
-*Todas las rutas anteriores están indexadas en `public/sitemap.xml`.*
+*Todas las rutas anteriores (60 URLs incluyendo los 8 artículos de noticias, 10 guías y 34 operativos) están indexadas en `public/sitemap.xml`; `ComingSoon.tsx` y `/admin/*` (`X-Robots-Tag`) emiten `noindex, nofollow` para evitar Soft 404 en Google Search Console.*
 
 ---
 

@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { ChevronLeft, Lock } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { TACTICAL_SPRING } from '../components/MotionPrimitives';
@@ -8,6 +9,10 @@ export default function ComingSoon() {
   const { t } = useTranslation();
   return (
     <div className="min-h-screen pt-32 pb-20 px-6 flex flex-col items-center justify-center relative overflow-hidden">
+      <Helmet>
+        <title>404 | Resident Evil: Survival Unit Wiki</title>
+        <meta name="robots" content="noindex, nofollow" />
+      </Helmet>
       {/* Background Decorators */}
       <div className="absolute inset-0 z-0 flex justify-center items-center opacity-20 pointer-events-none">
         <div className="w-[800px] h-[800px] bg-blood-red/10 rounded-full blur-[100px]"></div>
