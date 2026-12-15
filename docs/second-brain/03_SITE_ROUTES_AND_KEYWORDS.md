@@ -9,7 +9,7 @@
 - `/llaveros` — Base de Datos de Llaveros `v1.12.0` (curva real `3,049,306 EXP` a Nv.30, `3,139,200 CP`, 12 buffs combate hasta `+12.53%`, 96 sub-stats x3.3, Recalibración `300006`/`300008` y Excel descargable).
 - `/tier-list` — Tier List competitiva `v1.12.0` (Gen 6 en SS, `bsaa-chris`/`sheva` en S) y 2 Equipos Meta 5v5 interactivos.
 - `/comparador` — Comparador cara a cara con análisis de Red Queen IA.
-- `/herramientas` — Calculadoras Tácticas (*Puntos de Eventos AS 7 Días & SvS + Entrenamiento/OCR* en `EventPointsCalculator.tsx`, *Mansión P1–P10*, *Luminio con límites reales `ResearchLevelSheet` P1–P5 y dependencias parciales*, *Tesoros Míticos calibrados*, *Joyas*, *Villanos* y *Red Queen*).
+- `/herramientas` — Calculadoras Tácticas (*Puntos de Eventos AS 7 Días & SvS 5 Días de Preparación completos + Simulador de Tropas T1–T11/OCR + Asistente de CP oficial de 17 edificios y 723 investigaciones* en `EventPointsCalculator.tsx`, *Mansión P1–P10*, *Luminio con límites reales `ResearchLevelSheet` P1–P5 y dependencias parciales*, *Tesoros Míticos calibrados*, *Joyas*, *Villanos* y *Red Queen*).
 - `/conversores` — Centro de Conversores Tácticos (*Intercambio de Tesoros*, *Aceleradores*, *Mochila Segura*, *Polvo/Piedras de Luminio*).
 - `/guias` — Centro de Guías y Dossiers Tácticos (Spotlight con *Repeler a Mortem*, *Cumbre de Ases* y *Ruinas y Villanos Maestros*).
 - `/guias/:slug` — Guías interactivas (`repeler-a-mortem`, `cumbre-de-ases`, `asalto-laboratorio-vacunas`, `defensa-de-la-alianza`, `en-busca-de-hierbas`, `protocolo-primeros-7-dias`, `optimizacion-equipamiento`, **`guia-maestra-llaveros`**, `mansion-nivel-1-a-30`, **`ruinas-y-villanos-maestros`**).
