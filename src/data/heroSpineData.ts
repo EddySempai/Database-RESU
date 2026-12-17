@@ -4,13 +4,54 @@ export interface HeroSpineConfig {
   animation?: string;
 }
 
-export const HERO_SPINE_MAP: Record<string, HeroSpineConfig> = {
-  ashley: {
-    skelUrl: '/spine/ashley_base/ashley_base.skel',
-    atlasUrl: '/spine/ashley_base/ashley_base.atlas',
-    animation: '000_Idle',
-  },
-};
+const SPINE_HERO_IDS = [
+  'leon',
+  'claire',
+  'jill',
+  'carlos',
+  'ada',
+  'mikhail',
+  'marvin',
+  'becca',
+  'tyrone',
+  'murphy',
+  'alyssa',
+  'katherine',
+  'mark',
+  'barry',
+  'tyrell',
+  'robert',
+  'brad',
+  'chris',
+  'rebecca',
+  'billy',
+  'ashley',
+  'luis',
+  'jack',
+  'jake',
+  'sherry',
+  'piers',
+  'cazador',
+  'cazadora',
+  'bsaa-chris',
+  'sheva',
+  'excella',
+  'albert-wesker',
+  'agente-leon',
+  'ada-re4',
+  'hunk',
+] as const;
+
+export const HERO_SPINE_MAP: Record<string, HeroSpineConfig> = Object.fromEntries(
+  SPINE_HERO_IDS.map((id) => [
+    id,
+    {
+      skelUrl: `/spine/${id}/${id}.skel`,
+      atlasUrl: `/spine/${id}/${id}.atlas`,
+      animation: '000_Idle',
+    },
+  ])
+);
 
 export function getHeroSpineConfig(heroId?: string): HeroSpineConfig | null {
   if (!heroId) return null;
