@@ -16,6 +16,7 @@ export interface HeroSkinMeta {
   bustPortrait: string;
   isActive: boolean;
   model3dUrl?: string;
+  spine2d?: { skelUrl: string; atlasUrl: string };
 }
 
 export interface HeroSkinLevelRow {
@@ -53,7 +54,11 @@ export const SKIN_HEROES: HeroSkinMeta[] = [
     "portrait": "/portraits/HeroSkin_ASHLEY_L01.webp",
     "bustPortrait": "/portraits/PortraitBust_ASHLEY_L01_Skin_01.webp",
     "isActive": true,
-    "model3dUrl": "/models/ashley-skin.glb"
+    "model3dUrl": "/models/ashley-skin.glb",
+    "spine2d": {
+      "skelUrl": "/spine/ashley_base/ashley_base.skel",
+      "atlasUrl": "/spine/ashley_base/ashley_base.atlas"
+    }
   },
   {
     "skinKind": 30103,
