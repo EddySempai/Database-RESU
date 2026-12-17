@@ -1,9 +1,11 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, Suspense } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { Sparkles, Swords, ShieldCheck, ArrowRight, Lock, CheckCircle2 } from 'lucide-react';
+import { Sparkles, Swords, ShieldCheck, ArrowRight, Lock, CheckCircle2, Box } from 'lucide-react';
 import { calculateSkinUpgradeCost, getHeroSkinMeta } from '../data/heroSkins';
 import { AnimatedNumber, SpotlightCard, TacticalReveal, TACTICAL_SPRING } from './MotionPrimitives';
+
+const Skin3DViewer = React.lazy(() => import('./Skin3DViewer'));
 
 interface HeroSkinViewProps {
   heroId: string;
@@ -14,6 +16,7 @@ const HeroSkinView: React.FC<HeroSkinViewProps> = ({ heroId }) => {
   const skinMeta = getHeroSkinMeta(heroId);
   const [currentLevel, setCurrentLevel] = useState<number>(1);
   const [targetLevel, setTargetLevel] = useState<number>(100);
+  const [show3D, setShow3D] = useState<boolean>(false);
 
   const lang = i18n.language || 'es';
   const isEn = lang.startsWith('en');
@@ -71,6 +74,20 @@ const HeroSkinView: React.FC<HeroSkinViewProps> = ({ heroId }) => {
               <span className="px-2 py-0.5 rounded bg-amber-950/60 border border-amber-500/40 text-[10px] font-mono text-amber-200 font-bold">
                 {isJa ? '解放: 2,000コイン' : isEn ? 'Unlock: 2,000 Coins' : 'Desbloqueo: 2,000 Monedas'}
               </span>
+              {skinMeta.model3dUrl && (
+                <button
+                  type="button"
+                  onClick={() => setShow3D((v) => !v)}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded border text-[10px] font-mono uppercase tracking-wider font-bold cursor-pointer transition-colors ${
+                    show3D
+                      ? 'bg-amber-500 text-black border-amber-400'
+                      : 'bg-amber-500/15 hover:bg-amber-500/30 text-amber-200 border-amber-400/50'
+                  }`}
+                >
+                  <Box size={11} />
+                  <span>{show3D ? 'Ocultar 3D' : 'Ver Modelo 3D'}</span>
+                </button>
+              )}
             </div>
             <h3 className="font-bebas text-2xl sm:text-3xl tracking-wider text-white mt-1 truncate">
               {skinTitle}
@@ -105,6 +122,25 @@ const HeroSkinView: React.FC<HeroSkinViewProps> = ({ heroId }) => {
           ))}
         </div>
       </div>
+
+      {/* Interactive 3D Skin Viewer (Lazy-loaded on demand) */}
+      {show3D && skinMeta.model3dUrl && (
+        <div className="mb-6">
+          <Suspense
+            fallback={
+              <div className="h-[380px] rounded-xl border border-amber-500/25 bg-black/60 flex items-center justify-center font-mono text-xs text-amber-300">
+                Inicializando visor 3D...
+              </div>
+            }
+          >
+            <Skin3DViewer
+              modelUrl={skinMeta.model3dUrl}
+              posterUrl={skinMeta.portrait}
+              title={skinTitle}
+            />
+          </Suspense>
+        </div>
+      )}
 
       {/* Sliders */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
