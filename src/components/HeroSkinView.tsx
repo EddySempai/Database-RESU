@@ -6,6 +6,7 @@ import { calculateSkinUpgradeCost, getHeroSkinMeta } from '../data/heroSkins';
 import { AnimatedNumber, SpotlightCard, TacticalReveal, TACTICAL_SPRING } from './MotionPrimitives';
 
 const Skin3DViewer = React.lazy(() => import('./Skin3DViewer'));
+const Spine2DViewer = React.lazy(() => import('./Spine2DViewer'));
 
 interface HeroSkinViewProps {
   heroId: string;
@@ -17,6 +18,7 @@ const HeroSkinView: React.FC<HeroSkinViewProps> = ({ heroId }) => {
   const [currentLevel, setCurrentLevel] = useState<number>(1);
   const [targetLevel, setTargetLevel] = useState<number>(100);
   const [show3D, setShow3D] = useState<boolean>(false);
+  const [showSpine, setShowSpine] = useState<boolean>(false);
 
   const lang = i18n.language || 'es';
   const isEn = lang.startsWith('en');
@@ -77,7 +79,10 @@ const HeroSkinView: React.FC<HeroSkinViewProps> = ({ heroId }) => {
               {skinMeta.model3dUrl && (
                 <button
                   type="button"
-                  onClick={() => setShow3D((v) => !v)}
+                  onClick={() => {
+                    setShow3D((v) => !v);
+                    setShowSpine(false);
+                  }}
                   className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded border text-[10px] font-mono uppercase tracking-wider font-bold cursor-pointer transition-colors ${
                     show3D
                       ? 'bg-amber-500 text-black border-amber-400'
@@ -86,6 +91,23 @@ const HeroSkinView: React.FC<HeroSkinViewProps> = ({ heroId }) => {
                 >
                   <Box size={11} />
                   <span>{show3D ? 'Ocultar 3D' : 'Ver Modelo 3D'}</span>
+                </button>
+              )}
+              {skinMeta.spine2d && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowSpine((v) => !v);
+                    setShow3D(false);
+                  }}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded border text-[10px] font-mono uppercase tracking-wider font-bold cursor-pointer transition-colors ${
+                    showSpine
+                      ? 'bg-purple-500 text-white border-purple-400'
+                      : 'bg-purple-500/15 hover:bg-purple-500/30 text-purple-200 border-purple-400/50'
+                  }`}
+                >
+                  <Sparkles size={11} />
+                  <span>{showSpine ? 'Ocultar 2.5D' : 'Animación 2.5D (Spine)'}</span>
                 </button>
               )}
             </div>
@@ -136,6 +158,25 @@ const HeroSkinView: React.FC<HeroSkinViewProps> = ({ heroId }) => {
             <Skin3DViewer
               modelUrl={skinMeta.model3dUrl}
               posterUrl={skinMeta.portrait}
+              title={skinTitle}
+            />
+          </Suspense>
+        </div>
+      )}
+
+      {/* Interactive 2.5D Spine Live Animation Viewer */}
+      {showSpine && skinMeta.spine2d && (
+        <div className="mb-6">
+          <Suspense
+            fallback={
+              <div className="h-[420px] rounded-xl border border-purple-500/25 bg-black/60 flex items-center justify-center font-mono text-xs text-purple-300">
+                Inicializando animación Spine 2D...
+              </div>
+            }
+          >
+            <Spine2DViewer
+              skelUrl={skinMeta.spine2d.skelUrl}
+              atlasUrl={skinMeta.spine2d.atlasUrl}
               title={skinTitle}
             />
           </Suspense>
