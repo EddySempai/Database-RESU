@@ -2,7 +2,18 @@ export interface HeroSpineConfig {
   skelUrl: string;
   atlasUrl: string;
   animation?: string;
+  scale?: number;
+  offsetX?: string;
+  offsetY?: string;
 }
+
+const HERO_SPINE_FRAMING: Record<string, Pick<HeroSpineConfig, 'scale' | 'offsetX' | 'offsetY'>> = {
+  cazador: {
+    scale: 1.55,
+    offsetX: '14%',
+    offsetY: '-8%',
+  },
+};
 
 const SPINE_HERO_IDS = [
   'leon',
@@ -49,6 +60,7 @@ export const HERO_SPINE_MAP: Record<string, HeroSpineConfig> = Object.fromEntrie
       skelUrl: `/spine/${id}/${id}.skel`,
       atlasUrl: `/spine/${id}/${id}.atlas`,
       animation: '000_Idle',
+      ...(HERO_SPINE_FRAMING[id] || {}),
     },
   ])
 );
