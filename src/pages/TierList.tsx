@@ -132,19 +132,19 @@ export default function TierList() {
   const renderMetaTeams = () => {
     const metaCompositions = [
       {
-        badge: 'META #1',
-        rating: '99.2/100',
+        badge: 'META #1 · v1.13.1',
+        rating: '99.6/100',
         titleKey: 'tierlist.meta1_title',
-        titleDefault: 'Trinidad Gen 6 — Sinergia Letal',
+        titleDefault: 'Cuarteto Gen 6 — Wesker & HUNK',
         descKey: 'tierlist.meta1_desc',
-        descDefault: 'Albert Wesker y Leon S. Kennedy sellan la vanguardia mientras Agente Leon y Ada Wong (RE4) activan sus escudos cruzados y limpiadores de aturdimiento en retaguardia junto a Excella para castigar defensas enemigas.',
+        descDefault: 'Albert Wesker y HUNK dominan la vanguardia (cumpliendo la regla v1.13.1 sin duplicados de Leon/Chris/Ada), mientras Agente Leon y Ada Wong (RE4) activan sus escudos cruzados y limpiadores junto a Excella en retaguardia.',
         dps: t('tierlist.extreme'),
         dpsColor: 'text-neon-red',
         support: t('tierlist.high'),
         supportColor: 'text-blue-400',
         tanks: t('tierlist.extreme'),
         tanksColor: 'text-yellow-500',
-        vanguardIds: ['albert-wesker', 'leon'],
+        vanguardIds: ['albert-wesker', 'hunk'],
         rearguardIds: ['agente-leon', 'ada-re4', 'excella'],
       },
       {
@@ -170,6 +170,14 @@ export default function TierList() {
 
     return (
       <div className="space-y-8">
+        <div className="rounded-xl border border-amber-500/35 bg-amber-950/20 px-4 py-3 text-xs font-mono text-amber-200/90 flex flex-col sm:flex-row sm:items-center gap-2">
+          <span className="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300 font-bold uppercase tracking-wider shrink-0 self-start">
+            Regla v1.13.1
+          </span>
+          <span>
+            En Arena Táctica y Defensa Total ya <strong>no se permiten héroes duplicados del mismo personaje</strong> en la misma alineación: <strong>Leon</strong> (Gen 1 / Agente Leon), <strong>Chris</strong> (Gen 2 / BSAA Chris) ni <strong>Ada</strong> (Gen 1 / Ada RE:4).
+          </span>
+        </div>
         {metaCompositions.map((comp) => {
           const vanguardOps = resolveOps(comp.vanguardIds);
           const rearguardOps = resolveOps(comp.rearguardIds);

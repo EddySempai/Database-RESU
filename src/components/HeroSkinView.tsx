@@ -68,6 +68,9 @@ const HeroSkinView: React.FC<HeroSkinViewProps> = ({ heroId }) => {
               <span className="px-2 py-0.5 rounded bg-emerald-950/50 border border-emerald-500/40 text-[10px] font-mono text-emerald-300 font-bold">
                 +5.00% ➔ +50.00% {t('op_detail.skin_all_troops_atk', 'Ataque Todas las Tropas')}
               </span>
+              <span className="px-2 py-0.5 rounded bg-amber-950/60 border border-amber-500/40 text-[10px] font-mono text-amber-200 font-bold">
+                {isJa ? '解放: 2,000コイン' : isEn ? 'Unlock: 2,000 Coins' : 'Desbloqueo: 2,000 Monedas'}
+              </span>
             </div>
             <h3 className="font-bebas text-2xl sm:text-3xl tracking-wider text-white mt-1 truncate">
               {skinTitle}

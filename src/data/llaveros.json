@@ -54,7 +54,8 @@
         "+8.20%",
         "+8.40%",
         "+8.60%"
-      ]
+      ],
+      "legendLv100Range": "+83.99%"
     },
     "nameEn": "First Aid Kit Keyring",
     "nameJa": "救急バッグのキーリング",
@@ -116,7 +117,8 @@
         "+6.15%",
         "+6.30%",
         "+6.45%"
-      ]
+      ],
+      "legendLv100Range": "+63.00%"
     },
     "nameEn": "Four-Clawed Keyring",
     "nameJa": "4つの爪のキーリング",
@@ -178,7 +180,8 @@
         "+6.15%",
         "+6.30%",
         "+6.45%"
-      ]
+      ],
+      "legendLv100Range": "+63.00%"
     },
     "nameEn": "Flare Gun Keyring",
     "nameJa": "照明弾のキーリング",
@@ -240,7 +243,8 @@
         "+4.10%",
         "+4.20%",
         "+4.30%"
-      ]
+      ],
+      "legendLv100Range": "+18.28%"
     },
     "nameEn": "Rider Symbol Keyring",
     "nameJa": "ライダーのキーリング",
@@ -302,7 +306,8 @@
         "+8.20%",
         "+8.40%",
         "+8.60%"
-      ]
+      ],
+      "legendLv100Range": "+28.20%"
     },
     "nameEn": "Raccoon Symbol Keyring",
     "nameJa": "ラクーンのキーリング",
@@ -364,7 +369,8 @@
         "+44",
         "+45",
         "+46"
-      ]
+      ],
+      "legendLv100Range": "+4.42%"
     },
     "nameEn": "Moon-Shaped Key Keyring",
     "nameJa": "月の鍵のキーリング",
@@ -375,12 +381,41 @@
     "id": "keyring_07",
     "name": "Llavero con emblema del R.P.D.",
     "icon": "/llaveros/Item_KeyRing_07.webp",
-    "mainStat": "Aún sin agregar al juego",
-    "type": "Desconocido",
+    "mainStat": "Penetración de Defensor",
+    "type": "Combate",
     "nameEn": "R.P.D. Symbol Keyring",
     "nameJa": "R.P.D.エンブレムのキーリング",
-    "mainStatEn": "Not yet added to the game",
-    "mainStatJa": "ゲーム内未実装"
+    "mainStatEn": "Defender Penetration",
+    "mainStatJa": "ディフェンダー殺傷力",
+    "isNew": true,
+    "stats": {
+      "isPercent": true,
+      "epicCandidates": [
+        "+0.08%"
+      ],
+      "epicGrowthPerLv": "+0.31%",
+      "epicLv10Range": "+0.80%",
+      "epicLv10Candidates": [
+        "+0.80%"
+      ],
+      "epicLv30Range": "+8.99%",
+      "epicLv30Candidates": [
+        "+8.99%"
+      ],
+      "legendCandidates": [
+        "+1.00%"
+      ],
+      "legendGrowthPerLv": "+0.69%",
+      "legendLv10Range": "+6.93%",
+      "legendLv10Candidates": [
+        "+6.93%"
+      ],
+      "legendLv30Range": "+20.35%",
+      "legendLv30Candidates": [
+        "+20.35%"
+      ],
+      "legendLv100Range": "+69.50%"
+    }
   },
   {
     "id": "keyring_08",
@@ -438,7 +473,8 @@
         "+12.33%",
         "+12.43%",
         "+12.53%"
-      ]
+      ],
+      "legendLv100Range": "+69.50%"
     },
     "nameEn": "Handgun Ammo Keyring",
     "nameJa": "ハンドガンの弾のキーリング",
@@ -447,14 +483,43 @@
   },
   {
     "id": "keyring_09",
-    "name": "Llavero de Municiones de subfusil",
+    "name": "Llavero de municiones de subfusil",
     "icon": "/llaveros/Item_KeyRing_09.webp",
-    "mainStat": "Aún sin agregar al juego",
-    "type": "Desconocido",
-    "nameEn": "SMG Ammo Keyring",
-    "nameJa": "サブマシンガンの弾のキーリング",
-    "mainStatEn": "Not yet added to the game",
-    "mainStatJa": "ゲーム内未実装"
+    "mainStat": "Ataque de Atacante",
+    "type": "Combate",
+    "nameEn": "Submachine Gun Ammo Keyring",
+    "nameJa": "短機関銃の弾のキーリング",
+    "mainStatEn": "Attacker Attack",
+    "mainStatJa": "アタッカー攻撃力",
+    "isNew": true,
+    "stats": {
+      "isPercent": true,
+      "epicCandidates": [
+        "+0.08%"
+      ],
+      "epicGrowthPerLv": "+0.31%",
+      "epicLv10Range": "+0.80%",
+      "epicLv10Candidates": [
+        "+0.80%"
+      ],
+      "epicLv30Range": "+8.99%",
+      "epicLv30Candidates": [
+        "+8.99%"
+      ],
+      "legendCandidates": [
+        "+1.00%"
+      ],
+      "legendGrowthPerLv": "+0.69%",
+      "legendLv10Range": "+6.93%",
+      "legendLv10Candidates": [
+        "+6.93%"
+      ],
+      "legendLv30Range": "+20.35%",
+      "legendLv30Candidates": [
+        "+20.35%"
+      ],
+      "legendLv100Range": "+69.50%"
+    }
   },
   {
     "id": "keyring_10",
@@ -469,14 +534,43 @@
   },
   {
     "id": "keyring_11",
-    "name": "Llavero con estuche de Umbrella",
+    "name": "Llavero de estuche de Umbrella",
     "icon": "/llaveros/Item_KeyRing_11.webp",
-    "mainStat": "Aún sin agregar al juego",
-    "type": "Desconocido",
+    "mainStat": "Ataque de Todas las Tropas en Repel Mortem",
+    "type": "Combate",
     "nameEn": "Umbrella Case Keyring",
     "nameJa": "アンブレラケースのキーリング",
-    "mainStatEn": "Not yet added to the game",
-    "mainStatJa": "ゲーム内未実装"
+    "mainStatEn": "All Troop Attack in Repel Mortem",
+    "mainStatJa": "モルテム撃退時の全部隊攻撃力",
+    "isNew": true,
+    "stats": {
+      "isPercent": true,
+      "epicCandidates": [
+        "+0.09%"
+      ],
+      "epicGrowthPerLv": "+0.33%",
+      "epicLv10Range": "+0.86%",
+      "epicLv10Candidates": [
+        "+0.86%"
+      ],
+      "epicLv30Range": "+9.68%",
+      "epicLv30Candidates": [
+        "+9.68%"
+      ],
+      "legendCandidates": [
+        "+1.30%"
+      ],
+      "legendGrowthPerLv": "+0.90%",
+      "legendLv10Range": "+9.02%",
+      "legendLv10Candidates": [
+        "+9.02%"
+      ],
+      "legendLv30Range": "+26.46%",
+      "legendLv30Candidates": [
+        "+26.46%"
+      ],
+      "legendLv100Range": "+90.35%"
+    }
   },
   {
     "id": "keyring_12",
@@ -533,7 +627,8 @@
         "+4.92%",
         "+5.04%",
         "+5.16%"
-      ]
+      ],
+      "legendLv100Range": "+42.18%"
     },
     "nameEn": "Mansion Keyring",
     "nameJa": "邸宅のキーリング",
@@ -595,7 +690,8 @@
         "+8.20%",
         "+8.40%",
         "+8.60%"
-      ]
+      ],
+      "legendLv100Range": "+83.99%"
     },
     "nameEn": "Toy Store Keyring",
     "nameJa": "おもちゃ屋のキーリング",
@@ -668,7 +764,8 @@
         "+4.92%",
         "+5.04%",
         "+5.16%"
-      ]
+      ],
+      "legendLv100Range": "+42.18%"
     },
     "nameEn": "Gem Keyring",
     "nameJa": "ジェムのキーリング",
@@ -730,7 +827,8 @@
         "+6.56%",
         "+6.72%",
         "+6.88%"
-      ]
+      ],
+      "legendLv100Range": "+67.19%"
     },
     "nameEn": "Rare Earth Keyring",
     "nameJa": "レアアースのキーリング",
@@ -793,7 +891,8 @@
         "+12.33%",
         "+12.43%",
         "+12.53%"
-      ]
+      ],
+      "legendLv100Range": "+69.50%"
     },
     "nameEn": "Leon Keyring",
     "nameJa": "レオンのキーリング",
@@ -856,7 +955,8 @@
         "+12.33%",
         "+12.43%",
         "+12.53%"
-      ]
+      ],
+      "legendLv100Range": "+69.50%"
     },
     "nameEn": "Claire Keyring",
     "nameJa": "クレアのキーリング",
@@ -930,7 +1030,8 @@
         "+12.33%",
         "+12.43%",
         "+12.53%"
-      ]
+      ],
+      "legendLv100Range": "+69.50%"
     },
     "nameEn": "Medallion Keyring",
     "nameJa": "メダリオンのキーリング",
@@ -961,14 +1062,43 @@
   },
   {
     "id": "keyring_23",
-    "name": "Llavero de cápsula de Vacuna",
+    "name": "Llavero de cápsula de vacuna",
     "icon": "/llaveros/Item_KeyRing_23.webp",
-    "mainStat": "Aún sin agregar al juego",
-    "type": "Desconocido",
+    "mainStat": "Defensa de Tirador",
+    "type": "Combate",
     "nameEn": "Vaccine Capsule Keyring",
     "nameJa": "ワクチンカプセルのキーリング",
-    "mainStatEn": "Not yet added to the game",
-    "mainStatJa": "ゲーム内未実装"
+    "mainStatEn": "Ranger Defense",
+    "mainStatJa": "レンジャー防御力",
+    "isNew": true,
+    "stats": {
+      "isPercent": true,
+      "epicCandidates": [
+        "+0.08%"
+      ],
+      "epicGrowthPerLv": "+0.31%",
+      "epicLv10Range": "+0.80%",
+      "epicLv10Candidates": [
+        "+0.80%"
+      ],
+      "epicLv30Range": "+8.99%",
+      "epicLv30Candidates": [
+        "+8.99%"
+      ],
+      "legendCandidates": [
+        "+1.00%"
+      ],
+      "legendGrowthPerLv": "+0.69%",
+      "legendLv10Range": "+6.93%",
+      "legendLv10Candidates": [
+        "+6.93%"
+      ],
+      "legendLv30Range": "+20.35%",
+      "legendLv30Candidates": [
+        "+20.35%"
+      ],
+      "legendLv100Range": "+69.50%"
+    }
   },
   {
     "id": "keyring_24",
@@ -1026,7 +1156,8 @@
         "+12.33%",
         "+12.43%",
         "+12.53%"
-      ]
+      ],
+      "legendLv100Range": "+69.50%"
     },
     "nameEn": "Penguin Symbol Keyring",
     "nameJa": "ペンギンのキーリング",
@@ -1089,7 +1220,8 @@
         "+12.33%",
         "+12.43%",
         "+12.53%"
-      ]
+      ],
+      "legendLv100Range": "+69.50%"
     },
     "nameEn": "Table Lamp Keyring",
     "nameJa": "スタンドランプのキーリング",
@@ -1152,7 +1284,8 @@
         "+12.33%",
         "+12.43%",
         "+12.53%"
-      ]
+      ],
+      "legendLv100Range": "+69.50%"
     },
     "nameEn": "U.B.C.S. Symbol Keyring",
     "nameJa": "U.B.C.S.エンブレムのキーリング",
@@ -1214,7 +1347,8 @@
         "+8.20%",
         "+8.40%",
         "+8.60%"
-      ]
+      ],
+      "legendLv100Range": "+83.99%"
     },
     "nameEn": "Food Resource Keyring",
     "nameJa": "食料資源のキーリング",
@@ -1276,7 +1410,8 @@
         "+8.20%",
         "+8.40%",
         "+8.60%"
-      ]
+      ],
+      "legendLv100Range": "+83.99%"
     },
     "nameEn": "Lumber Resource Keyring",
     "nameJa": "木材資源のキーリング",
@@ -1338,7 +1473,8 @@
         "+8.20%",
         "+8.40%",
         "+8.60%"
-      ]
+      ],
+      "legendLv100Range": "+83.99%"
     },
     "nameEn": "Iron Resource Keyring",
     "nameJa": "資材資源のキーリング",
@@ -1400,7 +1536,8 @@
         "+8.20%",
         "+8.40%",
         "+8.60%"
-      ]
+      ],
+      "legendLv100Range": "+83.99%"
     },
     "nameEn": "Oil Resource Keyring",
     "nameJa": "燃料資源のキーリング",
@@ -1462,7 +1599,8 @@
         "+8.20%",
         "+8.40%",
         "+8.60%"
-      ]
+      ],
+      "legendLv100Range": "+28.20%"
     },
     "nameEn": "Action Point Keyring",
     "nameJa": "スタミナのキーリング",
@@ -1524,7 +1662,8 @@
         "+4.92%",
         "+5.04%",
         "+5.16%"
-      ]
+      ],
+      "legendLv100Range": "+42.18%"
     },
     "nameEn": "Survival Strategy Notebook Keyring",
     "nameJa": "生存戦略ノートのキーリング",
@@ -1546,12 +1685,41 @@
     "id": "keyring_34",
     "name": "Llavero de libro de habilidades de campo",
     "icon": "/llaveros/Item_KeyRing_34.webp",
-    "mainStat": "Aún sin agregar al juego",
-    "type": "Desconocido",
+    "mainStat": "Aumento de velocidad de marcha de tropas",
+    "type": "Economía",
     "nameEn": "Field Skill Book Keyring",
     "nameJa": "フィールドスキルブックのキーリング",
-    "mainStatEn": "Not yet added to the game",
-    "mainStatJa": "ゲーム内未実装"
+    "mainStatEn": "Troop Marching Speed Increase",
+    "mainStatJa": "部隊の行軍速度上昇",
+    "isNew": true,
+    "stats": {
+      "isPercent": true,
+      "epicCandidates": [
+        "+0.08%"
+      ],
+      "epicGrowthPerLv": "+0.08%",
+      "epicLv10Range": "+0.80%",
+      "epicLv10Candidates": [
+        "+0.80%"
+      ],
+      "epicLv30Range": "+2.40%",
+      "epicLv30Candidates": [
+        "+2.40%"
+      ],
+      "legendCandidates": [
+        "+0.10%"
+      ],
+      "legendGrowthPerLv": "+0.18%",
+      "legendLv10Range": "+1.64%",
+      "legendLv10Candidates": [
+        "+1.64%"
+      ],
+      "legendLv30Range": "+5.24%",
+      "legendLv30Candidates": [
+        "+5.24%"
+      ],
+      "legendLv100Range": "+18.28%"
+    }
   },
   {
     "id": "keyring_35",
@@ -1619,7 +1787,8 @@
         "+4.92%",
         "+5.04%",
         "+5.16%"
-      ]
+      ],
+      "legendLv100Range": "+42.18%"
     },
     "nameEn": "Power Console Part Keyring",
     "nameJa": "電力部品のキーリング",
@@ -1682,7 +1851,8 @@
         "+12.33%",
         "+12.43%",
         "+12.53%"
-      ]
+      ],
+      "legendLv100Range": "+69.50%"
     },
     "nameEn": "Compass Keyring",
     "nameJa": "コンパスのキーリング",
@@ -1745,7 +1915,8 @@
         "+12.33%",
         "+12.43%",
         "+12.53%"
-      ]
+      ],
+      "legendLv100Range": "+69.50%"
     },
     "nameEn": "Coin of Fierce Strike Keyring",
     "nameJa": "猛攻のコインのキーリング",
@@ -1808,7 +1979,8 @@
         "+12.33%",
         "+12.43%",
         "+12.53%"
-      ]
+      ],
+      "legendLv100Range": "+69.50%"
     },
     "nameEn": "Clover Coin Keyring",
     "nameJa": "クローバーコインのキーリング",
@@ -1870,7 +2042,8 @@
         "+6.56%",
         "+6.72%",
         "+6.88%"
-      ]
+      ],
+      "legendLv100Range": "+67.19%"
     },
     "nameEn": "Gold Briefcase Keyring",
     "nameJa": "ゴールドケースのキーリング",
@@ -1933,7 +2106,8 @@
         "+12.33%",
         "+12.43%",
         "+12.53%"
-      ]
+      ],
+      "legendLv100Range": "+69.50%"
     },
     "nameEn": "S.T.A.R.S. Symbol Keyring",
     "nameJa": "S.T.A.R.S.エンブレムのキーリング",
@@ -1996,7 +2170,8 @@
         "+12.33%",
         "+12.43%",
         "+12.53%"
-      ]
+      ],
+      "legendLv100Range": "+69.50%"
     },
     "nameEn": "Radio Keyring",
     "nameJa": "無線機のキーリング",

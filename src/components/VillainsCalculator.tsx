@@ -22,7 +22,7 @@ const VillainsCalculator: React.FC = () => {
   const isEn = lang.startsWith('en');
   const isJa = lang.startsWith('ja');
 
-  const [selectedId, setSelectedId] = useState<'krauser' | 'excella' | 'wesker'>('wesker');
+  const [selectedId, setSelectedId] = useState<'krauser' | 'excella' | 'wesker' | 'hunk'>('wesker');
   const [currentLevel, setCurrentLevel] = useState<number>(1);
   const [targetLevel, setTargetLevel] = useState<number>(100);
 
@@ -39,7 +39,7 @@ const VillainsCalculator: React.FC = () => {
     [selectedId]
   );
 
-  const handleSelectVillain = (id: 'krauser' | 'excella' | 'wesker') => {
+  const handleSelectVillain = (id: 'krauser' | 'excella' | 'wesker' | 'hunk') => {
     const next = VILLAINS_DATA.find((v) => v.id === id) ?? VILLAINS_DATA[0];
     setSelectedId(id);
     setCurrentLevel(1);
@@ -345,7 +345,7 @@ const VillainsCalculator: React.FC = () => {
             <div className="flex items-center gap-2">
               <Sparkles size={18} className="text-amber-400" />
               <h3 className="font-bebas text-2xl tracking-wider text-white">
-                {t('villains.awakening_title', 'DESPERTAR DE VILLANO MAESTRO (ALBERT WESKER)')}
+                {t('villains.awakening_title', 'DESPERTAR DE VILLANO MAESTRO (WESKER / HUNK)')}
               </h3>
             </div>
             <div className="flex items-center gap-2">

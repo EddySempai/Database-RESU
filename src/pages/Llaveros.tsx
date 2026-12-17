@@ -35,7 +35,8 @@ import {
   KEYRING_COMBAT_POWER, 
   KEYRING_EXP_MILESTONES,
   KEYRING_LEVEL_CURVE,
-  KEYRING_TOTAL_EXP_V112
+  KEYRING_TOTAL_EXP_V112,
+  KEYRING_TOTAL_EXP_V113_LEGENDARY
 } from '../data/llaverosProgression';
 import type { KeyringCombatPowerStats } from '../data/llaverosProgression';
 
@@ -53,6 +54,7 @@ interface KeyringStats {
   legendLv10Candidates: string[];
   legendLv30Range: string;
   legendLv30Candidates: string[];
+  legendLv100Range?: string;
 }
 
 interface Keyring {
@@ -233,17 +235,18 @@ const Llaveros: React.FC = () => {
     });
   }, [substats, selectedSubstatTier, selectedSubstatCategory, substatSearch]);
 
-  // Cálculo de EXP requerida interactivo exacto según curva oficial v1.12.0 (KeyRingLevelSheet)
+  // Cálculo de EXP requerida interactivo exacto según curva oficial v1.13.1 (KeyRingLevelSheet Nv. 1–100)
   const expCalculation = useMemo(() => {
     const getCumulativeExp = (lvl: number): number => {
-      const clamped = Math.max(1, Math.min(30, lvl));
+      const clamped = Math.max(1, Math.min(100, lvl));
       return KEYRING_LEVEL_CURVE[clamped - 1]?.cumulativeExp ?? 0;
     };
 
     const currentExp = getCumulativeExp(currentExpLevel);
     const targetExp = getCumulativeExp(Math.max(currentExpLevel, targetExpLevel));
     const expNeeded = Math.max(0, targetExp - currentExp);
-    const pctTo30 = Math.min(100, Math.round((currentExp / KEYRING_TOTAL_EXP_V112) * 100));
+    const maxRef = targetExpLevel > 30 ? KEYRING_TOTAL_EXP_V113_LEGENDARY : KEYRING_TOTAL_EXP_V112;
+    const pctTo30 = Math.min(100, Math.round((currentExp / maxRef) * 100));
 
     return {
       currentExp,
@@ -571,11 +574,16 @@ Fuente: resudb.com/llaveros`;
                           </div>
                           <div className="pl-1">
                             <span className="text-[10px] font-bold text-amber-400 block tracking-wide">
-                              {t('keyrings.card.leg_max', '★ LEG. (MAX)')}
+                              {t('keyrings.card.leg_max', '★ LEG. (NV.30)')}
                             </span>
                             <span className="text-xs font-semibold text-amber-200 font-mono">
                               {llavero.stats.legendLv30Range}
                             </span>
+                            {llavero.stats.legendLv100Range && (
+                              <span className="block text-[10px] font-mono font-bold text-emerald-400 mt-0.5">
+                                Nv.100: {llavero.stats.legendLv100Range}
+                              </span>
+                            )}
                           </div>
                         </div>
                       </div>
@@ -668,10 +676,10 @@ Fuente: resudb.com/llaveros`;
                           <input
                             type="number"
                             min="1"
-                            max="30"
+                            max="100"
                             value={currentExpLevel}
                             onChange={(e) => {
-                              const val = Math.max(1, Math.min(30, parseInt(e.target.value) || 1));
+                              const val = Math.max(1, Math.min(100, parseInt(e.target.value) || 1));
                               setCurrentExpLevel(val);
                               if (val > targetExpLevel) setTargetExpLevel(val);
                             }}
@@ -681,11 +689,11 @@ Fuente: resudb.com/llaveros`;
                         <button
                           type="button"
                           onClick={() => {
-                            const next = Math.min(30, currentExpLevel + 1);
+                            const next = Math.min(100, currentExpLevel + 1);
                             setCurrentExpLevel(next);
                             if (next > targetExpLevel) setTargetExpLevel(next);
                           }}
-                          disabled={currentExpLevel >= 30}
+                          disabled={currentExpLevel >= 100}
                           className="w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-700 text-gray-300 hover:text-white hover:bg-neutral-800 disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center font-bold text-base transition-colors cursor-pointer"
                         >
                           +
@@ -719,10 +727,10 @@ Fuente: resudb.com/llaveros`;
                           <input
                             type="number"
                             min={currentExpLevel}
-                            max="30"
+                            max="100"
                             value={targetExpLevel}
                             onChange={(e) => {
-                              const val = Math.max(currentExpLevel, Math.min(30, parseInt(e.target.value) || currentExpLevel));
+                              const val = Math.max(currentExpLevel, Math.min(100, parseInt(e.target.value) || currentExpLevel));
                               setTargetExpLevel(val);
                             }}
                             className="w-full text-center font-mono text-xl sm:text-2xl font-bold text-emerald-400 bg-neutral-950 border border-emerald-500/40 rounded-xl py-2 px-1 focus:outline-none focus:border-emerald-400 focus:shadow-[0_0_12px_rgba(16,185,129,0.3)]"
@@ -730,8 +738,8 @@ Fuente: resudb.com/llaveros`;
                         </div>
                         <button
                           type="button"
-                          onClick={() => setTargetExpLevel(prev => Math.min(30, prev + 1))}
-                          disabled={targetExpLevel >= 30}
+                          onClick={() => setTargetExpLevel(prev => Math.min(100, prev + 1))}
+                          disabled={targetExpLevel >= 100}
                           className="w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-700 text-gray-300 hover:text-white hover:bg-neutral-800 disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center font-bold text-base transition-colors cursor-pointer"
                         >
                           +
@@ -895,7 +903,8 @@ Fuente: resudb.com/llaveros`;
                     <th className="py-3 px-3">{t('keyrings.progression.table.slots', 'Ranuras Activas')}</th>
                     <th className="py-3 px-3 text-right">{t('keyrings.progression.table.cp_lv10', 'CP Nivel 10')}</th>
                     <th className="py-3 px-3 text-right">{t('keyrings.progression.table.cp_lv20', 'CP Nivel 20')}</th>
-                    <th className="py-3 px-3 text-right">{t('keyrings.progression.table.cp_lv30', 'CP Nivel 30 (Máx)')}</th>
+                    <th className="py-3 px-3 text-right">{t('keyrings.progression.table.cp_lv30', 'CP Nivel 30')}</th>
+                    <th className="py-3 px-3 text-right text-amber-400">CP Nv. 100 (Leg.)</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-neutral-900">
@@ -918,6 +927,9 @@ Fuente: resudb.com/llaveros`;
                       <td className="py-3.5 px-3 text-right text-amber-300 font-bold">{row.cpLv20.toLocaleString()}</td>
                       <td className="py-3.5 px-3 text-right font-bold text-emerald-400 text-sm">
                         {row.cpLv30.toLocaleString()} CP
+                      </td>
+                      <td className="py-3.5 px-3 text-right font-bold text-amber-400 text-sm">
+                        {row.cpLv100 ? `${row.cpLv100.toLocaleString()} CP` : '—'}
                       </td>
                     </motion.tr>
                   ))}
