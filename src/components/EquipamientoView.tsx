@@ -222,6 +222,9 @@ export default function EquipamientoView({ op }: EquipamientoViewProps) {
                   skelUrl={spineConfig.skelUrl}
                   atlasUrl={spineConfig.atlasUrl}
                   animation={spineConfig.animation}
+                  scale={spineConfig.scale}
+                  offsetX={spineConfig.offsetX}
+                  offsetY={spineConfig.offsetY}
                   title={op.name}
                   fallbackSrc={localImage}
                   fallbackOnErrorSrc={op.imageUrl}

@@ -9,6 +9,9 @@ interface Spine2DViewerProps {
   animation?: string;
   /** Seamless transparent portrait mode for OperativoDetalle & EquipamientoView */
   frameless?: boolean;
+  scale?: number;
+  offsetX?: string;
+  offsetY?: string;
   fallbackSrc?: string;
   fallbackOnErrorSrc?: string;
   fallbackClassName?: string;
@@ -50,6 +53,9 @@ const Spine2DViewer: React.FC<Spine2DViewerProps> = ({
   title,
   animation = '000_Idle',
   frameless = false,
+  scale,
+  offsetX,
+  offsetY,
   fallbackSrc,
   fallbackOnErrorSrc,
   fallbackClassName = 'w-full h-full object-contain',
@@ -153,8 +159,12 @@ const Spine2DViewer: React.FC<Spine2DViewerProps> = ({
   // Seamless portrait mode (OperativoDetalle & EquipamientoView)
   if (frameless) {
     const showFallback = !animationsEnabled || loading || Boolean(error);
+    const hasFraming = Boolean(scale || offsetX || offsetY);
+    const framingTransform = hasFraming
+      ? `translate(${offsetX || '0%'}, ${offsetY || '0%'}) scale(${scale || 1})`
+      : undefined;
     return (
-      <div className="relative w-full h-full flex items-center justify-center pointer-events-none">
+      <div className="relative w-full h-full overflow-hidden flex items-center justify-center pointer-events-none">
         {fallbackSrc && showFallback && (
           <img
             src={fallbackSrc}
@@ -172,6 +182,8 @@ const Spine2DViewer: React.FC<Spine2DViewerProps> = ({
               loading ? 'opacity-0' : 'opacity-100'
             }`}
             style={{
+              transform: framingTransform,
+              transformOrigin: 'center center',
               WebkitMaskImage: 'linear-gradient(to bottom, black 78%, transparent 100%)',
               maskImage: 'linear-gradient(to bottom, black 78%, transparent 100%)',
               filter: 'drop-shadow(0 12px 24px rgba(0,0,0,0.85))',
