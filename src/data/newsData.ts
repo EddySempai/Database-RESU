@@ -73,7 +73,7 @@ export const NEWS_DATA: NewsArticle[] = [
       en: 'Quick visual summary of Patch v1.13.1: HUNK joins Ruins & SS Tier, Legendary Keyrings expand to Lv. 100 with 5 new Keyrings, Ada Costume drops to 2,000 Coins, plus new Tactical Arena and Repel Mortem rules.',
       ja: 'v1.13.1の要点まとめ：マスターヴィラン「ハンク」登場、レジェンドキーリングLv.100解放＆新5種追加、エイダ衣装2,000コイン化、編成ルールとモルテム撃退の改善。'
     },
-    image: '/noticias/Lucky_Box_Hunk.webp',
+    image: '/operativos/bg/Character_bg_16.webp',
     gallery: [
       {
         src: '/portraits/PortraitBust_HUNK_L01.webp',
