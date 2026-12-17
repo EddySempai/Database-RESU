@@ -2855,7 +2855,7 @@
   {
     "id": "agente-leon",
     "name": "Agente Leon S. Kennedy",
-    "imageUrl": "/operativos/PortraitBust_LEON_L02.webp",
+    "imageUrl": "/operativos/character-AgentLeon-visual.webp",
     "iconUrl": "/portraits/PortraitBust_LEON_L02.webp",
     "stats": {
       "health": 164593,
@@ -2966,7 +2966,7 @@
   {
     "id": "ada-re4",
     "name": "Ada Wong(RE4)",
-    "imageUrl": "/operativos/PortraitBust_ADA_L02.webp",
+    "imageUrl": "/operativos/character-AdaRE4-visual.webp",
     "iconUrl": "/portraits/PortraitBust_ADA_L02.webp",
     "stats": {
       "health": 143572,
@@ -3077,7 +3077,7 @@
   {
     "id": "hunk",
     "name": "HUNK",
-    "imageUrl": "/portraits/PortraitBust_HUNK_L01.webp",
+    "imageUrl": "/operativos/character-HUNK-visual.webp",
     "iconUrl": "/portraits/PortraitBust_HUNK_L01.webp",
     "stats": {
       "health": 198540,

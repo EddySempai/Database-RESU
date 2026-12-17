@@ -63,6 +63,7 @@ const Spine2DViewer: React.FC<Spine2DViewerProps> = ({ skelUrl, atlasUrl, title 
         playerRef.current = new spine.SpinePlayer(containerRef.current, {
           binaryUrl: skelUrl,
           atlasUrl,
+          animation: '000_Idle',
           alpha: true,
           backgroundColor: '#00000000',
           premultipliedAlpha: true,
@@ -82,6 +83,8 @@ const Spine2DViewer: React.FC<Spine2DViewerProps> = ({ skelUrl, atlasUrl, title 
               anims.find((a) => a.toLowerCase().includes('idle')) || anims[0] || '';
             if (preferred) {
               player.setAnimation(preferred, true);
+              player.animationState?.setAnimation?.(0, preferred, true);
+              player.play?.();
               setActiveAnim(preferred);
             }
             setLoading(false);
