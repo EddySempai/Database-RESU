@@ -1,10 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Loader2, Sparkles, Play } from 'lucide-react';
+import { useMotion } from '../contexts/MotionContext';
 
 interface Spine2DViewerProps {
   skelUrl: string;
   atlasUrl: string;
   title: string;
+  animation?: string;
+  /** Seamless transparent portrait mode for OperativoDetalle & EquipamientoView */
+  frameless?: boolean;
+  fallbackSrc?: string;
+  fallbackOnErrorSrc?: string;
+  fallbackClassName?: string;
 }
 
 const SPINE_JS_CDN = 'https://unpkg.com/@esotericsoftware/spine-player@4.1.24/dist/iife/spine-player.js';
@@ -37,7 +44,17 @@ function loadSpinePlayerAssets(): Promise<void> {
   return spineLoadPromise;
 }
 
-const Spine2DViewer: React.FC<Spine2DViewerProps> = ({ skelUrl, atlasUrl, title }) => {
+const Spine2DViewer: React.FC<Spine2DViewerProps> = ({
+  skelUrl,
+  atlasUrl,
+  title,
+  animation = '000_Idle',
+  frameless = false,
+  fallbackSrc,
+  fallbackOnErrorSrc,
+  fallbackClassName = 'w-full h-full object-contain',
+}) => {
+  const { animationsEnabled } = useMotion();
   const containerRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<any>(null);
   const [loading, setLoading] = useState(true);
@@ -46,6 +63,11 @@ const Spine2DViewer: React.FC<Spine2DViewerProps> = ({ skelUrl, atlasUrl, title 
   const [activeAnim, setActiveAnim] = useState<string>('');
 
   useEffect(() => {
+    if (frameless && !animationsEnabled) {
+      setLoading(false);
+      return;
+    }
+
     let cancelled = false;
     setLoading(true);
     setError(null);
@@ -63,24 +85,27 @@ const Spine2DViewer: React.FC<Spine2DViewerProps> = ({ skelUrl, atlasUrl, title 
         playerRef.current = new spine.SpinePlayer(containerRef.current, {
           binaryUrl: skelUrl,
           atlasUrl,
-          animation: '000_Idle',
+          animation,
           alpha: true,
           backgroundColor: '#00000000',
           premultipliedAlpha: true,
           showControls: false,
           preserveDrawingBuffer: false,
           viewport: {
-            padLeft: '10%',
-            padRight: '10%',
-            padTop: '8%',
-            padBottom: '4%',
+            padLeft: frameless ? '2%' : '10%',
+            padRight: frameless ? '2%' : '10%',
+            padTop: frameless ? '4%' : '8%',
+            padBottom: frameless ? '0%' : '4%',
           },
           success: (player: any) => {
             if (cancelled) return;
             const anims: string[] = (player.skeleton?.data?.animations || []).map((a: any) => a.name);
             setAnimations(anims);
             const preferred =
-              anims.find((a) => a.toLowerCase().includes('idle')) || anims[0] || '';
+              anims.find((a) => a === animation) ||
+              anims.find((a) => a.toLowerCase().includes('idle')) ||
+              anims[0] ||
+              '';
             if (preferred) {
               player.setAnimation(preferred, true);
               player.animationState?.setAnimation?.(0, preferred, true);
@@ -112,16 +137,50 @@ const Spine2DViewer: React.FC<Spine2DViewerProps> = ({ skelUrl, atlasUrl, title 
       }
       playerRef.current = null;
     };
-  }, [skelUrl, atlasUrl]);
+  }, [skelUrl, atlasUrl, animation, frameless, animationsEnabled]);
 
   const handleSelectAnim = (name: string) => {
     setActiveAnim(name);
     try {
       playerRef.current?.setAnimation?.(name, true);
+      playerRef.current?.animationState?.setAnimation?.(0, name, true);
+      playerRef.current?.play?.();
     } catch {
       // ignore
     }
   };
+
+  // Seamless portrait mode (OperativoDetalle & EquipamientoView)
+  if (frameless) {
+    const showFallback = !animationsEnabled || loading || Boolean(error);
+    return (
+      <div className="relative w-full h-full flex items-center justify-center pointer-events-none">
+        {fallbackSrc && showFallback && (
+          <img
+            src={fallbackSrc}
+            onError={(e) => {
+              if (fallbackOnErrorSrc) e.currentTarget.src = fallbackOnErrorSrc;
+            }}
+            alt={title}
+            className={fallbackClassName}
+          />
+        )}
+        {animationsEnabled && !error && (
+          <div
+            ref={containerRef}
+            className={`absolute inset-0 w-full h-full transition-opacity duration-500 ${
+              loading ? 'opacity-0' : 'opacity-100'
+            }`}
+            style={{
+              WebkitMaskImage: 'linear-gradient(to bottom, black 78%, transparent 100%)',
+              maskImage: 'linear-gradient(to bottom, black 78%, transparent 100%)',
+              filter: 'drop-shadow(0 12px 24px rgba(0,0,0,0.85))',
+            }}
+          />
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="relative rounded-xl overflow-hidden border border-purple-500/35 bg-[radial-gradient(circle_at_50%_40%,rgba(168,85,247,0.16)_0%,rgba(10,10,14,0.96)_65%,#050507_100%)] shadow-[0_16px_45px_rgba(0,0,0,0.7)]">

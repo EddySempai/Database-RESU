@@ -1,7 +1,10 @@
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Sword, Shield, ChevronRight, Star, Sparkles, Info } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { getHeroSpineConfig } from '../data/heroSpineData';
+
+const Spine2DViewer = React.lazy(() => import('./Spine2DViewer'));
 import { 
   calculateWeaponPlus, 
   calculateLegendaryWeapons,
@@ -119,6 +122,7 @@ export default function EquipamientoView({ op }: EquipamientoViewProps) {
   }, [op?.id, op?.rarity, i18n.language]);
 
   const localImage = `/operativos/${op.imageUrl.split('/').pop()}`;
+  const spineConfig = getHeroSpineConfig(op.id);
   const selectedSlot = slots.find(s => s.id === selectedSlotId);
 
   const updateSlot = (id: string, updates: Partial<SlotState>) => {
@@ -202,11 +206,36 @@ export default function EquipamientoView({ op }: EquipamientoViewProps) {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="absolute inset-0 flex justify-center items-end pointer-events-none"
         >
-          <img 
-            src={localImage} 
-            alt={op.name} 
-            className="h-full object-contain filter drop-shadow-[0_0_35px_rgba(234,179,8,0.2)]"
-          />
+          {spineConfig ? (
+            <div className="w-[340px] sm:w-[400px] h-full flex items-end justify-center">
+              <Suspense
+                fallback={
+                  <img
+                    src={localImage}
+                    alt={op.name}
+                    className="h-full object-contain filter drop-shadow-[0_0_35px_rgba(234,179,8,0.2)]"
+                  />
+                }
+              >
+                <Spine2DViewer
+                  frameless
+                  skelUrl={spineConfig.skelUrl}
+                  atlasUrl={spineConfig.atlasUrl}
+                  animation={spineConfig.animation}
+                  title={op.name}
+                  fallbackSrc={localImage}
+                  fallbackOnErrorSrc={op.imageUrl}
+                  fallbackClassName="h-full object-contain filter drop-shadow-[0_0_35px_rgba(234,179,8,0.2)]"
+                />
+              </Suspense>
+            </div>
+          ) : (
+            <img 
+              src={localImage} 
+              alt={op.name} 
+              className="h-full object-contain filter drop-shadow-[0_0_35px_rgba(234,179,8,0.2)]"
+            />
+          )}
         </motion.div>
 
         {/* 4 Normal Weapon Slots */}

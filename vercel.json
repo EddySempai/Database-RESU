@@ -48,7 +48,7 @@
       ]
     },
     {
-      "source": "/(audio|edificios|guias|icons|jewels|llaveros|models|noticias|operativos|portraits|recursos|stars|tesoros)/(.*)",
+      "source": "/(audio|edificios|guias|icons|jewels|llaveros|models|noticias|operativos|portraits|recursos|spine|stars|tesoros)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
