@@ -93,7 +93,8 @@ const CHARACTER_BG_MAP: Record<string, string> = {
   sheva: '/operativos/bg/Character_bg_13.webp',
   'albert-wesker': '/operativos/bg/Character_bg_15.webp',
   'agente-leon': '/operativos/bg/Character_bg_14.webp',
-  'ada-re4': '/operativos/bg/Character_bg_14.webp'
+  'ada-re4': '/operativos/bg/Character_bg_14.webp',
+  hunk: '/operativos/bg/Character_bg_16.webp'
 };
 
 const OperativoDetalle = () => {
