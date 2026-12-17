@@ -5,7 +5,7 @@ export const SKIN_UNLOCK_COST_COINS = 2000; // Reduced from 5,000 in v1.13.1
 
 export interface HeroSkinMeta {
   skinKind: number;
-  heroId: 'claire' | 'ashley' | 'ada';
+  heroId: 'claire' | 'ashley' | 'ada' | 'leon' | 'rebecca';
   nameEs: string;
   nameEn: string;
   nameJa: string;
@@ -15,7 +15,13 @@ export interface HeroSkinMeta {
   portrait: string;
   bustPortrait: string;
   isActive: boolean;
+  devOnly?: boolean;
   model3dUrl?: string;
+  spine2d?: {
+    skelUrl: string;
+    atlasUrl: string;
+    animation?: string;
+  };
 }
 
 export interface HeroSkinLevelRow {
@@ -26,7 +32,12 @@ export interface HeroSkinLevelRow {
   atkBuffPct: number;
 }
 
-export const SKIN_HEROES: HeroSkinMeta[] = [
+const IS_LOCAL_PREVIEW =
+  import.meta.env.DEV ||
+  (typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'));
+
+const ALL_SKIN_HEROES: HeroSkinMeta[] = [
   {
     "skinKind": 30101,
     "heroId": "claire",
@@ -68,8 +79,52 @@ export const SKIN_HEROES: HeroSkinMeta[] = [
     "bustPortrait": "/portraits/PortraitBust_ADA_L01_Skin_01.webp",
     "isActive": true,
     "model3dUrl": "/models/ada-skin.glb"
+  },
+  {
+    "skinKind": 30104,
+    "heroId": "leon",
+    "nameEs": "Aspecto Oculto · Leon",
+    "nameEn": "Hidden Costume · Leon",
+    "nameJa": "隠しコスチューム・レオン",
+    "descEs": "Atuendo inédito de Leon S. Kennedy (vista privada en local, aún no publicado en el juego).",
+    "descEn": "Unreleased costume for Leon S. Kennedy (local private preview, not yet released in-game).",
+    "descJa": "レオン・S・ケネディの未実装コスチューム（ローカル限定プレビュー）。",
+    "portrait": "/operativos/character-LeonSKennedy-visual.webp",
+    "bustPortrait": "/operativos/character-LeonSKennedy-visual.webp",
+    "isActive": false,
+    "devOnly": true,
+    "model3dUrl": "/models/leon-skin.glb",
+    "spine2d": {
+      "skelUrl": "/spine/leon-skin/leon-skin.skel",
+      "atlasUrl": "/spine/leon-skin/leon-skin.atlas",
+      "animation": "000_Idle"
+    }
+  },
+  {
+    "skinKind": 30105,
+    "heroId": "rebecca",
+    "nameEs": "Aspecto Oculto · Rebecca",
+    "nameEn": "Hidden Costume · Rebecca",
+    "nameJa": "隠しコスチューム・レベッカ",
+    "descEs": "Atuendo inédito de Rebecca Chambers (vista privada en local, aún no publicado en el juego).",
+    "descEn": "Unreleased costume for Rebecca Chambers (local private preview, not yet released in-game).",
+    "descJa": "レベッカ・チェンバースの未実装コスチューム（ローカル限定プレビュー）。",
+    "portrait": "/operativos/character-RebeccaChambers-visual.webp",
+    "bustPortrait": "/operativos/character-RebeccaChambers-visual.webp",
+    "isActive": false,
+    "devOnly": true,
+    "model3dUrl": "/models/rebecca-skin.glb",
+    "spine2d": {
+      "skelUrl": "/spine/rebecca-skin/rebecca-skin.skel",
+      "atlasUrl": "/spine/rebecca-skin/rebecca-skin.atlas",
+      "animation": "000_Idle"
+    }
   }
 ];
+
+export const SKIN_HEROES: HeroSkinMeta[] = ALL_SKIN_HEROES.filter(
+  (skin) => !skin.devOnly || IS_LOCAL_PREVIEW
+);
 
 export const SKIN_LEVEL_DATA: HeroSkinLevelRow[] = [
   {
