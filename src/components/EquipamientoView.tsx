@@ -56,7 +56,8 @@ const characterWeaponCodeMap: Record<string, string> = {
   'excella': '13018', // Excella Gionne
   'albert-wesker': '13019', // Albert Wesker
   'agente-leon': '13020', // Agente Leon S. Kennedy
-  'ada-re4': '13021' // Ada Wong (RE4)
+  'ada-re4': '13021', // Ada Wong (RE4)
+  'hunk': '13022' // HUNK (LE 5)
 };
 
 const getNormalWeaponIcon = (unitType: string, slotId: string) => {

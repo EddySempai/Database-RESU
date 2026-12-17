@@ -20,7 +20,7 @@ export interface VillainSkillRow {
 }
 
 export interface VillainProfile {
-  id: 'krauser' | 'excella' | 'wesker';
+  id: 'krauser' | 'excella' | 'wesker' | 'hunk';
   name: string;
   abilityEs: string;
   abilityEn: string;
@@ -2990,6 +2990,1172 @@ export const VILLAINS_DATA: VillainProfile[] = [
         "bp": 116325
       }
     ]
+  },
+  {
+    "id": "hunk",
+    "name": "HUNK",
+    "abilityEs": "El 4.º Superviviente (La Parca)",
+    "abilityEn": "The 4th Survivor (Grim Reaper)",
+    "abilityJa": "第4の生存者（死神）",
+    "isMaster": true,
+    "maxLevel": 100,
+    "maxSkillLevel": 10,
+    "skillIcon": "/icons/skill/Icon_VillainSkill_104.webp",
+    "portrait": "/portraits/PortraitBust_HUNK_L01.webp",
+    "levels": [
+      {
+        "level": 1,
+        "enhancers": 0,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 0.17,
+        "defensePct": 0.17,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 2,
+        "enhancers": 500,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 0.34,
+        "defensePct": 0.34,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 3,
+        "enhancers": 550,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 0.5,
+        "defensePct": 0.5,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 4,
+        "enhancers": 600,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 0.67,
+        "defensePct": 0.67,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 5,
+        "enhancers": 650,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 0.84,
+        "defensePct": 0.84,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 6,
+        "enhancers": 700,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 1.01,
+        "defensePct": 1.01,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 7,
+        "enhancers": 750,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 1.17,
+        "defensePct": 1.17,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 8,
+        "enhancers": 800,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 1.34,
+        "defensePct": 1.34,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 9,
+        "enhancers": 850,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 1.51,
+        "defensePct": 1.51,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 10,
+        "enhancers": 925,
+        "drug1": 35,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 1.68,
+        "defensePct": 1.68,
+        "btAttackPct": 1.18,
+        "btDefensePct": 1.18
+      },
+      {
+        "level": 11,
+        "enhancers": 1000,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 1.84,
+        "defensePct": 1.84,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 12,
+        "enhancers": 1075,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 2.01,
+        "defensePct": 2.01,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 13,
+        "enhancers": 1150,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 2.18,
+        "defensePct": 2.18,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 14,
+        "enhancers": 1225,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 2.35,
+        "defensePct": 2.35,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 15,
+        "enhancers": 1300,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 2.51,
+        "defensePct": 2.51,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 16,
+        "enhancers": 1375,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 2.68,
+        "defensePct": 2.68,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 17,
+        "enhancers": 1450,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 2.85,
+        "defensePct": 2.85,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 18,
+        "enhancers": 1525,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 3.02,
+        "defensePct": 3.02,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 19,
+        "enhancers": 1600,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 3.18,
+        "defensePct": 3.18,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 20,
+        "enhancers": 1700,
+        "drug1": 70,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 3.35,
+        "defensePct": 3.35,
+        "btAttackPct": 2.35,
+        "btDefensePct": 2.35
+      },
+      {
+        "level": 21,
+        "enhancers": 1800,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 3.52,
+        "defensePct": 3.52,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 22,
+        "enhancers": 1900,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 3.69,
+        "defensePct": 3.69,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 23,
+        "enhancers": 2000,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 3.85,
+        "defensePct": 3.85,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 24,
+        "enhancers": 2100,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 4.02,
+        "defensePct": 4.02,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 25,
+        "enhancers": 2200,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 4.19,
+        "defensePct": 4.19,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 26,
+        "enhancers": 2300,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 4.36,
+        "defensePct": 4.36,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 27,
+        "enhancers": 2400,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 4.53,
+        "defensePct": 4.53,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 28,
+        "enhancers": 2500,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 4.69,
+        "defensePct": 4.69,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 29,
+        "enhancers": 2600,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 4.86,
+        "defensePct": 4.86,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 30,
+        "enhancers": 2750,
+        "drug1": 110,
+        "drug2": 15,
+        "drug3": 0,
+        "attackPct": 5.03,
+        "defensePct": 5.03,
+        "btAttackPct": 3.82,
+        "btDefensePct": 3.82
+      },
+      {
+        "level": 31,
+        "enhancers": 4640,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 5.2,
+        "defensePct": 5.2,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 32,
+        "enhancers": 4880,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 5.36,
+        "defensePct": 5.36,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 33,
+        "enhancers": 5120,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 5.53,
+        "defensePct": 5.53,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 34,
+        "enhancers": 5360,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 5.7,
+        "defensePct": 5.7,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 35,
+        "enhancers": 5600,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 5.87,
+        "defensePct": 5.87,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 36,
+        "enhancers": 5840,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 6.03,
+        "defensePct": 6.03,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 37,
+        "enhancers": 6080,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 6.2,
+        "defensePct": 6.2,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 38,
+        "enhancers": 6320,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 6.37,
+        "defensePct": 6.37,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 39,
+        "enhancers": 6560,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 6.54,
+        "defensePct": 6.54,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 40,
+        "enhancers": 6880,
+        "drug1": 232,
+        "drug2": 56,
+        "drug3": 0,
+        "attackPct": 6.7,
+        "defensePct": 6.7,
+        "btAttackPct": 5.29,
+        "btDefensePct": 5.29
+      },
+      {
+        "level": 41,
+        "enhancers": 7200,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 6.87,
+        "defensePct": 6.87,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 42,
+        "enhancers": 7520,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 7.04,
+        "defensePct": 7.04,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 43,
+        "enhancers": 7840,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 7.21,
+        "defensePct": 7.21,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 44,
+        "enhancers": 8160,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 7.37,
+        "defensePct": 7.37,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 45,
+        "enhancers": 8480,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 7.54,
+        "defensePct": 7.54,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 46,
+        "enhancers": 8800,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 7.71,
+        "defensePct": 7.71,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 47,
+        "enhancers": 9120,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 7.88,
+        "defensePct": 7.88,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 48,
+        "enhancers": 9440,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 8.04,
+        "defensePct": 8.04,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 49,
+        "enhancers": 9760,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 8.21,
+        "defensePct": 8.21,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 50,
+        "enhancers": 10160,
+        "drug1": 352,
+        "drug2": 80,
+        "drug3": 16,
+        "attackPct": 8.38,
+        "defensePct": 8.38,
+        "btAttackPct": 7.06,
+        "btDefensePct": 7.06
+      },
+      {
+        "level": 51,
+        "enhancers": 10560,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 8.55,
+        "defensePct": 8.55,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 52,
+        "enhancers": 10960,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 8.72,
+        "defensePct": 8.72,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 53,
+        "enhancers": 11360,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 8.88,
+        "defensePct": 8.88,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 54,
+        "enhancers": 11760,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 9.05,
+        "defensePct": 9.05,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 55,
+        "enhancers": 12160,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 9.22,
+        "defensePct": 9.22,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 56,
+        "enhancers": 12560,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 9.39,
+        "defensePct": 9.39,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 57,
+        "enhancers": 12960,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 9.55,
+        "defensePct": 9.55,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 58,
+        "enhancers": 13360,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 9.72,
+        "defensePct": 9.72,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 59,
+        "enhancers": 13760,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 9.89,
+        "defensePct": 9.89,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 60,
+        "enhancers": 14240,
+        "drug1": 464,
+        "drug2": 104,
+        "drug3": 32,
+        "attackPct": 10.06,
+        "defensePct": 10.06,
+        "btAttackPct": 9.38,
+        "btDefensePct": 9.38
+      },
+      {
+        "level": 61,
+        "enhancers": 20240,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 10.22,
+        "defensePct": 10.22,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 62,
+        "enhancers": 20900,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 10.39,
+        "defensePct": 10.39,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 63,
+        "enhancers": 21560,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 10.56,
+        "defensePct": 10.56,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 64,
+        "enhancers": 22220,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 10.73,
+        "defensePct": 10.73,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 65,
+        "enhancers": 22880,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 10.89,
+        "defensePct": 10.89,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 66,
+        "enhancers": 23540,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 11.06,
+        "defensePct": 11.06,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 67,
+        "enhancers": 24200,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 11.23,
+        "defensePct": 11.23,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 68,
+        "enhancers": 24860,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 11.4,
+        "defensePct": 11.4,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 69,
+        "enhancers": 25520,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 11.56,
+        "defensePct": 11.56,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 70,
+        "enhancers": 26180,
+        "drug1": 730,
+        "drug2": 170,
+        "drug3": 80,
+        "attackPct": 11.73,
+        "defensePct": 11.73,
+        "btAttackPct": 13.21,
+        "btDefensePct": 13.21
+      },
+      {
+        "level": 71,
+        "enhancers": 26840,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 11.9,
+        "defensePct": 11.9,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 72,
+        "enhancers": 27500,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 12.07,
+        "defensePct": 12.07,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 73,
+        "enhancers": 28160,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 12.23,
+        "defensePct": 12.23,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 74,
+        "enhancers": 28820,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 12.4,
+        "defensePct": 12.4,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 75,
+        "enhancers": 29480,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 12.57,
+        "defensePct": 12.57,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 76,
+        "enhancers": 30140,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 12.74,
+        "defensePct": 12.74,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 77,
+        "enhancers": 30800,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 12.91,
+        "defensePct": 12.91,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 78,
+        "enhancers": 31460,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 13.07,
+        "defensePct": 13.07,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 79,
+        "enhancers": 32120,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 13.24,
+        "defensePct": 13.24,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 80,
+        "enhancers": 33000,
+        "drug1": 880,
+        "drug2": 200,
+        "drug3": 120,
+        "attackPct": 13.41,
+        "defensePct": 13.41,
+        "btAttackPct": 18.53,
+        "btDefensePct": 18.53
+      },
+      {
+        "level": 81,
+        "enhancers": 44660,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 13.58,
+        "defensePct": 13.58,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 82,
+        "enhancers": 45820,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 13.74,
+        "defensePct": 13.74,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 83,
+        "enhancers": 46980,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 13.91,
+        "defensePct": 13.91,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 84,
+        "enhancers": 48140,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 14.08,
+        "defensePct": 14.08,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 85,
+        "enhancers": 49300,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 14.25,
+        "defensePct": 14.25,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 86,
+        "enhancers": 50460,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 14.41,
+        "defensePct": 14.41,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 87,
+        "enhancers": 51620,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 14.58,
+        "defensePct": 14.58,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 88,
+        "enhancers": 52780,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 14.75,
+        "defensePct": 14.75,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 89,
+        "enhancers": 53940,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 14.92,
+        "defensePct": 14.92,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 90,
+        "enhancers": 55100,
+        "drug1": 1463,
+        "drug2": 288,
+        "drug3": 200,
+        "attackPct": 15.08,
+        "defensePct": 15.08,
+        "btAttackPct": 25.86,
+        "btDefensePct": 25.86
+      },
+      {
+        "level": 91,
+        "enhancers": 56260,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 15.25,
+        "defensePct": 15.25,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 92,
+        "enhancers": 57420,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 15.42,
+        "defensePct": 15.42,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 93,
+        "enhancers": 58580,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 15.59,
+        "defensePct": 15.59,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 94,
+        "enhancers": 59740,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 15.75,
+        "defensePct": 15.75,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 95,
+        "enhancers": 60900,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 15.92,
+        "defensePct": 15.92,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 96,
+        "enhancers": 62060,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 16.09,
+        "defensePct": 16.09,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 97,
+        "enhancers": 63220,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 16.26,
+        "defensePct": 16.26,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 98,
+        "enhancers": 64380,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 16.42,
+        "defensePct": 16.42,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 99,
+        "enhancers": 65540,
+        "drug1": 0,
+        "drug2": 0,
+        "drug3": 0,
+        "attackPct": 16.59,
+        "defensePct": 16.59,
+        "btAttackPct": 0,
+        "btDefensePct": 0
+      },
+      {
+        "level": 100,
+        "enhancers": 66990,
+        "drug1": 1825,
+        "drug2": 338,
+        "drug3": 250,
+        "attackPct": 16.76,
+        "defensePct": 16.76,
+        "btAttackPct": 35.68,
+        "btDefensePct": 35.68
+      }
+    ],
+    "skills": [
+      {
+            "level": 1,
+            "valuePct": 2.5,
+            "bp": 4950
+      },
+      {
+            "level": 2,
+            "valuePct": 3.0,
+            "bp": 17325
+      },
+      {
+            "level": 3,
+            "valuePct": 3.5,
+            "bp": 29700
+      },
+      {
+            "level": 4,
+            "valuePct": 4.0,
+            "bp": 42075
+      },
+      {
+            "level": 5,
+            "valuePct": 5.0,
+            "bp": 54450
+      },
+      {
+            "level": 6,
+            "valuePct": 6.0,
+            "bp": 66825
+      },
+      {
+            "level": 7,
+            "valuePct": 7.0,
+            "bp": 79200
+      },
+      {
+            "level": 8,
+            "valuePct": 8.0,
+            "bp": 91575
+      },
+      {
+            "level": 9,
+            "valuePct": 9.0,
+            "bp": 103950
+      },
+      {
+            "level": 10,
+            "valuePct": 10.0,
+            "bp": 116325
+      }
+]
   }
 ];
 
@@ -3071,7 +4237,7 @@ export const AWAKENING_GRADES: AwakeningGradeRule[] = [
   }
 ];
 
-export const calculateVillainCost = (villainId: 'krauser' | 'excella' | 'wesker', currentLevel: number, targetLevel: number) => {
+export const calculateVillainCost = (villainId: 'krauser' | 'excella' | 'wesker' | 'hunk', currentLevel: number, targetLevel: number) => {
   const v = VILLAINS_DATA.find(x => x.id === villainId) ?? VILLAINS_DATA[0];
   const from = Math.max(1, Math.min(v.maxLevel, currentLevel));
   const to = Math.max(from, Math.min(v.maxLevel, targetLevel));

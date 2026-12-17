@@ -51,6 +51,173 @@ export interface NewsArticle {
 
 export const NEWS_DATA: NewsArticle[] = [
   {
+    id: 'parche-v1-13-1-hunk-llaveros-100-ada-skin',
+    date: '17 DIC 2026',
+    readTime: '4 min',
+    author: 'Red Queen Intelligence',
+    version: 'v1.13.1',
+    category: 'patch',
+    tag: {
+      es: 'PARCHE v1.13.1 · RESUMEN VISUAL',
+      en: 'PATCH v1.13.1 · VISUAL DISPATCH',
+      ja: 'パッチ v1.13.1・ビジュアル速報'
+    },
+    badgeColor: 'bg-red-500/20 text-red-300 border-red-500/40',
+    title: {
+      es: 'Parche v1.13.1: Llega HUNK, Llaveros Nv. 100, Skin de Ada a 2,000 Monedas y Nuevo Meta',
+      en: 'Patch v1.13.1: Master Villain HUNK, Lv. 100 Keyrings, Ada Skin Price Cut & New Lineup Rules',
+      ja: 'v1.13.1アップデート：ハンク参戦、キーリングLv.100解放、エイダ衣装値下げ＆編成ルール改定'
+    },
+    excerpt: {
+      es: 'Resumen visual rápido del parche v1.13.1: HUNK entra en Ruinas y Tier SS, los Llaveros Legendarios suben a Nv. 100 con 5 nuevos Llaveros, la Skin de Ada ya está activa por 2,000 monedas y llegan nuevas reglas en Arena Táctica y Repel Mortem.',
+      en: 'Quick visual summary of Patch v1.13.1: HUNK joins Ruins & SS Tier, Legendary Keyrings expand to Lv. 100 with 5 new Keyrings, Ada Costume drops to 2,000 Coins, plus new Tactical Arena and Repel Mortem rules.',
+      ja: 'v1.13.1の要点まとめ：マスターヴィラン「ハンク」登場、レジェンドキーリングLv.100解放＆新5種追加、エイダ衣装2,000コイン化、編成ルールとモルテム撃退の改善。'
+    },
+    image: '/noticias/Lucky_Box_Hunk.webp',
+    gallery: [
+      {
+        src: '/portraits/PortraitBust_HUNK_L01.webp',
+        caption: { es: 'HUNK — Nuevo Villano Maestro Atacante (Gen 6)', en: 'HUNK — New Gen 6 Attacker Master Villain', ja: 'ハンク — 新Gen6アタッカー・マスターヴィラン' }
+      },
+      {
+        src: '/portraits/HeroSkin_ADA_L01.webp',
+        caption: { es: 'Atuendo de Ada Wong — Ahora activo por 2,000 Monedas', en: 'Ada Wong Costume — Now active for 2,000 Coins', ja: 'エイダ・ウォン衣装 — 2,000コインで実装' }
+      },
+      {
+        src: '/llaveros/Item_KeyRing_11.webp',
+        caption: { es: 'Llavero de Estuche de Umbrella — Hasta +90.35% ATK en Repel Mortem', en: 'Umbrella Case Keyring — Up to +90.35% ATK in Repel Mortem', ja: 'アンブレラケースのキーリング — モルテム撃退最大+90.35%' }
+      },
+      {
+        src: '/noticias/ProfileISkin35.webp',
+        caption: { es: 'Nuevos Aspectos de Perfil (+1.5% PS) y Efecto de Mansión (+2.0% Penetración)', en: 'New Profile Skins (+1.5% HP) & Mansion Effect Skins (+2.0% Penetration)', ja: '新プロフィールスキン（HP+1.5%）＆邸宅エフェクト（殺傷力+2.0%）' }
+      }
+    ],
+    isFeatured: true,
+    actionLink: {
+      href: '/heroes/hunk',
+      label: { es: 'Ver ficha completa de HUNK', en: 'Open HUNK full profile', ja: 'ハンクの詳細データを見る' }
+    },
+    highlights: {
+      es: [
+        'HUNK (Villano Maestro Gen 6, Atacante) con arma exclusiva LE 5 y evento El 4.º Superviviente.',
+        'Llaveros Legendarios ahora suben hasta Nv. 100 (23,770,860 CP / 53,000,045 EXP) + 5 nuevos Llaveros.',
+        'Skin de Ada Wong activa y precio de todos los Atuendos rebajado de 5,000 → 2,000 Monedas (reembolso de 3,600).',
+        'Arena Táctica: prohibido repetir versiones de Leon, Chris o Ada en la misma alineación.',
+        'Bug Fix: corregida la habilidad Grappling Gun de Ada Wong (RE:4) y clarificada No Discount de Jake Muller.'
+      ],
+      en: [
+        'HUNK (Gen 6 Master Villain, Attacker) with LE 5 exclusive weapon and The 4th Survivor event.',
+        'Legendary Keyrings expand to Lv. 100 (23,770,860 CP / 53,000,045 EXP) + 5 new Keyrings.',
+        'Ada Wong Costume live; all Costumes reduced from 5,000 → 2,000 Coins (3,600 Coin refund).',
+        'Tactical Arena: no duplicate Leon, Chris, or Ada variants in the same lineup.',
+        'Bug Fix: Ada Wong (RE:4) Grappling Gun fixed + Jake Muller No Discount clarified to Crowd Control.'
+      ],
+      ja: [
+        'マスターヴィラン「ハンク」（Gen6アタッカー）＋専用武器LE 5実装。',
+        'レジェンドキーリング上限Lv.100解放（23,770,860 CP / 53,000,045 EXP）＋新キーリング5種。',
+        'エイダ衣装実装＆全コスチュームを5,000→2,000コインに値下げ（3,600コイン返還）。',
+        '戦術アリーナでレオン・クリス・エイダの同一編成重複が不可に。',
+        '不具合修正：エイダ(RE:4)「グラップリングガン」修正＆ジェイクのスキル説明改定。'
+      ]
+    },
+    sections: [
+      {
+        title: { es: '1. Nuevo Villano Maestro: HUNK (La Parca)', en: '1. New Master Villain: HUNK', ja: '1. 新マスターヴィラン：ハンク' },
+        image: '/portraits/PortraitBust_HUNK_L01.webp',
+        imageCaption: { es: 'HUNK · Atacante Gen 6 · Arma Exclusiva LE 5', en: 'HUNK · Gen 6 Attacker · LE 5 Exclusive Weapon', ja: 'ハンク・Gen6アタッカー・専用武器LE 5' },
+        items: {
+          es: [
+            'Nuevo Atacante Legendario/Mítico con área dedicada en Ruinas (Nv. 1–100 y Despertar igual que Albert Wesker).',
+            'En Campo reduce Defensa de Defensores y Ataque de Tiradores (-40%), suma +50% daño extra a Defensores y +25% daño recibido por enemigos.',
+            'Consíguelo en la Ruleta Especial de HUNK, el evento El 4.º Superviviente y la Tienda del Laboratorio de Vacunas.'
+          ],
+          en: [
+            'New Legendary/Mythic Attacker with dedicated Ruins area (Lv. 1–100 & Awakening matching Albert Wesker).',
+            'Field kit shreds Defender Defense & Ranger Attack (-40%), deals +50% bonus damage to Defenders, and boosts enemy damage taken (+25%).',
+            'Available via HUNK Special Wheel, The 4th Survivor event, and Vaccine Research Lab Shop.'
+          ],
+          ja: [
+            '遺跡専用エリア（Lv.1〜100＆覚醒）を備えた新レジェンド／神話アタッカー。',
+            '敵ディフェンダー防御＆レンジャー攻撃を最大40%低下、対ディフェンダー追加ダメージ+50%。',
+            'ハンク特別ルーレット、「第4の生存者」イベント、ワクチン研究所ショップで入手可能。'
+          ]
+        }
+      },
+      {
+        title: { es: '2. Llaveros Legendarios Nv. 100 + 5 Nuevos Llaveros', en: '2. Legendary Keyrings Lv. 100 + 5 New Keyrings', ja: '2. レジェンドキーリングLv.100＋新5種' },
+        image: '/llaveros/Item_KeyRing_11.webp',
+        imageCaption: { es: 'Llavero de Estuche de Umbrella · Hasta +90.35% ATK en Repel Mortem a Nv. 100', en: 'Umbrella Case Keyring · Up to +90.35% ATK in Repel Mortem at Lv. 100', ja: 'アンブレラケース・Lv.100でモルテム攻撃力+90.35%' },
+        items: {
+          es: [
+            'Tope Legendario ampliado a Nv. 100: 53,000,045 EXP acumulada y 23,770,860 CP (llegan 3 nuevos ítems de EXP: 1,000 / 10,000 / 100,000).',
+            '5 nuevos Llaveros ya activos en /llaveros: Libro de Habilidades (+18.28% Marcha), Emblema R.P.D. (+69.50% Pen. Defensor), Munición Subfusil (+69.50% ATK Atacante), Cápsula Vacuna (+69.50% DEF Tirador) y Estuche Umbrella (+90.35% ATK Repel Mortem).',
+            'Recalibración oficial activa: Herramienta de Cambio de Potenciadores y Cupón de Cambio de Valor.'
+          ],
+          en: [
+            'Legendary cap raised to Lv. 100: 53,000,045 total EXP and 23,770,860 CP (plus 3 new EXP items: 1k / 10k / 100k).',
+            '5 new Keyrings live in /llaveros: Field Skill Book (+18.28% March), R.P.D. Symbol (+69.50% Def Pen), SMG Ammo (+69.50% Atk ATK), Vaccine Capsule (+69.50% Rng DEF), and Umbrella Case (+90.35% Repel Mortem ATK).',
+            'Official Keyring Buff Change Tool and Buff Value Change Voucher now live.'
+          ],
+          ja: [
+            'レジェンド上限Lv.100解放：累計53,000,045 EXP・23,770,860 CP（新EXPアイテム3種追加）。',
+            '新キーリング5種を /llaveros に反映済み（アンブレラケースはモルテム攻撃力最大+90.35%）。',
+            '装備バフ変更ツール＆数値変更券が実装されました。'
+          ]
+        }
+      },
+      {
+        title: { es: '3. Skin de Ada Wong, Rebaja a 2,000 Monedas y Nuevos Aspectos', en: '3. Ada Wong Skin, 2,000 Coin Price Cut & New Skin Categories', ja: '3. エイダ衣装・2,000コイン値下げ＆新スキン枠' },
+        image: '/portraits/HeroSkin_ADA_L01.webp',
+        imageCaption: { es: 'Atuendo de Ada Wong — Activo desde el 17 de diciembre', en: 'Ada Wong Costume — Live December 17', ja: 'エイダ・ウォンのコスチューム（12月17日実装）' },
+        items: {
+          es: [
+            'Todos los Atuendos de Héroe bajan de 5,000 → 2,000 Monedas de Atuendo (reembolso automático de 3,600 monedas si compraste antes).',
+            'Nuevos Aspectos de Perfil (+1.5% PS Todas las Tropas) y Aspectos de Efecto de Mansión (+2.0% Penetración Todas las Tropas).',
+            'Ruleta Real (VIP 12): cambia Puntos VIP 1:1 a Monedas VIP (2,000 por giro) para conseguir Terragrigia Panic y Regia SOLIS (100 piezas c/u).'
+          ],
+          en: [
+            'Hero Costumes reduced from 5,000 → 2,000 Coins (3,600 Coins refunded by mail to previous buyers).',
+            'New Profile Skins (+1.5% All Troop HP) and Mansion Effect Skins (+2.0% All Troop Penetration).',
+            'Royal Wheel (VIP 12): exchange VIP Points 1:1 for VIP Coins (2,000/spin) to unlock Terragrigia Panic & Regia SOLIS (100 pieces each).'
+          ],
+          ja: [
+            '全ヒーロー衣装が5,000→2,000コインに値下げ（購入済みユーザーへ3,600コイン返還）。',
+            'プロフィールスキン（全部隊HP+1.5%）と邸宅エフェクトスキン（全部隊殺傷力+2.0%）を追加。',
+            'VIP 12専用「ロイヤルルーレット」実装（テラグリージア・パニック／レギア・ソリス）。'
+          ]
+        }
+      },
+      {
+        title: { es: '4. Cambios de Meta, Repel Mortem y Corrección de Errores', en: '4. Meta Changes, Repel Mortem & Bug Fixes', ja: '4. メタ変更・モルテム撃退改善・不具合修正' },
+        image: '/recursos/Item_Hero_Epuip_B_13022.webp',
+        imageCaption: { es: 'Subfusil LE 5 de HUNK · Nuevo estándar ofensivo en concentraciones', en: 'HUNK LE 5 SMG · New offensive benchmark for Rallies', ja: 'ハンク専用武器 LE 5' },
+        items: {
+          es: [
+            'Regla Sin Duplicados (Arena Táctica / Defensa Total): ya no se puede llevar juntos a Leon Gen 1 + Agente Leon, Chris Gen 2 + BSAA Chris ni Ada Gen 1 + Ada RE:4.',
+            'Rising Star’s Spirit: +15% Exploración y +30% Campo durante 42 días al lanzarse una nueva generación en tu Mundo.',
+            'Repel Mortem renovado: las Cápsulas de Llavero del ranking pasan de Épicas a Legendarias (1.º ×3, 2.º ×2, 3.º–100.º ×1) + 30 niveles de recompensa por daño de Alianza.',
+            'Helipuerto con Luminio ahora suma Velocidad de Marcha y Entrenamiento; Joyas de Operativo dividen niveles altos en sub-pasos sin cambiar el coste total.',
+            'Bug Fix (Ada Wong RE:4): resuelto el fallo donde Grappling Gun no aplicaba correctamente sus efectos. Habilidad No Discount de Jake Muller clarificada a inmunidad contra Control de Masas.'
+          ],
+          en: [
+            'No-Duplicate Rule (Tactical Arena / Total Defense): cannot pair Leon Gen 1 + Agent Leon, Chris Gen 2 + BSAA Chris, or Ada Gen 1 + Ada RE:4.',
+            'Rising Star’s Spirit: up to +15% Exploration and +30% Field stats for 42 days when a new generation launches.',
+            'Repel Mortem overhaul: Alliance Damage Ranking Keyring Capsules upgraded from Epic to Legendary (1st ×3, 2nd ×2, 3rd–100th ×1) + 30 Alliance Damage reward tiers.',
+            'Helipad Luminio levels now grant March Speed & Training Speed; Operative Jewels split high tiers into sub-steps with identical total cost.',
+            'Bug Fix (Ada Wong RE:4): fixed Grappling Gun not applying properly. Jake Muller No Discount clarified to Crowd Control immunity.'
+          ],
+          ja: [
+            '同一英雄重複不可ルール：レオン、クリス、エイダの世代違いを同じ編成に入れられなくなりました。',
+            '新バフ「ライジングスターの魂」：新世代解放から42日間、探索最大+15%・フィールド最大+30%。',
+            'モルテム撃退改善：ランキング報酬カプセルがエピック→レジェンドに昇格＋同盟ダメージ報酬30段階追加。',
+            'ヘリポートのルミニオ強化に行軍速度＆訓練速度を追加。宝石上位レベルを細分化。',
+            '不具合修正：エイダ(RE:4)「グラップリングガン」の効果適用不具合を修正。ジェイクの「値引きなし」を行動妨害免疫に明確化。'
+          ]
+        }
+      }
+    ]
+  },
+  {
     id: 'actualizacion-herramientas-as-7d-skins-mitico',
     date: '12 DIC 2026',
     readTime: '5 min',

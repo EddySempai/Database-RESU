@@ -1,5 +1,7 @@
-// Official Hero Skin (Aspectos de Héroe) progression v1.12.0
+// Official Hero Skin (Aspectos de Héroe) progression v1.13.1
 // Datamine sources: HeroSkinBaseSheet.json, HeroSkinLevelSheet.json, BuffLevelKindSheet.json (4000101)
+
+export const SKIN_UNLOCK_COST_COINS = 2000; // Reduced from 5,000 in v1.13.1
 
 export interface HeroSkinMeta {
   skinKind: number;
@@ -61,7 +63,7 @@ export const SKIN_HEROES: HeroSkinMeta[] = [
     "descJa": "エイダ・ウォンのコスチュームです",
     "portrait": "/portraits/HeroSkin_ADA_L01.webp",
     "bustPortrait": "/portraits/PortraitBust_ADA_L01_Skin_01.webp",
-    "isActive": false
+    "isActive": true
   }
 ];
 

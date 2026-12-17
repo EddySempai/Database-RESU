@@ -20,7 +20,7 @@ export function isRareRarity(rarity?: string): boolean {
 }
 
 export function isArchVillainHero(opId?: string): boolean {
-  return opId === 'albert-wesker';
+  return opId === 'albert-wesker' || opId === 'hunk';
 }
 
 export function getHeroCardBg(

@@ -1955,7 +1955,7 @@
       {
         "type": "Exploración",
         "name": "No hago descuentos.",
-        "description": "Cuando Jake Muller recibe daño, obtiene inmunidad a estados alterados durante 5 s y reduce el daño recibido en {0}.",
+        "description": "Cuando Jake Muller recibe daño, obtiene inmunidad a efectos de control de masas (tambaleo, aturdimiento, retroceso; no incluye agarres) y recibe daño reducido durante 5 segundos.",
         "iconUrl": "/icons/skill/Icon_Skill_133011.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -3073,5 +3073,157 @@
     },
     "maxStars": 8,
     "maxRank": 40
+  },
+  {
+    "id": "hunk",
+    "name": "HUNK",
+    "imageUrl": "/portraits/PortraitBust_HUNK_L01.webp",
+    "iconUrl": "/portraits/PortraitBust_HUNK_L01.webp",
+    "stats": {
+      "health": 198540,
+      "attack": 21116,
+      "defense": 5283,
+      "troops": 14270
+    },
+    "fieldStats": [
+      {
+        "label": "Poder de ataque de Atacante",
+        "value": "715.58%"
+      },
+      {
+        "label": "Poder de defensa de Atacante",
+        "value": "715.58%"
+      }
+    ],
+    "unitType": "Atacante",
+    "rarity": "Legendario",
+    "generation": 6,
+    "isMasterVillain": true,
+    "skills": [
+      {
+        "name": "LE 5",
+        "nameEn": "LE 5",
+        "nameJa": "LE 5",
+        "description": "Dispara 30 balas con el subfusil LE 5 en línea recta hacia delante. Cada bala inflige al enemigo alcanzado daño equivalente al 10%–40% del poder de ataque y tiene una probabilidad del 5%–10% de aturdirlo durante 0,5 segundos.",
+        "descriptionEn": "Sprays the LE 5 submachine gun in a straight line, shooting 30 bullets in total. Each bullet deals damage equal to 10%–40% of Attack and has a 5%–10% chance of stunning for 0.5 seconds.",
+        "descriptionJa": "短機関銃LE 5で前方直線上に30発の弾丸を放つ。各弾丸は攻撃力の10%〜40%のダメージを与え、5%〜10%の確率で0.5秒間気絶させる。",
+        "iconUrl": "/icons/skill/Icon_Skill_113022.webp",
+        "type": "Exploración",
+        "category": "active",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Instinto de supervivencia",
+        "nameEn": "Survival Instinct",
+        "nameJa": "生存本能",
+        "description": "Cada segundo, su poder de ataque y su poder de defensa aumentan según el número de enemigos cercanos: +1%–5% de ataque y +1%–5% de defensa por enemigo (acumulable hasta 30 veces).",
+        "descriptionEn": "Increases Attack (+1%–5%) and Defense (+1%–5%) every 1 second for each nearby enemy. Stacks up to 30 times.",
+        "descriptionJa": "1秒ごとに周囲の敵の数に応じて攻撃力と防御力が+1%〜5%上昇（最大30回重複）。",
+        "iconUrl": "/icons/skill/Icon_Skill_123022.webp",
+        "type": "Exploración",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Es la guerra…",
+        "nameEn": "This Is War",
+        "nameJa": "ここは戦場だ…",
+        "description": "Si no recibe daño durante 3 segundos, su poder de ataque aumenta en 5%–25%. Este efecto se acumula hasta un máximo de 5 veces.",
+        "descriptionEn": "Increases Attack by 5%–25% after not taking any damage for 3 seconds. Stacks up to 5 times.",
+        "descriptionJa": "3秒間ダメージを受けなかった場合、攻撃力が5%〜25%上昇（最大5回重複）。",
+        "iconUrl": "/icons/skill/Icon_Skill_133022.webp",
+        "type": "Exploración",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "La Parca no muere",
+        "nameEn": "The Death Cannot Die",
+        "nameJa": "死神は死なない",
+        "description": "Cuando su salud es del 30% o menos, se vuelve inmune al daño durante 3 segundos y recupera cada segundo salud equivalente al 10%–50% de su poder de ataque (enfriamiento: 20s).",
+        "descriptionEn": "Becomes immune to damage for 3 seconds when HP falls to 30% or lower, recovering HP equal to 10%–50% of Attack every second (20s cooldown).",
+        "descriptionJa": "体力が30%以下になると3秒間ダメージ無効化し、毎秒攻撃力の10%〜50%分の体力を回復（CD20秒）。",
+        "iconUrl": "/icons/skill/Icon_Skill_143022.webp",
+        "type": "Exploración",
+        "category": "passive",
+        "isArmaEspecial": true,
+        "isVipSkill": false
+      },
+      {
+        "name": "La Parca",
+        "nameEn": "Grim Reaper",
+        "nameJa": "死神",
+        "description": "Las unidades aliadas que incluyen a HUNK aumentan en un 5%–25% el daño que reciben los enemigos en combate.",
+        "descriptionEn": "When an ally squad containing HUNK is in battle, increases damage taken by the enemy by 5%–25%.",
+        "descriptionJa": "ハンクが含まれる味方部隊が戦闘時、敵の受けるダメージが5%〜25%上昇する。",
+        "iconUrl": "/icons/skill/Icon_Skill_213022.webp",
+        "type": "Campo",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Insignia de U.S.S.",
+        "nameEn": "Mark of the U.S.S.",
+        "nameJa": "U.S.S.の証し",
+        "description": "Cada vez que atacan las unidades aliadas que incluyen a HUNK, infligen 10%–50% de daño adicional a los defensores enemigos.",
+        "descriptionEn": "When an ally squad containing HUNK is in battle, attacks deal 10%–50% bonus damage to enemy Defenders.",
+        "descriptionJa": "ハンクが含まれる味方部隊が攻撃するたび、敵ディフェンダーに10%〜50%の追加ダメージを与える。",
+        "iconUrl": "/icons/skill/Icon_Skill_223022.webp",
+        "type": "Campo",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "Solo importan las misiones",
+        "nameEn": "Mission Above All",
+        "nameJa": "ミッションがすべて",
+        "description": "En combate, cada 2 turnos, las unidades aliadas que incluyen a HUNK reducen durante 1 turno la defensa de los defensores enemigos en 8%–40% y el ataque de los tiradores enemigos en 8%–40%.",
+        "descriptionEn": "Every 2 turns in battle, reduces enemy Defenders' Defense by 8%–40% and enemy Rangers' Attack by 8%–40% for 1 turn.",
+        "descriptionJa": "戦闘時2ターンごとに1ターン、敵ディフェンダーの防御力と敵レンジャーの攻撃力を8%〜40%減少させる。",
+        "iconUrl": "/icons/skill/Icon_Skill_233022.webp",
+        "type": "Campo",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": false
+      },
+      {
+        "name": "El 4.º superviviente",
+        "nameEn": "The 4th Survivor",
+        "nameJa": "第4の生存者",
+        "description": "Cuando HUNK es líder de la concentración, el poder de ataque de las unidades aliadas aumenta un 5%–25% en combates de concentración.",
+        "descriptionEn": "If HUNK is the Rally Leader, increases the Attack of the ally squad by 5%–25% in Rally Battles.",
+        "descriptionJa": "ハンクが集結リーダーのとき、味方部隊の集結戦闘時の攻撃力が5%〜25%上昇します。",
+        "iconUrl": "/icons/skill/Icon_Skill_243022.webp",
+        "type": "Campo",
+        "category": "passive",
+        "isArmaEspecial": true,
+        "isVipSkill": false
+      },
+      {
+        "name": "Pasiva Mítica (Atacante)",
+        "nameEn": "Mythic Passive (Attacker)",
+        "nameJa": "神話専用スキル（アタッカー）",
+        "description": "Independientemente de si HUNK se despliega o no, el poder de ataque, defensa, penetración y salud de los atacantes aliados aumentan 5%–100% (Nv. 1–10) en combate.",
+        "descriptionEn": "Increases Attack, Defense, Penetration, and HP of ally Attackers in battle by 5%–100% (Lv. 1–10) even when not deployed.",
+        "descriptionJa": "ハンクの出撃の有無に関わらず、味方アタッカーの攻撃力・防御力・殺傷力・体力が5%〜100%上昇する。",
+        "iconUrl": "/icons/skill/Icon_Vip_Skill_04.webp",
+        "type": "Campo",
+        "category": "passive",
+        "isArmaEspecial": false,
+        "isVipSkill": true
+      }
+    ],
+    "lore": "Al terminar aquellas Misiones marcadas por la Desesperación, él siempre era el único superviviente. Antes de que nadie se diera cuenta, empezaron a llamarlo «La Parca». Para HUNK, las misiones son absolutas y no duda en eliminar todo lo necesario para cumplirlas.",
+    "loreEn": "No matter how grueling and dangerous the operation, he always emerged as the sole survivor. Known as the Grim Reaper, HUNK is utterly dedicated to completing his mission.",
+    "loreJa": "絶望的な任務が終わる時、いつも彼だけが生き残っていた。いつしか人は”死神”と呼ぶようになる。彼にとってミッションは絶対。",
+    "exclusiveWeapon": {
+      "name": "LE 5",
+      "iconUrl": "/recursos/Item_Hero_Epuip_B_13022.webp"
+    }
   }
 ]

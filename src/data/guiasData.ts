@@ -75,8 +75,16 @@ export const GUIAS_DATA: GuideDossier[] = [
       {
         title: '3. Formación de Héroes Recomendada',
         points: [
-          'Líder de Rally: Héroes de expansión de capacidad de concentración y daño de tropas.',
-          'Ataque Individual: Héroes de alta Letalidad y daño a objetivo único (Cazadores / Rangers).'
+          'Líder de Rally: Héroes de expansión de capacidad de concentración y daño de tropas (HUNK con su arma exclusiva LE 5 suma +25% ATK en concentraciones).',
+          'Ataque Individual: Héroes de alta Letalidad y daño a objetivo único (Cazadores / Rangers) + Llavero de Estuche de Umbrella (hasta +90.35% ATK en Repel Mortem a Nv. 100).'
+        ]
+      },
+      {
+        title: '4. Recompensas Renovadas (Parche v1.13.1)',
+        points: [
+          'Cápsulas de Llavero de la Suerte del Ranking de Daño de Alianza mejoradas de Épicas a Legendarias: 1.º (×3), 2.º (×2) y 3.º–100.º (×1).',
+          'Nuevas Recompensas por Daño Acumulado de Alianza: 30 niveles de recompensa entregados por correo a todos los miembros que ataquen o participen en rallies contra Mortem.',
+          'Fase de Preparación Previa: menos requisitos de cacerías/rallies/recolección, más Puntos de Preparación y +1 Moneda de Alianza por cada Punto de Preparación obtenido. La misión de Gemas de Pago se sustituye por el Paquete de Subyugación de Mortem (1 vez sábado y 1 vez domingo).'
         ]
       }
     ],
@@ -463,10 +471,10 @@ export const GUIAS_DATA: GuideDossier[] = [
     slug: 'ruinas-y-villanos-maestros',
     category: 'optimization',
     categoryLabel: 'Sistemas Avanzados & Villanos',
-    badge: 'PARCHE V1.12.0',
+    badge: 'PARCHE V1.13.1',
     badgeColor: 'bg-purple-500/20 text-purple-400 border-purple-500/40',
     title: 'Guía Maestra: Sistema de Ruinas y Villanos Maestros',
-    desc: 'Tabla exacta de costes en Mejoradores, Pociones de Avance I/II/III para Krauser, Excella y Albert Wesker, además de las probabilidades oficiales de Despertar.',
+    desc: 'Tabla exacta de costes en Mejoradores, Pociones de Avance I/II/III para Krauser, Excella, Albert Wesker y HUNK, además de las probabilidades oficiales de Despertar.',
     image: '/guias/T_Villain_Base_01.webp',
     readTime: '6 min',
     difficulty: 'Experto',
@@ -479,18 +487,18 @@ export const GUIAS_DATA: GuideDossier[] = [
     gridSpan: 'col-span-12 lg:col-span-12 min-h-[260px]',
     isHero: true,
     takeaways: [
-      'Las Ruinas habilitan el progreso de Villanos Maestros para Jack Krauser (Nv.70), Excella Gionne (Nv.80) y Albert Wesker (Nv.100).',
-      'Maxear a Albert Wesker al 100 consume 1,954,025 Mejoradores y 6,161 / 1,251 / 698 Pociones I, II y III.',
+      'Las Ruinas habilitan el progreso de Villanos Maestros para Jack Krauser (Nv.70), Excella Gionne (Nv.80), Albert Wesker (Nv.100) y HUNK (Nv.100 — v1.13.1).',
+      'Maxear a Albert Wesker o HUNK al Nv. 100 consume 1,954,025 Mejoradores y 6,161 / 1,251 / 698 Pociones I, II y III.',
       'Cada rango de Despertar tiene un tope de multiplicador (0.15 Común hasta 1.00 Legendario en Nv.50).',
       'El Catalizador Avanzado más que duplica la probabilidad de éxito inmediato en rareza Legendaria (35% vs 15%).'
     ],
     sections: [
       {
-        title: '1. Costes Exactos de Habilidades y Ruptura por Villano (v1.12.0)',
+        title: '1. Costes Exactos de Habilidades y Ruptura por Villano (v1.13.1)',
         points: [
           '**Jack Krauser (Villano Tipo 1 — Tope Nv.70 / Skill 7):** Requiere **541,815** *Mejoradores de habilidad*, **1,993** *Poción de avance I*, **425** *Poción de avance II* y **128** *Poción de avance III*.',
           '**Excella Gionne (Villano Tipo 1 — Tope Nv.80 / Skill 8):** Requiere **840,135** *Mejoradores de habilidad*, **2,873** *Poción I*, **625** *Poción II* y **248** *Poción III*.',
-          '**Albert Wesker (Arch-Villano Maestro Tipo 2 — Tope Nv.100 / Skill 10):** El mayor techo de combate del parche consume **1,954,025** *Mejoradores de habilidad*, **6,161** *Poción I*, **1,251** *Poción II* y **698** *Poción III*.'
+          '**Albert Wesker y HUNK (Arch-Villanos Maestros Tipo 2 — Tope Nv.100 / Skill 10):** Ambos comparten el techo máximo del juego: **1,954,025** *Mejoradores de habilidad*, **6,161** *Poción I*, **1,251** *Poción II* y **698** *Poción III*. Los Archivos de HUNK se obtienen en la Ruleta Especial de HUNK, el evento *El 4.º Superviviente* y la Tienda del Laboratorio de Vacunas.'
         ]
       },
       {

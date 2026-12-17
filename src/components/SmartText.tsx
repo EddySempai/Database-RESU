@@ -9,6 +9,17 @@ interface KeywordRule {
 }
 
 const KEYWORD_RULES: KeywordRule[] = [
+  // Parche v1.13.1 y HUNK
+  {
+    terms: ['parche v1.13.1', 'parche v1.13', 'v1.13.1'],
+    href: '/noticias/parche-v1-13-1-hunk-llaveros-100-ada-skin',
+    title: 'Leer Resumen Visual del Parche v1.13.1'
+  },
+  {
+    terms: ['hunk', 'la parca', 'el 4.º superviviente', 'the 4th survivor', 'ハンク'],
+    href: '/heroes/hunk',
+    title: 'Ver ficha completa de HUNK'
+  },
   // Secciones principales y herramientas
   {
     terms: ['llaveros', 'llavero', 'keyrings', 'keyring', 'keychains', 'keychain', 'キーリング', 'キーホルダー'],
