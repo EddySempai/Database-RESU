@@ -369,14 +369,16 @@ export default function NoticiaDetalle() {
                 )}
 
                 {sec.image && (
-                  <figure className="rounded-lg overflow-hidden border border-[#26262b] bg-[#0a0a0c]/80 my-4">
-                    <img
-                      src={sec.image}
-                      alt={sec.title[lang]}
-                      className="w-full max-h-80 object-cover"
-                    />
+                  <figure className="rounded-xl overflow-hidden border border-[#26262b] bg-gradient-to-br from-[#121218] via-[#0a0a0e] to-black my-4">
+                    <div className="w-full py-5 px-4 flex items-center justify-center bg-[radial-gradient(circle_at_center,rgba(220,38,38,0.12)_0%,transparent_70%)]">
+                      <img
+                        src={sec.image}
+                        alt={sec.title[lang]}
+                        className="max-h-60 max-w-full w-auto h-auto object-contain rounded-lg drop-shadow-[0_10px_25px_rgba(0,0,0,0.75)]"
+                      />
+                    </div>
                     {sec.imageCaption?.[lang] && (
-                      <figcaption className="px-4 py-2 text-xs text-neutral-400 text-center border-t border-[#26262b]">
+                      <figcaption className="px-4 py-2.5 text-xs text-neutral-400 text-center border-t border-[#26262b] bg-black/40">
                         <SmartText text={sec.imageCaption[lang]} />
                       </figcaption>
                     )}
