@@ -38,7 +38,8 @@ export const SKIN_HEROES: HeroSkinMeta[] = [
     "descJa": "クレア・レッドフィールドのコスチュームです",
     "portrait": "/portraits/HeroSkin_CLAIRE_L01.webp",
     "bustPortrait": "/portraits/PortraitBust_CLAIRE_L01_Skin_01.webp",
-    "isActive": true
+    "isActive": true,
+    "model3dUrl": "/models/claire-skin.glb"
   },
   {
     "skinKind": 30102,
@@ -51,7 +52,8 @@ export const SKIN_HEROES: HeroSkinMeta[] = [
     "descJa": "アシュリー・グラハムのコスチュームです",
     "portrait": "/portraits/HeroSkin_ASHLEY_L01.webp",
     "bustPortrait": "/portraits/PortraitBust_ASHLEY_L01_Skin_01.webp",
-    "isActive": true
+    "isActive": true,
+    "model3dUrl": "/models/ashley-skin.glb"
   },
   {
     "skinKind": 30103,
