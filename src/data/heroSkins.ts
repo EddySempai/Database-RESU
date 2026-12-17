@@ -15,6 +15,7 @@ export interface HeroSkinMeta {
   portrait: string;
   bustPortrait: string;
   isActive: boolean;
+  model3dUrl?: string;
 }
 
 export interface HeroSkinLevelRow {
@@ -63,7 +64,8 @@ export const SKIN_HEROES: HeroSkinMeta[] = [
     "descJa": "エイダ・ウォンのコスチュームです",
     "portrait": "/portraits/HeroSkin_ADA_L01.webp",
     "bustPortrait": "/portraits/PortraitBust_ADA_L01_Skin_01.webp",
-    "isActive": true
+    "isActive": true,
+    "model3dUrl": "/models/ada-skin.glb"
   }
 ];
 
