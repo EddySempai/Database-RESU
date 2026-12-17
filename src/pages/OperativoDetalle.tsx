@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, Suspense } from 'react';
 import { useParams, Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { TACTICAL_EASE, TACTICAL_SPRING } from '../components/MotionPrimitives';
@@ -20,8 +20,11 @@ import {
 } from '../utils/calculators';
 import HeroSkinView from '../components/HeroSkinView';
 import { getHeroSkinMeta } from '../data/heroSkins';
+import { getHeroSpineConfig } from '../data/heroSpineData';
 import { getUnitIconUrl } from '../utils/unitIcons';
 import EquipamientoView from '../components/EquipamientoView';
+
+const Spine2DViewer = React.lazy(() => import('../components/Spine2DViewer'));
 
 const getUnitIcon = (type: string) => {
   const iconUrl = getUnitIconUrl(type);
@@ -181,6 +184,7 @@ const OperativoDetalle = () => {
   }, 0);
 
   const localImage = `/operativos/${op.imageUrl.split('/').pop()}`;
+  const spineConfig = getHeroSpineConfig(op.id);
 
   const hasSkin = Boolean(getHeroSkinMeta(op.id));
 
@@ -392,12 +396,36 @@ const OperativoDetalle = () => {
               </div>
               
               <div className="h-52 sm:h-72 md:h-auto md:aspect-[3/4] relative z-10 mb-4 sm:mb-6 flex justify-center items-center">
-                <img 
-                  src={localImage}
-                  onError={(e) => { e.currentTarget.src = op.imageUrl; }}
-                  alt={op.name} 
-                  className="w-full h-full object-contain filter drop-shadow-[0_0_15px_rgba(0,0,0,0.8)]"
-                />
+                {spineConfig ? (
+                  <Suspense
+                    fallback={
+                      <img
+                        src={localImage}
+                        onError={(e) => { e.currentTarget.src = op.imageUrl; }}
+                        alt={op.name}
+                        className="w-full h-full object-contain filter drop-shadow-[0_0_15px_rgba(0,0,0,0.8)]"
+                      />
+                    }
+                  >
+                    <Spine2DViewer
+                      frameless
+                      skelUrl={spineConfig.skelUrl}
+                      atlasUrl={spineConfig.atlasUrl}
+                      animation={spineConfig.animation}
+                      title={op.name}
+                      fallbackSrc={localImage}
+                      fallbackOnErrorSrc={op.imageUrl}
+                      fallbackClassName="w-full h-full object-contain filter drop-shadow-[0_0_15px_rgba(0,0,0,0.8)]"
+                    />
+                  </Suspense>
+                ) : (
+                  <img 
+                    src={localImage}
+                    onError={(e) => { e.currentTarget.src = op.imageUrl; }}
+                    alt={op.name} 
+                    className="w-full h-full object-contain filter drop-shadow-[0_0_15px_rgba(0,0,0,0.8)]"
+                  />
+                )}
               </div>
 
               {op.stats && (
