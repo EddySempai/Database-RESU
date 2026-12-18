@@ -108,48 +108,134 @@ const VillainsCalculator: React.FC = () => {
           </a>
         </div>
 
-        {/* Villain Selector Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+        {/* Villain Selector Cards — Modern 4-column Tactical Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 mb-6">
           {VILLAINS_DATA.map((v) => {
             const isSel = v.id === villain.id;
-            const ab = isJa ? v.abilityJa : isEn ? v.abilityEn : v.abilityEs;
+            const sk = v.activeSkill;
+            const skName = isJa ? sk.nameJa : isEn ? sk.nameEn : sk.nameEs;
+            const maxSkillRow = v.skills[Math.min(v.maxSkillLevel, v.skills.length) - 1];
+            const maxBuffBadge = (() => {
+              if (!maxSkillRow) return '';
+              if (sk.valueMode === 'flat') {
+                const n = Math.round(maxSkillRow.valuePct * 100).toLocaleString();
+                return isJa ? `+${n}人` : isEn ? `+${n} Troops` : `+${n} Tropas`;
+              }
+              const pct = `${maxSkillRow.valuePct.toFixed(1).replace(/\.0$/, '')}%`;
+              if (v.id === 'krauser') return isJa ? `体力 +${pct}` : isEn ? `HP +${pct}` : `Salud +${pct}`;
+              if (v.id === 'excella') {
+                const pen = sk.secondaryValuesPct?.[v.maxSkillLevel - 1] ?? 5;
+                return isJa ? `進軍 +${pct} · -${pen}%` : isEn ? `March +${pct} · -${pen}%` : `Vel. +${pct} · -${pen}% Pen.`;
+              }
+              return isJa ? `攻撃 +${pct}` : isEn ? `ATK +${pct}` : `ATQ +${pct}`;
+            })();
+
+            const accentBorder = v.isMaster
+              ? isSel
+                ? 'border-amber-400/80 shadow-[0_0_28px_rgba(245,158,11,0.28)]'
+                : 'border-white/[0.08] hover:border-amber-500/45'
+              : isSel
+              ? 'border-red-500/85 shadow-[0_0_28px_rgba(239,68,68,0.28)]'
+              : 'border-white/[0.08] hover:border-red-500/45';
+
             return (
               <motion.button
                 key={v.id}
                 type="button"
                 whileHover={{ y: -3, scale: 1.015 }}
-                whileTap={{ scale: 0.98 }}
+                whileTap={{ scale: 0.985 }}
                 transition={TACTICAL_SPRING}
                 onClick={() => handleSelectVillain(v.id)}
-                className={`relative overflow-hidden p-3.5 rounded-xl border text-left transition-colors cursor-pointer flex items-center gap-3 ${
-                  isSel
-                    ? 'border-red-500 shadow-[0_0_24px_rgba(239,68,68,0.3)]'
-                    : 'bg-neutral-950/70 border-gray-800 hover:border-gray-600'
-                }`}
+                className={`group relative overflow-hidden rounded-2xl border bg-[#09090d] p-4 text-left transition-all cursor-pointer flex flex-col justify-between min-h-[138px] ${accentBorder}`}
               >
+                {/* Background Portrait Backdrop */}
+                <img
+                  src={v.portrait}
+                  alt=""
+                  aria-hidden="true"
+                  className={`pointer-events-none select-none absolute -right-3 -bottom-2 h-[125%] w-auto object-contain transition-all duration-500 ${
+                    isSel
+                      ? 'opacity-40 scale-105 saturate-110'
+                      : 'opacity-20 grayscale-[35%] group-hover:opacity-35 group-hover:scale-105 group-hover:grayscale-0'
+                  }`}
+                />
+                {/* Cinematic Left-to-Right Scrim */}
+                <div
+                  className={`pointer-events-none absolute inset-0 ${
+                    isSel
+                      ? v.isMaster
+                        ? 'bg-gradient-to-r from-[#130d05]/95 via-[#0b0a0e]/85 to-amber-950/20'
+                        : 'bg-gradient-to-r from-[#140709]/95 via-[#0b0a0e]/85 to-red-950/20'
+                      : 'bg-gradient-to-r from-[#09090d]/95 via-[#09090d]/85 to-transparent'
+                  }`}
+                />
+                {/* Animated Top Accent Line when Selected */}
                 {isSel && (
                   <motion.div
                     layoutId="villain-selector-active"
                     transition={TACTICAL_SPRING}
-                    className="absolute inset-0 bg-gradient-to-br from-red-950/75 to-black/90 pointer-events-none"
+                    className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] ${
+                      v.isMaster
+                        ? 'bg-gradient-to-r from-transparent via-amber-400 to-transparent'
+                        : 'bg-gradient-to-r from-transparent via-red-500 to-transparent'
+                    }`}
                   />
                 )}
-                <img
-                  src={v.skillIcon}
-                  alt={v.name}
-                  className="relative z-10 w-12 h-12 rounded-lg object-contain border border-red-500/30 bg-black p-1 shrink-0"
-                />
-                <div className="relative z-10 min-w-0">
+
+                {/* Top Row: Tier Badge + Max Level */}
+                <div className="relative z-10 flex items-center justify-between gap-2 mb-2.5">
                   <div className="flex items-center gap-1.5">
-                    <span className="font-bebas text-xl text-white tracking-wide truncate">{v.name}</span>
-                    {v.isMaster && (
-                      <span className="px-1.5 py-0.2 rounded bg-amber-500/20 border border-amber-500/50 text-[9px] font-mono text-amber-300 uppercase">
-                        Master
+                    {v.isMaster ? (
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/50 text-[9px] font-mono font-bold uppercase tracking-widest text-amber-300">
+                        ★ Master
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-red-500/15 border border-red-500/35 text-[9px] font-mono font-bold uppercase tracking-widest text-red-300">
+                        {isJa ? 'ヴィラン' : isEn ? 'Villain' : 'Villano'}
                       </span>
                     )}
                   </div>
-                  <span className="block text-[11px] font-mono text-gray-400 truncate">
-                    {ab} • Nv. {v.maxLevel} (Skill {v.maxSkillLevel})
+                  <span className="px-2 py-0.5 rounded-md bg-black/65 border border-white/10 font-mono text-[10px] text-gray-300 tabular-nums">
+                    Nv. {v.maxLevel}
+                  </span>
+                </div>
+
+                {/* Middle Row: Skill Icon + Villain Name & Active Skill Name */}
+                <div className="relative z-10 flex items-center gap-3 mb-3">
+                  <img
+                    src={v.skillIcon}
+                    alt={skName}
+                    className={`w-11 h-11 rounded-xl object-contain bg-black/85 p-1 shrink-0 border transition-colors ${
+                      isSel
+                        ? v.isMaster
+                          ? 'border-amber-400/70 shadow-[0_0_12px_rgba(245,158,11,0.3)]'
+                          : 'border-red-400/70 shadow-[0_0_12px_rgba(239,68,68,0.3)]'
+                        : 'border-white/10'
+                    }`}
+                  />
+                  <div className="min-w-0">
+                    <div className="font-bebas text-2xl text-white tracking-wider leading-none truncate">
+                      {v.name}
+                    </div>
+                    <div className="text-[11px] font-inter text-gray-300/90 mt-1 truncate">
+                      {skName}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Bottom Row: Max Effect Pill + Skill Tier */}
+                <div className="relative z-10 flex items-center justify-between gap-2 pt-2 border-t border-white/[0.06]">
+                  <span
+                    className={`font-mono text-[10px] font-bold px-2 py-0.5 rounded-md border ${
+                      v.isMaster
+                        ? 'bg-amber-950/60 border-amber-500/35 text-amber-200'
+                        : 'bg-red-950/55 border-red-500/35 text-red-200'
+                    }`}
+                  >
+                    {maxBuffBadge}
+                  </span>
+                  <span className="font-mono text-[10px] text-gray-400">
+                    Skill 1–{v.maxSkillLevel}
                   </span>
                 </div>
               </motion.button>
