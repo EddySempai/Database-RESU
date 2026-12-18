@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Joyride, STATUS } from 'react-joyride';
+import { Joyride, STATUS, ACTIONS } from 'react-joyride';
 import type { Step, EventData } from 'react-joyride';
 import { HelpCircle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -22,16 +22,23 @@ export const useOnboarding = (tourId: string) => {
 
   const handleJoyrideCallback = (data: EventData) => {
     const { status, type, index, action } = data;
-    
-    // Manage stepIndex for controlled mode
-    if (['step:after', 'error:target_not_found'].includes(type)) {
-      if (action === 'next') setStepIndex(index + 1);
-      if (action === 'prev') setStepIndex(index - 1);
+
+    // Close immediately when user clicks the X button, presses Escape, finishes, or skips
+    if (
+      action === ACTIONS.CLOSE ||
+      type === 'tour:end' ||
+      ([STATUS.FINISHED, STATUS.SKIPPED] as string[]).includes(status)
+    ) {
+      setRun(false);
+      setStepIndex(0);
+      localStorage.setItem(`tour_${tourId}_completed`, 'true');
+      return;
     }
 
-    if (([STATUS.FINISHED, STATUS.SKIPPED] as string[]).includes(status)) {
-      setRun(false);
-      localStorage.setItem(`tour_${tourId}_completed`, 'true');
+    // Manage stepIndex for controlled mode
+    if (['step:after', 'error:target_not_found'].includes(type)) {
+      if (action === ACTIONS.NEXT || action === 'next') setStepIndex(index + 1);
+      if (action === ACTIONS.PREV || action === 'prev') setStepIndex(Math.max(0, index - 1));
     }
   };
 
