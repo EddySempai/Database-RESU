@@ -242,21 +242,25 @@ const SpeedupPillInput: React.FC<{
   const style = SPEEDUP_RARITY_STYLES[rarity];
   return (
     <label
-      className={`flex items-center gap-2 border rounded-lg px-2.5 py-2 cursor-text transition-all ${style.card}`}
+      className={`flex flex-col gap-1.5 border rounded-lg px-2.5 py-2 cursor-text transition-all min-w-0 ${style.card}`}
     >
-      <img
-        src={iconSrc}
-        alt={label}
-        className={`w-7 h-7 object-contain shrink-0 ${style.glow}`}
-      />
-      <span className={`font-mono text-[11px] font-bold shrink-0 w-6 ${style.badge}`}>{label}</span>
+      <div className="flex items-center justify-between gap-1.5">
+        <img
+          src={iconSrc}
+          alt={label}
+          className={`w-6 h-6 object-contain shrink-0 ${style.glow}`}
+        />
+        <span className={`font-mono text-[11px] font-bold uppercase tracking-wider ${style.badge}`}>
+          {label}
+        </span>
+      </div>
       <input
         type="number"
         min="0"
         value={value || ''}
         onChange={(e) => onChange(Math.max(0, parseInt(e.target.value, 10) || 0))}
         placeholder="0"
-        className={`w-full bg-transparent text-right font-mono text-xs font-bold outline-none ${style.input}`}
+        className={`w-full min-w-0 bg-black/45 border border-white/[0.06] rounded px-2 py-1 text-right font-mono text-sm font-bold tabular-nums outline-none focus:border-white/25 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${style.input}`}
       />
     </label>
   );
@@ -850,7 +854,7 @@ const EventPointsCalculator: React.FC = () => {
           </h2>
         </div>
 
-        <div className="inline-flex rounded-xl bg-[#0a0a0e] border border-white/[0.08] p-1 self-start sm:self-auto">
+        <div className="relative isolate inline-flex rounded-xl bg-[#0a0a0e] border border-white/[0.1] p-1 self-start sm:self-auto shadow-inner">
           <button
             type="button"
             onClick={() => {
@@ -858,17 +862,20 @@ const EventPointsCalculator: React.FC = () => {
               setEventMode('as');
             }}
             className={`relative px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider cursor-pointer transition-colors ${
-              eventMode === 'as' ? 'text-white font-semibold' : 'text-gray-400 hover:text-white'
+              eventMode === 'as' ? 'text-white font-bold' : 'text-gray-400 hover:text-white'
             }`}
           >
             {eventMode === 'as' && (
               <motion.span
                 layoutId="event-mode-pill"
                 transition={TACTICAL_SPRING}
-                className="absolute inset-0 rounded-lg bg-blood-red -z-10"
+                className="absolute inset-0 rounded-lg bg-blood-red border border-red-400/50 shadow-[0_0_16px_rgba(220,38,38,0.45)] z-0"
               />
             )}
-            <span className="relative z-10">AS · 7 Días</span>
+            <span className="relative z-10 inline-flex items-center gap-1.5">
+              {eventMode === 'as' && <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />}
+              AS · 7 Días
+            </span>
           </button>
           <button
             type="button"
@@ -880,17 +887,20 @@ const EventPointsCalculator: React.FC = () => {
               }
             }}
             className={`relative px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider cursor-pointer transition-colors ${
-              eventMode === 'svs' ? 'text-white font-semibold' : 'text-gray-400 hover:text-white'
+              eventMode === 'svs' ? 'text-white font-bold' : 'text-gray-400 hover:text-white'
             }`}
           >
             {eventMode === 'svs' && (
               <motion.span
                 layoutId="event-mode-pill"
                 transition={TACTICAL_SPRING}
-                className="absolute inset-0 rounded-lg bg-amber-600 -z-10"
+                className="absolute inset-0 rounded-lg bg-amber-600 border border-amber-300/60 shadow-[0_0_16px_rgba(245,158,11,0.45)] z-0"
               />
             )}
-            <span className="relative z-10">SvS · 5 Días</span>
+            <span className="relative z-10 inline-flex items-center gap-1.5">
+              {eventMode === 'svs' && <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />}
+              SvS · 5 Días
+            </span>
           </button>
         </div>
       </div>
