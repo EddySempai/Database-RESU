@@ -86,7 +86,7 @@ export const VILLAINS_DATA: VillainProfile[] = [
     "maxLevel": 70,
     "maxSkillLevel": 7,
     "skillIcon": "/icons/skill/Icon_VillainSkill_101.webp",
-    "portrait": "/portraits/PortraitBust_JACK_L01.webp",
+    "portrait": "/operativos/character-JackKrauser-visual.webp",
     "levels": [
       {
         "level": 1,
@@ -937,7 +937,7 @@ export const VILLAINS_DATA: VillainProfile[] = [
     "maxLevel": 80,
     "maxSkillLevel": 8,
     "skillIcon": "/icons/skill/Icon_VillainSkill_102.webp",
-    "portrait": "/portraits/PortraitBust_EXCELLA_L01.webp",
+    "portrait": "/operativos/character-ExcellaGionne-visual.webp",
     "levels": [
       {
         "level": 1,
@@ -1897,7 +1897,7 @@ export const VILLAINS_DATA: VillainProfile[] = [
     "maxLevel": 100,
     "maxSkillLevel": 10,
     "skillIcon": "/icons/skill/Icon_VillainSkill_103.webp",
-    "portrait": "/portraits/PortraitBust_ALBERT_L01.webp",
+    "portrait": "/operativos/character-AlbertWesker-visual.webp",
     "levels": [
       {
         "level": 1,
@@ -3077,7 +3077,7 @@ export const VILLAINS_DATA: VillainProfile[] = [
     "maxLevel": 100,
     "maxSkillLevel": 10,
     "skillIcon": "/icons/skill/Icon_VillainSkill_104.webp",
-    "portrait": "/portraits/PortraitBust_HUNK_L01.webp",
+    "portrait": "/operativos/character-HUNK-visual.webp",
     "levels": [
       {
         "level": 1,

@@ -148,15 +148,15 @@ const VillainsCalculator: React.FC = () => {
                 onClick={() => handleSelectVillain(v.id)}
                 className={`group relative overflow-hidden rounded-2xl border bg-[#09090d] p-4 text-left transition-all cursor-pointer flex flex-col justify-between min-h-[138px] ${accentBorder}`}
               >
-                {/* Background Portrait Backdrop */}
+                {/* Background Transparent Character Render (No Square Box) */}
                 <img
                   src={v.portrait}
                   alt=""
                   aria-hidden="true"
-                  className={`pointer-events-none select-none absolute -right-3 -bottom-2 h-[125%] w-auto object-contain transition-all duration-500 ${
+                  className={`pointer-events-none select-none absolute top-0 -right-3 h-[215%] w-auto object-contain object-top transition-all duration-500 ${
                     isSel
-                      ? 'opacity-40 scale-105 saturate-110'
-                      : 'opacity-20 grayscale-[35%] group-hover:opacity-35 group-hover:scale-105 group-hover:grayscale-0'
+                      ? 'opacity-50 scale-105 saturate-110'
+                      : 'opacity-28 grayscale-[25%] group-hover:opacity-45 group-hover:scale-105 group-hover:grayscale-0'
                   }`}
                 />
                 {/* Cinematic Left-to-Right Scrim */}
