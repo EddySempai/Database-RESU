@@ -180,6 +180,85 @@ const VillainsCalculator: React.FC = () => {
             </div>
           </div>
 
+          {/* Active Skill Official Description Card */}
+          {(() => {
+            const sk = villain.activeSkill;
+            const isEn = i18n.language?.startsWith('en');
+            const isJa = i18n.language?.startsWith('ja');
+            const skName = isJa ? sk.nameJa : isEn ? sk.nameEn : sk.nameEs;
+            const skFlavor = isJa ? sk.flavorJa : isEn ? sk.flavorEn : sk.flavorEs;
+            const skTpl = isJa ? sk.effectJa : isEn ? sk.effectEn : sk.effectEs;
+            const durText = isJa ? `${sk.durationHours}時間` : isEn ? `${sk.durationHours}h` : `${sk.durationHours} horas`;
+            const cdText = isJa ? `${sk.cooldownHours}時間` : isEn ? `${sk.cooldownHours}h` : `${sk.cooldownHours}h`;
+
+            const formatPrimary = (row: { valuePct: number }) =>
+              sk.valueMode === 'flat'
+                ? `+${Math.round(row.valuePct * 100).toLocaleString()}`
+                : `${row.valuePct.toFixed(1).replace(/\.0$/, '')}%`;
+
+            const firstSk = villain.skills[0];
+            const maxSk = villain.skills[Math.min(villain.maxSkillLevel, villain.skills.length) - 1];
+            const v1Text = tgtSkill
+              ? formatPrimary(tgtSkill)
+              : firstSk && maxSk
+              ? `${formatPrimary(firstSk)}–${formatPrimary(maxSk)}`
+              : '';
+
+            let v2Text = '';
+            if (sk.secondaryValuesPct && sk.secondaryValuesPct.length > 0) {
+              if (tgtSkill && targetSkillLvl >= 1) {
+                const sVal = sk.secondaryValuesPct[Math.min(targetSkillLvl - 1, sk.secondaryValuesPct.length - 1)];
+                v2Text = `${sVal.toFixed(1).replace(/\.0$/, '')}%`;
+              } else {
+                const sMin = sk.secondaryValuesPct[0];
+                const sMax = sk.secondaryValuesPct[Math.min(villain.maxSkillLevel - 1, sk.secondaryValuesPct.length - 1)];
+                v2Text = `${sMin.toFixed(1).replace(/\.0$/, '')}%–${sMax.toFixed(1).replace(/\.0$/, '')}%`;
+              }
+            }
+
+            const resolvedEffect = skTpl
+              .replace('{dur}', durText)
+              .replace('{v1}', v1Text)
+              .replace('{v2}', v2Text);
+
+            return (
+              <div className="mb-4 p-3.5 rounded-xl bg-gradient-to-r from-red-950/35 via-neutral-950/90 to-neutral-950/90 border border-red-500/25 flex flex-col sm:flex-row sm:items-center gap-3.5">
+                <img
+                  src={villain.skillIcon}
+                  alt={skName}
+                  className="w-12 h-12 rounded-lg object-contain border border-red-500/40 bg-black/80 p-1 shrink-0"
+                />
+                <div className="min-w-0 flex-1 space-y-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="px-1.5 py-0.5 rounded bg-red-500/20 border border-red-500/40 font-mono text-[10px] uppercase tracking-wider text-red-300 font-bold">
+                      {isJa ? 'アクティブスキル' : isEn ? 'Active Skill' : 'Habilidad Activa'}
+                    </span>
+                    <span className="font-bebas text-lg sm:text-xl text-white tracking-wider leading-none">
+                      {skName}
+                    </span>
+                    <span className="px-2 py-0.5 rounded bg-black/60 border border-white/10 font-mono text-[10px] text-emerald-300">
+                      {isJa ? `持続 ${durText}` : isEn ? `Duration ${durText}` : `Duración: ${durText}`}
+                    </span>
+                    <span className="px-2 py-0.5 rounded bg-black/60 border border-white/10 font-mono text-[10px] text-amber-300">
+                      {isJa ? `CD ${cdText}` : isEn ? `Cooldown ${cdText}` : `Enfriamiento: ${cdText}`}
+                    </span>
+                    <span className="px-2 py-0.5 rounded bg-red-950/60 border border-red-500/30 font-mono text-[10px] text-red-200 font-semibold">
+                      {tgtSkill
+                        ? `Nv. ${targetSkillLvl} / ${villain.maxSkillLevel}`
+                        : `Nv. 1–${villain.maxSkillLevel}`}
+                    </span>
+                  </div>
+                  <p className="text-xs text-gray-200 font-inter leading-relaxed">
+                    {resolvedEffect}
+                  </p>
+                  <p className="text-[11px] text-gray-500 font-inter italic">
+                    {skFlavor}
+                  </p>
+                </div>
+              </div>
+            );
+          })()}
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="bg-neutral-950 border border-gray-800 rounded-lg p-3">
               <div className="flex justify-between text-xs font-mono mb-1.5">
@@ -219,7 +298,14 @@ const VillainsCalculator: React.FC = () => {
               />
               <div className="flex justify-between text-[10px] font-mono text-red-300/80 mt-1">
                 <span>ATK +{tgtRow?.attackPct.toFixed(2)}%</span>
-                <span>Skill Nv. {targetSkillLvl} {tgtSkill ? `(+${tgtSkill.valuePct.toFixed(1)}%)` : ''}</span>
+                <span>
+                  Skill Nv. {targetSkillLvl}{' '}
+                  {tgtSkill
+                    ? villain.activeSkill.valueMode === 'flat'
+                      ? `(+${Math.round(tgtSkill.valuePct * 100).toLocaleString()})`
+                      : `(+${tgtSkill.valuePct.toFixed(1)}%)`
+                    : ''}
+                </span>
               </div>
             </div>
           </div>

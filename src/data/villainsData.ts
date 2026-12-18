@@ -19,12 +19,31 @@ export interface VillainSkillRow {
   bp: number;
 }
 
+export interface VillainActiveSkillInfo {
+  nameEs: string;
+  nameEn: string;
+  nameJa: string;
+  flavorEs: string;
+  flavorEn: string;
+  flavorJa: string;
+  /** Template with {dur}, {v1}, and optional {v2} */
+  effectEs: string;
+  effectEn: string;
+  effectJa: string;
+  durationHours: number;
+  cooldownHours: number;
+  valueMode: 'pct' | 'flat';
+  /** Optional secondary percentage values per skill level (1-indexed via index = level - 1) */
+  secondaryValuesPct?: number[];
+}
+
 export interface VillainProfile {
   id: 'krauser' | 'excella' | 'wesker' | 'hunk';
   name: string;
   abilityEs: string;
   abilityEn: string;
   abilityJa: string;
+  activeSkill: VillainActiveSkillInfo;
   isMaster: boolean;
   maxLevel: number;
   maxSkillLevel: number;
@@ -49,6 +68,20 @@ export const VILLAINS_DATA: VillainProfile[] = [
     "abilityEs": "Orden de Eliminación",
     "abilityEn": "Kill Order",
     "abilityJa": "殺害指令",
+    "activeSkill": {
+      "nameEs": "Poder del cuerpo sagrado",
+      "nameEn": "Mutated Power",
+      "nameJa": "聖体の力",
+      "flavorEs": "Resiste en el campo de batalla con una fortaleza que supera los límites humanos.",
+      "flavorEn": "Stands firm on the battlefield with his superhuman resilience.",
+      "flavorJa": "人間の限界を超えた強靭な肉体で、過酷な戦いを生き抜く。",
+      "effectEs": "Incrementa la Salud de las unidades en {v1} durante {dur}.",
+      "effectEn": "Increases squad HP by {v1} for {dur}.",
+      "effectJa": "{dur}の間、部隊体力が{v1}上昇する。",
+      "durationHours": 2,
+      "cooldownHours": 20,
+      "valueMode": "pct"
+    },
     "isMaster": false,
     "maxLevel": 70,
     "maxSkillLevel": 7,
@@ -885,6 +918,21 @@ export const VILLAINS_DATA: VillainProfile[] = [
     "abilityEs": "Ambición Fría",
     "abilityEn": "Cold-hearted Ambitions",
     "abilityJa": "冷酷な野心",
+    "activeSkill": {
+      "nameEs": "Mando de la reina",
+      "nameEn": "Queen's Command",
+      "nameJa": "クイーンの采配",
+      "flavorEs": "Calcula los movimientos aliados y las amenazas enemigas para tomar el control del campo de batalla.",
+      "flavorEn": "Calculates ally movements and enemy threat levels to take control of the battlefield.",
+      "flavorJa": "味方の動きと敵の脅威を見極め、戦場の主導権を握る。",
+      "effectEs": "Durante {dur}, la velocidad de despliegue de las unidades aumenta un {v1} y el poder de penetración de todas las tropas enemigas disminuye un {v2}.",
+      "effectEn": "Increases the Marching Speed of ally squads by {v1} and reduces the Penetration of all enemy troops by {v2} for {dur}.",
+      "effectJa": "{dur}の間、部隊の進軍速度が{v1}上昇し、敵の全兵士の殺傷力が{v2}減少する。",
+      "durationHours": 2,
+      "cooldownHours": 20,
+      "valueMode": "pct",
+      "secondaryValuesPct": [1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.0, 5.0]
+    },
     "isMaster": false,
     "maxLevel": 80,
     "maxSkillLevel": 8,
@@ -1831,6 +1879,20 @@ export const VILLAINS_DATA: VillainProfile[] = [
     "abilityEs": "Gambito",
     "abilityEn": "Gambit",
     "abilityJa": "先手必勝の策",
+    "activeSkill": {
+      "nameEs": "Jaque mate",
+      "nameEn": "Checkmate",
+      "nameJa": "チェックメイト",
+      "flavorEs": "Moviliza las tropas disponibles para cumplir el objetivo y lidera las unidades con mano firme.",
+      "flavorEn": "Mobilizes all available troops for the sake of nefarious purposes, and leads the squad to battle with unflinching orders.",
+      "flavorJa": "目的の達成に向けて兵士を動員し、揺るぎない指揮で部隊を率いる。",
+      "effectEs": "Durante {dur}, la Capacidad de unidades desplegadas aumenta en {v1} tropas.",
+      "effectEn": "Increases the Squad Deployment Capacity by {v1} troops for {dur}.",
+      "effectJa": "{dur}の間、出撃部隊収容人数が{v1}人上昇する。",
+      "durationHours": 2,
+      "cooldownHours": 20,
+      "valueMode": "flat"
+    },
     "isMaster": true,
     "maxLevel": 100,
     "maxSkillLevel": 10,
@@ -2997,6 +3059,20 @@ export const VILLAINS_DATA: VillainProfile[] = [
     "abilityEs": "El 4.º Superviviente (La Parca)",
     "abilityEn": "The 4th Survivor (Grim Reaper)",
     "abilityJa": "第4の生存者（死神）",
+    "activeSkill": {
+      "nameEs": "Halcón Nocturno",
+      "nameEn": "Nighthawk",
+      "nameJa": "ナイトホーク",
+      "flavorEs": "Neutraliza a los enemigos con el apoyo de fuego de un helicóptero.",
+      "flavorEn": "Suppresses the enemy with support fire from a helicopter.",
+      "flavorJa": "ヘリコプターの攻撃支援を受けて敵を制圧する。",
+      "effectEs": "Incrementa el poder de ataque de las unidades en {v1} durante {dur}.",
+      "effectEn": "Increases squad Attack by {v1} for {dur}.",
+      "effectJa": "{dur}の間、部隊攻撃力が{v1}増加する。",
+      "durationHours": 2,
+      "cooldownHours": 20,
+      "valueMode": "pct"
+    },
     "isMaster": true,
     "maxLevel": 100,
     "maxSkillLevel": 10,
