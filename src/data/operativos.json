@@ -25,7 +25,7 @@
       {
         "type": "Exploración",
         "name": "Lanzacohetes",
-        "description": "Dispara un lanzacohetes que inflige daño equivalente al {0} del poder de ataque al objetivo impactado y lo aturde durante 2 segundos. Además, causa {1} de daño explosivo a los enemigos cercanos.",
+        "description": "Dispara un lanzacohetes que inflige daño equivalente al 500%–951% del poder de ataque al objetivo impactado y lo aturde durante 2 segundos. Además, causa 860%–1635% de daño explosivo a los enemigos cercanos.",
         "iconUrl": "/icons/skill/Icon_Skill_113000.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -33,7 +33,7 @@
       {
         "type": "Campo",
         "name": "Disparo al punto débil",
-        "description": "El daño que infligen a los enemigos las unidades aliadas que incluyen a este héroe aumenta {0} en combate.",
+        "description": "El daño que infligen a los enemigos las unidades aliadas que incluyen a este héroe aumenta 5%–25% en combate.",
         "iconUrl": "/icons/skill/Disparo al punto debil (leon).webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -41,7 +41,7 @@
       {
         "type": "Exploración",
         "name": "Patada giratoria",
-        "description": "Cada 10 segundos, da una patada a un enemigo cercano, lo empuja e inflige {0} de daño de ataque. Los objetivos golpeados por la patada giratoria quedan aturdidos durante 2 segundos.",
+        "description": "Cada 10 segundos, da una patada a un enemigo cercano, lo empuja e inflige 200%–380% de daño de ataque. Los objetivos golpeados por la patada giratoria quedan aturdidos durante 2 segundos.",
         "iconUrl": "/icons/skill/Icon_Skill_123000.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -49,7 +49,7 @@
       {
         "type": "Campo",
         "name": "Mente tranquila",
-        "description": "El ataque de las unidades aliadas que incluyen a este héroe aumenta {0} en combate.",
+        "description": "El ataque de las unidades aliadas que incluyen a este héroe aumenta 5%–25% en combate.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_223000.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -57,7 +57,7 @@
       {
         "type": "Exploración",
         "name": "Disparo penetrante",
-        "description": "Cada 20 segundos, saca el Lightning Hawk y dispara en línea recta, infligiendo daño equivalente al {0} del poder de ataque y aturdiendo a los enemigos durante 2 segundos.",
+        "description": "Cada 20 segundos, saca el Lightning Hawk y dispara en línea recta, infligiendo daño equivalente al 800%–1520% del poder de ataque y aturdiendo a los enemigos durante 2 segundos.",
         "iconUrl": "/icons/skill/Icon_Skill_133000.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -65,7 +65,7 @@
       {
         "type": "Campo",
         "name": "Experto en artes marciales",
-        "description": "Cada 2 turnos, los defensores aliados de la unidad con este héroe tienen {0} de probabilidad de aturdir al tipo de tropa objetivo durante 1 turno. (Máx. 3 intentos de aturdimiento por objetivo cada turno).",
+        "description": "Cada 2 turnos, los defensores aliados de la unidad con este héroe tienen 4%–20% de probabilidad de aturdir al tipo de tropa objetivo durante 1 turno. (Máx. 3 intentos de aturdimiento por objetivo cada turno).",
         "iconUrl": "/icons/skill/Icon_Field_Skill_233000.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -73,7 +73,7 @@
       {
         "type": "Exploración",
         "name": "Traje de combate mejorado",
-        "description": "Reduce el daño que Leon recibe de los enemigos en {0}",
+        "description": "Reduce el daño que Leon recibe de los enemigos en 5%–25%",
         "iconUrl": "/icons/skill/Icon_Skill_143000.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -81,7 +81,7 @@
       {
         "type": "Campo",
         "name": "Máximo poder",
-        "description": "Cuando este héroe es líder de concentración, el ataque de las unidades aliadas aumenta {0} en combates de concentración.",
+        "description": "Cuando este héroe es líder de concentración, el ataque de las unidades aliadas aumenta 5%–25% en combates de concentración.",
         "iconUrl": "/icons/skill/Icon_Skill_243000.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -89,7 +89,7 @@
       {
         "type": "Campo",
         "name": "Experto en combate",
-        "description": "Independientemente de si Leon S. Kennedy se despliega o no, la penetración y la salud de las unidades aliadas aumentan {0} en combate.",
+        "description": "Independientemente de si Leon S. Kennedy se despliega o no, la penetración y la salud de las unidades aliadas aumentan 2.5%–15% en combate.",
         "iconUrl": "/icons/skill/Icon_Vip_Skill_02.webp",
         "isArmaEspecial": false,
         "isVipSkill": true
@@ -131,7 +131,7 @@
       {
         "type": "Exploración",
         "name": "Ráfaga de minigun",
-        "description": "Dispara 60 balas de minigun en línea recta. Cada bala que impacta inflige daño equivalente al {0} del poder de ataque.",
+        "description": "Dispara 60 balas de minigun en línea recta. Cada bala que impacta inflige daño equivalente al 20%–39% del poder de ataque.",
         "iconUrl": "/icons/skill/Icon_Skill_113001.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -139,7 +139,7 @@
       {
         "type": "Campo",
         "name": "Fuego de supresión",
-        "description": "Cada 2 turnos, los atacantes aliados de la unidad con este héroe tienen {0} de probabilidad de aturdir al tipo de tropa objetivo durante 1 turno. (Máx. 3 intentos de aturdimiento por objetivo cada turno).",
+        "description": "Cada 2 turnos, los atacantes aliados de la unidad con este héroe tienen 4%–20% de probabilidad de aturdir al tipo de tropa objetivo durante 1 turno. (Máx. 3 intentos de aturdimiento por objetivo cada turno).",
         "iconUrl": "/icons/skill/Fuego de supresion (claire).webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -147,7 +147,7 @@
       {
         "type": "Exploración",
         "name": "Disparo eléctrico",
-        "description": "Cada 20 segundos, utiliza el lanzadescargas para infligir daño equivalente al {0} del poder de ataque a 1 enemigo y lo aturde durante 3 segundos. Tras 3 segundos, el objetivo aturdido explota, infligiendo {1} de daño en el área cercana.",
+        "description": "Cada 20 segundos, utiliza el lanzadescargas para infligir daño equivalente al 100%–190% del poder de ataque a 1 enemigo y lo aturde durante 3 segundos. Tras 3 segundos, el objetivo aturdido explota, infligiendo 415%–789% de daño en el área cercana.",
         "iconUrl": "/icons/skill/Icon_Skill_123001.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -155,7 +155,7 @@
       {
         "type": "Campo",
         "name": "Impacto Crítico",
-        "description": "En combate, las unidades aliadas que incluyen a este héroe tienen un 50% de probabilidad de aumentar {0} el daño infligido a los enemigos.",
+        "description": "En combate, las unidades aliadas que incluyen a este héroe tienen un 50% de probabilidad de aumentar 10%–50% el daño infligido a los enemigos.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_223001.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -163,7 +163,7 @@
       {
         "type": "Exploración",
         "name": "Determinación Férrea",
-        "description": "Cuando Claire realiza un ataque común, su poder de ataque aumenta en {0} durante 3 segundos. Este efecto puede acumularse hasta 12 veces.",
+        "description": "Cuando Claire realiza un ataque común, su poder de ataque aumenta en 1.5%–3.2% durante 3 segundos. Este efecto puede acumularse hasta 12 veces.",
         "iconUrl": "/icons/skill/Icon_Skill_133001.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -171,7 +171,7 @@
       {
         "type": "Campo",
         "name": "Linaje Redfield",
-        "description": "El daño que infligen a los enemigos las unidades aliadas que incluyen a este héroe aumenta {0} en combate.",
+        "description": "El daño que infligen a los enemigos las unidades aliadas que incluyen a este héroe aumenta 5%–25% en combate.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_233001.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -179,7 +179,7 @@
       {
         "type": "Exploración",
         "name": "Modificación de potencia",
-        "description": "Los héroes aliados que combaten junto a Claire infligen {0} más de daño a los enemigos.",
+        "description": "Los héroes aliados que combaten junto a Claire infligen 5%–25% más de daño a los enemigos.",
         "iconUrl": "/icons/skill/Icon_Skill_143001.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -187,7 +187,7 @@
       {
         "type": "Campo",
         "name": "Valentía",
-        "description": "Cuando este héroe es líder de concentración, la defensa de las unidades aliadas aumenta {0} en combates de concentración.",
+        "description": "Cuando este héroe es líder de concentración, la defensa de las unidades aliadas aumenta 5%–25% en combates de concentración.",
         "iconUrl": "/icons/skill/Icon_Skill_243001.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -237,7 +237,7 @@
       {
         "type": "Campo",
         "name": "Tiro técnico",
-        "description": "Cada 2 turnos, los rangers aliados de la unidad con este héroe tienen {0} de probabilidad de aturdir al tipo de tropa objetivo durante 1 turno. (Máx. 3 intentos de aturdimiento por objetivo cada turno).",
+        "description": "Cada 2 turnos, los rangers aliados de la unidad con este héroe tienen 4%–20% de probabilidad de aturdir al tipo de tropa objetivo durante 1 turno. (Máx. 3 intentos de aturdimiento por objetivo cada turno).",
         "iconUrl": "/icons/skill/Icon_Field_Skill_213004.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -245,7 +245,7 @@
       {
         "type": "Exploración",
         "name": "Lanzagranadas",
-        "description": "Cada 12 segundos dispara un lanzagranadas que inflige daño equivalente al {0} del poder de ataque a enemigos dentro de un área circular. Los enemigos alcanzados quedan quemados, recibiendo daño continuo por quemadura equivalente al {1} del poder de ataque por segundo. (Durante 5 segundos)",
+        "description": "Cada 12 segundos dispara un lanzagranadas que inflige daño equivalente al 65%–124% del poder de ataque a enemigos dentro de un área circular. Los enemigos alcanzados quedan quemados, recibiendo daño continuo por quemadura equivalente al 65%–124% del poder de ataque por segundo. (Durante 5 segundos)",
         "iconUrl": "/icons/skill/Icon_Skill_123004.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -253,7 +253,7 @@
       {
         "type": "Campo",
         "name": "Experto en explosivos",
-        "description": "El ataque de las unidades aliadas que incluyen a este héroe aumenta {0} en combate.",
+        "description": "El ataque de las unidades aliadas que incluyen a este héroe aumenta 5%–25% en combate.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_223004.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -277,7 +277,7 @@
       {
         "type": "Exploración",
         "name": "Cilindro modificado",
-        "description": "Aumenta el daño que Jill inflige a los enemigos en {0}.",
+        "description": "Aumenta el daño que Jill inflige a los enemigos en 5%–25%.",
         "iconUrl": "/icons/skill/Icon_Skill_143004.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -285,7 +285,7 @@
       {
         "type": "Campo",
         "name": "Fuego concentrado",
-        "description": "Cuando este héroe es líder de concentración, la penetración de las unidades aliadas aumenta {0} en combates de concentración.",
+        "description": "Cuando este héroe es líder de concentración, la penetración de las unidades aliadas aumenta 5%–25% en combates de concentración.",
         "iconUrl": "/icons/skill/Icon_Skill_243004.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -293,7 +293,7 @@
       {
         "type": "Campo",
         "name": "Súper policía",
-        "description": "Independientemente de si Jill es desplegada o no, el ataque y la defensa de las unidades aliadas aumentan {0} en combate.",
+        "description": "Independientemente de si Jill es desplegada o no, el ataque y la defensa de las unidades aliadas aumentan 1.5%–10% en combate.",
         "iconUrl": "/icons/skill/Icon_Vip_Skill_01.webp",
         "isArmaEspecial": false,
         "isVipSkill": true
@@ -335,7 +335,7 @@
       {
         "type": "Exploración",
         "name": "Granada de mano mejorada",
-        "description": "Lanza una granada de mano mejorada que inflige daño equivalente al {0} del poder de ataque a los enemigos dentro de un radio circular.",
+        "description": "Lanza una granada de mano mejorada que inflige daño equivalente al 400%–761% del poder de ataque a los enemigos dentro de un radio circular.",
         "iconUrl": "/icons/skill/Icon_Skill_113002.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -343,7 +343,7 @@
       {
         "type": "Campo",
         "name": "Granada cegadora",
-        "description": "Cada 2 turnos, los defensores aliados de la unidad con este héroe tienen {0} de probabilidad de aturdir al tipo de tropa objetivo durante 1 turno. (Máx. 3 intentos de aturdimiento por objetivo cada turno).",
+        "description": "Cada 2 turnos, los defensores aliados de la unidad con este héroe tienen 4%–20% de probabilidad de aturdir al tipo de tropa objetivo durante 1 turno. (Máx. 3 intentos de aturdimiento por objetivo cada turno).",
         "iconUrl": "/icons/skill/Granada cegadora (carlos).webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -351,7 +351,7 @@
       {
         "type": "Exploración",
         "name": "Chaleco antibalas",
-        "description": "Si Carlos no recibe daño durante 3 segundos, obtiene un escudo que absorbe daño equivalente al {0} de su salud máxima.",
+        "description": "Si Carlos no recibe daño durante 3 segundos, obtiene un escudo que absorbe daño equivalente al 25%–47.5% de su salud máxima.",
         "iconUrl": "/icons/skill/Icon_Skill_123002.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -359,7 +359,7 @@
       {
         "type": "Campo",
         "name": "Comando estratégico",
-        "description": "La defensa de las unidades aliadas que incluyen a este héroe aumenta {0} en combate.",
+        "description": "La defensa de las unidades aliadas que incluyen a este héroe aumenta 5%–25% en combate.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_223002.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -367,7 +367,7 @@
       {
         "type": "Exploración",
         "name": "Municiones reforzadas",
-        "description": "Cada 5 ataques normales, el daño del ataque normal contra 1 enemigo aumenta en {0} e ignora su defensa.",
+        "description": "Cada 5 ataques normales, el daño del ataque normal contra 1 enemigo aumenta en 100%–190% e ignora su defensa.",
         "iconUrl": "/icons/skill/Icon_Skill_133002.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -375,7 +375,7 @@
       {
         "type": "Campo",
         "name": "Mercenario veterano",
-        "description": "El daño que infligen a los enemigos las unidades aliadas que incluyen a este héroe aumenta {0} en combate.",
+        "description": "El daño que infligen a los enemigos las unidades aliadas que incluyen a este héroe aumenta 5%–25% en combate.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_233002.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -383,7 +383,7 @@
       {
         "type": "Exploración",
         "name": "Blindaje mejorado",
-        "description": "Aumenta el poder de defensa de Carlos en {0}.",
+        "description": "Aumenta el poder de defensa de Carlos en 5%–25%.",
         "iconUrl": "/icons/skill/Icon_Skill_143002.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -391,7 +391,7 @@
       {
         "type": "Campo",
         "name": "Combatiente experimentado",
-        "description": "Cuando este héroe es líder de guarnición, el ataque de las unidades aliadas aumenta {0} en combates defensivos.",
+        "description": "Cuando este héroe es líder de guarnición, el ataque de las unidades aliadas aumenta 5%–25% en combates defensivos.",
         "iconUrl": "/icons/skill/Icon_Skill_243002.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -433,7 +433,7 @@
       {
         "type": "Exploración",
         "name": "Dispositivo de señuelo",
-        "description": "Ada lanza un señuelo que atrae a los infectados dentro de un área circular durante 3 segundos, para luego detonar causando daño equivalente al {0} del poder de ataque.",
+        "description": "Ada lanza un señuelo que atrae a los infectados dentro de un área circular durante 3 segundos, para luego detonar causando daño equivalente al 480%–913% del poder de ataque.",
         "iconUrl": "/icons/skill/Icon_Skill_113003.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -441,7 +441,7 @@
       {
         "type": "Campo",
         "name": "Terreno favorable",
-        "description": "En combate, la defensa de las unidades aliadas que incluyen a este héroe aumenta {0} y su salud aumenta {1}.",
+        "description": "En combate, la defensa de las unidades aliadas que incluyen a este héroe aumenta 2%–10% y su salud aumenta 2%–10%.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_213003.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -449,7 +449,7 @@
       {
         "type": "Exploración",
         "name": "Escaneo EMF",
-        "description": "Recoge Información cada 1 segundo. Por cada 1 Información recogida, su poder de ataque aumenta en{0}. (Máximo 20 veces)",
+        "description": "Recoge Información cada 1 segundo. Por cada 1 Información recogida, su poder de ataque aumenta en1%–5%. (Máximo 20 veces)",
         "iconUrl": "/icons/skill/Icon_Skill_123003.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -457,7 +457,7 @@
       {
         "type": "Campo",
         "name": "Uso de la información",
-        "description": "Los recursos consumidos en construcción se reducen en {0} y la velocidad de mejoras de edificios aumenta en {1}.",
+        "description": "Los recursos consumidos en construcción se reducen en 3%–15% y la velocidad de mejoras de edificios aumenta en 3%–15%.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_223003.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -465,7 +465,7 @@
       {
         "type": "Exploración",
         "name": "Visualizador EMF",
-        "description": "Al inicio del combate, analiza el entorno y aumenta el efecto de los objetos colocados en {0}.",
+        "description": "Al inicio del combate, analiza el entorno y aumenta el efecto de los objetos colocados en 15%–150%.",
         "iconUrl": "/icons/skill/Icon_Skill_133003.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -473,7 +473,7 @@
       {
         "type": "Campo",
         "name": "Mente Maestra",
-        "description": "El daño que infligen a los enemigos las unidades aliadas que incluyen a este héroe aumenta {0} en combate.",
+        "description": "El daño que infligen a los enemigos las unidades aliadas que incluyen a este héroe aumenta 5%–25% en combate.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_233003.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -481,7 +481,7 @@
       {
         "type": "Exploración",
         "name": "Objeto raro y preciado",
-        "description": "Aumenta el poder de ataque de todos los aliados en {0}, y el poder de defensa en {1}.",
+        "description": "Aumenta el poder de ataque de todos los aliados en 2.5%–12.5%, y el poder de defensa en 2.5%–12.5%.",
         "iconUrl": "/icons/skill/Icon_Skill_143003.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -489,7 +489,7 @@
       {
         "type": "Campo",
         "name": "Información confidencial",
-        "description": "Cuando este héroe es el líder de guarnición, la penetración de las unidades aliadas aumenta {0} en combates defensivos.",
+        "description": "Cuando este héroe es el líder de guarnición, la penetración de las unidades aliadas aumenta 5%–25% en combates defensivos.",
         "iconUrl": "/icons/skill/Icon_Skill_243003.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -669,14 +669,14 @@
       {
         "type": "Exploración",
         "name": "Municiones de tormenta",
-        "description": "Dispara ráfagas de balas en un área en forma de abanico al frente. Los enemigos dentro del área reciben daño equivalente al {0} del poder de ataque.",
+        "description": "Dispara ráfagas de balas en un área en forma de abanico al frente. Los enemigos dentro del área reciben daño equivalente al 350%–670% del poder de ataque.",
         "iconUrl": "/icons/skill/Icon_Skill_112006.webp",
         "isArmaEspecial": false
       },
       {
         "type": "Campo",
         "name": "Trance total",
-        "description": "El daño que infligen a los enemigos las unidades aliadas que incluyen a este héroe aumenta {0} en combate.",
+        "description": "El daño que infligen a los enemigos las unidades aliadas que incluyen a este héroe aumenta 5%–25% en combate.",
         "iconUrl": "/icons/skill/trance total (becca).webp",
         "isArmaEspecial": false
       },
@@ -690,7 +690,7 @@
       {
         "type": "Campo",
         "name": "Chaleco antibalas",
-        "description": "El daño que reciben de los enemigos las unidades aliadas que incluyen a este héroe se reduce {0} en combate.",
+        "description": "El daño que reciben de los enemigos las unidades aliadas que incluyen a este héroe se reduce 4%–20% en combate.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_222006.webp",
         "isArmaEspecial": false
       },
@@ -738,35 +738,35 @@
       {
         "type": "Exploración",
         "name": "Patada a la pierna",
-        "description": "Lanza una patada que ataca a los enemigos en una línea frontal, causando daño equivalente al {0} del poder de ataque y aturdiéndolos durante 3.5 segundos.",
+        "description": "Lanza una patada que ataca a los enemigos en una línea frontal, causando daño equivalente al 320%–609% del poder de ataque y aturdiéndolos durante 3.5 segundos.",
         "iconUrl": "/icons/skill/Icon_Skill_112000.webp",
         "isArmaEspecial": false
       },
       {
         "type": "Campo",
         "name": "Tacleo de hombro",
-        "description": "Las unidades aliadas que incluyen a este héroe tienen un 20% de probabilidad de aumentar {0} el daño infligido a los enemigos durante 3 turnos en combate.",
+        "description": "Las unidades aliadas que incluyen a este héroe tienen un 20% de probabilidad de aumentar 4%–20% el daño infligido a los enemigos durante 3 turnos en combate.",
         "iconUrl": "/icons/skill/tecleo de hombro (tyrone).webp",
         "isArmaEspecial": false
       },
       {
         "type": "Exploración",
         "name": "Golpe giratorio",
-        "description": "Cada 3 ataques normales, realiza un gran golpe con el hacha que inflige {0} más de daño de ataque normal a los enemigos en un área circular y los empuja.",
+        "description": "Cada 3 ataques normales, realiza un gran golpe con el hacha que inflige 160%–304% más de daño de ataque normal a los enemigos en un área circular y los empuja.",
         "iconUrl": "/icons/skill/Icon_Skill_122000.webp",
         "isArmaEspecial": false
       },
       {
         "type": "Campo",
         "name": "Conocimientos de primeros auxilios",
-        "description": "Aumenta la velocidad de tratamiento en el hospital en {0}.",
+        "description": "Aumenta la velocidad de tratamiento en el hospital en 10%–50%.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_222000.webp",
         "isArmaEspecial": false
       },
       {
         "type": "Exploración",
         "name": "Rally",
-        "description": "Cada 12 segundos, eleva la moral del equipo y aumenta el poder de defensa de todos los aliados en {0}. (Durante 8 segundos)",
+        "description": "Cada 12 segundos, eleva la moral del equipo y aumenta el poder de defensa de todos los aliados en 50%–100%. (Durante 8 segundos)",
         "iconUrl": "/icons/skill/Icon_Skill_132000.webp",
         "isArmaEspecial": false
       }
@@ -807,35 +807,35 @@
       {
         "type": "Exploración",
         "name": "Dios de la puntería",
-        "description": "Apunta a las piernas de todos los enemigos dentro de un área en forma de abanico, infligiendo daño equivalente al {0} del poder de ataque y reduciendo su velocidad de movimiento en un 30%. (Durante 5 segundos)",
+        "description": "Apunta a las piernas de todos los enemigos dentro de un área en forma de abanico, infligiendo daño equivalente al 250%–476% del poder de ataque y reduciendo su velocidad de movimiento en un 30%. (Durante 5 segundos)",
         "iconUrl": "/icons/skill/Icon_Skill_111000.webp",
         "isArmaEspecial": false
       },
       {
         "type": "Campo",
         "name": "Disparo decisivo",
-        "description": "Cada 4 turnos, los atacantes aliados de la unidad con este héroe tienen {0} de probabilidad de aturdir al tipo de tropa objetivo durante 1 turno. (Máx. 3 intentos de aturdimiento por objetivo cada turno).",
+        "description": "Cada 4 turnos, los atacantes aliados de la unidad con este héroe tienen 4%–20% de probabilidad de aturdir al tipo de tropa objetivo durante 1 turno. (Máx. 3 intentos de aturdimiento por objetivo cada turno).",
         "iconUrl": "/icons/skill/Dios de la puntería (Murphy Seeker) .webp",
         "isArmaEspecial": false
       },
       {
         "type": "Exploración",
         "name": "Disparo a la cabeza",
-        "description": "Cada 24 segundos, inflige daño equivalente al {0} del poder de ataque y aturde a los enemigos durante 2 segundos.",
+        "description": "Cada 24 segundos, inflige daño equivalente al 500%–950% del poder de ataque y aturde a los enemigos durante 2 segundos.",
         "iconUrl": "/icons/skill/Icon_Skill_121000.webp",
         "isArmaEspecial": false
       },
       {
         "type": "Campo",
         "name": "Habilidad de recolección",
-        "description": "Al desplegar una unidad que incluya a este héroe, la velocidad de recolección de alimentos aumenta {0}.",
+        "description": "Al desplegar una unidad que incluya a este héroe, la velocidad de recolección de alimentos aumenta 5%–25%.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_221000.webp",
         "isArmaEspecial": false
       },
       {
         "type": "Exploración",
         "name": "Tiro penetrante",
-        "description": "Cada 4 ataques normales, dispara un tiro penetrante que inflige {0} más de daño de ataque normal.",
+        "description": "Cada 4 ataques normales, dispara un tiro penetrante que inflige 100%–190% más de daño de ataque normal.",
         "iconUrl": "/icons/skill/Icon_Skill_131000.webp",
         "isArmaEspecial": false
       }
@@ -1290,35 +1290,35 @@
       {
         "type": "Exploración",
         "name": "Último recurso",
-        "description": "Lanza un letrero que empuja a los enemigos dentro de un área circular, inflige daño equivalente al {0} del poder de ataque y lo aturde durante 0.2 segundos. Los enemigos alcanzados por el letrero reducen su velocidad de movimiento en un 30%. (Durante 5 segundos)",
+        "description": "Lanza un letrero que empuja a los enemigos dentro de un área circular, inflige daño equivalente al 172%–327% del poder de ataque y lo aturde durante 0.2 segundos. Los enemigos alcanzados por el letrero reducen su velocidad de movimiento en un 30%. (Durante 5 segundos)",
         "iconUrl": "/icons/skill/Icon_Skill_111001.webp",
         "isArmaEspecial": false
       },
       {
         "type": "Campo",
         "name": "Contraataque inesperado",
-        "description": "Cada 4 turnos, los rangers aliados de la unidad con este héroe tienen {0} de probabilidad de aturdir al tipo de tropa objetivo durante 1 turno. (Máx. 3 intentos de aturdimiento por objetivo cada turno).",
+        "description": "Cada 4 turnos, los rangers aliados de la unidad con este héroe tienen 4%–20% de probabilidad de aturdir al tipo de tropa objetivo durante 1 turno. (Máx. 3 intentos de aturdimiento por objetivo cada turno).",
         "iconUrl": "/icons/skill/Contrataque inesperado (Brad) .webp",
         "isArmaEspecial": false
       },
       {
         "type": "Exploración",
         "name": "Instinto del cobarde",
-        "description": "Cada 15 segundos, aumenta el poder de defensa de todos los aliados en {0}. (Durante 8 segundos)",
+        "description": "Cada 15 segundos, aumenta el poder de defensa de todos los aliados en 35%–70%. (Durante 8 segundos)",
         "iconUrl": "/icons/skill/Icon_Skill_121001.webp",
         "isArmaEspecial": false
       },
       {
         "type": "Campo",
         "name": "Gestión de combustible",
-        "description": "Al desplegar una unidad que incluya a este héroe, la velocidad de recolección de petróleo aumenta {0}.",
+        "description": "Al desplegar una unidad que incluya a este héroe, la velocidad de recolección de petróleo aumenta 5%–25%.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_221001.webp",
         "isArmaEspecial": false
       },
       {
         "type": "Exploración",
         "name": "Confianza",
-        "description": "El daño del ataque normal contra enemigos con velocidad de movimiento reducida aumenta {0}.",
+        "description": "El daño del ataque normal contra enemigos con velocidad de movimiento reducida aumenta 20%–38%.",
         "iconUrl": "/icons/skill/Icon_Skill_131001.webp",
         "isArmaEspecial": false
       }
@@ -1635,7 +1635,7 @@
       {
         "type": "Exploración",
         "name": "Farol encendido",
-        "description": "Ashley no ataca directamente, pero brinda apoyo a sus aliados con un farol. Su intensa luz aturde a los enemigos dentro del alcance durante {0} y reduce su velocidad de movimiento en {1}, dejándolos prácticamente inmovilizados.",
+        "description": "Ashley no ataca directamente, pero brinda apoyo a sus aliados con un farol. Su intensa luz aturde a los enemigos dentro del alcance durante 2–3s y reduce su velocidad de movimiento en 30%–42%, dejándolos prácticamente inmovilizados.",
         "iconUrl": "/icons/skill/Icon_Skill_113010.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1643,7 +1643,7 @@
       {
         "type": "Exploración",
         "name": "Luz del Farol",
-        "description": "Identifica al enemigo con la luz del farol y expone su punto débil. La defensa del objetivo se reduce en {1} durante {0}.",
+        "description": "Identifica al enemigo con la luz del farol y expone su punto débil. La defensa del objetivo se reduce en 26.5%–50% durante 2–6s.",
         "iconUrl": "/icons/skill/Icon_Skill_123010.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1651,7 +1651,7 @@
       {
         "type": "Campo",
         "name": "Valentia renacida",
-        "description": "las unidades aliadas que incluyen a este héroe tienen un 20% de probabilidad de aumentar {0} el daño infligido a los enemigos durante 3 turnos en combate.",
+        "description": "las unidades aliadas que incluyen a este héroe tienen un 20% de probabilidad de aumentar 8%–40% el daño infligido a los enemigos durante 3 turnos en combate.",
         "iconUrl": "/icons/skill/Icon_Skill_213010.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1659,7 +1659,7 @@
       {
         "type": "Exploración",
         "name": "Nombramiento de Escolta Exclusivo",
-        "description": "Ashley, en proporción a su propio ataque, aumenta en {0} el ataque del aliado más fuerte y le otorga un escudo de {1}.",
+        "description": "Ashley, en proporción a su propio ataque, aumenta en 75%–150% el ataque del aliado más fuerte y le otorga un escudo de 43.7%–83.1%.",
         "iconUrl": "/icons/skill/Icon_Skill_133010.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1667,7 +1667,7 @@
       {
         "type": "Campo",
         "name": "Armadura de Ashley",
-        "description": " las unidades aliadas que incluyen a este héroe tienen un 20% de probabilidad de reducir {0} el daño infligido por los enemigos durante 2 turnos",
+        "description": " las unidades aliadas que incluyen a este héroe tienen un 20% de probabilidad de reducir 10%–50% el daño infligido por los enemigos durante 2 turnos",
         "iconUrl": "/icons/skill/Icon_Skill_223010.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1675,7 +1675,7 @@
       {
         "type": "Campo",
         "name": "Lazo de compasión",
-        "description": "La salud de las unidades aliadas que incluyen a este héroe aumenta {0} en combate.",
+        "description": "La salud de las unidades aliadas que incluyen a este héroe aumenta 5%–25% en combate.",
         "iconUrl": "/icons/skill/Icon_Skill_233010.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1683,7 +1683,7 @@
       {
         "type": "Campo",
         "name": "Voluntad de Supervivencia",
-        "description": "Cuando este héroe es líder de concentración, la salud de las unidades aliadas aumenta {0} en combates de concentración.",
+        "description": "Cuando este héroe es líder de concentración, la salud de las unidades aliadas aumenta 5%–25% en combates de concentración.",
         "iconUrl": "/icons/skill/Icon_Skill_243010.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -1691,7 +1691,7 @@
       {
         "type": "Exploración",
         "name": "Arma Especial (Pasiva)",
-        "description": "Incrementa la defensa de las unidades aliadas en un {0}.",
+        "description": "Incrementa la defensa de las unidades aliadas en un 13%–24%.",
         "iconUrl": "/icons/skill/Icon_Skill_143010.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -1825,7 +1825,7 @@
       {
         "type": "Exploración",
         "name": "Liberación Mutante",
-        "description": "Desata el poder de Las Plagas y muta su brazo para causar 3 golpes con daño equivalente al {0} del ataque al enemigo. Además, recupera HP equivalente al {1} del daño causado.",
+        "description": "Desata el poder de Las Plagas y muta su brazo para causar 3 golpes con daño equivalente al 45%–85.6% del ataque al enemigo. Además, recupera HP equivalente al 15%–35% del daño causado.",
         "iconUrl": "/icons/skill/Icon_Skill_113008.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1833,7 +1833,7 @@
       {
         "type": "Campo",
         "name": "Tajo Ascendente",
-        "description": "Las unidades aliadas que incluyen a este héroe reducen {0} el ataque de los enemigos en combate.",
+        "description": "Las unidades aliadas que incluyen a este héroe reducen 4%–20% el ataque de los enemigos en combate.",
         "iconUrl": "/icons/skill/Icon_Skill_213008.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1849,7 +1849,7 @@
       {
         "type": "Campo",
         "name": "Instructor",
-        "description": "El daño que reciben de los enemigos las unidades aliadas que incluyen a este héroe se reduce {0} en combate.",
+        "description": "El daño que reciben de los enemigos las unidades aliadas que incluyen a este héroe se reduce 4%–20% en combate.",
         "iconUrl": "/icons/skill/Icon_Skill_223008.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1865,7 +1865,7 @@
       {
         "type": "Campo",
         "name": "Carisma",
-        "description": "La salud de las unidades aliadas que incluyen a este héroe aumenta {0} en combate.",
+        "description": "La salud de las unidades aliadas que incluyen a este héroe aumenta 5%–25% en combate.",
         "iconUrl": "/icons/skill/Icon_Skill_233008.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1873,7 +1873,7 @@
       {
         "type": "Exploración",
         "name": "Adrenalina",
-        "description": "Por cada 1% de salud perdida, el ataque aumenta en {0}.",
+        "description": "Por cada 1% de salud perdida, el ataque aumenta en 1%–2.4%.",
         "iconUrl": "/icons/skill/Icon_Skill_143008.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -1881,7 +1881,7 @@
       {
         "type": "Campo",
         "name": "Cohesión de Unidades",
-        "description": "Cuando este héroe es líder de guarnición, la defensa de las unidades aliadas aumenta {0} en combates defensivos.",
+        "description": "Cuando este héroe es líder de guarnición, la defensa de las unidades aliadas aumenta 5%–25% en combates defensivos.",
         "iconUrl": "/icons/skill/Icon_Skill_243008.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -1931,7 +1931,7 @@
       {
         "type": "Campo",
         "name": "Postura defensiva de combate cuerpo a cuerpo",
-        "description": "Durante el combate, cada vez que los defensores aliados de la unidad que incluye a este héroe atacan 4 veces, renuncian a atacar en el siguiente turno. A cambio, el daño que reciben los defensores de los enemigos se reduce {0} durante 2 turnos, y el daño que reciben los atacantes y rangers se reduce {1}.",
+        "description": "Durante el combate, cada vez que los defensores aliados de la unidad que incluye a este héroe atacan 4 veces, renuncian a atacar en el siguiente turno. A cambio, el daño que reciben los defensores de los enemigos se reduce 10%–50% durante 2 turnos, y el daño que reciben los atacantes y rangers se reduce 4%–20%.",
         "iconUrl": "/icons/skill/Icon_Skill_213011.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1939,7 +1939,7 @@
       {
         "type": "Exploración",
         "name": "Patada giratoria",
-        "description": "Jake Muller salta y patea, infligiendo {0} de daño de ataque a todos los objetivos en un área cónica cercana. Luego los empuja y los aturde durante 2 s.",
+        "description": "Jake Muller salta y patea, infligiendo 360%–660% de daño de ataque a todos los objetivos en un área cónica cercana. Luego los empuja y los aturde durante 2 s.",
         "iconUrl": "/icons/skill/Icon_Skill_123011.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1947,7 +1947,7 @@
       {
         "type": "Campo",
         "name": "Arma humana",
-        "description": "El daño que infligen a los enemigos las unidades aliadas que incluyen a este héroe aumenta {0} en combate.",
+        "description": "El daño que infligen a los enemigos las unidades aliadas que incluyen a este héroe aumenta 4%–20% en combate.",
         "iconUrl": "/icons/skill/Icon_Skill_223011.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1963,7 +1963,7 @@
       {
         "type": "Campo",
         "name": "Esto tiene un costo adicional.",
-        "description": "Los defensores aliados de la unidad que incluye a este héroe tienen un {0} de probabilidad de infligir daño adicional al enemigo y aumentar en {1} el daño que recibe en combate.",
+        "description": "Los defensores aliados de la unidad que incluye a este héroe tienen un 10%–50% de probabilidad de infligir daño adicional al enemigo y aumentar en 3%–15% el daño que recibe en combate.",
         "iconUrl": "/icons/skill/Icon_Skill_233011.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1971,7 +1971,7 @@
       {
         "type": "Exploración",
         "name": "Gen de anticuerpos",
-        "description": "Aumenta el ataque de Jake Muller en {0} y su defensa en {1}.",
+        "description": "Aumenta el ataque de Jake Muller en 15.6%–30% y su defensa en 31.8%–60%.",
         "iconUrl": "/icons/skill/Icon_Skill_143011.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -1979,7 +1979,7 @@
       {
         "type": "Campo",
         "name": "Espíritu de resistencia",
-        "description": "Cuando este héroe es líder de guarnición, la salud de las unidades aliadas aumenta {0} en combates defensivos.",
+        "description": "Cuando este héroe es líder de guarnición, la salud de las unidades aliadas aumenta 5%–25% en combates defensivos.",
         "iconUrl": "/icons/skill/Icon_Skill_243011.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -2021,7 +2021,7 @@
       {
         "type": "Exploración",
         "name": "Ráfaga de Rifle BC",
-        "description": "Saca el rifle de asalto BC y dispara 30 balas en línea recta. Cada enemigo alcanzado por las balas recibe daño equivalente al {0} del ataque.",
+        "description": "Saca el rifle de asalto BC y dispara 30 balas en línea recta. Cada enemigo alcanzado por las balas recibe daño equivalente al 20%–38% del ataque.",
         "iconUrl": "/icons/skill/Icon_Skill_113012.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2029,7 +2029,7 @@
       {
         "type": "Campo",
         "name": "Fuego de apoyo",
-        "description": "El daño que infligen a los enemigos las unidades aliadas que incluyen a este héroe aumenta {0} en combate.",
+        "description": "El daño que infligen a los enemigos las unidades aliadas que incluyen a este héroe aumenta 6%–30% en combate.",
         "iconUrl": "/icons/skill/Icon_Skill_213012.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2045,7 +2045,7 @@
       {
         "type": "Campo",
         "name": "Voluntad de sobrevivir",
-        "description": "En combate, las unidades aliadas que incluyen a este héroe tienen {0} de probabilidad de evadir los ataques enemigos.",
+        "description": "En combate, las unidades aliadas que incluyen a este héroe tienen 4%–20% de probabilidad de evadir los ataques enemigos.",
         "iconUrl": "/icons/skill/Icon_Skill_223012.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2061,7 +2061,7 @@
       {
         "type": "Campo",
         "name": "Modo ráfaga",
-        "description": "Los atacantes aliados de la unidad que incluye a este héroe tienen un {0} de probabilidad de atacar una vez más al enemigo e infligir daño en combate.",
+        "description": "Los atacantes aliados de la unidad que incluye a este héroe tienen un 20%–100% de probabilidad de atacar una vez más al enemigo e infligir daño en combate.",
         "iconUrl": "/icons/skill/Icon_Skill_233012.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2069,7 +2069,7 @@
       {
         "type": "Exploración",
         "name": "Disparo rápido",
-        "description": "Al realizar un ataque normal, hay un 25% de probabilidad de que el daño del ataque normal aumente en {0}.",
+        "description": "Al realizar un ataque normal, hay un 25% de probabilidad de que el daño del ataque normal aumente en 160%–304%.",
         "iconUrl": "/icons/skill/Icon_Skill_143012.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -2077,7 +2077,7 @@
       {
         "type": "Campo",
         "name": "Bala decisiva",
-        "description": "Cuando este héroe es líder de concentración, la penetración de las unidades aliadas aumenta {0} en combates de concentración.",
+        "description": "Cuando este héroe es líder de concentración, la penetración de las unidades aliadas aumenta 5%–25% en combates de concentración.",
         "iconUrl": "/icons/skill/Icon_Skill_243012.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -2219,7 +2219,7 @@
       {
         "type": "Campo",
         "name": "Impacto detonante",
-        "description": "Durante el combate, los Defensores aliados de la tropa de este héroe tienen una probabilidad de {0} cada 2 turnos de aturdir al tipo de tropa objetivo durante 1 turno. Si el objetivo es un objetivo de caza de Monster Hunter, se añade una probabilidad de {1}. (Máximo 3 intentos de aturdimiento por turno contra un mismo objetivo)",
+        "description": "Durante el combate, los Defensores aliados de la tropa de este héroe tienen una probabilidad de 4%–20% cada 2 turnos de aturdir al tipo de tropa objetivo durante 1 turno. Si el objetivo es un objetivo de caza de Monster Hunter, se añade una probabilidad de 6%–30%. (Máximo 3 intentos de aturdimiento por turno contra un mismo objetivo)",
         "iconUrl": "/icons/skill/Icon_Skill_213014.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2227,7 +2227,7 @@
       {
         "type": "Exploración",
         "name": "Fuego ráfaga",
-        "description": "Descarga un poderoso golpe con un arma de cuadriga sobre los enemigos en un área en abanico e inflige daño equivalente al {0} del ATQ. Después, genera una explosión que causa daño equivalente al {1} del ATQ a los enemigos en un área circular.",
+        "description": "Descarga un poderoso golpe con un arma de cuadriga sobre los enemigos en un área en abanico e inflige daño equivalente al 188%–350% del ATQ. Después, genera una explosión que causa daño equivalente al 260%–470% del ATQ a los enemigos en un área circular.",
         "iconUrl": "/icons/skill/Icon_Skill_123014.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2235,7 +2235,7 @@
       {
         "type": "Campo",
         "name": "Guardia acorazada",
-        "description": "Cuando este héroe forma parte de una tropa aliada, el daño recibido del enemigo disminuye en {0} durante el combate. Si el objetivo es un objetivo de caza de Monster Hunter, disminuye en {1} adicionales.",
+        "description": "Cuando este héroe forma parte de una tropa aliada, el daño recibido del enemigo disminuye en 2%–10% durante el combate. Si el objetivo es un objetivo de caza de Monster Hunter, disminuye en 6%–30% adicionales.",
         "iconUrl": "/icons/skill/Icon_Skill_223014.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2243,7 +2243,7 @@
       {
         "type": "Exploración",
         "name": "Nitro de sierpe",
-        "description": "Ataca al objetivo frontal con 2 estocadas poderosas, inflige daño equivalente al {0} del ATQ e instala un nitro de sierpe. Cuando el cazador golpea a un objetivo con el nitro de sierpe, este recibe daño adicional equivalente al {1} del ATQ.",
+        "description": "Ataca al objetivo frontal con 2 estocadas poderosas, inflige daño equivalente al 220%–400% del ATQ e instala un nitro de sierpe. Cuando el cazador golpea a un objetivo con el nitro de sierpe, este recibe daño adicional equivalente al 88%–160% del ATQ.",
         "iconUrl": "/icons/skill/Icon_Skill_133014.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2251,7 +2251,7 @@
       {
         "type": "Campo",
         "name": "Bombardeo de grieta",
-        "description": "Cuando este héroe forma parte de una tropa aliada, hay un 50% de probabilidad de aumentar en {0} el daño recibido por el enemigo durante el combate. Si el objetivo es un objetivo de caza de Monster Hunter, aumenta en {1} adicionales.",
+        "description": "Cuando este héroe forma parte de una tropa aliada, hay un 50% de probabilidad de aumentar en 4%–20% el daño recibido por el enemigo durante el combate. Si el objetivo es un objetivo de caza de Monster Hunter, aumenta en 50%–250% adicionales.",
         "iconUrl": "/icons/skill/Icon_Skill_233014.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2259,7 +2259,7 @@
       {
         "type": "Exploración",
         "name": "Mejora de artillería",
-        "description": "Aumenta en {0} el daño infligido al enemigo.",
+        "description": "Aumenta en 5%–25% el daño infligido al enemigo.",
         "iconUrl": "/icons/skill/Icon_Skill_143014.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -2267,7 +2267,7 @@
       {
         "type": "Campo",
         "name": "Fuego concentrado",
-        "description": "Cuando este héroe lidera la guarnición, la penetración de las tropas aliadas aumenta en {0} en combates defensivos. Además, al recibir recompensas de un objetivo de caza de Monster Hunter, obtienes {1} adicionales.",
+        "description": "Cuando este héroe lidera la guarnición, la penetración de las tropas aliadas aumenta en 5%–25% en combates defensivos. Además, al recibir recompensas de un objetivo de caza de Monster Hunter, obtienes 1–5 adicionales.",
         "iconUrl": "/icons/skill/Icon_Skill_243014.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -2275,7 +2275,7 @@
       {
         "type": "Campo",
         "name": "Recompensa de Monster Hunter",
-        "description": "Cuando recibes recompensas de un objetivo de caza de Monster Hunter, tienes una probabilidad de {0} de obtener materiales avanzados adicionales.",
+        "description": "Cuando recibes recompensas de un objetivo de caza de Monster Hunter, tienes una probabilidad de 5%–60% de obtener materiales avanzados adicionales.",
         "iconUrl": "/icons/skill/Icon_Vip_Skill_03.webp",
         "isArmaEspecial": false,
         "isVipSkill": true
@@ -2318,7 +2318,7 @@
       {
         "type": "Exploración",
         "name": "D explosivo",
-        "description": "Dispara un explosivo perforante a un objetivo dentro del alcance para infligir daño equivalente al {0} del ATQ. Después de 2 s, provoca una explosión que inflige daño equivalente al {1} del ATQ a los enemigos en un área circular y los aturde durante 2 s.",
+        "description": "Dispara un explosivo perforante a un objetivo dentro del alcance para infligir daño equivalente al 29.5%–55% del ATQ. Después de 2 s, provoca una explosión que inflige daño equivalente al 125%–230% del ATQ a los enemigos en un área circular y los aturde durante 2 s.",
         "iconUrl": "/icons/skill/Icon_Skill_113015.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2326,7 +2326,7 @@
       {
         "type": "Campo",
         "name": "Inicio de fuego rápido",
-        "description": "Cuando este héroe forma parte de una tropa aliada, hay una probabilidad de {0} de realizar un ataque adicional contra el enemigo e infligir daño. Si el objetivo es un objetivo de caza de Monster Hunter, se añade una probabilidad de {1}.",
+        "description": "Cuando este héroe forma parte de una tropa aliada, hay una probabilidad de 5%–25% de realizar un ataque adicional contra el enemigo e infligir daño. Si el objetivo es un objetivo de caza de Monster Hunter, se añade una probabilidad de 20%–100%.",
         "iconUrl": "/icons/skill/Icon_Skill_213015.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2342,7 +2342,7 @@
       {
         "type": "Campo",
         "name": "Mejora de munición perforante",
-        "description": "Cuando este héroe forma parte de una tropa aliada, su penetración aumenta en {0} durante el combate. Si el objetivo es un objetivo de caza de Monster Hunter, aumenta en {1} adicionales.",
+        "description": "Cuando este héroe forma parte de una tropa aliada, su penetración aumenta en 5%–25% durante el combate. Si el objetivo es un objetivo de caza de Monster Hunter, aumenta en 50%–250% adicionales.",
         "iconUrl": "/icons/skill/Icon_Skill_223015.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2358,7 +2358,7 @@
       {
         "type": "Campo",
         "name": "Vitalidad de combate",
-        "description": "Cuando este héroe forma parte de una tropa aliada, su salud aumenta en {0} durante el combate. Si el objetivo es un objetivo de caza de Monster Hunter, aumenta en {1} adicionales.",
+        "description": "Cuando este héroe forma parte de una tropa aliada, su salud aumenta en 5%–25% durante el combate. Si el objetivo es un objetivo de caza de Monster Hunter, aumenta en 15%–75% adicionales.",
         "iconUrl": "/icons/skill/Icon_Skill_233015.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2366,7 +2366,7 @@
       {
         "type": "Exploración",
         "name": "Ataque a punto débil",
-        "description": "Aumenta en {0} el daño infligido al enemigo.",
+        "description": "Aumenta en 5%–25% el daño infligido al enemigo.",
         "iconUrl": "/icons/skill/Icon_Skill_143015.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -2374,7 +2374,7 @@
       {
         "type": "Campo",
         "name": "Mejora de balística",
-        "description": "Cuando este héroe lidera la concentración, la penetración de las tropas aliadas aumenta en {0} en combates de concentración. Además, al recibir recompensas de un objetivo de caza de Monster Hunter, obtienes {1} adicionales.",
+        "description": "Cuando este héroe lidera la concentración, la penetración de las tropas aliadas aumenta en 5%–25% en combates de concentración. Además, al recibir recompensas de un objetivo de caza de Monster Hunter, obtienes 1–5 adicionales.",
         "iconUrl": "/icons/skill/Icon_Skill_243015.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -2382,7 +2382,7 @@
       {
         "type": "Campo",
         "name": "Recompensa de Monster Hunter",
-        "description": "Cuando recibes recompensas de un objetivo de caza de Monster Hunter, tienes una probabilidad de {0} de obtener materiales avanzados adicionales.",
+        "description": "Cuando recibes recompensas de un objetivo de caza de Monster Hunter, tienes una probabilidad de 5%–60% de obtener materiales avanzados adicionales.",
         "iconUrl": "/icons/skill/Icon_Vip_Skill_03.webp",
         "isArmaEspecial": false,
         "isVipSkill": true

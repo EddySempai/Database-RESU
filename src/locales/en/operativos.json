@@ -26,7 +26,7 @@
       {
         "type": "Exploración",
         "name": "Rocket Launcher",
-        "description": "Fires a rocket launcher that deals damage equal to {0} of ATK to the target and stuns it for 2s. Also deals {1} explosive damage to nearby enemies.",
+        "description": "Fires a rocket launcher that deals damage equal to 500%–951% of ATK to the target and stuns it for 2s. Also deals 860%–1635% explosive damage to nearby enemies.",
         "iconUrl": "/icons/skill/Icon_Skill_113000.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -34,7 +34,7 @@
       {
         "type": "Campo",
         "name": "Weak Point Shot",
-        "description": "Increases damage dealt to enemies by allied units including this hero by {0} in combat.",
+        "description": "Increases damage dealt to enemies by allied units including this hero by 5%–25% in combat.",
         "iconUrl": "/icons/skill/Disparo al punto debil (leon).webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -42,7 +42,7 @@
       {
         "type": "Exploración",
         "name": "Spin Kick",
-        "description": "Every 10s, kicks a nearby enemy, knocking them back and dealing {0} ATK damage. Targets hit are stunned for 2s.",
+        "description": "Every 10s, kicks a nearby enemy, knocking them back and dealing 200%–380% ATK damage. Targets hit are stunned for 2s.",
         "iconUrl": "/icons/skill/Icon_Skill_123000.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -50,7 +50,7 @@
       {
         "type": "Campo",
         "name": "Calm Mind",
-        "description": "Increases ATK of allied units including this hero by {0} in combat.",
+        "description": "Increases ATK of allied units including this hero by 5%–25% in combat.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_223000.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -58,7 +58,7 @@
       {
         "type": "Exploración",
         "name": "Piercing Shot",
-        "description": "Every 20 seconds, draws the Lightning Hawk to fire at enemies in a line, dealing damage equal to {0} of Attack and stunning them for 2 seconds.",
+        "description": "Every 20 seconds, draws the Lightning Hawk to fire at enemies in a line, dealing damage equal to 800%–1520% of Attack and stunning them for 2 seconds.",
         "iconUrl": "/icons/skill/Icon_Skill_133000.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -66,7 +66,7 @@
       {
         "type": "Campo",
         "name": "Martial Arts Expert",
-        "description": "When an ally squad containing this hero is in battle, every 2 turns, ally Defenders have a {0} chance to stun their targeted enemy type for 1 turn. (Stun attempts may be made on a target up to 3 times a turn.)",
+        "description": "When an ally squad containing this hero is in battle, every 2 turns, ally Defenders have a 4%–20% chance to stun their targeted enemy type for 1 turn. (Stun attempts may be made on a target up to 3 times a turn.)",
         "iconUrl": "/icons/skill/Icon_Field_Skill_233000.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -74,7 +74,7 @@
       {
         "type": "Exploración",
         "name": "Upgraded Combat Suit",
-        "description": "Reduces damage received by Leon from enemies by {0}.",
+        "description": "Reduces damage received by Leon from enemies by 5%–25%.",
         "iconUrl": "/icons/skill/Icon_Skill_143000.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -82,7 +82,7 @@
       {
         "type": "Campo",
         "name": "Maximum Power",
-        "description": "When this hero is Rally Leader, increases allied units' ATK by {0} in Rally battles.",
+        "description": "When this hero is Rally Leader, increases allied units' ATK by 5%–25% in Rally battles.",
         "iconUrl": "/icons/skill/Icon_Skill_243000.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -90,7 +90,7 @@
       {
         "type": "Campo",
         "name": "Combat Expert",
-        "description": "Regardless of whether Leon S. Kennedy is deployed, increases allied units' Penetration and HP by {0} in combat.",
+        "description": "Regardless of whether Leon S. Kennedy is deployed, increases allied units' Penetration and HP by 2.5%–15% in combat.",
         "iconUrl": "/icons/skill/Icon_Vip_Skill_02.webp",
         "isArmaEspecial": false,
         "isVipSkill": true
@@ -132,7 +132,7 @@
       {
         "type": "Exploración",
         "name": "Minigun Barrage",
-        "description": "Fires 60 machine gun rounds in a straight line. Each round deals damage equal to {0} of Attack to the hit enemy.",
+        "description": "Fires 60 machine gun rounds in a straight line. Each round deals damage equal to 20%–39% of Attack to the hit enemy.",
         "iconUrl": "/icons/skill/Icon_Skill_113001.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -140,7 +140,7 @@
       {
         "type": "Campo",
         "name": "Cluster Fire",
-        "description": "When an ally squad containing this hero is in battle, every 2 turns, ally Attackers have a {0} chance to stun their targeted enemy type for 1 turn. (Stun attempts may be made on a target up to 3 times a turn.)",
+        "description": "When an ally squad containing this hero is in battle, every 2 turns, ally Attackers have a 4%–20% chance to stun their targeted enemy type for 1 turn. (Stun attempts may be made on a target up to 3 times a turn.)",
         "iconUrl": "/icons/skill/Fuego de supresion (claire).webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -148,7 +148,7 @@
       {
         "type": "Exploración",
         "name": "Spark Shot",
-        "description": "Every 20s, uses the Spark Shot to deal damage equal to {0} of ATK to 1 enemy and stuns it for 3s. After 3s, the stunned target explodes, dealing {1} damage in the nearby area.",
+        "description": "Every 20s, uses the Spark Shot to deal damage equal to 100%–190% of ATK to 1 enemy and stuns it for 3s. After 3s, the stunned target explodes, dealing 415%–789% damage in the nearby area.",
         "iconUrl": "/icons/skill/Icon_Skill_123001.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -156,7 +156,7 @@
       {
         "type": "Campo",
         "name": "Critical Impact",
-        "description": "In combat, allied units including this hero have a 50% chance to increase damage dealt to enemies by {0}.",
+        "description": "In combat, allied units including this hero have a 50% chance to increase damage dealt to enemies by 10%–50%.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_223001.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -164,7 +164,7 @@
       {
         "type": "Exploración",
         "name": "Iron Determination",
-        "description": "When Claire performs a normal attack, her ATK increases by {0} for 3s. Stacks up to 12 times.",
+        "description": "When Claire performs a normal attack, her ATK increases by 1.5%–3.2% for 3s. Stacks up to 12 times.",
         "iconUrl": "/icons/skill/Icon_Skill_133001.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -172,7 +172,7 @@
       {
         "type": "Campo",
         "name": "Redfield Bloodline",
-        "description": "Increases damage dealt to enemies by allied units including this hero by {0} in combat.",
+        "description": "Increases damage dealt to enemies by allied units including this hero by 5%–25% in combat.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_233001.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -180,7 +180,7 @@
       {
         "type": "Exploración",
         "name": "Power Enhancement",
-        "description": "Ally heroes participating in battle with Claire deal {0} increased damage to enemies.",
+        "description": "Ally heroes participating in battle with Claire deal 5%–25% increased damage to enemies.",
         "iconUrl": "/icons/skill/Icon_Skill_143001.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -188,7 +188,7 @@
       {
         "type": "Campo",
         "name": "Bravery",
-        "description": "When this hero is Rally Leader, increases allied units' DEF by {0} in Rally battles.",
+        "description": "When this hero is Rally Leader, increases allied units' DEF by 5%–25% in Rally battles.",
         "iconUrl": "/icons/skill/Icon_Skill_243001.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -230,7 +230,7 @@
       {
         "type": "Exploración",
         "name": "Railgun",
-        "description": "Fires a railgun dealing damage equal to {0} of ATK to enemies in a straight line.",
+        "description": "Fires a railgun dealing damage equal to 1250%–2376% of ATK to enemies in a straight line.",
         "iconUrl": "/icons/skill/Icon_Skill_113004.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -238,7 +238,7 @@
       {
         "type": "Campo",
         "name": "Technical Shot",
-        "description": "Every 2 turns, allied rangers in this hero's squad have a {0} chance to stun the target troop type for 1 turn(s). (Max 3 stun attempts per target each turn).",
+        "description": "Every 2 turns, allied rangers in this hero's squad have a 4%–20% chance to stun the target troop type for 1 turn(s). (Max 3 stun attempts per target each turn).",
         "iconUrl": "/icons/skill/Icon_Field_Skill_213004.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -246,7 +246,7 @@
       {
         "type": "Exploración",
         "name": "Grenade Launcher",
-        "description": "Every 12s fires a grenade launcher dealing {0} ATK damage to enemies in a circular area. Enemies hit are burned, taking continuous burn damage equal to {1} ATK per second for 5s.",
+        "description": "Every 12s fires a grenade launcher dealing 65%–124% ATK damage to enemies in a circular area. Enemies hit are burned, taking continuous burn damage equal to 65%–124% ATK per second for 5s.",
         "iconUrl": "/icons/skill/Icon_Skill_123004.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -254,7 +254,7 @@
       {
         "type": "Campo",
         "name": "Explosives Expert",
-        "description": "Increases ATK of allied units including this hero by {0} in combat.",
+        "description": "Increases ATK of allied units including this hero by 5%–25% in combat.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_223004.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -262,7 +262,7 @@
       {
         "type": "Exploración",
         "name": "Delta Force",
-        "description": "Every 10s, increases ATK of all allies by {0} for 8s.",
+        "description": "Every 10s, increases ATK of all allies by 5.5%–10.5% for 8s.",
         "iconUrl": "/icons/skill/Icon_Skill_133004.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -270,7 +270,7 @@
       {
         "type": "Campo",
         "name": "Grenade Shot",
-        "description": "Increases damage dealt to enemies by allied units including this hero by {0} in combat.",
+        "description": "Increases damage dealt to enemies by allied units including this hero by 5%–25% in combat.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_233004.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -278,7 +278,7 @@
       {
         "type": "Exploración",
         "name": "Modified Cylinder",
-        "description": "Increases damage dealt to enemies by Jill by {0}.",
+        "description": "Increases damage dealt to enemies by Jill by 5%–25%.",
         "iconUrl": "/icons/skill/Icon_Skill_143004.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -286,7 +286,7 @@
       {
         "type": "Campo",
         "name": "Concentrated Fire",
-        "description": "When this hero is Rally Leader, increases allied units' Penetration by {0} in Rally battles.",
+        "description": "When this hero is Rally Leader, increases allied units' Penetration by 5%–25% in Rally battles.",
         "iconUrl": "/icons/skill/Icon_Skill_243004.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -294,7 +294,7 @@
       {
         "type": "Campo",
         "name": "Super Cop",
-        "description": "Regardless of whether Jill is deployed, increases allied units' ATK and DEF by {0} in combat.",
+        "description": "Regardless of whether Jill is deployed, increases allied units' ATK and DEF by 1.5%–10% in combat.",
         "iconUrl": "/icons/skill/Icon_Vip_Skill_01.webp",
         "isArmaEspecial": false,
         "isVipSkill": true
@@ -336,7 +336,7 @@
       {
         "type": "Exploración",
         "name": "Enhanced Grenade",
-        "description": "Throws an enhanced grenade, dealing damage equal to {0} of Attack in a circular area.",
+        "description": "Throws an enhanced grenade, dealing damage equal to 400%–761% of Attack in a circular area.",
         "iconUrl": "/icons/skill/Icon_Skill_113002.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -344,7 +344,7 @@
       {
         "type": "Campo",
         "name": "Flashbang",
-        "description": "When an ally squad containing this hero is in battle, every 2 turns, ally Defenders have a {0} chance to stun their targeted enemy type for 1 turn. (Stun attempts may be made on a target up to 3 times a turn.)",
+        "description": "When an ally squad containing this hero is in battle, every 2 turns, ally Defenders have a 4%–20% chance to stun their targeted enemy type for 1 turn. (Stun attempts may be made on a target up to 3 times a turn.)",
         "iconUrl": "/icons/skill/Granada cegadora (carlos).webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -352,7 +352,7 @@
       {
         "type": "Exploración",
         "name": "Bulletproof Vest",
-        "description": "When an ally squad containing this hero is in battle, reduces damage taken by the squad from the enemy by {0}.",
+        "description": "When an ally squad containing this hero is in battle, reduces damage taken by the squad from the enemy by 25%–47.5%.",
         "iconUrl": "/icons/skill/Icon_Skill_123002.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -360,7 +360,7 @@
       {
         "type": "Campo",
         "name": "Strategic Command",
-        "description": "Increases DEF of allied units including this hero by {0} in combat.",
+        "description": "Increases DEF of allied units including this hero by 5%–25% in combat.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_223002.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -368,7 +368,7 @@
       {
         "type": "Exploración",
         "name": "Enhanced Ammo",
-        "description": "After every 5 normal attacks, deals {0} increased normal attack damage and ignores defense against a single enemy.",
+        "description": "After every 5 normal attacks, deals 100%–190% increased normal attack damage and ignores defense against a single enemy.",
         "iconUrl": "/icons/skill/Icon_Skill_133002.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -376,7 +376,7 @@
       {
         "type": "Campo",
         "name": "Veteran Mercenary",
-        "description": "Increases damage dealt to enemies by allied units including this hero by {0} in combat.",
+        "description": "Increases damage dealt to enemies by allied units including this hero by 5%–25% in combat.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_233002.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -384,7 +384,7 @@
       {
         "type": "Exploración",
         "name": "Reinforced Armor",
-        "description": "Increases DEF of Carlos by {0}.",
+        "description": "Increases DEF of Carlos by 5%–25%.",
         "iconUrl": "/icons/skill/Icon_Skill_143002.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -392,7 +392,7 @@
       {
         "type": "Campo",
         "name": "Experienced Fighter",
-        "description": "When this hero is Garrison Leader, increases allied units' ATK by {0} in defensive battles.",
+        "description": "When this hero is Garrison Leader, increases allied units' ATK by 5%–25% in defensive battles.",
         "iconUrl": "/icons/skill/Icon_Skill_243002.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -434,7 +434,7 @@
       {
         "type": "Exploración",
         "name": "Decoy Device",
-        "description": "Ada throws a decoy that lures Infected in a circular area for 3 seconds before detonating it, dealing damage equal to {0} of Attack.",
+        "description": "Ada throws a decoy that lures Infected in a circular area for 3 seconds before detonating it, dealing damage equal to 480%–913% of Attack.",
         "iconUrl": "/icons/skill/Icon_Skill_113003.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -442,7 +442,7 @@
       {
         "type": "Campo",
         "name": "Favorable Terrain",
-        "description": "When an ally squad containing this hero is in battle, increases the Defense of the squad by {0} and HP by {1}.",
+        "description": "When an ally squad containing this hero is in battle, increases the Defense of the squad by 2%–10% and HP by 2%–10%.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_213003.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -450,7 +450,7 @@
       {
         "type": "Exploración",
         "name": "EMF Scan",
-        "description": "Collects Intel every 1 second. For every 1 Intel collected, increases Attack by {0} (up to 20 times).",
+        "description": "Collects Intel every 1 second. For every 1 Intel collected, increases Attack by 1%–5% (up to 20 times).",
         "iconUrl": "/icons/skill/Icon_Skill_123003.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -458,7 +458,7 @@
       {
         "type": "Campo",
         "name": "Information Utilization",
-        "description": "Reduces construction resource costs by {0} and increases building upgrade speed by {1}.",
+        "description": "Reduces construction resource costs by 3%–15% and increases building upgrade speed by 3%–15%.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_223003.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -466,7 +466,7 @@
       {
         "type": "Exploración",
         "name": "EMF Accelerator",
-        "description": "At the start of battle, analyzes the surroundings to increase the effect of nearby objects by {0}.",
+        "description": "At the start of battle, analyzes the surroundings to increase the effect of nearby objects by 15%–150%.",
         "iconUrl": "/icons/skill/Icon_Skill_133003.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -474,7 +474,7 @@
       {
         "type": "Campo",
         "name": "Mastermind",
-        "description": "Increases damage dealt to enemies by allied units including this hero by {0} in combat.",
+        "description": "Increases damage dealt to enemies by allied units including this hero by 5%–25% in combat.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_233003.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -482,7 +482,7 @@
       {
         "type": "Exploración",
         "name": "Rare Keepsake",
-        "description": "Increases all allied units' Attack by {0} and Defense by {1}.",
+        "description": "Increases all allied units' Attack by 2.5%–12.5% and Defense by 2.5%–12.5%.",
         "iconUrl": "/icons/skill/Icon_Skill_143003.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -490,7 +490,7 @@
       {
         "type": "Campo",
         "name": "Classified",
-        "description": "If this hero is the Garrison Leader, increases the Penetration of the ally squad by {0} in Garrison Battles.",
+        "description": "If this hero is the Garrison Leader, increases the Penetration of the ally squad by 5%–25% in Garrison Battles.",
         "iconUrl": "/icons/skill/Icon_Skill_243003.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -564,7 +564,7 @@
       {
         "type": "Exploración",
         "name": "Last Stronghold",
-        "description": "Throws a signboard to push back enemies in a circular area, dealing damage equal to {0} of Attack and stunning them for 0.2 seconds. Enemies hit by the signboard have their Movement Speed reduced by 30% for 5 seconds.",
+        "description": "Throws a signboard to push back enemies in a circular area, dealing damage equal to 10%–20% of Attack and stunning them for 0.2 seconds. Enemies hit by the signboard have their Movement Speed reduced by 30% for 5 seconds.",
         "iconUrl": "/icons/skill/Icon_Skill_132009.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -606,7 +606,7 @@
       {
         "type": "Exploración",
         "name": "Barricade",
-        "description": "Deploys a barricade at the designated area. The barricade has HP equal to {0} of Marvin's Max HP and Defense.",
+        "description": "Deploys a barricade at the designated area. The barricade has HP equal to 25%–48% of Marvin's Max HP and Defense.",
         "iconUrl": "/icons/skill/Icon_Skill_112002.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -614,7 +614,7 @@
       {
         "type": "Campo",
         "name": "Cop’s Instinct",
-        "description": "When an ally squad containing this hero is in battle, reduces damage taken by the squad from the enemy by {0}.",
+        "description": "When an ally squad containing this hero is in battle, reduces damage taken by the squad from the enemy by 4%–20%.",
         "iconUrl": "/icons/skill/Instinto Policial (Marvin).webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -622,7 +622,7 @@
       {
         "type": "Exploración",
         "name": "Leg Shot",
-        "description": "On normal attack, has a 50% chance to target the enemy's legs, dealing damage equal to {0} of Attack and reducing their Movement Speed by 20%. (Cooldown: 3 seconds)",
+        "description": "On normal attack, has a 50% chance to target the enemy's legs, dealing damage equal to 180%–342% of Attack and reducing their Movement Speed by 20%. (Cooldown: 3 seconds)",
         "iconUrl": "/icons/skill/Icon_Skill_122002.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -680,7 +680,7 @@
       {
         "type": "Exploración",
         "name": "Storm Ammo",
-        "description": "Fires bullets in a fan-shaped area, dealing damage equal to {0} of Attack to targets in range.",
+        "description": "Fires bullets in a fan-shaped area, dealing damage equal to 350%–670% of Attack to targets in range.",
         "iconUrl": "/icons/skill/Icon_Skill_112006.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -688,7 +688,7 @@
       {
         "type": "Campo",
         "name": "Trance",
-        "description": "When an ally squad containing this hero is in battle, increases damage dealt by the squad to the enemy by {0}.",
+        "description": "When an ally squad containing this hero is in battle, increases damage dealt by the squad to the enemy by 5%–25%.",
         "iconUrl": "/icons/skill/trance total (becca).webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -696,7 +696,7 @@
       {
         "type": "Exploración",
         "name": "Firing Stance",
-        "description": "Every 10 seconds, Becca's Attack Speed increases by {0} for 7.5 seconds.",
+        "description": "Every 10 seconds, Becca's Attack Speed increases by 20%–40% for 7.5 seconds.",
         "iconUrl": "/icons/skill/Icon_Skill_122006.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -704,7 +704,7 @@
       {
         "type": "Campo",
         "name": "Bulletproof Vest",
-        "description": "When an ally squad containing this hero is in battle, reduces damage taken by the squad from the enemy by {0}.",
+        "description": "When an ally squad containing this hero is in battle, reduces damage taken by the squad from the enemy by 4%–20%.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_222006.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -712,7 +712,7 @@
       {
         "type": "Exploración",
         "name": "Bullseye",
-        "description": "On normal attack, has a 30% chance to deal {0} increased normal attack damage.",
+        "description": "On normal attack, has a 30% chance to deal 150%–286% increased normal attack damage.",
         "iconUrl": "/icons/skill/Icon_Skill_132006.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -754,7 +754,7 @@
       {
         "type": "Exploración",
         "name": "Leg Kick",
-        "description": "Delivers a kick in a straight line, dealing damage equal to {0} of Attack to enemies and stunning them for 3.5 seconds.",
+        "description": "Delivers a kick in a straight line, dealing damage equal to 320%–609% of Attack to enemies and stunning them for 3.5 seconds.",
         "iconUrl": "/icons/skill/Icon_Skill_112000.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -762,7 +762,7 @@
       {
         "type": "Campo",
         "name": "Shoulder Tackle",
-        "description": "When an ally squad containing this hero is in battle, has a 20% chance to increase damage dealt by the squad to the enemy by {0} for 3 turns.",
+        "description": "When an ally squad containing this hero is in battle, has a 20% chance to increase damage dealt by the squad to the enemy by 4%–20% for 3 turns.",
         "iconUrl": "/icons/skill/tecleo de hombro (tyrone).webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -770,7 +770,7 @@
       {
         "type": "Exploración",
         "name": "Swing",
-        "description": "After every 3 normal attacks, swings an axe in a circular area, dealing {0} increased normal attack damage and pushing hit enemies back.",
+        "description": "After every 3 normal attacks, swings an axe in a circular area, dealing 160%–304% increased normal attack damage and pushing hit enemies back.",
         "iconUrl": "/icons/skill/Icon_Skill_122000.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -778,7 +778,7 @@
       {
         "type": "Campo",
         "name": "First Aid Knowledge",
-        "description": "JIncreases the healing speed of the Hospital by {0}.",
+        "description": "JIncreases the healing speed of the Hospital by 10%–50%.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_222000.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -786,7 +786,7 @@
       {
         "type": "Exploración",
         "name": "Rally",
-        "description": "Every 12 seconds, inspires the team and increases the Defense of all allies by {0} for 8 seconds.",
+        "description": "Every 12 seconds, inspires the team and increases the Defense of all allies by 50%–100% for 8 seconds.",
         "iconUrl": "/icons/skill/Icon_Skill_132000.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -828,7 +828,7 @@
       {
         "type": "Exploración",
         "name": "God of Shooting",
-        "description": "Targets the legs of all enemies in a fan-shaped area, dealing damage equal to {0} of Attack and reducing their Movement Speed by 30% for 5 seconds.",
+        "description": "Targets the legs of all enemies in a fan-shaped area, dealing damage equal to 250%–476% of Attack and reducing their Movement Speed by 30% for 5 seconds.",
         "iconUrl": "/icons/skill/Icon_Skill_111000.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -836,7 +836,7 @@
       {
         "type": "Campo",
         "name": "Critical Shot",
-        "description": "When an ally squad containing this hero is in battle, every 4 turns, ally Attackers have a {0} chance to stun their targeted enemy type for 1 turn. (Stun attempts may be made on a target up to 3 times a turn.)",
+        "description": "When an ally squad containing this hero is in battle, every 4 turns, ally Attackers have a 4%–20% chance to stun their targeted enemy type for 1 turn. (Stun attempts may be made on a target up to 3 times a turn.)",
         "iconUrl": "/icons/skill/Dios de la puntería (Murphy Seeker) .webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -844,7 +844,7 @@
       {
         "type": "Exploración",
         "name": "Headshot",
-        "description": "Every 24 seconds, deals damage equal to {0} of Attack and stuns the enemy for 2 seconds.",
+        "description": "Every 24 seconds, deals damage equal to 500%–950% of Attack and stuns the enemy for 2 seconds.",
         "iconUrl": "/icons/skill/Icon_Skill_121000.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -852,7 +852,7 @@
       {
         "type": "Campo",
         "name": "Gathering Skill",
-        "description": "When a squad containing this hero is deployed, increases Food Collection Speed by {0}.",
+        "description": "When a squad containing this hero is deployed, increases Food Collection Speed by 5%–25%.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_221000.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -860,7 +860,7 @@
       {
         "type": "Exploración",
         "name": "Penetrating Shot",
-        "description": "Every 4 normal attacks, fires a penetrating shot that deals {0} additional normal attack damage.",
+        "description": "Every 4 normal attacks, fires a penetrating shot that deals 100%–190% additional normal attack damage.",
         "iconUrl": "/icons/skill/Icon_Skill_131000.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -902,7 +902,7 @@
       {
         "type": "Exploración",
         "name": "V-JOLT Toss",
-        "description": "Throws a vial of special solution, dealing damage equal to {0} of Attack in a circular area.",
+        "description": "Throws a vial of special solution, dealing damage equal to 220%–380% of Attack in a circular area.",
         "iconUrl": "/icons/skill/Icon_Skill_112014.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -910,7 +910,7 @@
       {
         "type": "Campo",
         "name": "Análisis de puntos débiles",
-        "description": "Increases damage dealt to enemies by allied units including this hero by {0} in combat.",
+        "description": "Increases damage dealt to enemies by allied units including this hero by 4%–20% in combat.",
         "iconUrl": "/icons/skill/deteccion de crisis (alyssa).webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -934,7 +934,7 @@
       {
         "type": "Exploración",
         "name": "Journalist’s Instinct",
-        "description": "When a squad containing this hero is deployed, increases Marching Speed toward Infected/Aberrations by {0}.",
+        "description": "When a squad containing this hero is deployed, increases Marching Speed toward Infected/Aberrations by 100%–191%.",
         "iconUrl": "/icons/skill/Icon_Skill_132014.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -976,7 +976,7 @@
       {
         "type": "Exploración",
         "name": "Flamethrower",
-        "description": "Unleashes a flamethrower, dealing damage equal to {0} of Attack to enemies in a fan-shaped area. Affected enemies are burned, taking continuous damage equal to {1} of Attack per second for 5 seconds.",
+        "description": "Unleashes a flamethrower, dealing damage equal to 57.5%–108.3% of Attack to enemies in a fan-shaped area. Affected enemies are burned, taking continuous damage equal to 57.5%–108.3% of Attack per second for 5 seconds.",
         "iconUrl": "/icons/skill/Icon_Skill_112010.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -984,7 +984,7 @@
       {
         "type": "Campo",
         "name": "Trance total",
-        "description": "Increases damage dealt to enemies by allied units including this hero by {0} in combat.",
+        "description": "Increases damage dealt to enemies by allied units including this hero by 1%–5% in combat.",
         "iconUrl": "/icons/skill/Instinto de supervivencia (katherine).webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -992,7 +992,7 @@
       {
         "type": "Exploración",
         "name": "High-Powered Ammo",
-        "description": "Increases normal attack damage by {0}.",
+        "description": "Increases normal attack damage by 35%–67%.",
         "iconUrl": "/icons/skill/Icon_Skill_122010.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1000,7 +1000,7 @@
       {
         "type": "Campo",
         "name": "Lumber Collection",
-        "description": "When a squad containing this hero is deployed, increases Lumber Collection Speed by {0}.",
+        "description": "When a squad containing this hero is deployed, increases Lumber Collection Speed by 5%–25%.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_222010.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1008,7 +1008,7 @@
       {
         "type": "Exploración",
         "name": "Cheer",
-        "description": "HIncreases the Defense of all allied units by {0}.",
+        "description": "HIncreases the Defense of all allied units by 35%–66.5%.",
         "iconUrl": "/icons/skill/Icon_Skill_132010.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1058,7 +1058,7 @@
       {
         "type": "Campo",
         "name": "Bulk Up",
-        "description": "When an ally squad containing this hero is in battle, increases the HP of the squad by {0}.",
+        "description": "When an ally squad containing this hero is in battle, increases the HP of the squad by 5%–25%.",
         "iconUrl": "/icons/skill/Desarrollo muscular (bulk up) - (mark).webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1132,7 +1132,7 @@
       {
         "type": "Campo",
         "name": "Experto en modificación",
-        "description": "Increases ATK of allied units including this hero by {0} in combat.",
+        "description": "Increases ATK of allied units including this hero by 10%–20% in combat.",
         "iconUrl": "/icons/skill/Entrenamiento Fisico (barry).webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1156,7 +1156,7 @@
       {
         "type": "Exploración",
         "name": "Cover Fire",
-        "description": "When an ally squad containing this hero is in battle, increases damage dealt by the squad to the enemy by {0}.",
+        "description": "When an ally squad containing this hero is in battle, increases damage dealt by the squad to the enemy by 35%–67%.",
         "iconUrl": "/icons/skill/Icon_Skill_132007.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1198,7 +1198,7 @@
       {
         "type": "Exploración",
         "name": "Auto Turret",
-        "description": "Deploys a turret that automatically attacks enemies in range. The turret has Attack equal to {0} of Tyrell Patrick’s Attack and HP equal to {1} of his Max HP.",
+        "description": "Deploys a turret that automatically attacks enemies in range. The turret has Attack equal to 12%–22.8% of Tyrell Patrick’s Attack and HP equal to 20%–38% of his Max HP.",
         "iconUrl": "/icons/skill/Icon_Skill_112008.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1206,7 +1206,7 @@
       {
         "type": "Campo",
         "name": "Weak Spot Analysis",
-        "description": "When an ally squad containing this hero is in battle, increases damage dealt by the squad to the enemy by {0}.",
+        "description": "When an ally squad containing this hero is in battle, increases damage dealt by the squad to the enemy by 5%–25%.",
         "iconUrl": "/icons/skill/Analisi de puntos debiles (tyrell).webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1214,7 +1214,7 @@
       {
         "type": "Exploración",
         "name": "Base Setup",
-        "description": "Allies near the Auto Turret gain {0} Attack. This effect does not stack.",
+        "description": "Allies near the Auto Turret gain 10%–20% Attack. This effect does not stack.",
         "iconUrl": "/icons/skill/Icon_Skill_122008.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1222,7 +1222,7 @@
       {
         "type": "Campo",
         "name": "Hacker’s Intel",
-        "description": "KIncreases research speed at the Research Lab by {0}.",
+        "description": "KIncreases research speed at the Research Lab by 3%–15%.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_222008.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1230,7 +1230,7 @@
       {
         "type": "Exploración",
         "name": "Electromagnetic Field",
-        "description": "The Auto Turret emits an electric pulse, dealing damage equal to {0} of Attack in a circular area around it and stunning them for 2.5 seconds.",
+        "description": "The Auto Turret emits an electric pulse, dealing damage equal to 200%–380% of Attack in a circular area around it and stunning them for 2.5 seconds.",
         "iconUrl": "/icons/skill/Icon_Skill_132008.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1272,7 +1272,7 @@
       {
         "type": "Exploración",
         "name": "Suppressive Round",
-        "description": "Fires a series of high stopping power rounds in a fan-shaped area, dealing damage equal to {0} of Attack and pushing enemies back. Enemies that are hit are stunned for 0.5 seconds and have their Movement Speed reduced by 20% for 5 seconds.",
+        "description": "Fires a series of high stopping power rounds in a fan-shaped area, dealing damage equal to 195%–371% of Attack and pushing enemies back. Enemies that are hit are stunned for 0.5 seconds and have their Movement Speed reduced by 20% for 5 seconds.",
         "iconUrl": "/icons/skill/Icon_Skill_112004.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1280,7 +1280,7 @@
       {
         "type": "Campo",
         "name": "Modification Expert",
-        "description": "When an ally squad containing this hero is in battle, increases the Attack of the squad by {0}.",
+        "description": "When an ally squad containing this hero is in battle, increases the Attack of the squad by 5%–25%.",
         "iconUrl": "/icons/skill/Experto en modificacion (robert).webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1296,7 +1296,7 @@
       {
         "type": "Campo",
         "name": "Forging Knowledge",
-        "description": "When a squad containing this hero is deployed, increases Iron Collection Speed by {0}.",
+        "description": "When a squad containing this hero is deployed, increases Iron Collection Speed by 5%–25%.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_222004.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1304,7 +1304,7 @@
       {
         "type": "Exploración",
         "name": "Fire Support",
-        "description": "GIncreases the Attack of all allied units by {0}.",
+        "description": "GIncreases the Attack of all allied units by 10%–20%.",
         "iconUrl": "/icons/skill/Icon_Skill_132004.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1346,7 +1346,7 @@
       {
         "type": "Exploración",
         "name": "Last Stronghold",
-        "description": "Throws a signboard to push back enemies in a circular area, dealing damage equal to {0} of Attack and stunning them for 0.2 seconds. Enemies hit by the signboard have their Movement Speed reduced by 30% for 5 seconds.",
+        "description": "Throws a signboard to push back enemies in a circular area, dealing damage equal to 172%–327% of Attack and stunning them for 0.2 seconds. Enemies hit by the signboard have their Movement Speed reduced by 30% for 5 seconds.",
         "iconUrl": "/icons/skill/Icon_Skill_111001.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1354,7 +1354,7 @@
       {
         "type": "Campo",
         "name": "Unexpected Counter",
-        "description": "Every 4 turns, allied rangers in this hero's squad have a {0} chance to stun the target troop type for 1 turn(s). (Max 3 stun attempts per target each turn).",
+        "description": "Every 4 turns, allied rangers in this hero's squad have a 4%–20% chance to stun the target troop type for 1 turn(s). (Max 3 stun attempts per target each turn).",
         "iconUrl": "/icons/skill/Contrataque inesperado (Brad) .webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1362,7 +1362,7 @@
       {
         "type": "Exploración",
         "name": "Coward’s Instinct",
-        "description": "Every 15 seconds, increases the Defense of all allies by {0} for 8 seconds.",
+        "description": "Every 15 seconds, increases the Defense of all allies by 35%–70% for 8 seconds.",
         "iconUrl": "/icons/skill/Icon_Skill_121001.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1370,7 +1370,7 @@
       {
         "type": "Campo",
         "name": "Fuel Management",
-        "description": "When a squad containing this hero is deployed, increases Oil Collection Speed by {0}.",
+        "description": "When a squad containing this hero is deployed, increases Oil Collection Speed by 5%–25%.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_221001.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1378,7 +1378,7 @@
       {
         "type": "Exploración",
         "name": "Confidence",
-        "description": "Deals {0} increased normal attack damage against enemies with reduced Movement Speed.",
+        "description": "Deals 20%–38% increased normal attack damage against enemies with reduced Movement Speed.",
         "iconUrl": "/icons/skill/Icon_Skill_131001.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1714,7 +1714,7 @@
       {
         "type": "Exploración",
         "name": "Shine Lantern",
-        "description": "Ashley supports her allies not with direct attacks, but by hindering the enemy's mobility. Her lantern's powerful light stuns enemies in the area for {0} and reduces their Movement Speed by {1}.",
+        "description": "Ashley supports her allies not with direct attacks, but by hindering the enemy's mobility. Her lantern's powerful light stuns enemies in the area for 2–3s and reduces their Movement Speed by 30%–42%.",
         "iconUrl": "/icons/skill/Icon_Skill_113010.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1722,7 +1722,7 @@
       {
         "type": "Exploración",
         "name": "Lantern Light",
-        "description": "Illuminates enemies with lantern light exposing weak points. Reduces target DEF by {1} for {0}.",
+        "description": "Illuminates enemies with lantern light exposing weak points. Reduces target DEF by 26.5%–50% for 2–6s.",
         "iconUrl": "/icons/skill/Icon_Skill_213010.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1730,7 +1730,7 @@
       {
         "type": "Campo",
         "name": "Reborn Courage",
-        "description": "In combat, allied units including this hero have a 20% chance to increase damage dealt to enemies by {0} for 3 turns.",
+        "description": "In combat, allied units including this hero have a 20% chance to increase damage dealt to enemies by 2–6s for 3 turns.",
         "iconUrl": "/icons/skill/Icon_Skill_123010.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1738,7 +1738,7 @@
       {
         "type": "Exploración",
         "name": "Appoint Bodyguard",
-        "description": "Ashley increases the Attack of the ally with the highest Attack by {0} of her Attack and grants them a shield that blocks damage equal to {1} of her Attack.",
+        "description": "Ashley increases the Attack of the ally with the highest Attack by 75%–150% of her Attack and grants them a shield that blocks damage equal to 43.7%–83.1% of her Attack.",
         "iconUrl": "/icons/skill/Icon_Skill_223010.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1746,7 +1746,7 @@
       {
         "type": "Campo",
         "name": "Bond of Compassion",
-        "description": "Increases HP of allied units including this hero by {0} in combat.",
+        "description": "Increases HP of allied units including this hero by 75%–150% in combat.",
         "iconUrl": "/icons/skill/Icon_Skill_133010.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1754,7 +1754,7 @@
       {
         "type": "Exploración",
         "name": "Bonds of Kindness",
-        "description": "When an ally squad containing this hero is in battle, increases the HP of the squad by {0}.",
+        "description": "When an ally squad containing this hero is in battle, increases the HP of the squad by 5%–25%.",
         "iconUrl": "/icons/skill/Icon_Skill_233010.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1762,7 +1762,7 @@
       {
         "type": "Campo",
         "name": "Determination to Survive",
-        "description": "If this hero is the Rally Leader, increases the HP of the ally squad by {0} in Rally Battles.",
+        "description": "If this hero is the Rally Leader, increases the HP of the ally squad by 13%–24% in Rally Battles.",
         "iconUrl": "/icons/skill/Icon_Skill_143010.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -1812,7 +1812,7 @@
       {
         "type": "Exploración",
         "name": "Plant Dynamite",
-        "description": "Lobs dynamite in the designated location, dealing damage equal to {0} of Attack to enemies in the area.",
+        "description": "Lobs dynamite in the designated location, dealing damage equal to 900%–1710% of Attack to enemies in the area.",
         "iconUrl": "/icons/skill/Icon_Skill_110007.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1820,7 +1820,7 @@
       {
         "type": "Campo",
         "name": "Come, Sancho Panza!",
-        "description": "When an ally squad containing this hero is in battle, has a 50% chance to increase damage taken by the enemy by {0}.",
+        "description": "When an ally squad containing this hero is in battle, has a 50% chance to increase damage taken by the enemy by 10%–50%.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_210007.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1828,7 +1828,7 @@
       {
         "type": "Exploración",
         "name": "SR M1903",
-        "description": "Fires 2 rounds with the SR M1903. Each round deals damage equal to {0} of Attack to targets hit.",
+        "description": "Fires 2 rounds with the SR M1903. Each round deals damage equal to 526.3%–1000% of Attack to targets hit.",
         "iconUrl": "/icons/skill/Icon_Skill_120007.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1836,7 +1836,7 @@
       {
         "type": "Campo",
         "name": "Experimental Round",
-        "description": "When an ally squad containing this hero is in battle, has a 50% chance to increase damage dealt by the squad to the enemy by {0}.",
+        "description": "When an ally squad containing this hero is in battle, has a 50% chance to increase damage dealt by the squad to the enemy by 10%–50%.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_220007.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1844,7 +1844,7 @@
       {
         "type": "Exploración",
         "name": "Pipe Swing",
-        "description": "Swings a pipe, dealing damage equal to {0} of Attack to all enemies within the area and knocking them back.",
+        "description": "Swings a pipe, dealing damage equal to 350%–665% of Attack to all enemies within the area and knocking them back.",
         "iconUrl": "/icons/skill/Icon_Skill_130007.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1852,7 +1852,7 @@
       {
         "type": "Campo",
         "name": "Inject Suppressant",
-        "description": "When an ally squad containing this hero is in battle, has a 40% chance to reduce damage taken by the squad from the enemy by {0}.",
+        "description": "When an ally squad containing this hero is in battle, has a 40% chance to reduce damage taken by the squad from the enemy by 10%–50%.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_230007.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1910,7 +1910,7 @@
       {
         "type": "Exploración",
         "name": "Unleash Mutation",
-        "description": "Unleashes the power of the Plaga within to mutate his arm, dealing {0} of Attack as damage 3 times. Additionally recovers HP equal to {1} of damage dealt.",
+        "description": "Unleashes the power of the Plaga within to mutate his arm, dealing 45%–85.6% of Attack as damage 3 times. Additionally recovers HP equal to 15%–35% of damage dealt.",
         "iconUrl": "/icons/skill/Icon_Skill_113008.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1918,7 +1918,7 @@
       {
         "type": "Campo",
         "name": "Upward Slash",
-        "description": "When an ally squad containing this hero is in battle, reduces the Attack of the enemy by {0}.",
+        "description": "When an ally squad containing this hero is in battle, reduces the Attack of the enemy by 4%–20%.",
         "iconUrl": "/icons/skill/Icon_Skill_213008.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1926,7 +1926,7 @@
       {
         "type": "Exploración",
         "name": "Explosive Arrows",
-        "description": "When an explosive arrow hits, it deals damage equal to {0} of Attack to nearby enemies and deals {1} bonus damage to the surrounding area.",
+        "description": "When an explosive arrow hits, it deals damage equal to 300%–571% of Attack to nearby enemies and deals 688%–1308% bonus damage to the surrounding area.",
         "iconUrl": "/icons/skill/Icon_Skill_123008.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1934,7 +1934,7 @@
       {
         "type": "Campo",
         "name": "Instructor",
-        "description": "When an ally squad containing this hero is in battle, reduces damage taken by the squad from the enemy by {0}.",
+        "description": "When an ally squad containing this hero is in battle, reduces damage taken by the squad from the enemy by 4%–20%.",
         "iconUrl": "/icons/skill/Icon_Skill_223008.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1942,7 +1942,7 @@
       {
         "type": "Exploración",
         "name": "Knife Expert",
-        "description": "Swings his knife when an enemy is in melee range, dealing damage equal to {0} of Attack to surrounding enemies 2 times.",
+        "description": "Swings his knife when an enemy is in melee range, dealing damage equal to 250%–477.5% of Attack to surrounding enemies 2 times.",
         "iconUrl": "/icons/skill/Icon_Skill_133008.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1950,7 +1950,7 @@
       {
         "type": "Campo",
         "name": "Charisma",
-        "description": "Increases HP of allied units including this hero by {0} in combat.",
+        "description": "Increases HP of allied units including this hero by 5%–25% in combat.",
         "iconUrl": "/icons/skill/Icon_Skill_233008.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1958,7 +1958,7 @@
       {
         "type": "Exploración",
         "name": "Adrenaline",
-        "description": "GIncreases Attack by {0} for every 1% of HP lost.",
+        "description": "GIncreases Attack by 1%–2.4% for every 1% of HP lost.",
         "iconUrl": "/icons/skill/Icon_Skill_143008.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -1966,7 +1966,7 @@
       {
         "type": "Campo",
         "name": "Unit Cohesion",
-        "description": "When this hero is Garrison Leader, increases allied units' DEF by {0} in defensive battles.",
+        "description": "When this hero is Garrison Leader, increases allied units' DEF by 5%–25% in defensive battles.",
         "iconUrl": "/icons/skill/Icon_Skill_243008.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -2008,7 +2008,7 @@
       {
         "type": "Exploración",
         "name": "Charge-Up Strike",
-        "description": "Jake Muller enters a stance before thrusting his hand forward to deal damage equal to {0} of Attack in a square-shaped area in front of him.",
+        "description": "Jake Muller enters a stance before thrusting his hand forward to deal damage equal to 408%–780% of Attack in a square-shaped area in front of him.",
         "iconUrl": "/icons/skill/Icon_Skill_113011.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2016,7 +2016,7 @@
       {
         "type": "Campo",
         "name": "Defensive Melee Stance",
-        "description": "UWhen an ally squad containing this hero is in battle, ally Defenders in the squad give up their attack on the turn after attacking 4 times, and instead reduce damage taken by Defenders from the enemy by {0} and reduce damage taken by ally Attackers and Rangers from the enemy by {1} for 2 turns.",
+        "description": "UWhen an ally squad containing this hero is in battle, ally Defenders in the squad give up their attack on the turn after attacking 4 times, and instead reduce damage taken by Defenders from the enemy by 10%–50% and reduce damage taken by ally Attackers and Rangers from the enemy by 4%–20% for 2 turns.",
         "iconUrl": "/icons/skill/Icon_Skill_213011.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2024,7 +2024,7 @@
       {
         "type": "Exploración",
         "name": "Spinning Kick",
-        "description": "Jake Muller performs a jump kick in place, dealing damage equal to {0} of Attack to all targets in a fan-shaped area. The targets are knocked back and stunned for 2 seconds.",
+        "description": "Jake Muller performs a jump kick in place, dealing damage equal to 360%–660% of Attack to all targets in a fan-shaped area. The targets are knocked back and stunned for 2 seconds.",
         "iconUrl": "/icons/skill/Icon_Skill_123011.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2032,7 +2032,7 @@
       {
         "type": "Campo",
         "name": "Human Weapon",
-        "description": "Increases damage dealt to enemies by allied units including this hero by {0} in combat.",
+        "description": "Increases damage dealt to enemies by allied units including this hero by 4%–20% in combat.",
         "iconUrl": "/icons/skill/Icon_Skill_223011.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2040,7 +2040,7 @@
       {
         "type": "Exploración",
         "name": "No Discount",
-        "description": "When Jake Muller takes damage, he gains immunity to status effects and receives {0} less damage for 5 seconds.",
+        "description": "When Jake Muller takes damage, he gains immunity to status effects and receives 37%–70% less damage for 5 seconds.",
         "iconUrl": "/icons/skill/Icon_Skill_133011.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2048,7 +2048,7 @@
       {
         "type": "Campo",
         "name": "Extra Charge",
-        "description": "When an ally squad containing this hero is in battle, ally Defenders in the squad have a {0} chance to deal damage to the enemy one more time and increase damage taken by the enemy by {1}.",
+        "description": "When an ally squad containing this hero is in battle, ally Defenders in the squad have a 10%–50% chance to deal damage to the enemy one more time and increase damage taken by the enemy by 3%–15%.",
         "iconUrl": "/icons/skill/Icon_Skill_233011.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2056,7 +2056,7 @@
       {
         "type": "Exploración",
         "name": "Antibody Genes",
-        "description": "Increases Jake Muller's Attack by {0} and Defense by {1}.",
+        "description": "Increases Jake Muller's Attack by 15.6%–30% and Defense by 31.8%–60%.",
         "iconUrl": "/icons/skill/Icon_Skill_143011.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -2064,7 +2064,7 @@
       {
         "type": "Campo",
         "name": "Rebel Spirit",
-        "description": "If this hero is the Garrison Leader, increases the HP of the ally squad by {0} in Garrison Battles.",
+        "description": "If this hero is the Garrison Leader, increases the HP of the ally squad by 5%–25% in Garrison Battles.",
         "iconUrl": "/icons/skill/Icon_Skill_243011.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -2106,7 +2106,7 @@
       {
         "type": "Exploración",
         "name": "BC Rifle Barrage",
-        "description": "Draws the BC Assault Rifle and fires 30 rounds in a straight line. Each enemy hit takes damage equal to {0} of ATK.",
+        "description": "Draws the BC Assault Rifle and fires 30 rounds in a straight line. Each enemy hit takes damage equal to 20%–38% of ATK.",
         "iconUrl": "/icons/skill/Icon_Skill_113012.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2114,7 +2114,7 @@
       {
         "type": "Campo",
         "name": "Support Fire",
-        "description": "Increases damage dealt to enemies by allied units including this hero by {0} in combat.",
+        "description": "Increases damage dealt to enemies by allied units including this hero by 6%–30% in combat.",
         "iconUrl": "/icons/skill/Icon_Skill_213012.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2122,7 +2122,7 @@
       {
         "type": "Exploración",
         "name": "Flashbang",
-        "description": "When an ally squad containing this hero is in battle, every 2 turns, ally Defenders have a {0} chance to stun their targeted enemy type for 1 turn. (Stun attempts may be made on a target up to 3 times a turn.)",
+        "description": "When an ally squad containing this hero is in battle, every 2 turns, ally Defenders have a 1–3s chance to stun their targeted enemy type for 1 turn. (Stun attempts may be made on a target up to 3 times a turn.)",
         "iconUrl": "/icons/skill/Icon_Skill_123012.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2138,7 +2138,7 @@
       {
         "type": "Exploración",
         "name": "Super Girl",
-        "description": "RSherry Birkin heals for {0} of her Max HP every 15 seconds.",
+        "description": "RSherry Birkin heals for 21.4%–40% of her Max HP every 15 seconds.",
         "iconUrl": "/icons/skill/Icon_Skill_133012.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2146,7 +2146,7 @@
       {
         "type": "Campo",
         "name": "Burst Fire",
-        "description": "When an ally squad containing this hero is in battle, ally Attackers in the squad have a {0} chance to attack and deal damage to the enemy one more time.",
+        "description": "When an ally squad containing this hero is in battle, ally Attackers in the squad have a 20%–100% chance to attack and deal damage to the enemy one more time.",
         "iconUrl": "/icons/skill/Icon_Skill_233012.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2154,7 +2154,7 @@
       {
         "type": "Exploración",
         "name": "Quick Shot",
-        "description": "UNormal attacks have a 25% chance to deal {0} increased damage.",
+        "description": "UNormal attacks have a 25% chance to deal 160%–304% increased damage.",
         "iconUrl": "/icons/skill/Icon_Skill_143012.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -2162,7 +2162,7 @@
       {
         "type": "Campo",
         "name": "Decisive Bullet",
-        "description": "When this hero is Rally Leader, increases allied units' Penetration by {0} in Rally battles.",
+        "description": "When this hero is Rally Leader, increases allied units' Penetration by 5%–25% in Rally battles.",
         "iconUrl": "/icons/skill/Icon_Skill_243012.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -2204,7 +2204,7 @@
       {
         "type": "Exploración",
         "name": "Anti-Materiel Rifle",
-        "description": "Nivans switches to an anti-materiel rifle and fires a shot that penetrates all targets in a narrow straight line, dealing damage equal to {0} of Attack and stunning them for 2 seconds.",
+        "description": "Nivans switches to an anti-materiel rifle and fires a shot that penetrates all targets in a narrow straight line, dealing damage equal to 390%–720% of Attack and stunning them for 2 seconds.",
         "iconUrl": "/icons/skill/Icon_Skill_110011.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2212,7 +2212,7 @@
       {
         "type": "Campo",
         "name": "Extreme Long-Distance Shot",
-        "description": "When an ally squad containing this hero is in battle, reduces damage dealt by the enemy to the squad by {0}.",
+        "description": "When an ally squad containing this hero is in battle, reduces damage dealt by the enemy to the squad by 4%–20%.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_210011.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2220,7 +2220,7 @@
       {
         "type": "Exploración",
         "name": "Preternatural Concentration",
-        "description": "Normal attacks increase Attack by {0} for 3 seconds. This effect can stack up to 15 times.",
+        "description": "Normal attacks increase Attack by 1.5%–3.2% for 3 seconds. This effect can stack up to 15 times.",
         "iconUrl": "/icons/skill/Icon_Skill_120011.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2228,7 +2228,7 @@
       {
         "type": "Campo",
         "name": "Sight In",
-        "description": "When an ally squad containing this hero is in battle, every 3 attacks by the squad increases the Attack of ally Rangers by {0} on the next turn. This effect stacks and lasts until the end of battle.",
+        "description": "When an ally squad containing this hero is in battle, every 3 attacks by the squad increases the Attack of ally Rangers by 2%–10% on the next turn. This effect stacks and lasts until the end of battle.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_220011.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2236,7 +2236,7 @@
       {
         "type": "Exploración",
         "name": "Bomb Throw",
-        "description": "Throws a bomb at the farthest target, dealing damage equal to {0} of Attack.",
+        "description": "Throws a bomb at the farthest target, dealing damage equal to 130%–250% of Attack.",
         "iconUrl": "/icons/skill/Icon_Skill_130011.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2244,7 +2244,7 @@
       {
         "type": "Campo",
         "name": "Trigger Discipline",
-        "description": "When an ally squad containing this hero is in battle, has a 40% chance to increase damage dealt by the squad to the enemy by {0}.",
+        "description": "When an ally squad containing this hero is in battle, has a 40% chance to increase damage dealt by the squad to the enemy by 10%–50%.",
         "iconUrl": "/icons/skill/Icon_Field_Skill_230011.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2302,7 +2302,7 @@
       {
         "type": "Exploración",
         "name": "Wyvern's Fire",
-        "description": "Charges up energy with the Chariot Gun then causes an explosion, dealing damage equal to {0} of Attack to enemies in a fan-shaped area and stunning them for 2 seconds.",
+        "description": "Charges up energy with the Chariot Gun then causes an explosion, dealing damage equal to 440%–800% of Attack to enemies in a fan-shaped area and stunning them for 2 seconds.",
         "iconUrl": "/icons/skill/Icon_Skill_113014.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2310,7 +2310,7 @@
       {
         "type": "Campo",
         "name": "Wyrmstake Impact",
-        "description": "When an ally squad containing this hero is in battle, every 2 turns, all Defenders have a {0} chance to stun the targeted unit type for 1 turn. Against hunt targets from Monster Hunter, has a {1} chance instead. (Stun attempts may be made on a target up to 3 times a turn.)",
+        "description": "When an ally squad containing this hero is in battle, every 2 turns, all Defenders have a 4%–20% chance to stun the targeted unit type for 1 turn. Against hunt targets from Monster Hunter, has a 6%–30% chance instead. (Stun attempts may be made on a target up to 3 times a turn.)",
         "iconUrl": "/icons/skill/Icon_Skill_213014.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2318,7 +2318,7 @@
       {
         "type": "Exploración",
         "name": "Burst Fire",
-        "description": "Slams the Chariot Gun down on enemies, dealing damage equal to {0} of Attack in a fan-shaped area. The attack then causes an explosion, dealing damage equal to {1} of Attack in range.",
+        "description": "Slams the Chariot Gun down on enemies, dealing damage equal to 188%–350% of Attack in a fan-shaped area. The attack then causes an explosion, dealing damage equal to 260%–470% of Attack in range.",
         "iconUrl": "/icons/skill/Icon_Skill_123014.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2326,7 +2326,7 @@
       {
         "type": "Campo",
         "name": "Armored Protection",
-        "description": "When an ally squad containing this hero is in battle, reduces damage taken by the squad from the enemy by {0}. Against hunt targets from Monster Hunter, reduces by {1} instead.",
+        "description": "When an ally squad containing this hero is in battle, reduces damage taken by the squad from the enemy by 2%–10%. Against hunt targets from Monster Hunter, reduces by 6%–30% instead.",
         "iconUrl": "/icons/skill/Icon_Skill_223014.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2334,7 +2334,7 @@
       {
         "type": "Exploración",
         "name": "Wyrmstake Blast",
-        "description": "Stabs a target in front 2 times, dealing damage equal to {0} of Attack before lodging a Wyrmstake Blast into them. When this target affected by the Wyrmstake Blast is hit by the Hunter, it will take additional damage equal to {1} of Attack.",
+        "description": "Stabs a target in front 2 times, dealing damage equal to 220%–400% of Attack before lodging a Wyrmstake Blast into them. When this target affected by the Wyrmstake Blast is hit by the Hunter, it will take additional damage equal to 88%–160% of Attack.",
         "iconUrl": "/icons/skill/Icon_Skill_133014.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2342,7 +2342,7 @@
       {
         "type": "Campo",
         "name": "Rift Bombardment",
-        "description": "When an ally squad containing this hero is in battle, increases damage taken by the enemy by {0}. Against hunt targets from Monster Hunter, increases by {1} instead.",
+        "description": "When an ally squad containing this hero is in battle, increases damage taken by the enemy by 4%–20%. Against hunt targets from Monster Hunter, increases by 50%–250% instead.",
         "iconUrl": "/icons/skill/Icon_Skill_233014.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2350,7 +2350,7 @@
       {
         "type": "Exploración",
         "name": "Artillery Boost",
-        "description": "Increases damage dealt to enemies by {0}.",
+        "description": "Increases damage dealt to enemies by 5%–25%.",
         "iconUrl": "/icons/skill/Icon_Skill_143014.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -2358,7 +2358,7 @@
       {
         "type": "Campo",
         "name": "Focused Fire",
-        "description": "If this hero is the Garrison Leader, increases the Penetration of the ally squad by {0} in Garrison Battles.",
+        "description": "If this hero is the Garrison Leader, increases the Penetration of the ally squad by 5%–25% in Garrison Battles.",
         "iconUrl": "/icons/skill/Icon_Skill_243014.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -2366,7 +2366,7 @@
       {
         "type": "Campo",
         "name": "Monster Hunter Reward",
-        "description": "When receiving rewards from Monster Hunter hunt targets, grants a {0} chance to receive extra advanced materials.",
+        "description": "When receiving rewards from Monster Hunter hunt targets, grants a 5%–60% chance to receive extra advanced materials.",
         "iconUrl": "/icons/skill/Icon_Vip_Skill_03.webp",
         "isArmaEspecial": false,
         "isVipSkill": true
@@ -2408,7 +2408,7 @@
       {
         "type": "Exploración",
         "name": "Sticky Ammo",
-        "description": "Fires a Sticky Ammo at a target in range, dealing damage equal to {0} of Attack. 2 seconds later, the ammo explodes, dealing damage equal to {1} of Attack to enemies in a circular area and stunning them for 2 seconds.",
+        "description": "Fires a Sticky Ammo at a target in range, dealing damage equal to 29.5%–55% of Attack. 2 seconds later, the ammo explodes, dealing damage equal to 125%–230% of Attack to enemies in a circular area and stunning them for 2 seconds.",
         "iconUrl": "/icons/skill/Icon_Skill_113015.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2416,7 +2416,7 @@
       {
         "type": "Campo",
         "name": "Commence Rapid Fire",
-        "description": "When an ally squad containing this hero is in battle, Rangers have a {0} chance to attack and deal damage to the enemy once more. Against hunt targets from Monster Hunter, have a {1} chance instead.",
+        "description": "When an ally squad containing this hero is in battle, Rangers have a 5%–25% chance to attack and deal damage to the enemy once more. Against hunt targets from Monster Hunter, have a 20%–100% chance instead.",
         "iconUrl": "/icons/skill/Icon_Skill_213015.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2432,7 +2432,7 @@
       {
         "type": "Campo",
         "name": "Piercing Shots",
-        "description": "When an ally squad containing this hero is in battle, increases the Penetration of the squad by {0}. Against hunt targets from Monster Hunter, increases by {1} instead.",
+        "description": "When an ally squad containing this hero is in battle, increases the Penetration of the squad by 5%–25%. Against hunt targets from Monster Hunter, increases by 50%–250% instead.",
         "iconUrl": "/icons/skill/Icon_Skill_223015.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2440,7 +2440,7 @@
       {
         "type": "Exploración",
         "name": "Slicing Ammo",
-        "description": "Blasts a target in range with Slicing Ammo, dealing damage equal to {0} of Attack. 2 seconds later, the ammo erupts, dealing slicing damage equal to {1} of Attack 5 times in a row.",
+        "description": "Blasts a target in range with Slicing Ammo, dealing damage equal to 29.5%–55% of Attack. 2 seconds later, the ammo erupts, dealing slicing damage equal to 20%–38% of Attack 5 times in a row.",
         "iconUrl": "/icons/skill/Icon_Skill_133015.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2448,7 +2448,7 @@
       {
         "type": "Campo",
         "name": "Combat Vitality",
-        "description": "When an ally squad containing this hero is in battle, increases the HP of the squad by {0}. Against hunt targets from Monster Hunter, increases by {1} instead.",
+        "description": "When an ally squad containing this hero is in battle, increases the HP of the squad by 5%–25%. Against hunt targets from Monster Hunter, increases by 15%–75% instead.",
         "iconUrl": "/icons/skill/Icon_Skill_233015.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2456,7 +2456,7 @@
       {
         "type": "Exploración",
         "name": "Weak Point Attack",
-        "description": "Increases damage dealt to enemies by {0}.",
+        "description": "Increases damage dealt to enemies by 5%–25%.",
         "iconUrl": "/icons/skill/Icon_Skill_143015.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -2464,7 +2464,7 @@
       {
         "type": "Campo",
         "name": "Special Ammo Boost",
-        "description": "If this hero is the Rally Leader, increases the Attack of the ally squad by {0} in Rally Battles.",
+        "description": "If this hero is the Rally Leader, increases the Attack of the ally squad by 5%–25% in Rally Battles.",
         "iconUrl": "/icons/skill/Icon_Skill_243015.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -2472,7 +2472,7 @@
       {
         "type": "Campo",
         "name": "Monster Hunter Reward",
-        "description": "When receiving rewards from Monster Hunter hunt targets, grants a {0} chance to receive extra advanced materials.",
+        "description": "When receiving rewards from Monster Hunter hunt targets, grants a 5%–60% chance to receive extra advanced materials.",
         "iconUrl": "/icons/skill/Icon_Vip_Skill_03.webp",
         "isArmaEspecial": false,
         "isVipSkill": true
