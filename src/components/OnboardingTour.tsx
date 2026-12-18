@@ -37,8 +37,8 @@ export const useOnboarding = (tourId: string) => {
 
     // Manage stepIndex for controlled mode
     if (['step:after', 'error:target_not_found'].includes(type)) {
-      if (action === ACTIONS.NEXT || action === 'next') setStepIndex(index + 1);
-      if (action === ACTIONS.PREV || action === 'prev') setStepIndex(Math.max(0, index - 1));
+      if (action === ACTIONS.NEXT) setStepIndex(index + 1);
+      if (action === ACTIONS.PREV) setStepIndex(Math.max(0, index - 1));
     }
   };
 
