@@ -238,31 +238,59 @@ const SpeedupPillInput: React.FC<{
   isTroop: boolean;
   rarity: SpeedupRarity;
 }> = ({ label, value, onChange, isTroop, rarity }) => {
+  const [editing, setEditing] = useState(false);
   const iconSrc = isTroop ? '/recursos/Item_USB_02.webp' : '/recursos/Item_USB_06.webp';
   const style = SPEEDUP_RARITY_STYLES[rarity];
+
+  if (editing) {
+    return (
+      <div
+        className={`flex items-center gap-1.5 border rounded-lg px-2.5 py-2 transition-all ring-1 ring-white/25 ${style.card}`}
+      >
+        <span className={`font-mono text-[10px] font-bold shrink-0 ${style.badge}`}>{label}</span>
+        <input
+          type="number"
+          min="0"
+          autoFocus
+          value={value || ''}
+          onChange={(e) => onChange(Math.max(0, parseInt(e.target.value, 10) || 0))}
+          onBlur={() => setEditing(false)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === 'Escape') {
+              setEditing(false);
+            }
+          }}
+          placeholder="0"
+          className={`w-full min-w-0 bg-transparent text-right font-mono text-sm font-bold tabular-nums outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${style.input}`}
+        />
+      </div>
+    );
+  }
+
   return (
-    <label
-      className={`flex flex-col gap-1.5 border rounded-lg px-2.5 py-2 cursor-text transition-all min-w-0 ${style.card}`}
+    <button
+      type="button"
+      onClick={() => setEditing(true)}
+      title={`Editar aceleradores de ${label}`}
+      className={`flex items-center justify-between gap-1.5 border rounded-lg px-2.5 py-2 cursor-pointer transition-all hover:brightness-125 active:scale-[0.98] min-w-0 ${style.card}`}
     >
-      <div className="flex items-center justify-between gap-1.5">
+      <div className="flex items-center gap-2 min-w-0">
         <img
           src={iconSrc}
           alt={label}
-          className={`w-6 h-6 object-contain shrink-0 ${style.glow}`}
+          className={`w-7 h-7 object-contain shrink-0 ${style.glow}`}
         />
-        <span className={`font-mono text-[11px] font-bold uppercase tracking-wider ${style.badge}`}>
-          {label}
-        </span>
+        <span className={`font-mono text-xs font-bold shrink-0 ${style.badge}`}>{label}</span>
       </div>
-      <input
-        type="number"
-        min="0"
-        value={value || ''}
-        onChange={(e) => onChange(Math.max(0, parseInt(e.target.value, 10) || 0))}
-        placeholder="0"
-        className={`w-full min-w-0 bg-black/45 border border-white/[0.06] rounded px-2 py-1 text-right font-mono text-sm font-bold tabular-nums outline-none focus:border-white/25 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${style.input}`}
-      />
-    </label>
+      {value > 0 && (
+        <span
+          className={`font-mono text-xs font-bold tabular-nums truncate ${style.input}`}
+          title={value.toLocaleString()}
+        >
+          {value.toLocaleString()}
+        </span>
+      )}
+    </button>
   );
 };
 
