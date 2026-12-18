@@ -26,7 +26,7 @@
       {
         "type": "Exploración",
         "name": "ロケットランチャー",
-        "description": "ロケットランチャーを発射し、命中した目標に攻撃力の{0}に相当するダメージを与え、2秒間スタンさせる。さらに周囲の敵に{1}の爆発ダメージを与える。",
+        "description": "ロケットランチャーを発射し、命中した目標に攻撃力の500%–951%に相当するダメージを与え、2秒間スタンさせる。さらに周囲の敵に860%–1635%の爆発ダメージを与える。",
         "iconUrl": "/icons/skill/Icon_Skill_113000.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -34,7 +34,7 @@
       {
         "type": "Campo",
         "name": "弱点射撃",
-        "description": "戦闘時、この英雄を含む味方部隊が敵に与えるダメージが{0}増加する。",
+        "description": "戦闘時、この英雄を含む味方部隊が敵に与えるダメージが5%–25%増加する。",
         "iconUrl": "/icons/skill/Disparo al punto debil (leon).webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -42,7 +42,7 @@
       {
         "type": "Exploración",
         "name": "回し蹴り",
-        "description": "10秒ごとに近くの敵を蹴り飛ばし、攻撃力の{0}に相当するダメージを与える。回し蹴りを受けた目標は2秒間スタンする。",
+        "description": "10秒ごとに近くの敵を蹴り飛ばし、攻撃力の200%–380%に相当するダメージを与える。回し蹴りを受けた目標は2秒間スタンする。",
         "iconUrl": "/icons/skill/Icon_Skill_123000.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -50,7 +50,7 @@
       {
         "type": "Campo",
         "name": "平常心",
-        "description": "戦闘時、この英雄を含む味方部隊の攻撃力が{0}増加する。",
+        "description": "戦闘時、この英雄を含む味方部隊の攻撃力が5%–25%増加する。",
         "iconUrl": "/icons/skill/Icon_Field_Skill_223000.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -58,7 +58,7 @@
       {
         "type": "Exploración",
         "name": "貫通射撃",
-        "description": "20秒ごとにライトニングホークを取り出し、直線範囲内の敵に攻撃力の{0}のダメージを与え、2秒間気絶させる",
+        "description": "20秒ごとにライトニングホークを取り出し、直線範囲内の敵に攻撃力の800%–1520%のダメージを与え、2秒間気絶させる",
         "iconUrl": "/icons/skill/Icon_Skill_133000.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -66,7 +66,7 @@
       {
         "type": "Campo",
         "name": "体術の専門家",
-        "description": "この英雄が含まれる部隊の味方ディフェンダーが戦闘時、2ターンごとに{0}の確率で1ターンの間ターゲットとなった兵種を気絶させます(1ターゲットにつき1ターン当たり最大3回まで気絶を試みることが可能)",
+        "description": "この英雄が含まれる部隊の味方ディフェンダーが戦闘時、2ターンごとに4%–20%の確率で1ターンの間ターゲットとなった兵種を気絶させます(1ターゲットにつき1ターン当たり最大3回まで気絶を試みることが可能)",
         "iconUrl": "/icons/skill/Icon_Field_Skill_233000.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -74,7 +74,7 @@
       {
         "type": "Exploración",
         "name": "強化コンバットスーツ",
-        "description": "Leonが敵から受けるダメージを{0}減少させる。",
+        "description": "Leonが敵から受けるダメージを5%–25%減少させる。",
         "iconUrl": "/icons/skill/Icon_Skill_143000.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -82,7 +82,7 @@
       {
         "type": "Campo",
         "name": "フルパワー",
-        "description": "この英雄が集結リーダー時、集結戦闘において味方部隊の攻撃力が{0}増加する。",
+        "description": "この英雄が集結リーダー時、集結戦闘において味方部隊の攻撃力が5%–25%増加する。",
         "iconUrl": "/icons/skill/Icon_Skill_243000.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -90,7 +90,7 @@
       {
         "type": "Campo",
         "name": "戦闘の達人",
-        "description": "Leon S. Kennedyの出撃有無に関わらず、戦闘時に味方部隊の貫通力とHPが{0}増加する。",
+        "description": "Leon S. Kennedyの出撃有無に関わらず、戦闘時に味方部隊の貫通力とHPが2.5%–15%増加する。",
         "iconUrl": "/icons/skill/Icon_Vip_Skill_02.webp",
         "isArmaEspecial": false,
         "isVipSkill": true
@@ -132,7 +132,7 @@
       {
         "type": "Exploración",
         "name": "ミニガン乱射",
-        "description": "前方に60発のミニガンを乱射する 当たった敵にそれぞれ攻撃力の{0}のダメージを与える",
+        "description": "前方に60発のミニガンを乱射する 当たった敵にそれぞれ攻撃力の20%–39%のダメージを与える",
         "iconUrl": "/icons/skill/Icon_Skill_113001.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -140,7 +140,7 @@
       {
         "type": "Campo",
         "name": "ダウンショット",
-        "description": "この英雄が含まれる部隊の味方アタッカーが戦闘時、2ターンごとに{0}の確率で1ターンの間ターゲットとなった兵種を気絶させます(1ターゲットにつき1ターン当たり最大3回まで気絶を試みることが可能)",
+        "description": "この英雄が含まれる部隊の味方アタッカーが戦闘時、2ターンごとに4%–20%の確率で1ターンの間ターゲットとなった兵種を気絶させます(1ターゲットにつき1ターン当たり最大3回まで気絶を試みることが可能)",
         "iconUrl": "/icons/skill/Fuego de supresion (claire).webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -148,7 +148,7 @@
       {
         "type": "Exploración",
         "name": "スパークショット",
-        "description": "20秒ごとにスパークショットを使用して敵1体に攻撃力の{0}に相当するダメージを与え、3秒間スタンさせる。3秒後、スタンした標的が爆発して周囲に{1}のダメージを与える。",
+        "description": "20秒ごとにスパークショットを使用して敵1体に攻撃力の100%–190%に相当するダメージを与え、3秒間スタンさせる。3秒後、スタンした標的が爆発して周囲に415%–789%のダメージを与える。",
         "iconUrl": "/icons/skill/Icon_Skill_123001.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -156,7 +156,7 @@
       {
         "type": "Campo",
         "name": "クリティカルインパクト",
-        "description": "戦闘時、この英雄を含む味方部隊が50%の確率で敵に与えるダメージが{0}増加する。",
+        "description": "戦闘時、この英雄を含む味方部隊が50%の確率で敵に与えるダメージが10%–50%増加する。",
         "iconUrl": "/icons/skill/Icon_Field_Skill_223001.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -164,7 +164,7 @@
       {
         "type": "Exploración",
         "name": "不屈の闘志",
-        "description": "Claireが通常攻撃を行う時、自身の攻撃力が3秒間{0}増加する。最大12回まで累積可能。",
+        "description": "Claireが通常攻撃を行う時、自身の攻撃力が3秒間1.5%–3.2%増加する。最大12回まで累積可能。",
         "iconUrl": "/icons/skill/Icon_Skill_133001.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -172,7 +172,7 @@
       {
         "type": "Campo",
         "name": "レッドフィールドの血統",
-        "description": "戦闘時、この英雄を含む味方部隊が敵に与えるダメージが{0}増加する。",
+        "description": "戦闘時、この英雄を含む味方部隊が敵に与えるダメージが5%–25%増加する。",
         "iconUrl": "/icons/skill/Icon_Field_Skill_233001.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -180,7 +180,7 @@
       {
         "type": "Exploración",
         "name": "改造グリップ",
-        "description": "クレアと戦闘に参加した味方英雄が敵に与えるダメージ量が{0}上昇します",
+        "description": "クレアと戦闘に参加した味方英雄が敵に与えるダメージ量が5%–25%上昇します",
         "iconUrl": "/icons/skill/Icon_Skill_143001.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -188,7 +188,7 @@
       {
         "type": "Campo",
         "name": "不屈の勇気",
-        "description": "この英雄が集結リーダー時、集結戦闘において味方部隊の防御力が{0}増加する。",
+        "description": "この英雄が集結リーダー時、集結戦闘において味方部隊の防御力が5%–25%増加する。",
         "iconUrl": "/icons/skill/Icon_Skill_243001.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -230,7 +230,7 @@
       {
         "type": "Exploración",
         "name": "レールガン",
-        "description": "直線上の敵に攻撃力の{0}に相当するダメージを与えるレールガンを発射する。",
+        "description": "直線上の敵に攻撃力の1250%–2376%に相当するダメージを与えるレールガンを発射する。",
         "iconUrl": "/icons/skill/Icon_Skill_113004.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -238,7 +238,7 @@
       {
         "type": "Campo",
         "name": "テクニカルショット",
-        "description": "2ターンごとに、この英雄を含む部隊の味方レンジャーは{0}の確率で目標兵種を1ターンスタンさせる。（毎ターン目標ごとに最大3回まで試行）。",
+        "description": "2ターンごとに、この英雄を含む部隊の味方レンジャーは4%–20%の確率で目標兵種を1ターンスタンさせる。（毎ターン目標ごとに最大3回まで試行）。",
         "iconUrl": "/icons/skill/Icon_Field_Skill_213004.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -246,7 +246,7 @@
       {
         "type": "Exploración",
         "name": "グレネードランチャー",
-        "description": "12秒ごとにグレネードランチャーを発射し、円形範囲内の敵に攻撃力の{0}のダメージを与える。命中した敵は炎上し、毎秒攻撃力の{1}の継続燃焼ダメージを受ける。（5秒間）",
+        "description": "12秒ごとにグレネードランチャーを発射し、円形範囲内の敵に攻撃力の65%–124%のダメージを与える。命中した敵は炎上し、毎秒攻撃力の65%–124%の継続燃焼ダメージを受ける。（5秒間）",
         "iconUrl": "/icons/skill/Icon_Skill_123004.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -254,7 +254,7 @@
       {
         "type": "Campo",
         "name": "爆破の専門家",
-        "description": "戦闘時、この英雄を含む味方部隊の攻撃力が{0}増加する。",
+        "description": "戦闘時、この英雄を含む味方部隊の攻撃力が5%–25%増加する。",
         "iconUrl": "/icons/skill/Icon_Field_Skill_223004.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -262,7 +262,7 @@
       {
         "type": "Exploración",
         "name": "デルタフォース",
-        "description": "10秒ごとに、8秒間全味方の攻撃力を{0}増加させる。",
+        "description": "10秒ごとに、8秒間全味方の攻撃力を5.5%–10.5%増加させる。",
         "iconUrl": "/icons/skill/Icon_Skill_133004.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -270,7 +270,7 @@
       {
         "type": "Campo",
         "name": "グレネード射撃",
-        "description": "戦闘時、この英雄を含む味方部隊が敵に与えるダメージが{0}増加する。",
+        "description": "戦闘時、この英雄を含む味方部隊が敵に与えるダメージが5%–25%増加する。",
         "iconUrl": "/icons/skill/Icon_Field_Skill_233004.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -278,7 +278,7 @@
       {
         "type": "Exploración",
         "name": "改造シリンダー",
-        "description": "Jillが敵に与えるダメージを{0}増加させる。",
+        "description": "Jillが敵に与えるダメージを5%–25%増加させる。",
         "iconUrl": "/icons/skill/Icon_Skill_143004.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -286,7 +286,7 @@
       {
         "type": "Campo",
         "name": "集中砲火",
-        "description": "この英雄が集結リーダー時、集結戦闘において味方部隊の貫通力が{0}増加する。",
+        "description": "この英雄が集結リーダー時、集結戦闘において味方部隊の貫通力が5%–25%増加する。",
         "iconUrl": "/icons/skill/Icon_Skill_243004.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -294,7 +294,7 @@
       {
         "type": "Campo",
         "name": "スーパーコップ",
-        "description": "Jillの出撃有無に関わらず、戦闘時に味方部隊の攻撃力と防御力が{0}増加する。",
+        "description": "Jillの出撃有無に関わらず、戦闘時に味方部隊の攻撃力と防御力が1.5%–10%増加する。",
         "iconUrl": "/icons/skill/Icon_Vip_Skill_01.webp",
         "isArmaEspecial": false,
         "isVipSkill": true
@@ -336,7 +336,7 @@
       {
         "type": "Exploración",
         "name": "強化手榴弾",
-        "description": "強化手榴弾を投げ、円形範囲内の敵に攻撃力の{0}のダメージを与える",
+        "description": "強化手榴弾を投げ、円形範囲内の敵に攻撃力の400%–761%のダメージを与える",
         "iconUrl": "/icons/skill/Icon_Skill_113002.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -344,7 +344,7 @@
       {
         "type": "Campo",
         "name": "閃光弾",
-        "description": "この英雄が含まれる部隊の味方ディフェンダーが戦闘時、2ターンごとに{0}の確率で1ターンの間ターゲットとなった兵種を気絶させます(1ターゲットにつき1ターン当たり最大3回まで気絶を試みることが可能)",
+        "description": "この英雄が含まれる部隊の味方ディフェンダーが戦闘時、2ターンごとに4%–20%の確率で1ターンの間ターゲットとなった兵種を気絶させます(1ターゲットにつき1ターン当たり最大3回まで気絶を試みることが可能)",
         "iconUrl": "/icons/skill/Granada cegadora (carlos).webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -352,7 +352,7 @@
       {
         "type": "Exploración",
         "name": "防弾チョッキ",
-        "description": "この英雄が含まれる味方部隊が戦闘時、敵から受けるダメージが{0}減少します",
+        "description": "この英雄が含まれる味方部隊が戦闘時、敵から受けるダメージが25%–47.5%減少します",
         "iconUrl": "/icons/skill/Icon_Skill_123002.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -360,7 +360,7 @@
       {
         "type": "Campo",
         "name": "戦略コマンド",
-        "description": "戦闘時、この英雄を含む味方部隊の防御力が{0}増加する。",
+        "description": "戦闘時、この英雄を含む味方部隊の防御力が5%–25%増加する。",
         "iconUrl": "/icons/skill/Icon_Field_Skill_223002.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -368,7 +368,7 @@
       {
         "type": "Exploración",
         "name": "強化弾",
-        "description": "一般攻撃を5回するたびに、敵1体に与える一般攻撃のダメージ量が{0}上昇し、防御力を無視します",
+        "description": "一般攻撃を5回するたびに、敵1体に与える一般攻撃のダメージ量が100%–190%上昇し、防御力を無視します",
         "iconUrl": "/icons/skill/Icon_Skill_133002.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -376,7 +376,7 @@
       {
         "type": "Campo",
         "name": "歴戦の傭兵",
-        "description": "戦闘時、この英雄を含む味方部隊が敵に与えるダメージが{0}増加する。",
+        "description": "戦闘時、この英雄を含む味方部隊が敵に与えるダメージが5%–25%増加する。",
         "iconUrl": "/icons/skill/Icon_Field_Skill_233002.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -384,7 +384,7 @@
       {
         "type": "Exploración",
         "name": "強化装甲",
-        "description": "Carlosの防御力を{0}増加させる。",
+        "description": "Carlosの防御力を5%–25%増加させる。",
         "iconUrl": "/icons/skill/Icon_Skill_143002.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -392,7 +392,7 @@
       {
         "type": "Campo",
         "name": "熟練戦士",
-        "description": "この英雄が駐屯リーダー時、防衛戦闘において味方部隊の攻撃力が{0}増加する。",
+        "description": "この英雄が駐屯リーダー時、防衛戦闘において味方部隊の攻撃力が5%–25%増加する。",
         "iconUrl": "/icons/skill/Icon_Skill_243002.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -434,7 +434,7 @@
       {
         "type": "Exploración",
         "name": "リモート爆弾",
-        "description": "エイダが爆弾を投げて3秒間、円形範囲内の敵を引き寄せ、その後に爆発して攻撃力の{0}のダメージを与える",
+        "description": "エイダが爆弾を投げて3秒間、円形範囲内の敵を引き寄せ、その後に爆発して攻撃力の480%–913%のダメージを与える",
         "iconUrl": "/icons/skill/Icon_Skill_113003.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -442,7 +442,7 @@
       {
         "type": "Campo",
         "name": "有利な戦場",
-        "description": "この英雄が含まれる味方部隊が戦闘時、防御力が{0}、体力が{1}上昇します",
+        "description": "この英雄が含まれる味方部隊が戦闘時、防御力が2%–10%、体力が2%–10%上昇します",
         "iconUrl": "/icons/skill/Icon_Field_Skill_213003.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -450,7 +450,7 @@
       {
         "type": "Exploración",
         "name": "アナライズ",
-        "description": "1秒ごとに<情報>を取得する 取得した<情報>1つにつき、自分の攻撃力が{0}上昇する(最大20回まで)",
+        "description": "1秒ごとに<情報>を取得する 取得した<情報>1つにつき、自分の攻撃力が1%–5%上昇する(最大20回まで)",
         "iconUrl": "/icons/skill/Icon_Skill_123003.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -458,7 +458,7 @@
       {
         "type": "Campo",
         "name": "情報活用",
-        "description": "建設に使用される資源が{0}減少し、建物のアップグレード速度が{1}上昇します",
+        "description": "建設に使用される資源が3%–15%減少し、建物のアップグレード速度が3%–15%上昇します",
         "iconUrl": "/icons/skill/Icon_Field_Skill_223003.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -466,7 +466,7 @@
       {
         "type": "Exploración",
         "name": "EMFスキャナープロジェクター",
-        "description": "戦闘開始時に周囲を分析して、配置されたオブジェクトの効果が{0}上昇する",
+        "description": "戦闘開始時に周囲を分析して、配置されたオブジェクトの効果が15%–150%上昇する",
         "iconUrl": "/icons/skill/Icon_Skill_133003.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -474,7 +474,7 @@
       {
         "type": "Campo",
         "name": "マスターマインド",
-        "description": "戦闘時、この英雄を含む味方部隊が敵に与えるダメージが{0}増加する。",
+        "description": "戦闘時、この英雄を含む味方部隊が敵に与えるダメージが5%–25%増加する。",
         "iconUrl": "/icons/skill/Icon_Field_Skill_233003.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -482,7 +482,7 @@
       {
         "type": "Exploración",
         "name": "珍しい愛蔵品",
-        "description": "味方全体の攻撃力が{0}、防御力が{1}増加する",
+        "description": "味方全体の攻撃力が2.5%–12.5%、防御力が2.5%–12.5%増加する",
         "iconUrl": "/icons/skill/Icon_Skill_143003.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -490,7 +490,7 @@
       {
         "type": "Campo",
         "name": "機密事項",
-        "description": "この英雄が駐屯リーダーのとき、味方部隊の防衛戦闘時の殺傷力が{0}上昇します",
+        "description": "この英雄が駐屯リーダーのとき、味方部隊の防衛戦闘時の殺傷力が5%–25%上昇します",
         "iconUrl": "/icons/skill/Icon_Skill_243003.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -564,7 +564,7 @@
       {
         "type": "Exploración",
         "name": "最後の機転",
-        "description": "立て看板を投げて円形範囲内の対象を押し出し、攻撃力の{0}のダメージを与え、0.2秒間気絶させる 立て看板に当たった敵は移動速度が30%減少する(5秒間)",
+        "description": "立て看板を投げて円形範囲内の対象を押し出し、攻撃力の10%–20%のダメージを与え、0.2秒間気絶させる 立て看板に当たった敵は移動速度が30%減少する(5秒間)",
         "iconUrl": "/icons/skill/Icon_Skill_132009.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -606,7 +606,7 @@
       {
         "type": "Exploración",
         "name": "バリケード",
-        "description": "指定したエリアにバリケードを設置する バリケードはマービン・ブラナーの最大体力と防御力の{0}に相当する耐久度がある",
+        "description": "指定したエリアにバリケードを設置する バリケードはマービン・ブラナーの最大体力と防御力の25%–48%に相当する耐久度がある",
         "iconUrl": "/icons/skill/Icon_Skill_112002.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -614,7 +614,7 @@
       {
         "type": "Campo",
         "name": "警察官の直感",
-        "description": "この英雄が含まれる味方部隊が戦闘時、敵から受けるダメージが{0}減少します",
+        "description": "この英雄が含まれる味方部隊が戦闘時、敵から受けるダメージが4%–20%減少します",
         "iconUrl": "/icons/skill/Instinto Policial (Marvin).webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -622,7 +622,7 @@
       {
         "type": "Exploración",
         "name": "レッグショット",
-        "description": "一般攻撃時、50%の確率で敵の足を狙い、攻撃力の{0}のダメージを与え、敵の移動速度を20%減少させる(再使用待機時間：3秒)",
+        "description": "一般攻撃時、50%の確率で敵の足を狙い、攻撃力の180%–342%のダメージを与え、敵の移動速度を20%減少させる(再使用待機時間：3秒)",
         "iconUrl": "/icons/skill/Icon_Skill_122002.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -680,7 +680,7 @@
       {
         "type": "Exploración",
         "name": "銃弾の嵐",
-        "description": "前方の扇形範囲に銃を乱射する 範囲内の対象に攻撃力の{0}のダメージを与える",
+        "description": "前方の扇形範囲に銃を乱射する 範囲内の対象に攻撃力の350%–670%のダメージを与える",
         "iconUrl": "/icons/skill/Icon_Skill_112006.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -688,7 +688,7 @@
       {
         "type": "Campo",
         "name": "無我の境地",
-        "description": "この英雄が含まれる味方部隊が戦闘時、敵に与えるダメージが{0}上昇します",
+        "description": "この英雄が含まれる味方部隊が戦闘時、敵に与えるダメージが5%–25%上昇します",
         "iconUrl": "/icons/skill/trance total (becca).webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -696,7 +696,7 @@
       {
         "type": "Exploración",
         "name": "射撃体勢",
-        "description": "Z10秒ごとにベッカの攻撃速度が{0}上昇する(7.5秒間)",
+        "description": "Z10秒ごとにベッカの攻撃速度が20%–40%上昇する(7.5秒間)",
         "iconUrl": "/icons/skill/Icon_Skill_122006.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -704,7 +704,7 @@
       {
         "type": "Campo",
         "name": "防弾チョッキ",
-        "description": "この英雄が含まれる味方部隊が戦闘時、敵から受けるダメージが{0}減少します",
+        "description": "この英雄が含まれる味方部隊が戦闘時、敵から受けるダメージが4%–20%減少します",
         "iconUrl": "/icons/skill/Icon_Field_Skill_222006.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -712,7 +712,7 @@
       {
         "type": "Exploración",
         "name": "ブルズアイ",
-        "description": "一般攻撃時、30%の確率で一般攻撃のダメージ量が{0}上昇します",
+        "description": "一般攻撃時、30%の確率で一般攻撃のダメージ量が150%–286%上昇します",
         "iconUrl": "/icons/skill/Icon_Skill_132006.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -754,7 +754,7 @@
       {
         "type": "Exploración",
         "name": "突き蹴り",
-        "description": "前方直線範囲内の敵に向かって蹴りを放ち、攻撃力の{0}のダメージを与え、3.5秒間気絶させる",
+        "description": "前方直線範囲内の敵に向かって蹴りを放ち、攻撃力の320%–609%のダメージを与え、3.5秒間気絶させる",
         "iconUrl": "/icons/skill/Icon_Skill_112000.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -762,7 +762,7 @@
       {
         "type": "Campo",
         "name": "ショルダータックル",
-        "description": "この英雄が含まれる味方部隊が戦闘時、20%の確率で3ターンの間、敵に与えるダメージが{0}上昇します",
+        "description": "この英雄が含まれる味方部隊が戦闘時、20%の確率で3ターンの間、敵に与えるダメージが4%–20%上昇します",
         "iconUrl": "/icons/skill/tecleo de hombro (tyrone).webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -770,7 +770,7 @@
       {
         "type": "Exploración",
         "name": "振り回し",
-        "description": "一般攻撃を3回するたびに、斧を大きく振り回し、円形範囲内の敵に与える一般攻撃のダメージ量が{0}上昇し、当たった敵をノックバックさせます",
+        "description": "一般攻撃を3回するたびに、斧を大きく振り回し、円形範囲内の敵に与える一般攻撃のダメージ量が160%–304%上昇し、当たった敵をノックバックさせます",
         "iconUrl": "/icons/skill/Icon_Skill_122000.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -778,7 +778,7 @@
       {
         "type": "Campo",
         "name": "応急措置の心得",
-        "description": "病院の治療速度が{0}上昇する",
+        "description": "病院の治療速度が10%–50%上昇する",
         "iconUrl": "/icons/skill/Icon_Field_Skill_222000.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -786,7 +786,7 @@
       {
         "type": "Exploración",
         "name": "サバイバル・エール",
-        "description": "12秒ごとにチームメンバーの士気を鼓舞し、すべての味方の防御力が{0}上昇する(8秒間)",
+        "description": "12秒ごとにチームメンバーの士気を鼓舞し、すべての味方の防御力が50%–100%上昇する(8秒間)",
         "iconUrl": "/icons/skill/Icon_Skill_132000.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -828,7 +828,7 @@
       {
         "type": "Exploración",
         "name": "射撃の神",
-        "description": "扇状範囲内のすべての敵の足を狙い、攻撃力の{0}のダメージを与え、移動速度を30%減少させる(5秒間)",
+        "description": "扇状範囲内のすべての敵の足を狙い、攻撃力の250%–476%のダメージを与え、移動速度を30%減少させる(5秒間)",
         "iconUrl": "/icons/skill/Icon_Skill_111000.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -836,7 +836,7 @@
       {
         "type": "Campo",
         "name": "決め手の一発",
-        "description": "この英雄が含まれる部隊の味方アタッカーが戦闘時、4ターンごとに{0}の確率で1ターンの間ターゲットとなった兵種を気絶させます(1ターゲットにつき1ターン当たり最大3回まで気絶を試みることが可能)",
+        "description": "この英雄が含まれる部隊の味方アタッカーが戦闘時、4ターンごとに4%–20%の確率で1ターンの間ターゲットとなった兵種を気絶させます(1ターゲットにつき1ターン当たり最大3回まで気絶を試みることが可能)",
         "iconUrl": "/icons/skill/Dios de la puntería (Murphy Seeker) .webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -844,7 +844,7 @@
       {
         "type": "Exploración",
         "name": "ヘッドショット",
-        "description": "k24秒ごとに敵に攻撃力の{0}のダメージを与え、2秒間気絶させる",
+        "description": "k24秒ごとに敵に攻撃力の500%–950%のダメージを与え、2秒間気絶させる",
         "iconUrl": "/icons/skill/Icon_Skill_121000.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -852,7 +852,7 @@
       {
         "type": "Campo",
         "name": "採集技術",
-        "description": "この英雄が含まれる部隊が出撃時、食料採集速度が{0}上昇します",
+        "description": "この英雄が含まれる部隊が出撃時、食料採集速度が5%–25%上昇します",
         "iconUrl": "/icons/skill/Icon_Field_Skill_221000.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -860,7 +860,7 @@
       {
         "type": "Exploración",
         "name": "貫通射撃",
-        "description": "通常攻撃4回ごとに貫通射撃を行い、通常攻撃ダメージが{0}増加する。",
+        "description": "通常攻撃4回ごとに貫通射撃を行い、通常攻撃ダメージが100%–190%増加する。",
         "iconUrl": "/icons/skill/Icon_Skill_131000.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -902,7 +902,7 @@
       {
         "type": "Exploración",
         "name": "V-JOLT投擲",
-        "description": "特殊溶液が入った瓶を投げ、円形範囲内の対象に攻撃力の{0}のダメージを与えます",
+        "description": "特殊溶液が入った瓶を投げ、円形範囲内の対象に攻撃力の220%–380%のダメージを与えます",
         "iconUrl": "/icons/skill/Icon_Skill_112014.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -910,7 +910,7 @@
       {
         "type": "Campo",
         "name": "Análisis de puntos débiles",
-        "description": "戦闘時、この英雄を含む味方部隊が敵に与えるダメージが{0}増加する。",
+        "description": "戦闘時、この英雄を含む味方部隊が敵に与えるダメージが4%–20%増加する。",
         "iconUrl": "/icons/skill/deteccion de crisis (alyssa).webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -934,7 +934,7 @@
       {
         "type": "Exploración",
         "name": "記者の本能",
-        "description": "この英雄が含まれる部隊が出撃時、感染者・感染体を対象とした進軍速度が{0}上昇します",
+        "description": "この英雄が含まれる部隊が出撃時、感染者・感染体を対象とした進軍速度が100%–191%上昇します",
         "iconUrl": "/icons/skill/Icon_Skill_132014.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -976,7 +976,7 @@
       {
         "type": "Exploración",
         "name": "火炎放射",
-        "description": "火炎放射器を取り出し、前方の扇状範囲内の敵に攻撃力の{0}のダメージを与える ダメージを受けた対象は火傷状態になり、毎秒攻撃力の{1}の火傷持続ダメージを受ける(5秒間)",
+        "description": "火炎放射器を取り出し、前方の扇状範囲内の敵に攻撃力の57.5%–108.3%のダメージを与える ダメージを受けた対象は火傷状態になり、毎秒攻撃力の57.5%–108.3%の火傷持続ダメージを受ける(5秒間)",
         "iconUrl": "/icons/skill/Icon_Skill_112010.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -984,7 +984,7 @@
       {
         "type": "Campo",
         "name": "Trance total",
-        "description": "戦闘時、この英雄を含む味方部隊が敵に与えるダメージが{0}増加する。",
+        "description": "戦闘時、この英雄を含む味方部隊が敵に与えるダメージが1%–5%増加する。",
         "iconUrl": "/icons/skill/Instinto de supervivencia (katherine).webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -992,7 +992,7 @@
       {
         "type": "Exploración",
         "name": "SLS-60用強化弾",
-        "description": "通常攻撃のダメージが{0}増加する",
+        "description": "通常攻撃のダメージが35%–67%増加する",
         "iconUrl": "/icons/skill/Icon_Skill_122010.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1000,7 +1000,7 @@
       {
         "type": "Campo",
         "name": "木材採集",
-        "description": "この英雄が含まれる部隊が出撃時、木材採集速度が{0}上昇します",
+        "description": "この英雄が含まれる部隊が出撃時、木材採集速度が5%–25%上昇します",
         "iconUrl": "/icons/skill/Icon_Field_Skill_222010.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1008,7 +1008,7 @@
       {
         "type": "Exploración",
         "name": "応援",
-        "description": "味方の防御力が{0}上昇する",
+        "description": "味方の防御力が35%–66.5%上昇する",
         "iconUrl": "/icons/skill/Icon_Skill_132010.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1058,7 +1058,7 @@
       {
         "type": "Campo",
         "name": "バルクアップ",
-        "description": "この英雄が含まれる味方部隊が戦闘時、体力が{0}上昇します",
+        "description": "この英雄が含まれる味方部隊が戦闘時、体力が5%–25%上昇します",
         "iconUrl": "/icons/skill/Desarrollo muscular (bulk up) - (mark).webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1132,7 +1132,7 @@
       {
         "type": "Campo",
         "name": "Experto en modificación",
-        "description": "戦闘時、この英雄を含む味方部隊の攻撃力が{0}増加する。",
+        "description": "戦闘時、この英雄を含む味方部隊の攻撃力が10%–20%増加する。",
         "iconUrl": "/icons/skill/Entrenamiento Fisico (barry).webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1156,7 +1156,7 @@
       {
         "type": "Exploración",
         "name": "援護射撃",
-        "description": "この英雄が含まれる味方部隊が戦闘時、敵に与えるダメージが{0}上昇する",
+        "description": "この英雄が含まれる味方部隊が戦闘時、敵に与えるダメージが35%–67%上昇する",
         "iconUrl": "/icons/skill/Icon_Skill_132007.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1198,7 +1198,7 @@
       {
         "type": "Exploración",
         "name": "自動機関銃",
-        "description": "範囲内の敵を自動的に攻撃するタレットを設置する タレットはタイレル・パトリックの攻撃力の{0}分の攻撃力、最大体力の{1}分の耐久度を持つ",
+        "description": "範囲内の敵を自動的に攻撃するタレットを設置する タレットはタイレル・パトリックの攻撃力の12%–22.8%分の攻撃力、最大体力の20%–38%分の耐久度を持つ",
         "iconUrl": "/icons/skill/Icon_Skill_112008.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1206,7 +1206,7 @@
       {
         "type": "Campo",
         "name": "弱点分析",
-        "description": "この英雄が含まれる味方部隊が戦闘時、敵に与えるダメージが{0}上昇します",
+        "description": "この英雄が含まれる味方部隊が戦闘時、敵に与えるダメージが5%–25%上昇します",
         "iconUrl": "/icons/skill/Analisi de puntos debiles (tyrell).webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1214,7 +1214,7 @@
       {
         "type": "Exploración",
         "name": "拠点構築",
-        "description": "タレット周辺の味方の攻撃力が{0}上昇する この効果は重複して適用されない",
+        "description": "タレット周辺の味方の攻撃力が10%–20%上昇する この効果は重複して適用されない",
         "iconUrl": "/icons/skill/Icon_Skill_122008.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1222,7 +1222,7 @@
       {
         "type": "Campo",
         "name": "ハッカーの情報力",
-        "description": "研究所での研究速度が{0}上昇する",
+        "description": "研究所での研究速度が3%–15%上昇する",
         "iconUrl": "/icons/skill/Icon_Field_Skill_222008.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1230,7 +1230,7 @@
       {
         "type": "Exploración",
         "name": "電磁場",
-        "description": "タレットが近くの敵に電気パルスを発生させ、タレットの周囲の円形範囲内の敵に攻撃力の{0}のダメージを与え、2.5秒間気絶させます",
+        "description": "タレットが近くの敵に電気パルスを発生させ、タレットの周囲の円形範囲内の敵に攻撃力の200%–380%のダメージを与え、2.5秒間気絶させます",
         "iconUrl": "/icons/skill/Icon_Skill_132008.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1272,7 +1272,7 @@
       {
         "type": "Exploración",
         "name": "ストッピングショット",
-        "description": "スラッグ弾を連射して扇状範囲内の敵をノックバックさせ、攻撃力の{0}のダメージを与える 被弾した敵は0.5秒間気絶し、移動速度が20%減少する(5秒間)",
+        "description": "スラッグ弾を連射して扇状範囲内の敵をノックバックさせ、攻撃力の195%–371%のダメージを与える 被弾した敵は0.5秒間気絶し、移動速度が20%減少する(5秒間)",
         "iconUrl": "/icons/skill/Icon_Skill_112004.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1280,7 +1280,7 @@
       {
         "type": "Campo",
         "name": "改造の専門家",
-        "description": "この英雄が含まれる味方部隊が戦闘時、攻撃力が{0}上昇します",
+        "description": "この英雄が含まれる味方部隊が戦闘時、攻撃力が5%–25%上昇します",
         "iconUrl": "/icons/skill/Experto en modificacion (robert).webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1296,7 +1296,7 @@
       {
         "type": "Campo",
         "name": "鍛造の知識",
-        "description": "この英雄が含まれる部隊が出撃時、資材採集速度が{0}上昇します",
+        "description": "この英雄が含まれる部隊が出撃時、資材採集速度が5%–25%上昇します",
         "iconUrl": "/icons/skill/Icon_Field_Skill_222004.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1304,7 +1304,7 @@
       {
         "type": "Exploración",
         "name": "火力支援",
-        "description": "味方の攻撃力が{0}上昇する",
+        "description": "味方の攻撃力が10%–20%上昇する",
         "iconUrl": "/icons/skill/Icon_Skill_132004.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1346,7 +1346,7 @@
       {
         "type": "Exploración",
         "name": "最後の機転",
-        "description": "立て看板を投げて円形範囲内の対象を押し出し、攻撃力の{0}のダメージを与え、0.2秒間気絶させる 立て看板に当たった敵は移動速度が30%減少する(5秒間)",
+        "description": "立て看板を投げて円形範囲内の対象を押し出し、攻撃力の172%–327%のダメージを与え、0.2秒間気絶させる 立て看板に当たった敵は移動速度が30%減少する(5秒間)",
         "iconUrl": "/icons/skill/Icon_Skill_111001.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1354,7 +1354,7 @@
       {
         "type": "Campo",
         "name": "不意の反撃",
-        "description": "4ターンごとに、この英雄を含む部隊の味方レンジャーは{0}の確率で目標兵種を1ターンスタンさせる。（毎ターン目標ごとに最大3回まで試行）。",
+        "description": "4ターンごとに、この英雄を含む部隊の味方レンジャーは4%–20%の確率で目標兵種を1ターンスタンさせる。（毎ターン目標ごとに最大3回まで試行）。",
         "iconUrl": "/icons/skill/Contrataque inesperado (Brad) .webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1362,7 +1362,7 @@
       {
         "type": "Exploración",
         "name": "チキンの直感",
-        "description": "R15秒ごとに味方の防御力が{0}上昇する(8秒間)",
+        "description": "R15秒ごとに味方の防御力が35%–70%上昇する(8秒間)",
         "iconUrl": "/icons/skill/Icon_Skill_121001.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1370,7 +1370,7 @@
       {
         "type": "Campo",
         "name": "燃料管理",
-        "description": "この英雄が含まれる部隊が出撃時、燃料採集速度が{0}上昇します",
+        "description": "この英雄が含まれる部隊が出撃時、燃料採集速度が5%–25%上昇します",
         "iconUrl": "/icons/skill/Icon_Field_Skill_221001.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1378,7 +1378,7 @@
       {
         "type": "Exploración",
         "name": "自信",
-        "description": "移動速度が減少している敵に与える一般攻撃のダメージ量が{0}上昇します",
+        "description": "移動速度が減少している敵に与える一般攻撃のダメージ量が20%–38%上昇します",
         "iconUrl": "/icons/skill/Icon_Skill_131001.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1714,7 +1714,7 @@
       {
         "type": "Exploración",
         "name": "ランプを照らす",
-        "description": "アシュリーは直接攻撃は行いませんが、ランプを使って味方を支援します ランプを高く掲げ、範囲内の敵を{0}間気絶させ、移動速度を{1}減少させて敵の足を止めます",
+        "description": "アシュリーは直接攻撃は行いませんが、ランプを使って味方を支援します ランプを高く掲げ、範囲内の敵を2–3秒間気絶させ、移動速度を30%–42%減少させて敵の足を止めます",
         "iconUrl": "/icons/skill/Icon_Skill_113010.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1722,7 +1722,7 @@
       {
         "type": "Exploración",
         "name": "ランタンの光",
-        "description": "ランタンの光で敵を照らして弱点を露呈させ、目標の防御力を{0}間{1}減少させる。",
+        "description": "ランタンの光で敵を照らして弱点を露呈させ、目標の防御力を2–6秒間26.5%–50%減少させる。",
         "iconUrl": "/icons/skill/Icon_Skill_213010.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1730,7 +1730,7 @@
       {
         "type": "Campo",
         "name": "蘇る勇気",
-        "description": "戦闘時、この英雄を含む味方部隊が20%の確率で3ターンの間敵に与えるダメージが{0}増加する。",
+        "description": "戦闘時、この英雄を含む味方部隊が20%の確率で3ターンの間敵に与えるダメージが2–6秒増加する。",
         "iconUrl": "/icons/skill/Icon_Skill_123010.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1738,7 +1738,7 @@
       {
         "type": "Exploración",
         "name": "専属ガード任命",
-        "description": "アシュリーは自分の攻撃力に応じて、攻撃力が最も高い味方の攻撃力を{0}増加させ、{1}分のシールド効果を付与します",
+        "description": "アシュリーは自分の攻撃力に応じて、攻撃力が最も高い味方の攻撃力を75%–150%増加させ、43.7%–83.1%分のシールド効果を付与します",
         "iconUrl": "/icons/skill/Icon_Skill_223010.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1746,7 +1746,7 @@
       {
         "type": "Campo",
         "name": "慈愛の絆",
-        "description": "戦闘時、この英雄を含む味方部隊のHPが{0}増加する。",
+        "description": "戦闘時、この英雄を含む味方部隊のHPが75%–150%増加する。",
         "iconUrl": "/icons/skill/Icon_Skill_133010.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1754,7 +1754,7 @@
       {
         "type": "Exploración",
         "name": "親愛の絆",
-        "description": "この英雄が含まれる味方部隊が戦闘時、体力が{0}上昇します",
+        "description": "この英雄が含まれる味方部隊が戦闘時、体力が5%–25%上昇します",
         "iconUrl": "/icons/skill/Icon_Skill_233010.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1762,7 +1762,7 @@
       {
         "type": "Campo",
         "name": "生存の意志",
-        "description": "この英雄が集結リーダーのとき、味方部隊の集結戦闘時の体力が{0}上昇します",
+        "description": "この英雄が集結リーダーのとき、味方部隊の集結戦闘時の体力が13%–24%上昇します",
         "iconUrl": "/icons/skill/Icon_Skill_143010.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -1812,7 +1812,7 @@
       {
         "type": "Exploración",
         "name": "ダイナマイト設置",
-        "description": "指定した位置にダイナマイトを投げ、周囲の敵に攻撃力の{0}のダメージを与えます",
+        "description": "指定した位置にダイナマイトを投げ、周囲の敵に攻撃力の900%–1710%のダメージを与えます",
         "iconUrl": "/icons/skill/Icon_Skill_110007.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1820,7 +1820,7 @@
       {
         "type": "Campo",
         "name": "参るぞ サンチョ・パンサ！",
-        "description": "この英雄が含まれる味方部隊が戦闘時、50%の確率で敵の受けるダメージが{0}上昇します",
+        "description": "この英雄が含まれる味方部隊が戦闘時、50%の確率で敵の受けるダメージが10%–50%上昇します",
         "iconUrl": "/icons/skill/Icon_Field_Skill_210007.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1828,7 +1828,7 @@
       {
         "type": "Exploración",
         "name": "SR M1903",
-        "description": "SR M1903で2発射撃します 各弾丸は命中した対象に攻撃力の{0}のダメージを与えます",
+        "description": "SR M1903で2発射撃します 各弾丸は命中した対象に攻撃力の526.3%–1000%のダメージを与えます",
         "iconUrl": "/icons/skill/Icon_Skill_120007.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1836,7 +1836,7 @@
       {
         "type": "Campo",
         "name": "実験用弾丸",
-        "description": "この英雄が含まれる味方部隊が戦闘時、50%の確率で敵に与えるダメージが{0}上昇します",
+        "description": "この英雄が含まれる味方部隊が戦闘時、50%の確率で敵に与えるダメージが10%–50%上昇します",
         "iconUrl": "/icons/skill/Icon_Field_Skill_220007.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1844,7 +1844,7 @@
       {
         "type": "Exploración",
         "name": "パイプスイング",
-        "description": "パイプを振り回し、範囲内のすべての敵に攻撃力の{0}のダメージを与え、後方へノックバックさせます",
+        "description": "パイプを振り回し、範囲内のすべての敵に攻撃力の350%–665%のダメージを与え、後方へノックバックさせます",
         "iconUrl": "/icons/skill/Icon_Skill_130007.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1852,7 +1852,7 @@
       {
         "type": "Campo",
         "name": "抑制剤の投与",
-        "description": "この英雄が含まれる味方部隊が戦闘時、40%の確率で敵から受けるダメージが{0}減少します",
+        "description": "この英雄が含まれる味方部隊が戦闘時、40%の確率で敵から受けるダメージが10%–50%減少します",
         "iconUrl": "/icons/skill/Icon_Field_Skill_230007.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1910,7 +1910,7 @@
       {
         "type": "Exploración",
         "name": "突然変異解放",
-        "description": "プラーガの力を解放して腕を変異させ、敵に攻撃力の{0}のダメージを3回与えます さらに、与えたダメージの{1}分のHPを回復します",
+        "description": "プラーガの力を解放して腕を変異させ、敵に攻撃力の45%–85.6%のダメージを3回与えます さらに、与えたダメージの15%–35%分のHPを回復します",
         "iconUrl": "/icons/skill/Icon_Skill_113008.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1918,7 +1918,7 @@
       {
         "type": "Campo",
         "name": "斬り上げ",
-        "description": "この英雄が含まれる味方部隊が戦闘時、敵の攻撃力を{0}減少させます",
+        "description": "この英雄が含まれる味方部隊が戦闘時、敵の攻撃力を4%–20%減少させます",
         "iconUrl": "/icons/skill/Icon_Skill_213008.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1926,7 +1926,7 @@
       {
         "type": "Exploración",
         "name": "爆発矢",
-        "description": "爆発矢が命中すると、近くの敵に攻撃力の{0}のダメージを与え、周囲に{1}の追加ダメージを与えます",
+        "description": "爆発矢が命中すると、近くの敵に攻撃力の300%–571%のダメージを与え、周囲に688%–1308%の追加ダメージを与えます",
         "iconUrl": "/icons/skill/Icon_Skill_123008.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1934,7 +1934,7 @@
       {
         "type": "Campo",
         "name": "教官",
-        "description": "この英雄が含まれる味方部隊が戦闘時、敵から受けるダメージが{0}減少します",
+        "description": "この英雄が含まれる味方部隊が戦闘時、敵から受けるダメージが4%–20%減少します",
         "iconUrl": "/icons/skill/Icon_Skill_223008.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1942,7 +1942,7 @@
       {
         "type": "Exploración",
         "name": "短剣術",
-        "description": "敵が接近すると、ナイフを振るい、周囲の敵に攻撃力の{0}のダメージを2回与えます",
+        "description": "敵が接近すると、ナイフを振るい、周囲の敵に攻撃力の250%–477.5%のダメージを2回与えます",
         "iconUrl": "/icons/skill/Icon_Skill_133008.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1950,7 +1950,7 @@
       {
         "type": "Campo",
         "name": "カリスマ",
-        "description": "戦闘時、この英雄を含む味方部隊のHPが{0}増加する。",
+        "description": "戦闘時、この英雄を含む味方部隊のHPが5%–25%増加する。",
         "iconUrl": "/icons/skill/Icon_Skill_233008.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -1958,7 +1958,7 @@
       {
         "type": "Exploración",
         "name": "アドレナリン",
-        "description": "失った体力1%ごとに攻撃力が{0}増加します",
+        "description": "失った体力1%ごとに攻撃力が1%–2.4%増加します",
         "iconUrl": "/icons/skill/Icon_Skill_143008.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -1966,7 +1966,7 @@
       {
         "type": "Campo",
         "name": "部隊統率",
-        "description": "この英雄が駐屯リーダー時、防衛戦闘において味方部隊の防御力が{0}増加する。",
+        "description": "この英雄が駐屯リーダー時、防衛戦闘において味方部隊の防御力が5%–25%増加する。",
         "iconUrl": "/icons/skill/Icon_Skill_243008.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -2008,7 +2008,7 @@
       {
         "type": "Exploración",
         "name": "チャージングストライク",
-        "description": "ジェイク・ミューラーが構えた後、拳を突き出して前方の四角形範囲内の敵に攻撃力の{0}のダメージを与えます",
+        "description": "ジェイク・ミューラーが構えた後、拳を突き出して前方の四角形範囲内の敵に攻撃力の408%–780%のダメージを与えます",
         "iconUrl": "/icons/skill/Icon_Skill_113011.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2016,7 +2016,7 @@
       {
         "type": "Campo",
         "name": "白兵戦防御態勢",
-        "description": "この英雄が含まれる部隊の味方ディフェンダーが戦闘時、4回攻撃するたびに次のターンの攻撃を放棄し、2ターンの間ディフェンダーの受けるダメージが{0}、アタッカーとレンジャーの受けるダメージが{1}減少します",
+        "description": "この英雄が含まれる部隊の味方ディフェンダーが戦闘時、4回攻撃するたびに次のターンの攻撃を放棄し、2ターンの間ディフェンダーの受けるダメージが10%–50%、アタッカーとレンジャーの受けるダメージが4%–20%減少します",
         "iconUrl": "/icons/skill/Icon_Skill_213011.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2024,7 +2024,7 @@
       {
         "type": "Exploración",
         "name": "スピニングキック",
-        "description": "ジェイク・ミューラーがその場でジャンプしてから蹴り攻撃を放ち、周囲の扇状範囲内すべての対象に攻撃力の{0}のダメージを与え、吹き飛ばした後、2秒間気絶させます",
+        "description": "ジェイク・ミューラーがその場でジャンプしてから蹴り攻撃を放ち、周囲の扇状範囲内すべての対象に攻撃力の360%–660%のダメージを与え、吹き飛ばした後、2秒間気絶させます",
         "iconUrl": "/icons/skill/Icon_Skill_123011.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2032,7 +2032,7 @@
       {
         "type": "Campo",
         "name": "生ける兵器",
-        "description": "戦闘時、この英雄を含む味方部隊が敵に与えるダメージが{0}増加する。",
+        "description": "戦闘時、この英雄を含む味方部隊が敵に与えるダメージが4%–20%増加する。",
         "iconUrl": "/icons/skill/Icon_Skill_223011.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2040,7 +2040,7 @@
       {
         "type": "Exploración",
         "name": "安売りはしてねぇんだよ",
-        "description": "ジェイク・ミューラーが攻撃を受けると、5秒間状態異常に免疫となり、受けるダメージが{0}減少します",
+        "description": "ジェイク・ミューラーが攻撃を受けると、5秒間状態異常に免疫となり、受けるダメージが37%–70%減少します",
         "iconUrl": "/icons/skill/Icon_Skill_133011.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2048,7 +2048,7 @@
       {
         "type": "Campo",
         "name": "これは別料金だ",
-        "description": "この英雄が含まれる部隊の味方ディフェンダーが戦闘時、{0}の確率で敵にもう一度ダメージを与え、敵の受けるダメージを{1}上昇させます",
+        "description": "この英雄が含まれる部隊の味方ディフェンダーが戦闘時、10%–50%の確率で敵にもう一度ダメージを与え、敵の受けるダメージを3%–15%上昇させます",
         "iconUrl": "/icons/skill/Icon_Skill_233011.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2056,7 +2056,7 @@
       {
         "type": "Exploración",
         "name": "抗体の遺伝子",
-        "description": "ジェイク・ミューラーの攻撃力が{0}、防御力が{1}上昇します",
+        "description": "ジェイク・ミューラーの攻撃力が15.6%–30%、防御力が31.8%–60%上昇します",
         "iconUrl": "/icons/skill/Icon_Skill_143011.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -2064,7 +2064,7 @@
       {
         "type": "Campo",
         "name": "抵抗する精神",
-        "description": "この英雄が駐屯リーダーのとき、味方部隊の防衛戦闘時の体力が{0}上昇します",
+        "description": "この英雄が駐屯リーダーのとき、味方部隊の防衛戦闘時の体力が5%–25%上昇します",
         "iconUrl": "/icons/skill/Icon_Skill_243011.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -2106,7 +2106,7 @@
       {
         "type": "Exploración",
         "name": "BCライフル連射",
-        "description": "BCアサルトライフルを取り出して直線上に30発連射する。命中した各敵は攻撃力の{0}に相当するダメージを受ける。",
+        "description": "BCアサルトライフルを取り出して直線上に30発連射する。命中した各敵は攻撃力の20%–38%に相当するダメージを受ける。",
         "iconUrl": "/icons/skill/Icon_Skill_113012.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2114,7 +2114,7 @@
       {
         "type": "Campo",
         "name": "援護射撃",
-        "description": "戦闘時、この英雄を含む味方部隊が敵に与えるダメージが{0}増加する。",
+        "description": "戦闘時、この英雄を含む味方部隊が敵に与えるダメージが6%–30%増加する。",
         "iconUrl": "/icons/skill/Icon_Skill_213012.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2122,7 +2122,7 @@
       {
         "type": "Exploración",
         "name": "閃光弾",
-        "description": "この英雄が含まれる部隊の味方ディフェンダーが戦闘時、2ターンごとに{0}の確率で1ターンの間ターゲットとなった兵種を気絶させます(1ターゲットにつき1ターン当たり最大3回まで気絶を試みることが可能)",
+        "description": "この英雄が含まれる部隊の味方ディフェンダーが戦闘時、2ターンごとに1–3秒の確率で1ターンの間ターゲットとなった兵種を気絶させます(1ターゲットにつき1ターン当たり最大3回まで気絶を試みることが可能)",
         "iconUrl": "/icons/skill/Icon_Skill_123012.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2138,7 +2138,7 @@
       {
         "type": "Exploración",
         "name": "スーパーガール",
-        "description": "シェリー・バーキンは15秒ごとに自分の最大体力の{0}を回復します",
+        "description": "シェリー・バーキンは15秒ごとに自分の最大体力の21.4%–40%を回復します",
         "iconUrl": "/icons/skill/Icon_Skill_133012.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2146,7 +2146,7 @@
       {
         "type": "Campo",
         "name": "バーストモード",
-        "description": "この英雄が含まれる部隊の味方アタッカーが戦闘時、{0}の確率で敵をもう一度攻撃してダメージを与えます",
+        "description": "この英雄が含まれる部隊の味方アタッカーが戦闘時、20%–100%の確率で敵をもう一度攻撃してダメージを与えます",
         "iconUrl": "/icons/skill/Icon_Skill_233012.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2154,7 +2154,7 @@
       {
         "type": "Exploración",
         "name": "クイックショット",
-        "description": "一般攻撃時、25%の確率で一般攻撃のダメージが{0}上昇します",
+        "description": "一般攻撃時、25%の確率で一般攻撃のダメージが160%–304%上昇します",
         "iconUrl": "/icons/skill/Icon_Skill_143012.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -2162,7 +2162,7 @@
       {
         "type": "Campo",
         "name": "決戦弾",
-        "description": "この英雄が集結リーダー時、集結戦闘において味方部隊の貫通力が{0}増加する。",
+        "description": "この英雄が集結リーダー時、集結戦闘において味方部隊の貫通力が5%–25%増加する。",
         "iconUrl": "/icons/skill/Icon_Skill_243012.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -2204,7 +2204,7 @@
       {
         "type": "Exploración",
         "name": "対物狙撃銃",
-        "description": "ニヴァンスが対物狙撃銃を取り出して発射します 対物狙撃銃は狭い直線範囲内のすべての対象を貫通し、攻撃力の{0}のダメージを与え、2秒間気絶させます",
+        "description": "ニヴァンスが対物狙撃銃を取り出して発射します 対物狙撃銃は狭い直線範囲内のすべての対象を貫通し、攻撃力の390%–720%のダメージを与え、2秒間気絶させます",
         "iconUrl": "/icons/skill/Icon_Skill_110011.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2212,7 +2212,7 @@
       {
         "type": "Campo",
         "name": "超遠距離射撃",
-        "description": "この英雄が含まれる味方部隊が戦闘時、敵が与えるダメージを{0}減少させます",
+        "description": "この英雄が含まれる味方部隊が戦闘時、敵が与えるダメージを4%–20%減少させます",
         "iconUrl": "/icons/skill/Icon_Field_Skill_210011.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2220,7 +2220,7 @@
       {
         "type": "Exploración",
         "name": "天性の集中力",
-        "description": "一般攻撃時、3秒間、攻撃力が{0}上昇します この効果は最大15回まで重複します",
+        "description": "一般攻撃時、3秒間、攻撃力が1.5%–3.2%上昇します この効果は最大15回まで重複します",
         "iconUrl": "/icons/skill/Icon_Skill_120011.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2228,7 +2228,7 @@
       {
         "type": "Campo",
         "name": "照門調整",
-        "description": "この英雄が含まれる味方部隊が3回攻撃するたびに次のターンのレンジャーの攻撃力が{0}上昇します この効果は重複し、戦闘終了時まで持続します",
+        "description": "この英雄が含まれる味方部隊が3回攻撃するたびに次のターンのレンジャーの攻撃力が2%–10%上昇します この効果は重複し、戦闘終了時まで持続します",
         "iconUrl": "/icons/skill/Icon_Field_Skill_220011.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2236,7 +2236,7 @@
       {
         "type": "Exploración",
         "name": "爆弾投擲",
-        "description": "最も遠くにいる対象の位置へ爆弾を投げ、爆発を起こして攻撃力の{0}のダメージを与えます",
+        "description": "最も遠くにいる対象の位置へ爆弾を投げ、爆発を起こして攻撃力の130%–250%のダメージを与えます",
         "iconUrl": "/icons/skill/Icon_Skill_130011.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2244,7 +2244,7 @@
       {
         "type": "Campo",
         "name": "射撃タイミング調整",
-        "description": "この英雄が含まれる味方部隊が戦闘時、40%の確率で敵に与えるダメージが{0}上昇します",
+        "description": "この英雄が含まれる味方部隊が戦闘時、40%の確率で敵に与えるダメージが10%–50%上昇します",
         "iconUrl": "/icons/skill/Icon_Field_Skill_230011.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2302,7 +2302,7 @@
       {
         "type": "Exploración",
         "name": "竜撃砲",
-        "description": "ガンチャリオットで力を溜めた後、爆発を起こして扇状範囲内の敵に攻撃力の{0}のダメージを与え、2秒間気絶させます",
+        "description": "ガンチャリオットで力を溜めた後、爆発を起こして扇状範囲内の敵に攻撃力の440%–800%のダメージを与え、2秒間気絶させます",
         "iconUrl": "/icons/skill/Icon_Skill_113014.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2310,7 +2310,7 @@
       {
         "type": "Campo",
         "name": "起爆強打",
-        "description": "この英雄が含まれる部隊の味方ディフェンダーが戦闘時、2ターンごとに{0}の確率で1ターンの間ターゲットとなった兵種を気絶させます 相手がモンスターハンターの狩猟対象の場合、{1}の確率で適用されます(1ターゲットにつき1ターン当たり最大3回まで気絶を試みることが可能)",
+        "description": "この英雄が含まれる部隊の味方ディフェンダーが戦闘時、2ターンごとに4%–20%の確率で1ターンの間ターゲットとなった兵種を気絶させます 相手がモンスターハンターの狩猟対象の場合、6%–30%の確率で適用されます(1ターゲットにつき1ターン当たり最大3回まで気絶を試みることが可能)",
         "iconUrl": "/icons/skill/Icon_Skill_213014.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2318,7 +2318,7 @@
       {
         "type": "Exploración",
         "name": "フルバースト",
-        "description": "ガンチャリオットで扇状範囲内の敵を強く叩きつけ、攻撃力の{0}のダメージを与えます その後、爆発を起こして範囲内の敵に攻撃力の{1}のダメージを与えます",
+        "description": "ガンチャリオットで扇状範囲内の敵を強く叩きつけ、攻撃力の188%–350%のダメージを与えます その後、爆発を起こして範囲内の敵に攻撃力の260%–470%のダメージを与えます",
         "iconUrl": "/icons/skill/Icon_Skill_123014.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2326,7 +2326,7 @@
       {
         "type": "Campo",
         "name": "鉄甲守護",
-        "description": "この英雄が含まれる味方部隊が戦闘時、敵から受けるダメージが{0}減少し、相手がモンスターハンターの狩猟対象の場合、{1}減少します",
+        "description": "この英雄が含まれる味方部隊が戦闘時、敵から受けるダメージが2%–10%減少し、相手がモンスターハンターの狩猟対象の場合、6%–30%減少します",
         "iconUrl": "/icons/skill/Icon_Skill_223014.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2334,7 +2334,7 @@
       {
         "type": "Exploración",
         "name": "起爆竜杭",
-        "description": "前方の対象を強く2回突いて攻撃力の{0}のダメージを与え、起爆竜杭を設置します 起爆竜杭が設置された対象は、ハンターから攻撃を受ける時、攻撃力の{1}の追加ダメージを受けます",
+        "description": "前方の対象を強く2回突いて攻撃力の220%–400%のダメージを与え、起爆竜杭を設置します 起爆竜杭が設置された対象は、ハンターから攻撃を受ける時、攻撃力の88%–160%の追加ダメージを受けます",
         "iconUrl": "/icons/skill/Icon_Skill_133014.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2342,7 +2342,7 @@
       {
         "type": "Campo",
         "name": "亀裂砲撃",
-        "description": "この英雄が含まれる味方部隊が戦闘時、敵の受けるダメージが{0}上昇し、相手がモンスターハンターの狩猟対象の場合、{1}上昇します",
+        "description": "この英雄が含まれる味方部隊が戦闘時、敵の受けるダメージが4%–20%上昇し、相手がモンスターハンターの狩猟対象の場合、50%–250%上昇します",
         "iconUrl": "/icons/skill/Icon_Skill_233014.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2350,7 +2350,7 @@
       {
         "type": "Exploración",
         "name": "砲術強化",
-        "description": "敵に与えるダメージを{0}増加させる。",
+        "description": "敵に与えるダメージを5%–25%増加させる。",
         "iconUrl": "/icons/skill/Icon_Skill_143014.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -2358,7 +2358,7 @@
       {
         "type": "Campo",
         "name": "集中砲火",
-        "description": "この英雄が駐屯リーダーのとき、味方部隊の防衛戦闘時の殺傷力が{0}上昇します",
+        "description": "この英雄が駐屯リーダーのとき、味方部隊の防衛戦闘時の殺傷力が5%–25%上昇します",
         "iconUrl": "/icons/skill/Icon_Skill_243014.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -2366,7 +2366,7 @@
       {
         "type": "Campo",
         "name": "モンスターハンターの恩恵",
-        "description": "モンスターハンターの狩猟目標から報酬を受け取る際、{0}の確率で追加の高級素材を獲得する。",
+        "description": "モンスターハンターの狩猟目標から報酬を受け取る際、5%–60%の確率で追加の高級素材を獲得する。",
         "iconUrl": "/icons/skill/Icon_Vip_Skill_03.webp",
         "isArmaEspecial": false,
         "isVipSkill": true
@@ -2408,7 +2408,7 @@
       {
         "type": "Exploración",
         "name": "徹甲榴弾",
-        "description": "範囲内の対象1体に徹甲榴弾を発射して攻撃力の{0}のダメージを与え、2秒後に爆発を起こして円形範囲内の敵に攻撃力の{1}のダメージを与え、2秒間気絶させます",
+        "description": "範囲内の対象1体に徹甲榴弾を発射して攻撃力の29.5%–55%のダメージを与え、2秒後に爆発を起こして円形範囲内の敵に攻撃力の125%–230%のダメージを与え、2秒間気絶させます",
         "iconUrl": "/icons/skill/Icon_Skill_113015.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2416,7 +2416,7 @@
       {
         "type": "Campo",
         "name": "速射開始",
-        "description": "この英雄が含まれる味方部隊のレンジャーが戦闘時、{0}の確率で敵にもう一度攻撃を加えてダメージを与え、相手がモンスターハンターの狩猟対象の場合、{1}の確率で適用されます",
+        "description": "この英雄が含まれる味方部隊のレンジャーが戦闘時、5%–25%の確率で敵にもう一度攻撃を加えてダメージを与え、相手がモンスターハンターの狩猟対象の場合、20%–100%の確率で適用されます",
         "iconUrl": "/icons/skill/Icon_Skill_213015.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2432,7 +2432,7 @@
       {
         "type": "Campo",
         "name": "貫通弾強化",
-        "description": "この英雄が含まれる味方部隊が戦闘時、殺傷力が{0}上昇し、相手がモンスターハンターの狩猟対象の場合、{1}上昇します",
+        "description": "この英雄が含まれる味方部隊が戦闘時、殺傷力が5%–25%上昇し、相手がモンスターハンターの狩猟対象の場合、50%–250%上昇します",
         "iconUrl": "/icons/skill/Icon_Skill_223015.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2440,7 +2440,7 @@
       {
         "type": "Exploración",
         "name": "斬裂弾",
-        "description": "範囲内の対象1体に斬裂弾を発射して攻撃力の{0}のダメージを与え、2秒後に爆発を起こして攻撃力の{1}の斬撃ダメージを5回連続で与えます",
+        "description": "範囲内の対象1体に斬裂弾を発射して攻撃力の29.5%–55%のダメージを与え、2秒後に爆発を起こして攻撃力の20%–38%の斬撃ダメージを5回連続で与えます",
         "iconUrl": "/icons/skill/Icon_Skill_133015.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2448,7 +2448,7 @@
       {
         "type": "Campo",
         "name": "戦闘活力",
-        "description": "この英雄が含まれる味方部隊が戦闘時、体力が{0}上昇し、相手がモンスターハンターの狩猟対象の場合、{1}上昇します",
+        "description": "この英雄が含まれる味方部隊が戦闘時、体力が5%–25%上昇し、相手がモンスターハンターの狩猟対象の場合、15%–75%上昇します",
         "iconUrl": "/icons/skill/Icon_Skill_233015.webp",
         "isArmaEspecial": false,
         "isVipSkill": false
@@ -2456,7 +2456,7 @@
       {
         "type": "Exploración",
         "name": "弱点特効",
-        "description": "敵に与えるダメージを{0}増加させる。",
+        "description": "敵に与えるダメージを5%–25%増加させる。",
         "iconUrl": "/icons/skill/Icon_Skill_143015.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -2464,7 +2464,7 @@
       {
         "type": "Campo",
         "name": "弾導強化",
-        "description": "この英雄が集結リーダーのとき、味方部隊の集結戦闘時の攻撃力が{0}上昇します",
+        "description": "この英雄が集結リーダーのとき、味方部隊の集結戦闘時の攻撃力が5%–25%上昇します",
         "iconUrl": "/icons/skill/Icon_Skill_243015.webp",
         "isArmaEspecial": true,
         "isVipSkill": false
@@ -2472,7 +2472,7 @@
       {
         "type": "Campo",
         "name": "モンスターハンターの恩恵",
-        "description": "モンスターハンターの狩猟目標から報酬を受け取る際、{0}の確率で追加の高級素材を獲得する。",
+        "description": "モンスターハンターの狩猟目標から報酬を受け取る際、5%–60%の確率で追加の高級素材を獲得する。",
         "iconUrl": "/icons/skill/Icon_Vip_Skill_03.webp",
         "isArmaEspecial": false,
         "isVipSkill": true
