@@ -396,7 +396,7 @@ const OperativoDetalle = () => {
                 )}
               </div>
               
-              <div className="h-52 sm:h-72 md:h-auto md:aspect-[3/4] relative z-10 mb-4 sm:mb-6 flex justify-center items-center">
+              <div className="h-[350px] sm:h-[420px] md:h-auto md:aspect-[3/4] relative z-10 mb-4 sm:mb-6 flex justify-center items-center">
                 {spineConfig ? (
                   <Suspense
                     fallback={
