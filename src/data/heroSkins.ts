@@ -5,7 +5,7 @@ export const SKIN_UNLOCK_COST_COINS = 2000; // Reduced from 5,000 in v1.13.1
 
 export interface HeroSkinMeta {
   skinKind: number;
-  heroId: 'claire' | 'ashley' | 'ada' | 'leon' | 'rebecca';
+  heroId: 'claire' | 'ashley' | 'ada' | 'leon' | 'rebecca' | 'jill';
   nameEs: string;
   nameEn: string;
   nameJa: string;
@@ -119,6 +119,21 @@ const ALL_SKIN_HEROES: HeroSkinMeta[] = [
       "atlasUrl": "/spine/rebecca-skin/rebecca-skin.atlas",
       "animation": "000_Idle"
     }
+  },
+  {
+    "skinKind": 30106,
+    "heroId": "jill",
+    "nameEs": "Aspecto Oculto · Jill (RE3 Clásico)",
+    "nameEn": "Hidden Costume · Jill (Classic RE3)",
+    "nameJa": "隠しコスチューム・ジル（RE3クラシック）",
+    "descEs": "Atuendo clásico inédito de Jill Valentine (vista privada en local; solo modelo 3D presente en v1.13.1, aún sin Spine 2.5D).",
+    "descEn": "Unreleased classic costume for Jill Valentine (local private preview; 3D model present in v1.13.1, Spine 2.5D not yet added).",
+    "descJa": "ジル・バレンタインの未実装クラシック衣装（ローカル限定プレビュー・3Dモデルのみ実装済み）。",
+    "portrait": "/operativos/character-JillValentine-visual.webp",
+    "bustPortrait": "/operativos/character-JillValentine-visual.webp",
+    "isActive": false,
+    "devOnly": true,
+    "model3dUrl": "/models/jill-skin.glb"
   }
 ];
 
