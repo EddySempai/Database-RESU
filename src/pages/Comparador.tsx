@@ -137,7 +137,7 @@ const Comparador = () => {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.25 }}
+        viewport={{ once: true, amount: 'some' }}
         transition={{ duration: 0.45, ease: TACTICAL_EASE }}
         className="border-b border-gray-800/60 pb-5 pt-1"
       >
@@ -165,7 +165,7 @@ const Comparador = () => {
             <motion.div
               initial={{ width: 0 }}
               whileInView={{ width: `${pct1}%` }}
-              viewport={{ once: true, amount: 0.25 }}
+              viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.72, delay: 0.1, ease: TACTICAL_EASE }}
               className={`h-full rounded-sm ${leftBarGradient}`}
             />
@@ -195,7 +195,7 @@ const Comparador = () => {
             <motion.div
               initial={{ width: 0 }}
               whileInView={{ width: `${pct2}%` }}
-              viewport={{ once: true, amount: 0.25 }}
+              viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.72, delay: 0.1, ease: TACTICAL_EASE }}
               className={`h-full rounded-sm ${rightBarGradient}`}
             />
@@ -265,7 +265,7 @@ const Comparador = () => {
         key={idx}
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
+        viewport={{ once: true, amount: 'some' }}
         transition={{ duration: 0.42, delay: Math.min(idx * 0.06, 0.24), ease: TACTICAL_EASE }}
         className="group bg-[#060606] hover:bg-[#0b0b0b] border border-gray-800/80 hover:border-gray-700 p-3.5 sm:p-4 rounded-lg transition-colors duration-300 flex items-start gap-3.5 sm:gap-4 relative overflow-hidden"
       >
@@ -484,7 +484,7 @@ const Comparador = () => {
         <motion.div 
           initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.08 }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.55, ease: TACTICAL_EASE }}
           className={`bg-[#050505] border border-gray-800 p-6 md:p-12 mb-12 tour-comparador-stats ${(!slot1 || !slot2) ? "opacity-0 pointer-events-none" : ""}`}
         >
@@ -647,7 +647,7 @@ const Comparador = () => {
                       key={i}
                       initial={{ opacity: 0, y: 22 }}
                       whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.2 }}
+                      viewport={{ once: true, amount: 'some' }}
                       transition={{ duration: 0.48, delay: Math.min(i * 0.08, 0.24), ease: TACTICAL_EASE }}
                       className="bg-[#080808] border border-gray-800/80 p-4 sm:p-5 rounded-sm space-y-3"
                     >
@@ -807,7 +807,7 @@ const Comparador = () => {
           <motion.div
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.08 }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.55, ease: TACTICAL_EASE }}
             className="mt-16 max-w-5xl mx-auto border-t border-gray-800 pt-12"
           >
@@ -882,7 +882,7 @@ const Comparador = () => {
                     <motion.div
                       initial={{ opacity: 0, x: -20 }}
                       whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true, amount: 0.12 }}
+                      viewport={{ once: true, amount: 'some' }}
                       transition={{ duration: 0.5, ease: TACTICAL_EASE }}
                       className="bg-[#070707] border border-gray-800 p-4 sm:p-5 rounded-lg flex flex-col shadow-lg"
                     >
@@ -918,7 +918,7 @@ const Comparador = () => {
                     <motion.div
                       initial={{ opacity: 0, x: 20 }}
                       whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true, amount: 0.12 }}
+                      viewport={{ once: true, amount: 'some' }}
                       transition={{ duration: 0.5, delay: 0.08, ease: TACTICAL_EASE }}
                       className="bg-[#070707] border border-gray-800 p-4 sm:p-5 rounded-lg flex flex-col shadow-lg"
                     >
@@ -979,7 +979,7 @@ const Comparador = () => {
                     <motion.div
                       initial={{ opacity: 0, x: -20 }}
                       whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true, amount: 0.12 }}
+                      viewport={{ once: true, amount: 'some' }}
                       transition={{ duration: 0.5, ease: TACTICAL_EASE }}
                       className="bg-[#070707] border border-gray-800 p-4 sm:p-5 rounded-lg flex flex-col shadow-lg"
                     >
@@ -1015,7 +1015,7 @@ const Comparador = () => {
                     <motion.div
                       initial={{ opacity: 0, x: 20 }}
                       whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true, amount: 0.12 }}
+                      viewport={{ once: true, amount: 'some' }}
                       transition={{ duration: 0.5, delay: 0.08, ease: TACTICAL_EASE }}
                       className="bg-[#070707] border border-gray-800 p-4 sm:p-5 rounded-lg flex flex-col shadow-lg"
                     >
@@ -1141,7 +1141,7 @@ const Comparador = () => {
           <motion.div
             initial={{ opacity: 0, y: 30, scale: 0.98 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.15 }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.55, ease: TACTICAL_EASE }}
             className="mt-16 text-center max-w-5xl mx-auto"
           >

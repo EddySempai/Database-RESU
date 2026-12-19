@@ -325,22 +325,24 @@ Fuente: resudb.com/llaveros`;
           {t('keyrings.subtitle', 'Catálogo oficial del Maletín Attaché (KeyRing) v1.12.0 (Máx: Nv. 30). Equipa hasta 3 llaveros a la vez. Rebalanceo Nv. 11–30 aplicado: 3,139,200 CP Legendario y +12.53% en pasivas de combate.')}
         </p>
 
-        {/* ACCESOS RÁPIDOS */}
-        <div className="flex flex-wrap items-center justify-center gap-3">
+        {/* ACCESOS RÁPIDOS — Compact 2-col on mobile, centered pills on desktop */}
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center gap-2 sm:gap-3 max-w-md sm:max-w-none mx-auto">
           <Link
             to="/guias/guia-maestra-llaveros"
-            className="inline-flex items-center justify-center text-center gap-2 px-5 py-2.5 bg-blood-red/20 text-red-400 border border-blood-red/50 hover:bg-blood-red hover:text-white rounded-full transition-all font-bebas text-sm sm:text-base tracking-wider"
+            className="inline-flex items-center justify-center text-center gap-1.5 px-3 sm:px-5 py-2 sm:py-2.5 bg-blood-red/20 text-red-400 border border-blood-red/50 hover:bg-blood-red hover:text-white rounded-xl sm:rounded-full transition-all font-bebas text-sm sm:text-base tracking-wider leading-tight"
           >
             {t('keyrings.guide_button', 'LEER GUÍA DE LLAVEROS')}
           </Link>
           <button
             type="button"
             onClick={() => setShowSubStatsExplanation(prev => !prev)}
-            className="inline-flex items-center justify-center text-center gap-2 px-5 py-2.5 bg-amber-500/15 text-amber-300 border border-amber-500/40 hover:bg-amber-500/25 rounded-full transition-all font-bebas text-sm sm:text-base tracking-wider cursor-pointer"
+            className="inline-flex items-center justify-center text-center gap-1.5 px-3 sm:px-5 py-2 sm:py-2.5 bg-amber-500/15 text-amber-300 border border-amber-500/40 hover:bg-amber-500/25 rounded-xl sm:rounded-full transition-all font-bebas text-sm sm:text-base tracking-wider leading-tight cursor-pointer"
           >
-            <HelpCircle size={16} />
-            {showSubStatsExplanation ? t('keyrings.mechanics_toggle_hide', 'OCULTAR AYUDA (20%)') : t('keyrings.mechanics_toggle_show', '¿CÓMO FUNCIONA EL 20%?')}
-            {showSubStatsExplanation ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+            <HelpCircle size={15} className="shrink-0" />
+            <span className="truncate">
+              {showSubStatsExplanation ? t('keyrings.mechanics_toggle_hide', 'OCULTAR AYUDA') : t('keyrings.mechanics_toggle_show', '¿CÓMO FUNCIONA?')}
+            </span>
+            {showSubStatsExplanation ? <ChevronUp size={15} className="shrink-0" /> : <ChevronDown size={15} className="shrink-0" />}
           </button>
         </div>
       </motion.div>
@@ -391,42 +393,42 @@ Fuente: resudb.com/llaveros`;
         )}
       </AnimatePresence>
 
-      {/* TABS SUPERIORES */}
-      <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-8">
+      {/* TABS SUPERIORES — Single-row 3-col segmented control on mobile */}
+      <div className="grid grid-cols-3 sm:flex sm:flex-wrap sm:items-center sm:justify-center gap-1.5 sm:gap-3 mb-6 sm:mb-8">
         <button
           onClick={() => setMainTab('catalog')}
-          className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-mono text-xs sm:text-sm uppercase tracking-wider transition-all duration-200 cursor-pointer ${
+          className={`flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-5 py-2 sm:py-2.5 rounded-xl font-mono text-[10px] sm:text-sm uppercase tracking-wide sm:tracking-wider transition-all duration-200 cursor-pointer text-center min-w-0 ${
             mainTab === 'catalog'
               ? 'bg-blood-red text-white shadow-[0_0_15px_rgba(255,0,0,0.4)] border border-red-500/40 font-bold'
               : 'bg-neutral-900/80 text-gray-400 hover:text-white hover:bg-neutral-800 border border-neutral-800'
           }`}
         >
-          <Key size={16} />
-          <span>{t('keyrings.tabs.catalog', 'Llaveros')}</span>
+          <Key size={15} className="shrink-0" />
+          <span className="truncate max-w-full">{t('keyrings.tabs.catalog', 'Llaveros')}</span>
         </button>
 
         <button
           onClick={() => setMainTab('progression')}
-          className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-mono text-xs sm:text-sm uppercase tracking-wider transition-all duration-200 cursor-pointer ${
+          className={`flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-5 py-2 sm:py-2.5 rounded-xl font-mono text-[10px] sm:text-sm uppercase tracking-wide sm:tracking-wider transition-all duration-200 cursor-pointer text-center min-w-0 ${
             mainTab === 'progression'
               ? 'bg-amber-600 text-white shadow-[0_0_15px_rgba(217,119,6,0.4)] border border-amber-400/40 font-bold'
               : 'bg-neutral-900/80 text-gray-400 hover:text-white hover:bg-neutral-800 border border-neutral-800'
           }`}
         >
-          <TrendingUp size={16} />
-          <span>{t('keyrings.tabs.progression', 'EXP & Poder (CP)')}</span>
+          <TrendingUp size={15} className="shrink-0" />
+          <span className="truncate max-w-full">{t('keyrings.tabs.progression', 'EXP & CP')}</span>
         </button>
 
         <button
           onClick={() => setMainTab('substats')}
-          className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-mono text-xs sm:text-sm uppercase tracking-wider transition-all duration-200 cursor-pointer ${
+          className={`flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-5 py-2 sm:py-2.5 rounded-xl font-mono text-[10px] sm:text-sm uppercase tracking-wide sm:tracking-wider transition-all duration-200 cursor-pointer text-center min-w-0 ${
             mainTab === 'substats'
               ? 'bg-purple-600 text-white shadow-[0_0_15px_rgba(168,85,247,0.4)] border border-purple-400/40 font-bold'
               : 'bg-neutral-900/80 text-gray-400 hover:text-white hover:bg-neutral-800 border border-neutral-800'
           }`}
         >
-          <Sparkles size={16} />
-          <span>{t('keyrings.tabs.substats', 'Sub-Estadísticas')}</span>
+          <Sparkles size={15} className="shrink-0" />
+          <span className="truncate max-w-full">{t('keyrings.tabs.substats', 'Sub-Stats')}</span>
         </button>
       </div>
 
