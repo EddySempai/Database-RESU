@@ -230,88 +230,88 @@ const Calculadoras = () => {
         </div>
       </div>
 
-      {/* TABS */}
-      <div className="flex flex-wrap justify-center gap-2 sm:gap-4 mb-8 px-4 max-w-full">
+      {/* TABS — 2x3 Symmetrical Grid on Mobile, Centered Pills on Desktop */}
+      <div className="relative isolate grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-center gap-2 sm:gap-3 mb-6 sm:mb-8 px-3 sm:px-4 max-w-5xl mx-auto">
         <button 
           onClick={() => selectTab('mansion')}
-          className={`tour-tools-mansion relative px-4 sm:px-6 py-2 font-mono text-xs sm:text-sm uppercase tracking-wider sm:tracking-widest rounded-full transition-colors duration-300 cursor-pointer flex items-center gap-2 ${activeTab === 'mansion' ? 'text-white' : 'bg-transparent text-gray-500 border border-gray-800 hover:text-white hover:border-gray-500'}`}
+          className={`tour-tools-mansion relative px-2.5 sm:px-5 py-2.5 sm:py-2 font-mono text-[11px] sm:text-sm uppercase tracking-wide sm:tracking-widest rounded-xl sm:rounded-full transition-colors duration-300 cursor-pointer flex items-center justify-center gap-1.5 sm:gap-2 min-w-0 ${activeTab === 'mansion' ? 'text-white font-bold' : 'bg-black/50 sm:bg-transparent text-gray-400 border border-gray-800 hover:text-white hover:border-gray-500'}`}
         >
           {activeTab === 'mansion' && (
             <motion.span
               layoutId="calculadoras-active-tab"
               transition={TACTICAL_SPRING}
-              className="absolute inset-0 rounded-full bg-amber-600 shadow-[0_0_15px_rgba(217,119,6,0.55)] -z-10"
+              className="absolute inset-0 rounded-xl sm:rounded-full bg-amber-600 shadow-[0_0_15px_rgba(217,119,6,0.55)] z-0"
             />
           )}
-          <span className="relative z-10">{t('tools_page.tab_mansion', 'Mansión')}</span>
-          <span className="relative z-10 px-1.5 py-0.5 text-[9px] rounded bg-black/40 text-amber-300 border border-amber-400/30">
+          <span className="relative z-10 truncate">{t('tools_page.tab_mansion', 'Mansión')}</span>
+          <span className="relative z-10 hidden sm:inline px-1.5 py-0.5 text-[9px] rounded bg-black/40 text-amber-300 border border-amber-400/30 shrink-0">
             {t('tools_page.badge_new', 'NUEVO')}
           </span>
         </button>
         <button 
           onClick={() => selectTab('training')}
-          className={`tour-tools-events relative px-4 sm:px-6 py-2 font-mono text-xs sm:text-sm uppercase tracking-wider sm:tracking-widest rounded-full transition-colors duration-300 cursor-pointer flex items-center gap-2 ${activeTab === 'training' ? 'text-white' : 'bg-transparent text-gray-500 border border-gray-800 hover:text-white hover:border-gray-500'}`}
+          className={`tour-tools-events relative px-2.5 sm:px-5 py-2.5 sm:py-2 font-mono text-[11px] sm:text-sm uppercase tracking-wide sm:tracking-widest rounded-xl sm:rounded-full transition-colors duration-300 cursor-pointer flex items-center justify-center gap-1.5 sm:gap-2 min-w-0 ${activeTab === 'training' ? 'text-white font-bold' : 'bg-black/50 sm:bg-transparent text-gray-400 border border-gray-800 hover:text-white hover:border-gray-500'}`}
         >
           {activeTab === 'training' && (
             <motion.span
               layoutId="calculadoras-active-tab"
               transition={TACTICAL_SPRING}
-              className="absolute inset-0 rounded-full bg-blood-red shadow-[0_0_15px_rgba(255,0,0,0.5)] -z-10"
+              className="absolute inset-0 rounded-xl sm:rounded-full bg-blood-red shadow-[0_0_15px_rgba(255,0,0,0.5)] z-0"
             />
           )}
-          <span className="relative z-10">{t('tools_page.tab_svs_as', 'Puntos SvS / AS')}</span>
-          <span className="relative z-10 px-1.5 py-0.5 text-[9px] rounded bg-black/40 text-red-200 border border-red-400/30">
-            7D
+          <span className="relative z-10 truncate">{t('tools_page.tab_svs_as', 'Puntos SvS / AS')}</span>
+          <span className="relative z-10 hidden sm:inline px-1.5 py-0.5 text-[9px] rounded bg-black/40 text-red-200 border border-red-400/30 shrink-0">
+            AS/SvS
           </span>
         </button>
         <button 
           onClick={() => selectTab('treasures')}
-          className={`tour-tools-treasures relative px-4 sm:px-6 py-2 font-mono text-xs sm:text-sm uppercase tracking-wider sm:tracking-widest rounded-full transition-colors duration-300 cursor-pointer ${activeTab === 'treasures' ? 'text-white' : 'bg-transparent text-gray-500 border border-gray-800 hover:text-white hover:border-gray-500'}`}
+          className={`tour-tools-treasures relative px-2.5 sm:px-5 py-2.5 sm:py-2 font-mono text-[11px] sm:text-sm uppercase tracking-wide sm:tracking-widest rounded-xl sm:rounded-full transition-colors duration-300 cursor-pointer flex items-center justify-center min-w-0 ${activeTab === 'treasures' ? 'text-white font-bold' : 'bg-black/50 sm:bg-transparent text-gray-400 border border-gray-800 hover:text-white hover:border-gray-500'}`}
         >
           {activeTab === 'treasures' && (
             <motion.span
               layoutId="calculadoras-active-tab"
               transition={TACTICAL_SPRING}
-              className="absolute inset-0 rounded-full bg-purple-700 shadow-[0_0_15px_rgba(128,0,128,0.5)] -z-10"
+              className="absolute inset-0 rounded-xl sm:rounded-full bg-purple-700 shadow-[0_0_15px_rgba(128,0,128,0.5)] z-0"
             />
           )}
-          <span className="relative z-10">{t('tools_page.tab_treasures', 'Tesoros / Joyas')}</span>
+          <span className="relative z-10 truncate">{t('tools_page.tab_treasures', 'Tesoros / Joyas')}</span>
         </button>
         <button 
           onClick={() => selectTab('luminio')}
-          className={`tour-tools-luminio relative px-4 sm:px-6 py-2 font-mono text-xs sm:text-sm uppercase tracking-wider sm:tracking-widest rounded-full transition-colors duration-300 cursor-pointer ${activeTab === 'luminio' ? 'text-white' : 'bg-transparent text-gray-500 border border-gray-800 hover:text-white hover:border-gray-500'}`}
+          className={`tour-tools-luminio relative px-2.5 sm:px-5 py-2.5 sm:py-2 font-mono text-[11px] sm:text-sm uppercase tracking-wide sm:tracking-widest rounded-xl sm:rounded-full transition-colors duration-300 cursor-pointer flex items-center justify-center min-w-0 ${activeTab === 'luminio' ? 'text-white font-bold' : 'bg-black/50 sm:bg-transparent text-gray-400 border border-gray-800 hover:text-white hover:border-gray-500'}`}
         >
           {activeTab === 'luminio' && (
             <motion.span
               layoutId="calculadoras-active-tab"
               transition={TACTICAL_SPRING}
-              className="absolute inset-0 rounded-full bg-yellow-600 shadow-[0_0_15px_rgba(202,138,4,0.5)] -z-10"
+              className="absolute inset-0 rounded-xl sm:rounded-full bg-yellow-600 shadow-[0_0_15px_rgba(202,138,4,0.5)] z-0"
             />
           )}
-          <span className="relative z-10">{t('tools_page.tab_luminio', 'Luminio (Árbol)')}</span>
+          <span className="relative z-10 truncate">{t('tools_page.tab_luminio', 'Luminio (Árbol)')}</span>
         </button>
         <button 
           onClick={() => selectTab('villains')}
-          className={`tour-tools-villains relative px-4 sm:px-6 py-2 font-mono text-xs sm:text-sm uppercase tracking-wider sm:tracking-widest rounded-full transition-colors duration-300 cursor-pointer flex items-center gap-2 ${activeTab === 'villains' ? 'text-white' : 'bg-transparent text-gray-500 border border-gray-800 hover:text-white hover:border-gray-500'}`}
+          className={`tour-tools-villains relative px-2.5 sm:px-5 py-2.5 sm:py-2 font-mono text-[11px] sm:text-sm uppercase tracking-wide sm:tracking-widest rounded-xl sm:rounded-full transition-colors duration-300 cursor-pointer flex items-center justify-center gap-1.5 sm:gap-2 min-w-0 ${activeTab === 'villains' ? 'text-white font-bold' : 'bg-black/50 sm:bg-transparent text-gray-400 border border-gray-800 hover:text-white hover:border-gray-500'}`}
         >
           {activeTab === 'villains' && (
             <motion.span
               layoutId="calculadoras-active-tab"
               transition={TACTICAL_SPRING}
-              className="absolute inset-0 rounded-full bg-red-800 shadow-[0_0_15px_rgba(185,28,28,0.55)] -z-10"
+              className="absolute inset-0 rounded-xl sm:rounded-full bg-red-800 shadow-[0_0_15px_rgba(185,28,28,0.55)] z-0"
             />
           )}
-          <span className="relative z-10">{t('tools_page.tab_villains', 'Villanos & Ruinas')}</span>
-          <span className="relative z-10 px-1.5 py-0.5 text-[9px] rounded bg-black/40 text-red-300 border border-red-400/30">
-            v1.12
+          <span className="relative z-10 truncate">{t('tools_page.tab_villains', 'Villanos & Ruinas')}</span>
+          <span className="relative z-10 hidden sm:inline px-1.5 py-0.5 text-[9px] rounded bg-black/40 text-red-300 border border-red-400/30 shrink-0">
+            v1.13
           </span>
         </button>
         <Link 
           to="/conversores"
-          className="tour-tools-converters px-4 sm:px-6 py-2 font-mono text-xs sm:text-sm uppercase tracking-wider sm:tracking-widest rounded-full transition-all duration-300 cursor-pointer flex items-center gap-2 bg-gradient-to-r from-purple-900/60 to-amber-900/60 text-purple-200 border border-purple-500/40 hover:text-white hover:border-purple-400 hover:shadow-[0_0_15px_rgba(168,85,247,0.4)]"
+          className="tour-tools-converters px-2.5 sm:px-5 py-2.5 sm:py-2 font-mono text-[11px] sm:text-sm uppercase tracking-wide sm:tracking-widest rounded-xl sm:rounded-full transition-all duration-300 cursor-pointer flex items-center justify-center gap-1.5 sm:gap-2 min-w-0 bg-gradient-to-r from-purple-900/60 to-amber-900/60 text-purple-200 border border-purple-500/40 hover:text-white hover:border-purple-400 hover:shadow-[0_0_15px_rgba(168,85,247,0.4)]"
         >
-          <span>{t('tools_page.tab_converters', 'Conversores Tácticos')}</span>
-          <span className="px-1.5 py-0.5 text-[9px] rounded bg-purple-500/30 text-purple-200 border border-purple-400/30">
+          <span className="truncate">{t('tools_page.tab_converters', 'Conversores')}</span>
+          <span className="hidden sm:inline px-1.5 py-0.5 text-[9px] rounded bg-purple-500/30 text-purple-200 border border-purple-400/30 shrink-0">
             {t('tools_page.badge_new', 'NUEVO')}
           </span>
         </Link>
