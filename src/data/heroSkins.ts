@@ -50,7 +50,12 @@ const ALL_SKIN_HEROES: HeroSkinMeta[] = [
     "portrait": "/portraits/HeroSkin_CLAIRE_L01.webp",
     "bustPortrait": "/portraits/PortraitBust_CLAIRE_L01_Skin_01.webp",
     "isActive": true,
-    "model3dUrl": "/models/claire-skin.glb"
+    "model3dUrl": "/models/claire-skin.glb",
+    "spine2d": {
+      "skelUrl": "/spine/claire-skin/claire-skin.skel",
+      "atlasUrl": "/spine/claire-skin/claire-skin.atlas",
+      "animation": "000_Idle"
+    }
   },
   {
     "skinKind": 30102,
@@ -64,7 +69,12 @@ const ALL_SKIN_HEROES: HeroSkinMeta[] = [
     "portrait": "/portraits/HeroSkin_ASHLEY_L01.webp",
     "bustPortrait": "/portraits/PortraitBust_ASHLEY_L01_Skin_01.webp",
     "isActive": true,
-    "model3dUrl": "/models/ashley-skin.glb"
+    "model3dUrl": "/models/ashley-skin.glb",
+    "spine2d": {
+      "skelUrl": "/spine/ashley-skin/ashley-skin.skel",
+      "atlasUrl": "/spine/ashley-skin/ashley-skin.atlas",
+      "animation": "000_Idle"
+    }
   },
   {
     "skinKind": 30103,
@@ -78,7 +88,12 @@ const ALL_SKIN_HEROES: HeroSkinMeta[] = [
     "portrait": "/portraits/HeroSkin_ADA_L01.webp",
     "bustPortrait": "/portraits/PortraitBust_ADA_L01_Skin_01.webp",
     "isActive": true,
-    "model3dUrl": "/models/ada-skin.glb"
+    "model3dUrl": "/models/ada-skin.glb",
+    "spine2d": {
+      "skelUrl": "/spine/ada-skin/ada-skin.skel",
+      "atlasUrl": "/spine/ada-skin/ada-skin.atlas",
+      "animation": "000_Idle"
+    }
   },
   {
     "skinKind": 30104,
