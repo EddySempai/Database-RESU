@@ -20,19 +20,18 @@ import {
   Copy, 
   Calendar, 
   Swords, 
-  Shield, 
   Zap, 
   Sparkles, 
   Radio, 
   Lock, 
   Unlock, 
-  RotateCcw,
   Castle,
   Search
 } from 'lucide-react';
 import { GUIAS_DATA } from '../data/guiasData';
 import { BASE_MANSION_LEVELS_1_TO_30, formatResourceNumber, type BaseMansionLevel } from '../data/mansionData';
 import AllianceBondSection from '../components/AllianceBondChecklist';
+import GuideMotionVisual from '../components/GuideMotionVisuals';
 import { useSound } from '../contexts/SoundContext';
 
 export default function GuiaDetalle() {
@@ -46,9 +45,6 @@ export default function GuiaDetalle() {
 
   // Interactive Ace Commander Day State
   const [activeAceDay, setActiveAceDay] = useState<number>(0);
-
-  // Interactive Boss Mode State (Mortem)
-  const [activeBossMode, setActiveBossMode] = useState<'shield' | 'stun'>('shield');
 
   // Interactive Keyring Mode State
   const [activeKeyringTab, setActiveKeyringTab] = useState<'passive' | 'active'>('passive');
@@ -85,17 +81,6 @@ export default function GuiaDetalle() {
   });
 
   const guide = GUIAS_DATA.find(g => g.slug === slug);
-
-  // Interactive Checklist State per guide (persisted)
-  const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>(() => {
-    if (!guide) return {};
-    try {
-      const saved = localStorage.getItem(`resu_guide_checklist_${guide.id}`);
-      return saved ? JSON.parse(saved) : {};
-    } catch {
-      return {};
-    }
-  });
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -141,36 +126,6 @@ export default function GuiaDetalle() {
     setTimeout(() => setCopiedLink(false), 2500);
   };
 
-  const toggleCheckItem = (key: string) => {
-    playClick();
-    setCheckedItems(prev => {
-      const next = { ...prev, [key]: !prev[key] };
-      try {
-        localStorage.setItem(`resu_guide_checklist_${guide.id}`, JSON.stringify(next));
-      } catch (e) {
-        console.warn('Error saving checklist item:', e);
-      }
-      return next;
-    });
-  };
-
-  const resetChecklist = () => {
-    playClick();
-    setCheckedItems({});
-    try {
-      localStorage.removeItem(`resu_guide_checklist_${guide.id}`);
-    } catch (e) {
-      console.warn('Error resetting checklist:', e);
-    }
-  };
-
-  // Calculate Checklist Progress
-  const totalTasks = (guide.takeaways ? guide.takeaways.length : 0) + 
-    guide.sections.reduce((acc, sec) => acc + sec.points.length, 0);
-  
-  const completedTasks = Object.values(checkedItems).filter(Boolean).length;
-  const progressPercent = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
-
   // Ace Commander Daily Data
   const aceDays = [
     { day: 'LUN', title: 'Fase 1: Recolección Masiva', focus: 'Recolección de Petróleo, Hierro y Madera', speedups: 'Ninguno (Ahorra para Fase 2)', tip: 'Envía tropas a nodos Nv. 6/7 el domingo antes del reset.' },
@@ -184,7 +139,7 @@ export default function GuiaDetalle() {
   // Pre-formatted Alliance Mail Templates
   const getAllianceOrderMessage = () => {
     if (guide.slug === 'repeler-a-mortem') {
-      return `📢 [ORDEN DE ALIANZA - MORTEM]\n1. Completar misiones de radar diarias para bufo de daño de clan.\n2. Reubicar bases en colmena a menos de 15s del punto de invocación.\n3. FASE DE ESCUDO: SOLO RALLIES (Ataques individuales hacen 0 daño).\n4. FASE DE ATURDIMIENTO: Lanzar todas las marchas individuales en ráfaga. ¡A ganar!`;
+      return `📢 [ORDEN DE ALIANZA · MORTEM REMODELADO v1.13.1]\n1. PREPARACIÓN (2 Días): Completa 60 Infectados + 42 B.O.W. + 40M Recursos (con buff recolección) para llegar a Buff Nv. 10 (×9.5) sin gemas.\n2. T-5 MIN: Teletransporte pegado a Mortem + activar 4 Villanos (Excella +30% vel., HUNK, Wesker, Krauser) + Estuche de Umbrella.\n3. ESCUDO: PROHIBIDO atacar solo (0.5× y 36.8% hospital). Solo líderes designados abren Rally de 1m; todos entran con Equipo B (2% heridos).\n4. GROGGY (×4.5 DAÑO): Lanza tus 4 ranuras con preset 70/15/15 del tipo vulnerable (60/20/20 si es Defensor). ¡A por el Grado 30!`;
     }
     if (guide.slug === 'cumbre-de-ases') {
       return `📢 [ORDEN DE ALIANZA - CUMBRE DE ASES]\nRecordatorio oficial: Solo gastar aceleradores y recursos en su día correspondiente. Domingo noche enviar tropas a recolectar. ¡Mantengan escudos activos durante el fin de semana!`;
@@ -339,51 +294,6 @@ export default function GuiaDetalle() {
       </motion.div>
 
       {/* =========================================================
-          INTERACTIVE MISSION PREPARATION METER (Gamified Checklist)
-         ========================================================= */}
-      <div className="mb-8 p-4 sm:p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex-1">
-          <div className="flex items-center justify-between gap-2 mb-2">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-neon-red animate-pulse" />
-              <span className="font-mono text-xs uppercase tracking-wider text-gray-300 font-bold">
-                LISTA DE VERIFICACIÓN DE COMBATE // PREPARACIÓN TÁCTICA
-              </span>
-            </div>
-            <span className="font-mono text-xs font-bold text-neon-red">
-              {completedTasks} de {totalTasks} ({progressPercent}%)
-            </span>
-          </div>
-
-          {/* Progress Bar */}
-          <div className="w-full h-2 rounded-full bg-white/[0.05] overflow-hidden">
-            <motion.div 
-              className="h-full bg-gradient-to-r from-red-600 via-amber-500 to-emerald-400"
-              initial={{ width: 0 }}
-              animate={{ width: `${progressPercent}%` }}
-              transition={{ duration: 0.3 }}
-            />
-          </div>
-
-          <p className="font-inter text-[11px] text-gray-500 mt-1.5">
-            {progressPercent === 100 
-              ? '🎉 ¡Enhorabuena! Has repasado y verificado todos los puntos del protocolo táctico.' 
-              : 'Haz clic en las casillas mientras ejecutas tu plan de juego para seguir tu progreso en vivo.'}
-          </p>
-        </div>
-
-        {completedTasks > 0 && (
-          <button
-            onClick={resetChecklist}
-            className="shrink-0 flex items-center gap-1.5 font-mono text-xs text-gray-400 hover:text-red-400 transition-colors cursor-pointer self-start sm:self-center"
-          >
-            <RotateCcw size={12} />
-            <span>Reiniciar Checklist</span>
-          </button>
-        )}
-      </div>
-
-      {/* =========================================================
           GUIDE-SPECIFIC INTERACTIVE WIDGETS
          ========================================================= */}
       
@@ -455,86 +365,6 @@ export default function GuiaDetalle() {
         <div className="mb-10">
           {/* Dynamically rendered Alliance Bond Checklist */}
           <AllianceBondSection />
-        </div>
-      )}
-
-      {/* 2. Repeler a Mortem: Interactive Shield vs Stun Simulator */}
-      {guide.slug === 'repeler-a-mortem' && (
-        <div className="mb-10 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-red-950/20 via-black to-black border border-red-500/30 shadow-xl">
-          <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-white/[0.06]">
-            <div className="flex items-center gap-2">
-              <Swords size={18} className="text-neon-red" />
-              <h3 className="font-bebas text-2xl text-white tracking-wide m-0">
-                SIMULADOR DE ÓRDENES: ESCUDO VS ATURDIMIENTO
-              </h3>
-            </div>
-            <span className="font-mono text-[10px] uppercase text-red-400 bg-red-500/10 px-2 py-0.5 rounded">
-              COMBATE EN VIVO
-            </span>
-          </div>
-
-          {/* Mode Switcher */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 mb-5">
-            <button
-              onClick={() => {
-                playClick();
-                setActiveBossMode('shield');
-              }}
-              className={`p-2.5 sm:p-3 rounded-xl font-mono text-xs uppercase flex items-center justify-center gap-2 transition-all cursor-pointer ${
-                activeBossMode === 'shield'
-                  ? 'bg-blue-600 text-white font-bold shadow-[0_0_15px_rgba(37,99,235,0.5)]'
-                  : 'bg-white/[0.04] text-gray-400 hover:text-white'
-              }`}
-            >
-              <Shield size={16} />
-              <span>1. Fase de Escudo (Defensa)</span>
-            </button>
-
-            <button
-              onClick={() => {
-                playClick();
-                setActiveBossMode('stun');
-              }}
-              className={`p-2.5 sm:p-3 rounded-xl font-mono text-xs uppercase flex items-center justify-center gap-2 transition-all cursor-pointer ${
-                activeBossMode === 'stun'
-                  ? 'bg-red-600 text-white font-bold shadow-[0_0_15px_rgba(239,68,68,0.5)]'
-                  : 'bg-white/[0.04] text-gray-400 hover:text-white'
-              }`}
-            >
-              <Zap size={16} />
-              <span>2. Fase de Aturdimiento (Stun)</span>
-            </button>
-          </div>
-
-          {/* Active Mode Briefing */}
-          <motion.div
-            key={activeBossMode}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className={`p-4 rounded-xl border ${
-              activeBossMode === 'shield' ? 'border-blue-500/30 bg-blue-950/20' : 'border-red-500/30 bg-red-950/20'
-            }`}
-          >
-            {activeBossMode === 'shield' ? (
-              <div className="space-y-2">
-                <div className="flex items-center gap-2 text-blue-400 font-mono text-xs font-bold uppercase">
-                  <span>🛡️ PROTOCOLO DE ESCUDO: ¡SOLO RALLIES!</span>
-                </div>
-                <p className="text-xs sm:text-sm text-gray-300 leading-relaxed font-inter">
-                  El medidor de defensa de Mortem reduce a <strong>0 el daño de los ataques individuales</strong>. Únicamente las concentraciones (Rallies) de los oficiales con mayor embajada desgastan el escudo. ¡Únete a los rallies y no malgastes marchas individuales!
-                </p>
-              </div>
-            ) : (
-              <div className="space-y-2">
-                <div className="flex items-center gap-2 text-neon-red font-mono text-xs font-bold uppercase">
-                  <span>⚡ PROTOCOLO DE ATURDIMIENTO: ¡RÁFAGA INDIVIDUAL TOTAL!</span>
-                </div>
-                <p className="text-xs sm:text-sm text-gray-300 leading-relaxed font-inter">
-                  ¡El escudo ha caído! Mortem no ataca durante esta ventana. <strong>Envía todas tus tropas en marchas individuales a máxima velocidad</strong>. Aquí es donde sumarás el 90% de tus puntos para el ranking de daño.
-                </p>
-              </div>
-            )}
-          </motion.div>
         </div>
       )}
 
@@ -734,105 +564,125 @@ export default function GuiaDetalle() {
          ========================================================= */}
       <div className="grid grid-cols-12 gap-8">
         
-        {/* Main Column */}
-        <div className="col-span-12 lg:col-span-8 space-y-8">
+        {/* Main Column — Visual Storyboard & Narrative Reader */}
+        <div className="col-span-12 lg:col-span-8 space-y-10">
           
-          {/* Key Takeaways with Interactive Checkboxes */}
+          {/* Quick 30-Second Executive Summary Cards (No Checkboxes!) */}
           {guide.takeaways && guide.takeaways.length > 0 && (
             <div className="space-y-4">
               <div className="flex items-center gap-2 pb-2 border-b border-white/[0.06]">
-                <CheckCircle2 size={18} className="text-neon-red" />
-                <h3 className="font-bebas text-2xl text-white tracking-wider m-0">
-                  Puntos Clave de Victoria (Toca para marcar)
+                <Sparkles size={18} className="text-amber-400" />
+                <h3 className="font-bebas text-2xl sm:text-3xl text-white tracking-wider m-0">
+                  Resumen Rápido · Lo Esencial en 30 Segundos
                 </h3>
               </div>
 
-              <div className="space-y-2.5">
-                {guide.takeaways.map((pt, idx) => {
-                  const key = `takeaway_${idx}`;
-                  const isChecked = !!checkedItems[key];
-
-                  return (
-                    <button
-                      key={idx}
-                      onClick={() => toggleCheckItem(key)}
-                      className={`w-full text-left p-3.5 rounded-xl transition-all cursor-pointer flex items-start gap-3 ${
-                        isChecked 
-                          ? 'bg-emerald-500/10 border border-emerald-500/30 text-gray-200' 
-                          : 'bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.05] text-gray-300'
-                      }`}
-                    >
-                      <div className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
-                        isChecked ? 'bg-emerald-500 text-black' : 'border border-gray-600'
-                      }`}>
-                        {isChecked && <Check size={13} className="stroke-[3]" />}
-                      </div>
-                      <span className={`text-xs sm:text-sm leading-relaxed ${isChecked ? 'line-through opacity-80' : ''}`}>
-                        {pt}
-                      </span>
-                    </button>
-                  );
-                })}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {guide.takeaways.map((pt, idx) => (
+                  <div
+                    key={idx}
+                    className="p-4 rounded-xl bg-gradient-to-br from-white/[0.04] to-black/60 border border-white/[0.08] flex items-start gap-3"
+                  >
+                    <span className="w-6 h-6 rounded-lg bg-red-500/20 border border-red-500/40 text-red-300 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                      {idx + 1}
+                    </span>
+                    <p className="text-xs sm:text-sm text-gray-200 leading-relaxed font-inter m-0">
+                      {pt}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
           )}
 
-          {/* Detailed Tactical Sections with Interactive Checkboxes */}
+          {/* Narrative Visual Chapters with Live Motion Explainers */}
           {guide.sections.map((sec, sIdx) => (
-            <motion.div
+            <motion.article
               key={sIdx}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.12 }}
-              transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
-              className="space-y-3 pt-4 border-t border-white/[0.06]"
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="space-y-4 pt-6 border-t border-white/[0.07]"
             >
-              <div className="flex items-center gap-2.5">
-                <span className="font-mono text-xs text-red-400 font-bold">
-                  [FASE 0{sIdx + 1}]
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <span className="px-2 py-0.5 rounded-md bg-red-500/15 border border-red-500/35 font-mono text-[10px] text-red-300 font-bold uppercase tracking-widest">
+                  Capítulo 0{sIdx + 1}
                 </span>
-                <h2 className="font-bebas text-2xl sm:text-3xl text-white tracking-wide m-0">
-                  {sec.title}
+                <h2 className="font-bebas text-2xl sm:text-4xl text-white tracking-wide m-0 leading-none">
+                  {sec.title.replace(/^\d+\.\s*/, '')}
                 </h2>
               </div>
 
-              <div className="space-y-2.5">
-                {sec.points.map((pt, pIdx) => {
-                  const key = `sec_${sIdx}_pt_${pIdx}`;
-                  const isChecked = !!checkedItems[key];
+              {/* Conversational Narrative Paragraph */}
+              {sec.narrative && (
+                <p className="font-inter text-sm sm:text-[15px] text-gray-200/95 leading-relaxed bg-white/[0.02] border-l-2 border-red-500/70 pl-4 py-2.5 rounded-r-xl">
+                  {sec.narrative}
+                </p>
+              )}
 
-                  return (
-                    <button
+              {/* Live Animated Hyperframe Scene (Interactive Visual Explainer) */}
+              {sec.sceneId && (
+                <div className="my-2">
+                  <GuideMotionVisual sceneId={sec.sceneId} />
+                </div>
+              )}
+
+              {/* Highlighted Callout Card */}
+              {sec.callout && (
+                <div
+                  className={`p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 ${
+                    sec.callout.tone === 'warn'
+                      ? 'bg-red-950/25 border-red-500/35 text-red-100'
+                      : sec.callout.tone === 'metric'
+                      ? 'bg-amber-950/25 border-amber-500/35 text-amber-100'
+                      : 'bg-emerald-950/25 border-emerald-500/35 text-emerald-100'
+                  }`}
+                >
+                  <span className="shrink-0 mt-0.5">
+                    {sec.callout.tone === 'warn' ? (
+                      <AlertTriangle size={16} className="text-red-400" />
+                    ) : sec.callout.tone === 'metric' ? (
+                      <Zap size={16} className="text-amber-400" />
+                    ) : (
+                      <CheckCircle2 size={16} className="text-emerald-400" />
+                    )}
+                  </span>
+                  <div className="text-xs sm:text-sm font-inter leading-relaxed">
+                    <strong className="font-mono text-[11px] uppercase tracking-wider block mb-0.5 opacity-90">
+                      {sec.callout.label}
+                    </strong>
+                    {sec.callout.text}
+                  </div>
+                </div>
+              )}
+
+              {/* Supporting Editorial Notes (Clean cards, no checklist boxes) */}
+              {sec.points && sec.points.length > 0 && (
+                <div className="grid grid-cols-1 gap-2.5">
+                  {sec.points.map((pt, pIdx) => (
+                    <div
                       key={pIdx}
-                      onClick={() => toggleCheckItem(key)}
-                      className={`w-full text-left p-3.5 rounded-xl transition-all cursor-pointer flex items-start gap-3 ${
-                        isChecked 
-                          ? 'bg-emerald-500/10 border border-emerald-500/30 text-gray-200' 
-                          : 'bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.04] text-gray-300'
-                      }`}
+                      className="p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.05] flex items-start gap-3 text-gray-300"
                     >
-                      <div className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
-                        isChecked ? 'bg-emerald-500 text-black' : 'border border-gray-600'
-                      }`}>
-                        {isChecked && <Check size={13} className="stroke-[3]" />}
-                      </div>
-                      <span className={`text-xs sm:text-sm leading-relaxed ${isChecked ? 'line-through opacity-80' : ''}`}>
+                      <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0 mt-2" />
+                      <span className="text-xs sm:text-sm leading-relaxed font-inter">
                         {pt}
                       </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </motion.div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </motion.article>
           ))}
 
           {/* Mistakes to Avoid */}
           {guide.mistakes && guide.mistakes.length > 0 && (
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               className="pt-4 border-t border-white/[0.06] space-y-3"
             >
               <div className="flex items-center gap-2">

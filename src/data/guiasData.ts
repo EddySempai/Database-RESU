@@ -1,5 +1,14 @@
+import type { GuideSceneId } from '../components/GuideMotionVisuals';
+
 export interface GuideSection {
   title: string;
+  narrative?: string;
+  sceneId?: GuideSceneId;
+  callout?: {
+    label: string;
+    text: string;
+    tone?: 'tip' | 'warn' | 'metric';
+  };
   points: string[];
 }
 
@@ -34,12 +43,12 @@ export const GUIAS_DATA: GuideDossier[] = [
     slug: 'repeler-a-mortem',
     category: 'events',
     categoryLabel: 'Eventos de Alianza',
-    badge: 'JEFE DE ALIANZA',
+    badge: 'REMODELADO v1.13.1',
     badgeColor: 'bg-red-500/20 text-red-400 border-red-500/40',
-    title: 'Repeler a Mortem: Guía de Jefe Mundial',
-    desc: 'Estrategia completa para el evento cooperativo de alianza: fases de radar, invocación R4/R5, ruptura de defensa y ventana de aturdimiento.',
+    title: 'Repeler a Mortem: Guía Visual de Daño y Tiempos',
+    desc: 'Entiende en minutos la remodelación de Mortem: cómo llegar a Buff Nv. 10 (×9.5) sin gastar gemas, romper el escudo con 2% de hospital y multiplicar ×4.5 tu daño en Groggy.',
     image: '/guias/Event_WorldBoss_Mortem.webp',
-    readTime: '5 min',
+    readTime: '4 min',
     difficulty: 'Avanzado',
     difficultyLevel: 'Avanzado',
     color: 'from-red-950/60 via-[#100a0a] to-[#050505]',
@@ -50,47 +59,78 @@ export const GUIAS_DATA: GuideDossier[] = [
     gridSpan: 'col-span-12 lg:col-span-8 min-h-[320px]',
     isHero: true,
     takeaways: [
-      'Día 1-2: Completa las misiones de radar de Huellas de Mortem para acumular bufo de daño para toda la alianza.',
-      'Solo líderes R4 y R5 pueden invocar a Mortem; asegúrate de coordinar la colmena a menos de 15s de marcha.',
-      'Ataca con Concentraciones (Rallies) mientras su escudo esté activo para agotar el medidor de defensa.',
-      'Cuando entre en Estado de Aturdimiento (Stun), lanza todas tus marchas individuales en ráfaga.'
+      'Preparación (2 Días): 32 jugadores haciendo solo las 3 misiones gratis (Infectados, B.O.W. y 40M Recursos) llegan a Buff Nv. 10 (×9.5 de daño) sin gastar 1 sola gema.',
+      'En Escudo (Defensa): NUNCA ataques solo (0.5× daño, 0 al escudo y 36.8% de hospital). Únete con Equipo B al Rally para romper la barra con solo 2% de heridos.',
+      'En Aturdimiento (Groggy): Tu daño salta a ×2.25 (4.5× más que en escudo). Dispara tus 4 ranuras exclusivas usando el preset 70/15/15 del tipo vulnerable.',
+      '5 min antes: Activa los 4 Villanos (Excella +30% velocidad es oro para meter golpes extra), equipa el Estuche de Umbrella (+90.35% ATQ) y teletranspórtate pegado a Mortem.'
     ],
     sections: [
       {
-        title: '1. Fase de Preparación y Bufo de Alianza',
+        title: '1. Cómo Llegar a Buff Nv. 10 (×9.5) sin Gastar Gemas',
+        narrative:
+          'Durante los 2 días de Preparación Previa tu alianza acumula puntos para subir el daño contra Mortem desde ×1.1 hasta ×9.5 (+850%). No hace falta quemar gemas ni aceleradores: activa un buff de recolección (+50%) y manda tus carritos en bucle a nodos Nv. 7. En ~4.5 horas completas los 40M diarios (840 pts). Súmale 60 Infectados y 42 B.O.W. y tendrás 5,040 pts en 2 días — con 32 miembros así, toda la alianza alcanza el Nivel 10 gratis.',
+        sceneId: 'mortem-prep-convoy',
+        callout: {
+          label: 'Dato clave de eficiencia',
+          text: 'Los pasos 6, 7 y 8 de cada misión dan el 57% de todos los puntos (480 de 840 pts). Siempre cierra al 8/8 las 3 misiones gratis antes que dejar 6 misiones a medias.',
+          tone: 'metric'
+        },
         points: [
-          'Durante los 2 días previos al combate, rastrea las Huellas de Mortem en el radar diario.',
-          'Entrega todas las Muestras de Tejido Infectado para subir el multiplicador de daño contra Mortem de todo tu clan.',
-          'Reubica tu base formando un círculo cerrado alrededor de las coordenadas de invocación designadas por R4/R5.'
+          'Día 1 y Día 2 repiten las mismas misiones (se reinician al cambio de día): 60 Infectados, 42 B.O.W. y 40M de Recursos son 100% F2P y dan 2,520 pts/día (5,040 en 2 días).',
+          'Cada punto reclamado te da además 1 Moneda de Alianza gratis, incluso después de que el buff llegue a los 160,000 pts (Nivel 10).'
         ]
       },
       {
-        title: '2. Mecánica de Combate: Escudo vs Aturdimiento',
+        title: '2. El Bucle Escudo ⇄ Groggy (Por Qué Esperar Multiplica ×4.5)',
+        narrative:
+          'El mayor error en el nuevo Mortem es lanzar ataques individuales cuando tiene el escudo arriba: solo haces 0.5× de daño, NO bajas la barra de defensa (180 pts, +15% cada ciclo), llenas tu hospital (36.8% heridos graves) y fatigas a tus mejores héroes. En lugar de eso, solo 1 o 2 líderes pegados a Mortem lanzan Rally de 1 minuto (solo puede haber 1 rally activo a la vez) mientras todos entran con su Equipo B (2% heridos). Al cruzar una Grieta oculta el escudo cae el doble (-44) y al llegar a 0 estalla la ventana Groggy: ahí desatas tus 4 ranuras exclusivas con tu Equipo A por 2.25× de daño.',
+        sceneId: 'mortem-shield-groggy',
+        callout: {
+          label: 'Truco de Fatiga de Héroes',
+          text: 'La fatiga solo se suma al terminar el combate, nunca durante la espera del rally. Guarda intacto a tu Equipo A durante el Escudo para que rinda al 100% en Groggy.',
+          tone: 'tip'
+        },
         points: [
-          'Fase de Escudo: Los ataques individuales hacen daño nulo. Los jugadores con mayor embajada deben abrir rallies continuos para romper la defensa.',
-          'Fase de Aturdimiento: Una vez drenada la barra, el jefe queda inmóvil. Es la ventana de oro para mandar ataques individuales masivos y escalar en el ranking.',
-          'Rotación de Formas: Mortem evoluciona en 3 fases progresivas (1.ª, 2.ª y 3.ª forma en Saint Vale) con mayor resistencia y daño de área.'
+          'Teletransporta a los 2 líderes de rally pegados a Mortem: un rally lento de 5 minutos lejos del jefe bloquea a toda la alianza y hace perder ventanas completas de Groggy.',
+          'Cuando el escudo baje de 25 puntos con el último rally en camino, ten ya abierta la pantalla de ataque individual para disparar en el segundo 0 del aturdimiento.'
         ]
       },
       {
-        title: '3. Formación de Héroes Recomendada',
+        title: '3. Presets de Tropa: La Regla 70/15/15 (Evita el 100% Puro)',
+        narrative:
+          'Al entrar en Aturdimiento, Mortem muestra un icono con su punto débil (Atacante, Ranger o Defensor) que otorga +50% extra de daño (×1.5). Mucha gente comete el error de enviar 100% de esa sola tropa, pero el propio juego penaliza las marchas puras porque pierdes línea frontal y sinergias. Guarda 3 presets antes de empezar y toca el correcto en cuanto veas el icono:',
+        sceneId: 'mortem-troop-ratio',
+        callout: {
+          label: 'Tiers altos primero',
+          text: 'Envía siempre tus tropas de mayor Tier (T10/T11). Mezclar Tiers bajos de relleno baja tu daño por marcha y llena el hospital el doble de rápido.',
+          tone: 'warn'
+        },
         points: [
-          'Líder de Rally: Héroes de expansión de capacidad de concentración y daño de tropas (HUNK con su arma exclusiva LE 5 suma +25% ATK en concentraciones).',
-          'Ataque Individual: Héroes de alta Letalidad y daño a objetivo único (Cazadores / Rangers) + Llavero de Estuche de Umbrella (hasta +90.35% ATK en Repel Mortem a Nv. 100).'
+          'Si tienes poco stock de curación o tu hospital se acerca al límite, usa tu 4.ª ranura para unirte al Rally durante Groggy (0.9× de daño pero solo 2% de heridos graves).',
+          'Recompensas compartidas de alianza: con solo atacar 1 vez, recibes el grado más alto alcanzado por toda tu alianza (30 grados, desde 500K hasta 60B) y Cápsulas Legendarias de Llavero.'
         ]
       },
       {
-        title: '4. Recompensas Renovadas (Parche v1.13.1)',
+        title: '4. Ritual de los 5 Minutos Antes (Combo Villanos + Estuche Umbrella)',
+        narrative:
+          'Cinco minutos antes de que termine la cuenta regresiva de invocación, enciende tus buffs de 2 horas de golpe. El más infravalorado es Mando de la Reina de Excella (+30% velocidad de despliegue): al estar teletransportado junto a Mortem, reduce el viaje de ida y vuelta a pocos segundos y te regala 1 o 2 ataques completos extra de tu Equipo A en cada ventana de Groggy.',
+        sceneId: 'mortem-villains-combo',
+        callout: {
+          label: 'Checklist exprés T-5 min',
+          text: '4 Villanos (HUNK + Wesker + Excella + Krauser) + Llavero Estuche de Umbrella (+90.35% ATQ) + Buff de Ataque y Capacidad de Despliegue + Teletransporte pegado a Mortem.',
+          tone: 'tip'
+        },
         points: [
-          'Cápsulas de Llavero de la Suerte del Ranking de Daño de Alianza mejoradas de Épicas a Legendarias: 1.º (×3), 2.º (×2) y 3.º–100.º (×1).',
-          'Nuevas Recompensas por Daño Acumulado de Alianza: 30 niveles de recompensa entregados por correo a todos los miembros que ataquen o participen en rallies contra Mortem.',
-          'Fase de Preparación Previa: menos requisitos de cacerías/rallies/recolección, más Puntos de Preparación y +1 Moneda de Alianza por cada Punto de Preparación obtenido. La misión de Gemas de Pago se sustituye por el Paquete de Subyugación de Mortem (1 vez sábado y 1 vez domingo).'
+          'HUNK con su arma exclusiva (LE 5) aporta además +25% ATQ en concentraciones: es el líder de rally ideal si lideras la fase de rotura de escudo.',
+          'Nunca salgas de la alianza antes de que termine el recuento final del evento o perderás las recompensas compartidas y de ranking.'
         ]
       }
     ],
     mistakes: [
-      'Lanzar ataques individuales rápidos cuando el jefe todavía tiene el medidor de defensa lleno.',
-      'Invocar a Mortem lejos de la colmena de la alianza, perdiendo minutos en marchas lentas.'
+      'Atacar en individual durante Estado de Defensa (0.5× daño, 0 al escudo, 36.8% de hospital y fatigas a tu Equipo A antes de Groggy).',
+      'Enviar 100% de la tropa vulnerable sin el 15% de Defensores al frente (penalización real de daño).',
+      'Dejar que cualquiera lance un Rally lento de 5 min lejos del jefe (bloquea el único rally simultáneo de toda la alianza).',
+      'Olvidar activar la velocidad de marcha de Excella (+30%) o luchar lejos sin teletransportarte pegado a Mortem.'
     ]
   },
   {
