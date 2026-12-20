@@ -1,0 +1,800 @@
+import React, { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
+import {
+  Play,
+  Pause,
+  Zap,
+  Shield,
+  Flame,
+  AlertTriangle,
+  CheckCircle2,
+  Clock,
+  Sparkles,
+  Crosshair,
+} from 'lucide-react';
+import { useMotion } from '../contexts/MotionContext';
+
+export type GuideSceneId =
+  | 'mortem-prep-convoy'
+  | 'mortem-shield-groggy'
+  | 'mortem-troop-ratio'
+  | 'mortem-villains-combo';
+
+/** Reusable crisp SVG tactical armored convoy truck with spinning wheels & headlight beam */
+const TacticalTruck: React.FC<{
+  color?: string;
+  accent?: string;
+  boosted?: boolean;
+  flipped?: boolean;
+  label?: string;
+}> = ({ color = '#f59e0b', accent = '#fde68a', boosted = false, flipped = false, label }) => (
+  <div className="relative inline-flex flex-col items-center select-none pointer-events-none">
+    {label && (
+      <span
+        className="mb-0.5 px-1.5 py-0.2 rounded bg-black/85 border text-[9px] font-mono font-bold whitespace-nowrap shadow"
+        style={{ borderColor: color, color: accent }}
+      >
+        {label}
+      </span>
+    )}
+    <div className={`relative flex items-center ${flipped ? '-scale-x-100' : ''}`}>
+      {/* Speed exhaust trail when boosted */}
+      {boosted && (
+        <motion.div
+          animate={{ opacity: [0.35, 0.9, 0.35], scaleX: [0.7, 1.2, 0.7] }}
+          transition={{ duration: 0.45, repeat: Infinity }}
+          className="w-6 h-1.5 rounded-full mr-[-4px] origin-right"
+          style={{
+            background: `linear-gradient(to left, ${color}, transparent)`,
+          }}
+        />
+      )}
+      <svg width="42" height="24" viewBox="0 0 42 24" fill="none" className="drop-shadow-[0_4px_8px_rgba(0,0,0,0.9)]">
+        {/* Headlight cone */}
+        <polygon points="36,9 42,5 42,16 36,13" fill={accent} fillOpacity={boosted ? '0.45' : '0.22'} />
+        {/* Cargo body */}
+        <rect x="3" y="4" width="21" height="12" rx="2" fill="#18181b" stroke={color} strokeWidth="1.5" />
+        {/* Stripes on cargo */}
+        <line x1="7" y1="7" x2="7" y2="13" stroke={color} strokeWidth="1.2" strokeOpacity="0.6" />
+        <line x1="12" y1="7" x2="12" y2="13" stroke={color} strokeWidth="1.2" strokeOpacity="0.6" />
+        <line x1="17" y1="7" x2="17" y2="13" stroke={color} strokeWidth="1.2" strokeOpacity="0.6" />
+        {/* Armored Cabin */}
+        <path d="M24 7H32L36 11V16H24V7Z" fill="#27272a" stroke={color} strokeWidth="1.5" />
+        {/* Windshield */}
+        <polygon points="26,8.5 31,8.5 33.8,11 26,11" fill={accent} fillOpacity="0.75" />
+        {/* Headlight bulb */}
+        <circle cx="35.5" cy="13" r="1.2" fill="#ffffff" />
+        {/* Wheels */}
+        <circle cx="9.5" cy="17.5" r="3.4" fill="#09090b" stroke={accent} strokeWidth="1.3" />
+        <circle cx="9.5" cy="17.5" r="1.1" fill={color} />
+        <circle cx="19" cy="17.5" r="3.4" fill="#09090b" stroke={accent} strokeWidth="1.3" />
+        <circle cx="19" cy="17.5" r="1.1" fill={color} />
+        <circle cx="30.5" cy="17.5" r="3.4" fill="#09090b" stroke={accent} strokeWidth="1.3" />
+        <circle cx="30.5" cy="17.5" r="1.1" fill={color} />
+      </svg>
+    </div>
+  </div>
+);
+
+/* ============================================================================
+   SCENE 1: CONVOY DE RECOLECCIÓN Y BUFF DE ALIANZA (MISIONES DÍA 1 Y 2)
+   ============================================================================ */
+const MortemPrepConvoyScene: React.FC = () => {
+  const { animationsEnabled } = useMotion();
+  const [buffActive, setBuffActive] = useState(true);
+  const [playing, setPlaying] = useState(true);
+  const [progress, setProgress] = useState(32);
+
+  const isRunning = playing && animationsEnabled;
+
+  useEffect(() => {
+    if (!isRunning) return;
+    const stepMs = buffActive ? 220 : 420;
+    const id = window.setInterval(() => {
+      setProgress((p) => (p >= 100 ? 12 : p + 4));
+    }, stepMs);
+    return () => window.clearInterval(id);
+  }, [isRunning, buffActive]);
+
+  const gatheredM = ((progress / 100) * 40).toFixed(1);
+  const buffLevel = Math.min(10, Math.max(1, Math.ceil((progress / 100) * 10)));
+  const buffMult = [1.1, 1.25, 1.5, 1.9, 2.5, 3.5, 4.7, 6.0, 7.5, 9.5][buffLevel - 1];
+  const cycleSec = buffActive ? 2.6 : 5.0;
+
+  const lanes = [
+    { name: 'Comida', icon: '/edificios/Item_Food.webp', color: '#22c55e', accent: '#86efac', delay: 0 },
+    { name: 'Madera', icon: '/edificios/Item_Wood.webp', color: '#f59e0b', accent: '#fde68a', delay: 0.7 },
+    { name: 'Hierro', icon: '/edificios/Item_Iron.webp', color: '#38bdf8', accent: '#bae6fd', delay: 1.4 },
+  ];
+
+  return (
+    <div className="rounded-2xl overflow-hidden border border-amber-500/30 bg-gradient-to-br from-[#120e07] via-[#09090d] to-[#050507] shadow-[0_14px_40px_rgba(0,0,0,0.65)]">
+      {/* Top Interactive Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-black/65 border-b border-white/[0.08]">
+        <div className="flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+          <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-amber-300 font-bold">
+            Simulación en Vivo · Convoy de Preparación (Día 1 y 2)
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setBuffActive((v) => !v)}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border font-mono text-[10px] uppercase font-bold cursor-pointer transition-all ${
+              buffActive
+                ? 'bg-amber-500/25 border-amber-400 text-amber-200 shadow-[0_0_12px_rgba(245,158,11,0.35)]'
+                : 'bg-white/[0.04] border-white/10 text-gray-400 hover:text-white'
+            }`}
+          >
+            <img src="/guias/motion/Buff_Gather_Speed.webp" alt="" className="w-4 h-4 rounded-sm object-contain" />
+            <span>{buffActive ? 'Buff +50% ACTIVO' : 'Activar Buff +50%'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setPlaying((p) => !p)}
+            className="p-1.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-gray-300 cursor-pointer"
+            title={playing ? 'Pausar animación' : 'Reproducir animación'}
+          >
+            {playing ? <Pause size={12} /> : <Play size={12} />}
+          </button>
+        </div>
+      </div>
+
+      {/* Animated Map Stage */}
+      <div className="relative p-4 sm:p-5 overflow-hidden">
+        {/* Tactical Radar Grid Background */}
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.07]"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, #f59e0b 1px, transparent 1px), linear-gradient(to bottom, #f59e0b 1px, transparent 1px)',
+            backgroundSize: '28px 28px',
+          }}
+        />
+
+        <div className="relative z-10 grid grid-cols-12 items-center gap-2 sm:gap-4 min-h-[185px]">
+          {/* Left: Mansion Base */}
+          <div className="col-span-3 sm:col-span-2 flex flex-col items-center text-center">
+            <div className="relative p-2 rounded-xl bg-amber-950/35 border border-amber-500/40 shadow-[0_0_24px_rgba(245,158,11,0.2)]">
+              <img
+                src="/edificios/UI_L_Headquarter_01.webp"
+                alt="Mansión"
+                className="w-12 h-12 sm:w-16 sm:h-16 object-contain"
+              />
+              {buffActive && (
+                <img
+                  src="/guias/motion/Buff_Gather_Speed.webp"
+                  alt="Buff velocidad"
+                  className="w-6 h-6 rounded-md border border-amber-300 absolute -top-2 -right-2 shadow-lg"
+                />
+              )}
+            </div>
+            <span className="mt-1.5 font-mono text-[10px] font-bold text-amber-200 uppercase">Tu Mansión</span>
+            <span className="font-mono text-[9px] text-gray-400">
+              {buffActive ? '~4.5h para 40M' : '~8.5h sin buff'}
+            </span>
+          </div>
+
+          {/* Center: 3 Animated Convoy Lanes */}
+          <div className="col-span-6 sm:col-span-7 flex flex-col justify-between gap-4 py-2">
+            {lanes.map((lane) => (
+              <div key={lane.name} className="relative h-8 flex items-center">
+                {/* Road track */}
+                <div className="w-full h-[2px] border-b border-dashed border-white/20 relative">
+                  <div
+                    className="absolute inset-y-0 left-0 h-[2px] opacity-60"
+                    style={{
+                      width: `${progress}%`,
+                      background: `linear-gradient(to right, ${lane.color}, transparent)`,
+                    }}
+                  />
+                </div>
+
+                {/* Moving Tactical Convoy Vehicle */}
+                <motion.div
+                  key={`${lane.name}-${buffActive}-${isRunning}`}
+                  initial={{ left: '0%' }}
+                  animate={
+                    isRunning
+                      ? { left: ['2%', '74%', '2%'] }
+                      : { left: '38%' }
+                  }
+                  transition={{
+                    duration: cycleSec,
+                    delay: lane.delay,
+                    repeat: Infinity,
+                    ease: 'easeInOut',
+                  }}
+                  className="absolute -top-2.5"
+                >
+                  <TacticalTruck
+                    color={lane.color}
+                    accent={lane.accent}
+                    boosted={buffActive}
+                    label={buffActive ? `+50% ${lane.name}` : lane.name}
+                  />
+                </motion.div>
+              </div>
+            ))}
+          </div>
+
+          {/* Right: 3 Resource Gathering Nodes */}
+          <div className="col-span-3 sm:col-span-3 flex flex-col justify-between gap-2.5">
+            {lanes.map((lane) => (
+              <div
+                key={lane.name}
+                className="flex items-center gap-2 px-2 sm:px-2.5 py-1.5 rounded-xl bg-black/70 border border-white/[0.08]"
+              >
+                <img src={lane.icon} alt={lane.name} className="w-7 h-7 object-contain shrink-0" />
+                <div className="min-w-0">
+                  <div className="font-mono text-[10px] font-bold text-white truncate">Nodo Nv.7</div>
+                  <div className="font-mono text-[9px]" style={{ color: lane.accent }}>
+                    +2.4M/viaje
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Live Telemetry Footer: Mission Progress -> Alliance Buff Level */}
+        <div className="relative z-10 mt-4 pt-3.5 border-t border-white/[0.08] grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="rounded-xl bg-black/60 border border-white/[0.07] p-2.5">
+            <div className="flex items-center justify-between font-mono text-[10px] mb-1">
+              <span className="text-gray-400">Meta Recolección Diaria</span>
+              <span className="text-emerald-300 font-bold tabular-nums">{gatheredM}M / 40M</span>
+            </div>
+            <div className="h-2 rounded-full bg-white/[0.06] overflow-hidden">
+              <motion.div
+                className="h-full bg-gradient-to-r from-emerald-500 to-amber-400"
+                animate={{ width: `${progress}%` }}
+                transition={{ duration: 0.25 }}
+              />
+            </div>
+            <div className="flex justify-between font-mono text-[9px] text-gray-500 mt-1">
+              <span>+840 pts/día (1,680 en 2D)</span>
+              <span className="text-amber-300">0 Gemas gastadas</span>
+            </div>
+          </div>
+
+          <div className="rounded-xl bg-black/60 border border-amber-500/25 p-2.5 flex items-center gap-2.5">
+            <img
+              src="/guias/motion/Buff_Mortem_Atk.webp"
+              alt="Buff Mortem"
+              className="w-9 h-9 rounded-lg bg-red-950/60 border border-red-500/40 p-1 object-contain shrink-0"
+            />
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center justify-between font-mono text-[10px]">
+                <span className="text-gray-300 font-bold">Buff de Alianza</span>
+                <span className="text-amber-300 font-bold">Nv. {buffLevel} / 10</span>
+              </div>
+              <div className="font-bebas text-xl text-white leading-tight tracking-wider">
+                DAÑO ×{buffMult.toFixed(2)}{' '}
+                <span className="font-mono text-[10px] text-emerald-400">
+                  (+{Math.round((buffMult - 1) * 100)}%)
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/* ============================================================================
+   SCENE 2: ESCUDO (DEFENSA) VS ATURDIMIENTO (GROGGY) — MULTIPLICADOR x4.5
+   ============================================================================ */
+const MortemShieldGroggyScene: React.FC = () => {
+  const { animationsEnabled } = useMotion();
+  const [phase, setPhase] = useState<'defense' | 'groggy'>('defense');
+  const [autoLoop, setAutoLoop] = useState(true);
+  const [shieldVal, setShieldVal] = useState(180);
+
+  const isRunning = autoLoop && animationsEnabled;
+
+  useEffect(() => {
+    if (!isRunning) return;
+    const id = window.setInterval(() => {
+      if (phase === 'defense') {
+        setShieldVal((prev) => {
+          if (prev <= 22) {
+            setPhase('groggy');
+            return 0;
+          }
+          return prev - 44; // Simulating Rally + Defense Crack!
+        });
+      } else {
+        setPhase('defense');
+        setShieldVal(180);
+      }
+    }, phase === 'defense' ? 1400 : 4800);
+    return () => window.clearInterval(id);
+  }, [isRunning, phase]);
+
+  const shieldPct = Math.max(0, Math.round((shieldVal / 180) * 100));
+
+  return (
+    <div className="rounded-2xl overflow-hidden border border-red-500/35 bg-gradient-to-br from-[#140709] via-[#09090d] to-[#050507] shadow-[0_14px_40px_rgba(0,0,0,0.65)]">
+      {/* Phase Controls */}
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-black/65 border-b border-white/[0.08]">
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => {
+              setAutoLoop(false);
+              setPhase('defense');
+              setShieldVal(136);
+            }}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-mono text-[10px] uppercase font-bold cursor-pointer transition-all ${
+              phase === 'defense'
+                ? 'bg-blue-600 text-white shadow-[0_0_14px_rgba(37,99,235,0.5)]'
+                : 'bg-white/[0.05] text-gray-400 hover:text-white'
+            }`}
+          >
+            <Shield size={12} /> 1. Escudo (Solo Rallies)
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setAutoLoop(false);
+              setPhase('groggy');
+              setShieldVal(0);
+            }}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-mono text-[10px] uppercase font-bold cursor-pointer transition-all ${
+              phase === 'groggy'
+                ? 'bg-amber-500 text-black shadow-[0_0_14px_rgba(245,158,11,0.55)]'
+                : 'bg-white/[0.05] text-gray-400 hover:text-white'
+            }`}
+          >
+            <Zap size={12} /> 2. Groggy (×4.5 Daño)
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setAutoLoop((v) => !v)}
+          className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 font-mono text-[10px] text-gray-300 cursor-pointer"
+        >
+          {autoLoop ? <Pause size={11} /> : <Play size={11} />}
+          <span>{autoLoop ? 'Auto' : 'Manual'}</span>
+        </button>
+      </div>
+
+      {/* Live Battle Arena */}
+      <div className="relative p-4 sm:p-5 overflow-hidden">
+        <div className="grid grid-cols-12 items-center gap-3 min-h-[210px]">
+          {/* Left: Your Alliance Hive */}
+          <div className="col-span-3 sm:col-span-2 flex flex-col items-center gap-2 text-center">
+            <div className="p-2 rounded-xl bg-black/70 border border-white/10">
+              <img src="/edificios/UI_L_Headquarter_01.webp" alt="Colmena" className="w-11 h-11 sm:w-14 sm:h-14 object-contain" />
+            </div>
+            <span className="font-mono text-[9px] uppercase text-gray-300 font-bold">
+              {phase === 'defense' ? 'Equipo B (Rally)' : '4 Ranuras (Equipo A)'}
+            </span>
+            <div className="flex items-center gap-1 px-1.5 py-0.5 rounded bg-black/75 border border-white/10 font-mono text-[9px]">
+              <img src="/edificios/UI_L_Hospital_01.webp" alt="Hospital" className="w-3.5 h-3.5 object-contain" />
+              <span className={phase === 'defense' ? 'text-emerald-300 font-bold' : 'text-amber-300 font-bold'}>
+                {phase === 'defense' ? '2% Heridos' : 'Daño ×2.25'}
+              </span>
+            </div>
+          </div>
+
+          {/* Center: Animated Attacks */}
+          <div className="col-span-5 sm:col-span-6 relative h-[175px] flex flex-col justify-center gap-4">
+            {phase === 'defense' ? (
+              <>
+                {/* Bad action: Solo attack bouncing off */}
+                <div className="relative h-10 flex items-center">
+                  <div className="w-full h-[1px] border-b border-dashed border-red-500/35" />
+                  <motion.div
+                    animate={animationsEnabled ? { left: ['4%', '52%', '44%'], opacity: [1, 1, 0.35] } : { left: '35%' }}
+                    transition={{ duration: 1.6, repeat: Infinity }}
+                    className="absolute -top-2"
+                  >
+                    <TacticalTruck color="#ef4444" accent="#fca5a5" label="Solo 0.5× ❌ (36.8% Hosp)" />
+                  </motion.div>
+                </div>
+
+                {/* Good action: Rally smashing defense bar */}
+                <div className="relative h-10 flex items-center">
+                  <div className="w-full h-[2px] bg-gradient-to-r from-blue-500/60 via-cyan-400/70 to-transparent" />
+                  <motion.div
+                    animate={animationsEnabled ? { left: ['0%', '72%'] } : { left: '42%' }}
+                    transition={{ duration: 1.35, repeat: Infinity, ease: 'easeIn' }}
+                    className="absolute -top-2.5"
+                  >
+                    <TacticalTruck color="#38bdf8" accent="#bae6fd" boosted label="RALLY -44 GRIETA ✓" />
+                  </motion.div>
+                </div>
+              </>
+            ) : (
+              /* Groggy Phase: 4 Exclusive Slots Rapid-Fire Burst */
+              <div className="space-y-2.5">
+                {[
+                  { label: 'Ranura 1 · A-Team (2.25×)', color: '#f59e0b', accent: '#fef08a', delay: 0 },
+                  { label: 'Ranura 2 · B-Team (2.25×)', color: '#ef4444', accent: '#fecaca', delay: 0.3 },
+                  { label: 'Ranura 3 · C-Team (2.25×)', color: '#fb923c', accent: '#fed7aa', delay: 0.6 },
+                  { label: 'Ranura 4 · Rally Groggy (2% Hosp)', color: '#22c55e', accent: '#bbf7d0', delay: 0.9 },
+                ].map((slot) => (
+                  <div key={slot.label} className="relative h-7 flex items-center">
+                    <div className="w-full h-[1px] bg-gradient-to-r from-amber-500/40 to-red-500/50" />
+                    <motion.div
+                      animate={animationsEnabled ? { left: ['0%', '76%'] } : { left: '40%' }}
+                      transition={{ duration: 1.05, delay: slot.delay, repeat: Infinity, ease: 'easeIn' }}
+                      className="absolute -top-3"
+                    >
+                      <TacticalTruck color={slot.color} accent={slot.accent} boosted label={slot.label} />
+                    </motion.div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Right: Mortem Boss with Defense Bar / Stun Halo */}
+          <div className="col-span-4 sm:col-span-4 flex flex-col items-center">
+            {/* Boss Defense Gauge */}
+            <div className="w-full max-w-[175px] mb-2">
+              <div className="flex justify-between font-mono text-[9px] mb-0.5">
+                <span className={phase === 'defense' ? 'text-cyan-300 font-bold' : 'text-amber-300 font-bold'}>
+                  {phase === 'defense' ? 'ESCUDO DEFENSA' : '⚡ ATURDIDO (GROGGY)'}
+                </span>
+                <span className="text-white tabular-nums">{shieldVal}/180</span>
+              </div>
+              <div className="h-2 rounded-full bg-black/80 border border-white/15 overflow-hidden">
+                <motion.div
+                  className={phase === 'defense' ? 'h-full bg-gradient-to-r from-blue-500 to-cyan-400' : 'h-full bg-amber-400'}
+                  animate={{ width: `${shieldPct}%` }}
+                  transition={{ duration: 0.35 }}
+                />
+              </div>
+            </div>
+
+            <div className="relative">
+              <motion.img
+                src="/guias/Mortem_Form2.webp"
+                alt="Mortem"
+                animate={
+                  animationsEnabled
+                    ? phase === 'groggy'
+                      ? { x: [-3, 3, -2, 2, 0], filter: 'brightness(1.25) drop-shadow(0 0 18px rgba(245,158,11,0.75))' }
+                      : { y: [0, -4, 0], filter: 'drop-shadow(0 0 14px rgba(59,130,246,0.55))' }
+                    : {}
+                }
+                transition={{ duration: phase === 'groggy' ? 0.5 : 2.2, repeat: Infinity }}
+                className="w-28 h-28 sm:w-36 sm:h-36 object-contain select-none"
+              />
+              {phase === 'groggy' && (
+                <motion.div
+                  initial={{ scale: 0.7, opacity: 0 }}
+                  animate={{ scale: [1, 1.08, 1], opacity: 1 }}
+                  transition={{ duration: 0.8, repeat: Infinity }}
+                  className="absolute -bottom-1 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-md bg-amber-500 text-black font-mono text-[9px] font-extrabold uppercase whitespace-nowrap shadow-lg"
+                >
+                  DÉBIL: ATACANTE ×1.5
+                </motion.div>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Takeaway Banner */}
+        <div
+          className={`mt-3 p-3 rounded-xl border text-xs font-inter leading-relaxed ${
+            phase === 'defense'
+              ? 'bg-blue-950/35 border-blue-500/35 text-blue-100'
+              : 'bg-amber-950/35 border-amber-500/40 text-amber-100'
+          }`}
+        >
+          {phase === 'defense' ? (
+            <>
+              <strong className="text-cyan-300">QUÉ HACER AHORA:</strong> No gastes ataques individuales (`0.5×`, `0` daño al escudo y `36.8%` hospital). Únete con tu <strong>Equipo B</strong> al Rally del líder designado para romper la barra rápido con solo <strong>2% de heridos</strong> y guardar tu Equipo A sin fatiga.
+            </>
+          ) : (
+            <>
+              <strong className="text-amber-300">¡VENTANA DE ORO (×4.5 DAÑO!):</strong> En cuanto cae el escudo, dispara tus <strong>4 ranuras exclusivas</strong> usando el preset de la tropa vulnerable (`70/15/15`). Un golpe aquí vale lo mismo que <strong>4.5 ataques</strong> en escudo.
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/* ============================================================================
+   SCENE 3: SELECTOR VISUAL DE PRESET DE TROPAS (70/15/15 VS ERROR 100% PURO)
+   ============================================================================ */
+const MortemTroopRatioScene: React.FC = () => {
+  const [mode, setMode] = useState<'attacker' | 'ranger' | 'defender' | 'bad100'>('attacker');
+
+  const presets = {
+    attacker: {
+      title: 'Mortem Débil a ATACANTE',
+      def: 15,
+      atk: 70,
+      ran: 15,
+      dpsScore: 100,
+      heroes: 'HUNK + Agente Leon / Claire / BSAA Chris',
+      note: 'El 15% de Defensores frena los golpes de Mortem mientras tu 70% de Atacantes hace el daño máximo (×2.25) sin caer pronto.',
+      good: true,
+    },
+    ranger: {
+      title: 'Mortem Débil a RANGER',
+      def: 15,
+      atk: 15,
+      ran: 70,
+      dpsScore: 100,
+      heroes: 'Ada Wong (RE4) + Excella / Ashley / Jill',
+      note: 'Misma regla: mantén un 15% de Defensores delante y 15% Atacantes de sinergia para que el 70% de Rangers dispare toda la ronda.',
+      good: true,
+    },
+    defender: {
+      title: 'Mortem Débil a DEFENSOR',
+      def: 60,
+      atk: 20,
+      ran: 20,
+      dpsScore: 100,
+      heroes: 'Albert Wesker + Leon / Carlos / Cazador',
+      note: 'Al ser vulnerable a Defensores, tu propia línea frontal (60%) tanquea Y pega con el bono ×1.5 respaldada por 20/20 de DPS.',
+      good: true,
+    },
+    bad100: {
+      title: 'ERROR COMÚN: 100% Tropa Vulnerable',
+      def: 0,
+      atk: 100,
+      ran: 0,
+      dpsScore: 62,
+      heroes: 'Sin línea frontal ni sinergia de clases',
+      note: 'Las propias reglas del juego penalizan enviar 100% de una sola clase: tus tropas DPS reciben daño directo, mueren antes y pierdes casi 40% del daño total.',
+      good: false,
+    },
+  };
+
+  const cur = presets[mode];
+
+  return (
+    <div className="rounded-2xl overflow-hidden border border-white/[0.1] bg-gradient-to-br from-[#0c0d14] via-[#09090d] to-[#050507] shadow-xl">
+      {/* Interactive Weakness Selector */}
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-black/65 border-b border-white/[0.08]">
+        <span className="font-mono text-[10px] uppercase tracking-widest text-cyan-300 font-bold flex items-center gap-1.5">
+          <Crosshair size={12} /> Toca la debilidad que ves sobre Mortem
+        </span>
+        <div className="flex flex-wrap gap-1.5">
+          {[
+            { id: 'attacker' as const, label: 'Atacante' },
+            { id: 'ranger' as const, label: 'Ranger' },
+            { id: 'defender' as const, label: 'Defensor' },
+            { id: 'bad100' as const, label: '⚠ Error 100%' },
+          ].map((btn) => (
+            <button
+              key={btn.id}
+              type="button"
+              onClick={() => setMode(btn.id)}
+              className={`px-2.5 py-1 rounded-lg font-mono text-[10px] uppercase font-bold cursor-pointer transition-all ${
+                mode === btn.id
+                  ? btn.id === 'bad100'
+                    ? 'bg-red-600 text-white'
+                    : 'bg-cyan-500 text-black'
+                  : 'bg-white/[0.05] text-gray-400 hover:text-white'
+              }`}
+            >
+              {btn.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="p-4 sm:p-5 space-y-4">
+        {/* Visual Animated Formation Bars */}
+        <div className="grid grid-cols-3 gap-2.5">
+          {[
+            { label: 'Defensores (Tanque)', pct: cur.def, color: 'from-blue-600 to-cyan-400', text: 'text-cyan-300' },
+            { label: 'Atacantes (Rifle)', pct: cur.atk, color: 'from-red-600 to-amber-400', text: 'text-red-300' },
+            { label: 'Rangers (Pesado)', pct: cur.ran, color: 'from-emerald-600 to-lime-400', text: 'text-emerald-300' },
+          ].map((bar) => (
+            <div key={bar.label} className="rounded-xl bg-black/60 border border-white/[0.07] p-3 text-center">
+              <div className="font-mono text-[10px] text-gray-400 truncate mb-1">{bar.label}</div>
+              <div className={`font-bebas text-3xl leading-none tabular-nums ${bar.text}`}>{bar.pct}%</div>
+              <div className="mt-2 h-2 rounded-full bg-white/[0.06] overflow-hidden">
+                <motion.div
+                  className={`h-full bg-gradient-to-r ${bar.color}`}
+                  animate={{ width: `${bar.pct}%` }}
+                  transition={{ duration: 0.45 }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Damage Efficiency Meter */}
+        <div className="rounded-xl bg-black/60 border border-white/[0.07] p-3.5 space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-bebas text-xl text-white tracking-wide flex items-center gap-1.5">
+              {cur.good ? (
+                <CheckCircle2 size={16} className="text-emerald-400" />
+              ) : (
+                <AlertTriangle size={16} className="text-red-400" />
+              )}
+              {cur.title}
+            </span>
+            <span
+              className={`px-2 py-0.5 rounded font-mono text-[10px] font-bold ${
+                cur.good
+                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                  : 'bg-red-500/20 text-red-300 border border-red-500/40'
+              }`}
+            >
+              Eficiencia Real: {cur.dpsScore}%
+            </span>
+          </div>
+
+          <div className="h-2.5 rounded-full bg-white/[0.06] overflow-hidden">
+            <motion.div
+              className={`h-full ${
+                cur.good
+                  ? 'bg-gradient-to-r from-emerald-500 via-cyan-400 to-amber-300'
+                  : 'bg-gradient-to-r from-red-700 to-red-500'
+              }`}
+              animate={{ width: `${cur.dpsScore}%` }}
+              transition={{ duration: 0.45 }}
+            />
+          </div>
+
+          <div className="text-[11px] font-mono text-amber-300">
+            Héroes clave: <span className="text-gray-200">{cur.heroes}</span>
+          </div>
+          <p className="text-xs text-gray-300 font-inter leading-relaxed">{cur.note}</p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/* ============================================================================
+   SCENE 4: RITUAL DE LOS 5 MINUTOS ANTES (4 VILLANOS + ESTUCHE UMBRELLA)
+   ============================================================================ */
+const MortemVillainsComboScene: React.FC = () => {
+  const { animationsEnabled } = useMotion();
+  const [step, setStep] = useState(5);
+
+  useEffect(() => {
+    if (!animationsEnabled) {
+      setStep(5);
+      return;
+    }
+    const id = window.setInterval(() => {
+      setStep((s) => (s >= 5 ? 1 : s + 1));
+    }, 1500);
+    return () => window.clearInterval(id);
+  }, [animationsEnabled]);
+
+  const buffs = [
+    {
+      idx: 1,
+      name: 'HUNK',
+      skill: 'Halcón Nocturno',
+      stat: '+10% ATQ',
+      dur: '2h',
+      icon: '/icons/skill/Icon_VillainSkill_104.webp',
+      color: 'border-amber-400/70 bg-amber-950/40',
+    },
+    {
+      idx: 2,
+      name: 'Wesker',
+      skill: 'Jaque mate',
+      stat: '+15,000 Tropas',
+      dur: '2h',
+      icon: '/icons/skill/Icon_VillainSkill_103.webp',
+      color: 'border-amber-400/70 bg-amber-950/40',
+    },
+    {
+      idx: 3,
+      name: 'Excella',
+      skill: 'Mando de la reina',
+      stat: '+30% Velocidad',
+      dur: '2h',
+      icon: '/icons/skill/Icon_VillainSkill_102.webp',
+      color: 'border-cyan-400/70 bg-cyan-950/40',
+    },
+    {
+      idx: 4,
+      name: 'Krauser',
+      skill: 'Cuerpo sagrado',
+      stat: '+7% Salud',
+      dur: '2h',
+      icon: '/icons/skill/Icon_VillainSkill_101.webp',
+      color: 'border-red-400/70 bg-red-950/40',
+    },
+    {
+      idx: 5,
+      name: 'Llavero',
+      skill: 'Estuche Umbrella',
+      stat: '+90.35% ATQ',
+      dur: 'Pasivo',
+      icon: '/llaveros/Item_KeyRing_11.webp',
+      color: 'border-emerald-400/70 bg-emerald-950/40',
+    },
+  ];
+
+  return (
+    <div className="rounded-2xl overflow-hidden border border-emerald-500/30 bg-gradient-to-br from-[#07120e] via-[#09090d] to-[#050507] shadow-xl">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-black/65 border-b border-white/[0.08]">
+        <span className="font-mono text-[10px] uppercase tracking-widest text-emerald-300 font-bold flex items-center gap-1.5">
+          <Clock size={12} /> Secuencia 5 Minutos Antes del Combate
+        </span>
+        <span className="font-mono text-[10px] text-amber-300 font-bold">
+          {step} / 5 Buffs Encendidos
+        </span>
+      </div>
+
+      <div className="p-4 sm:p-5 space-y-4">
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+          {buffs.map((b) => {
+            const lit = step >= b.idx;
+            return (
+              <motion.button
+                key={b.name}
+                type="button"
+                onClick={() => setStep(b.idx)}
+                animate={{
+                  scale: step === b.idx ? 1.04 : 1,
+                  opacity: lit ? 1 : 0.4,
+                }}
+                transition={{ duration: 0.28 }}
+                className={`rounded-xl border p-2.5 text-center cursor-pointer transition-colors ${
+                  lit ? b.color : 'border-white/[0.06] bg-black/50'
+                }`}
+              >
+                <div className="relative inline-block mb-1.5">
+                  <img src={b.icon} alt={b.skill} className="w-10 h-10 object-contain mx-auto rounded-lg" />
+                  <span className="absolute -top-1.5 -right-2 px-1 rounded bg-black/90 border border-white/15 font-mono text-[8px] text-gray-300">
+                    {b.dur}
+                  </span>
+                </div>
+                <div className="font-bebas text-base text-white leading-none">{b.name}</div>
+                <div className="font-mono text-[10px] font-bold text-emerald-300 mt-0.5">{b.stat}</div>
+                <div className="font-inter text-[9px] text-gray-400 truncate">{b.skill}</div>
+              </motion.button>
+            );
+          })}
+        </div>
+
+        <div className="rounded-xl bg-black/60 border border-emerald-500/25 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-inter text-gray-200">
+          <div className="flex items-center gap-2">
+            <Sparkles size={15} className="text-amber-400 shrink-0" />
+            <span>
+              <strong>Clave de tiempo:</strong> El <strong>+30% de velocidad de Excella</strong> + teletransportarte pegado a Mortem te deja meter <strong>1 o 2 golpes extra de Equipo A</strong> en cada Groggy.
+            </span>
+          </div>
+          <span className="shrink-0 px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 font-mono text-[10px] font-bold text-emerald-200 flex items-center gap-1">
+            <Flame size={12} /> Combo 2h Activo
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/* ============================================================================
+   DISPATCHER COMPONENT
+   ============================================================================ */
+export const GuideMotionVisual: React.FC<{ sceneId: GuideSceneId }> = ({ sceneId }) => {
+  switch (sceneId) {
+    case 'mortem-prep-convoy':
+      return <MortemPrepConvoyScene />;
+    case 'mortem-shield-groggy':
+      return <MortemShieldGroggyScene />;
+    case 'mortem-troop-ratio':
+      return <MortemTroopRatioScene />;
+    case 'mortem-villains-combo':
+      return <MortemVillainsComboScene />;
+    default:
+      return null;
+  }
+};
+
+export default GuideMotionVisual;
