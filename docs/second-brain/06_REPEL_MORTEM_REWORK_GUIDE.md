@@ -73,6 +73,26 @@ Nunca subestimes la fase de **Preparación Previa**: subir el Buff de Alianza de
 
 > **Tip R4/R5:** Recordad a todos reclamar las misiones antes de que cierre la preparación previa — incluso tras alcanzar `160,000` puntos, cada punto sigue otorgando **1 Moneda de Alianza** gratis.
 
+### 4.1 Misiones Exactas de Preparación Previa (Día 1 y Día 2 — 98 pasos en total)
+
+La Preparación Previa dura **2 días** con **las mismas 7 categorías cada día** (las metas se reinician del Día 1 al Día 2). Todas las misiones F2P tienen **8 pasos** que otorgan exactamente **`50 + 60 + 70 + 80 + 100 + 120 + 160 + 200 = 840 puntos`** por categoría al día:
+
+| Categoría de Misión (Se repite Día 1 y Día 2) | Paso 1 (`+50`) | Paso 2 (`+60`) | Paso 3 (`+70`) | Paso 4 (`+80`) | Paso 5 (`+100`) | Paso 6 (`+120`) | Paso 7 (`+160`) | Paso 8 (`+200`) | Total / Día | Total 2 Días |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Eliminar Infectados y Mutantes** *(Prioridad F2P #1)* | `3` | `7` | `12` | `20` | `30` | `40` | `50` | `60` | `840` | **`1,680`** |
+| **Atacar Armas Biológicas B.O.W. (Rallies)** *(Prioridad F2P #2)* | `3` | `6` | `10` | `15` | `21` | `28` | `35` | `42` | `840` | **`1,680`** |
+| **Recolectar Recursos** *(Prioridad F2P #3)* | `200K` | `500K` | `1M` | `3M` | `5M` | `10M` | `20M` | `40M` | `840` | **`1,680`** |
+| **Usar Aceleradores (minutos)** | `100m` | `300m` | `500m` | `1,000m` | `2,500m` | `4,500m` | `5,500m` | `9,000m` *(150h)* | `840` | **`1,680`** |
+| **Reclutamiento Épico de Héroe (tiradas)** | `2` | `5` | `10` | `15` | `25` | `40` | `60` | `100` | `840` | **`1,680`** |
+| **Usar Gemas** | `1,000` | `5,000` | `10,000` | `30,000` | `50,000` | `75,000` | `100,000` | `150,000` | `840` | **`1,680`** |
+| **Paquete de Estrategia de Mortem** *(Opcional, pago)* | `1 compra` (`+20,000`) | — | — | — | — | — | — | — | `20,000` | **`40,000`** |
+
+#### Matemática rápida para llegar a Nivel 10 (`160,000` pts = `×9.5` daño)
+- **Máximo 100% F2P por jugador (2 días):** **`10,080 puntos`** (`5,040/día`). Con **16 jugadores** al 100% F2P ya se llega a Nivel 10 (`161,280 pts`).
+- **Ruta "Cero Gemas / Cero Aceleradores":** Si cada miembro solo completa las **3 misiones gratis** (*Infectados + B.O.W. + Recolección* = **`5,040 pts`** en 2 días), con **32 miembros activos** la alianza alcanza **`161,280 pts` (Nivel 10 completo)** sin gastar ni una sola gema ni acelerador!
+- **Impacto del Paquete de Estrategia:** Cada compra aporta **`20,000 pts`** (equivale a 4 jugadores haciendo las 3 misiones gratis durante los 2 días). Con 8 compras repartidas entre la alianza se alcanza el Nivel 10 de inmediato.
+- **Tip de Eficiencia (Pasos 6–8):** Los últimos 3 pasos (`120 + 160 + 200 = 480 pts`) representan el **57% de todos los puntos** de cada misión. Vale mucho más completar al `8/8` las 3 misiones baratas (*Infectados, B.O.W., Recolección*) que dejar las 6 misiones a medias en el paso 4 (`260 pts`).
+
 ---
 
 ## 5. Presets de Tropas y La Trampa del "100% Tropa Vulnerable"
