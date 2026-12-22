@@ -1448,6 +1448,17 @@ const MansionCalculator: React.FC = () => {
                     },
                     {
                       mode: 'svs',
+                      day: 2,
+                      detailEs: 'Luminio (×2k) + Compuesto (×30k)',
+                      detailEn: 'Luminio (×2k) + Composite (×30k)',
+                      detailJa: 'ルミニオ(×2k)＋精製(×30k)',
+                      entries: {
+                        svs_d2_lumi_stone: calculationResult.activeLuminioNeeded,
+                        svs_d2_lumi_composite: calculationResult.activeCompositeNeeded,
+                      },
+                    },
+                    {
+                      mode: 'svs',
                       day: 5,
                       detailEs: 'Luminio (×2k) + Compuesto (×30k)',
                       detailEn: 'Luminio (×2k) + Composite (×30k)',
