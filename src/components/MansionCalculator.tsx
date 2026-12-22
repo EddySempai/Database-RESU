@@ -157,8 +157,16 @@ const MansionCalculator: React.FC = () => {
     Partial<Record<BuildingId, PrestigeLevel>>
   >({});
 
-  // Pasos marcados manualmente como ya completados en la caja de objetivos
-  const [completedStepKeys, setCompletedStepKeys] = useState<Record<string, boolean>>({});
+  // Capas completadas por paso (0 a 5, donde 5 = edificio completado al 100%)
+  const [completedSubstageCounts, setCompletedSubstageCounts] = useState<Record<string, number>>({});
+
+  // Divide un total en 5 sub-etapas (.1 a .5) cuya suma es siempre exactamente igual al total
+  const getSubstageAmounts = (total: number): number[] => {
+    if (total <= 0) return [0, 0, 0, 0, 0];
+    const base = Math.floor(total / 5);
+    const rem = total - base * 5;
+    return [1, 2, 3, 4, 5].map((idx) => base + (idx <= rem ? 1 : 0));
+  };
 
   // Luminio y Composite actuales en inventario del jugador
   const [ownedLuminio, setOwnedLuminio] = useState<number>(0);
@@ -372,15 +380,22 @@ const MansionCalculator: React.FC = () => {
       totalHoursAllSteps += s.baseHours;
       totalCpAllSteps += stepCp;
 
-      if (completedStepKeys[s.key]) {
-        completedLuminioSteps += s.luminioCost;
-        completedCompositeSteps += s.compositeCost;
-        completedFoodSteps += s.foodCost;
-        completedWoodSteps += s.woodCost;
-        completedIronSteps += s.ironCost;
-        completedOilSteps += s.oilCost;
-        completedHoursSteps += s.baseHours;
-        completedCpSteps += stepCp;
+      const doneLayers = Math.min(5, Math.max(0, completedSubstageCounts[s.key] || 0));
+      if (doneLayers > 0) {
+        const lumiParts = getSubstageAmounts(s.luminioCost);
+        const compParts = getSubstageAmounts(s.compositeCost);
+        const doneLumi = lumiParts.slice(0, doneLayers).reduce((a, b) => a + b, 0);
+        const doneComp = compParts.slice(0, doneLayers).reduce((a, b) => a + b, 0);
+        const ratio = doneLayers / 5;
+
+        completedLuminioSteps += doneLumi;
+        completedCompositeSteps += doneComp;
+        completedFoodSteps += Math.round(s.foodCost * ratio);
+        completedWoodSteps += Math.round(s.woodCost * ratio);
+        completedIronSteps += Math.round(s.ironCost * ratio);
+        completedOilSteps += Math.round(s.oilCost * ratio);
+        completedHoursSteps += s.baseHours * ratio;
+        completedCpSteps += Math.round(stepCp * ratio);
       }
     };
 
@@ -439,7 +454,7 @@ const MansionCalculator: React.FC = () => {
     mansionTarget,
     customCurrentLevels,
     extraTargetLevels,
-    completedStepKeys,
+    completedSubstageCounts,
     ownedLuminio,
     ownedComposite,
     buildingMap
@@ -462,10 +477,26 @@ const MansionCalculator: React.FC = () => {
   };
 
   const toggleStepCompleted = (stepKey: string) => {
-    setCompletedStepKeys((prev) => ({
+    setCompletedSubstageCounts((prev) => ({
       ...prev,
-      [stepKey]: !prev[stepKey]
+      [stepKey]: (prev[stepKey] || 0) >= 5 ? 0 : 5
     }));
+  };
+
+  const handleSubstageClick = (
+    stepKey: string,
+    stageNum: number,
+    e: React.MouseEvent
+  ) => {
+    e.stopPropagation();
+    setCompletedSubstageCounts((prev) => {
+      const current = prev[stepKey] || 0;
+      const next = current === stageNum ? stageNum - 1 : stageNum;
+      return {
+        ...prev,
+        [stepKey]: Math.max(0, Math.min(5, next))
+      };
+    });
   };
 
   const handleResetPlan = () => {
@@ -473,7 +504,7 @@ const MansionCalculator: React.FC = () => {
     setMansionTarget(3);
     setCustomCurrentLevels({});
     setExtraTargetLevels({});
-    setCompletedStepKeys({});
+    setCompletedSubstageCounts({});
   };
 
   const handleApply3TroopBuildings = () => {
@@ -579,10 +610,11 @@ const MansionCalculator: React.FC = () => {
         `\n🔸 OBJETIVO ${PRESTIGE_LABELS[phase.mansionLevel]} (${phase.phaseLuminioTotal.toLocaleString()} Luminio${compText}):`
       );
       phase.steps.forEach((step) => {
-        const done = completedStepKeys[step.key] ? '✅' : '⬜';
+        const layers = completedSubstageCounts[step.key] || 0;
+        const done = layers >= 5 ? '✅' : layers > 0 ? `[${layers}/5]` : '⬜';
         const stepComp = step.compositeCost > 0 ? ` + ${step.compositeCost} Comp.` : '';
         lines.push(
-          `  ${done} ${step.buildingName}: ${SHORT_PRESTIGE_LABELS[step.fromLevel]} ➔ ${SHORT_PRESTIGE_LABELS[step.toLevel]} (${step.luminioCost.toLocaleString()} Lumi${stepComp} | ${step.stepCost}/etapa)`
+          `  ${done} ${step.buildingName}: ${SHORT_PRESTIGE_LABELS[step.fromLevel]} ➔ ${SHORT_PRESTIGE_LABELS[step.toLevel]} (${step.luminioCost.toLocaleString()} Lumi${stepComp})`
         );
       });
     });
@@ -596,7 +628,8 @@ const MansionCalculator: React.FC = () => {
         `\n➕ MEJORAS ADICIONALES (${calculationResult.extraLuminioTotal.toLocaleString()} Luminio${extraCompText}):`
       );
       calculationResult.extraSteps.forEach((step) => {
-        const done = completedStepKeys[step.key] ? '✅' : '⬜';
+        const layers = completedSubstageCounts[step.key] || 0;
+        const done = layers >= 5 ? '✅' : layers > 0 ? `[${layers}/5]` : '⬜';
         const stepComp = step.compositeCost > 0 ? ` + ${step.compositeCost} Comp.` : '';
         lines.push(
           `  ${done} ${step.buildingName}: ${SHORT_PRESTIGE_LABELS[step.fromLevel]} ➔ ${SHORT_PRESTIGE_LABELS[step.toLevel]} (${step.luminioCost.toLocaleString()} Lumi${stepComp})`
@@ -1226,17 +1259,17 @@ const MansionCalculator: React.FC = () => {
 
                     {/* Derecha: Selectores compactos de Nivel Actual -> Nivel Objetivo */}
                     {selectedBuildingId === 'mansion' ? (
-                      <div className="flex items-center gap-2">
+                      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto min-w-0">
                         <select
                           value={mansionCurrent}
                           onChange={(e) =>
                             handleMansionCurrentChange(Number(e.target.value) as PrestigeLevel)
                           }
-                          className="bg-[#181920] text-white font-mono text-xs px-2.5 py-1.5 rounded-lg border border-gray-700 focus:border-amber-400 focus:outline-none cursor-pointer"
+                          className="w-full sm:w-auto min-w-0 truncate bg-[#181920] text-white font-mono text-[11px] sm:text-xs px-2 sm:px-2.5 py-1.5 rounded-lg border border-gray-700 focus:border-amber-400 focus:outline-none cursor-pointer"
                         >
                           {ALL_LEVELS.slice(0, 10).map((lvl) => (
                             <option key={lvl} value={lvl}>
-                              {t('mansion.current_label', 'Actual')}: {lvl === 0 ? t('mansion.level_30_base', 'Nv.30') : SHORT_PRESTIGE_LABELS[lvl]}
+                              {lvl === 0 ? t('mansion.level_30_base', 'Nv.30') : SHORT_PRESTIGE_LABELS[lvl]}
                             </option>
                           ))}
                         </select>
@@ -1248,7 +1281,7 @@ const MansionCalculator: React.FC = () => {
                               Number(e.target.value) as Exclude<PrestigeLevel, 0>
                             )
                           }
-                          className="bg-amber-500/15 text-amber-300 font-mono font-bold text-xs px-2.5 py-1.5 rounded-lg border border-amber-500/40 focus:border-amber-400 focus:outline-none cursor-pointer"
+                          className="w-full sm:w-auto min-w-0 truncate bg-amber-500/15 text-amber-300 font-mono font-bold text-[11px] sm:text-xs px-2 sm:px-2.5 py-1.5 rounded-lg border border-amber-500/40 focus:border-amber-400 focus:outline-none cursor-pointer"
                         >
                           {TARGET_LEVELS.map((lvl) => (
                             <option
@@ -1271,8 +1304,8 @@ const MansionCalculator: React.FC = () => {
                         </button>
                       </div>
                     ) : (
-                      <div className="flex items-center gap-2">
-                        <div className="flex-1 sm:flex-initial">
+                      <div className="flex items-center gap-2 w-full sm:w-auto min-w-0">
+                        <div className="flex-1 sm:flex-initial min-w-0">
                           <span className="block font-mono text-[9px] uppercase text-gray-400 mb-0.5">
                             {t('mansion.current_label', 'Nivel Actual')}
                           </span>
@@ -1297,7 +1330,7 @@ const MansionCalculator: React.FC = () => {
 
                         <ArrowRight className="w-3.5 h-3.5 text-emerald-400 mt-3.5 shrink-0" />
 
-                        <div className="flex-1 sm:flex-initial">
+                        <div className="flex-1 sm:flex-initial min-w-0">
                           <span className="block font-mono text-[9px] uppercase text-emerald-400 mb-0.5">
                             {t('mansion.target_label', 'Nivel Objetivo')}
                           </span>
@@ -1348,14 +1381,14 @@ const MansionCalculator: React.FC = () => {
 
         {/* COLUMNA DERECHA (5 cols): CAJA DE OBJETIVOS POR NIVEL + AGREGAR EXTRA */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="bg-[#0e0f14] border border-white/10 rounded-2xl p-5 sm:p-6 shadow-2xl">
-            <div className="flex items-center justify-between gap-3 pb-4 border-b border-white/10">
-              <div>
+          <div className="bg-[#0e0f14] border border-white/10 rounded-2xl p-4 sm:p-6 shadow-2xl overflow-hidden">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
+              <div className="min-w-0">
                 <span className="font-mono text-[10px] uppercase tracking-widest text-amber-400 flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5" />
+                  <Sparkles className="w-3.5 h-3.5 shrink-0" />
                   {t('mansion.roadmap_badge', 'Caja de Objetivos por Nivel')}
                 </span>
-                <h3 className="font-bebas text-2xl sm:text-3xl tracking-wider text-white uppercase mt-0.5 flex items-center gap-2">
+                <h3 className="font-bebas text-2xl sm:text-3xl tracking-wider text-white uppercase mt-0.5 flex items-center flex-wrap gap-2">
                   <span>{t('mansion.roadmap_title', 'Hoja de Ruta')}</span>
                   <LumiLevelBadge level={mansionCurrent} size="sm" />
                   <span className="text-amber-400">➔</span>
@@ -1363,7 +1396,7 @@ const MansionCalculator: React.FC = () => {
                 </h3>
               </div>
 
-              <div className="flex flex-wrap items-center justify-end gap-2 shrink-0">
+              <div className="flex flex-wrap items-center justify-start sm:justify-end gap-2 shrink-0">
                 <SendToEventButton
                   size="sm"
                   targets={[
@@ -1520,26 +1553,37 @@ const MansionCalculator: React.FC = () => {
                     </span>
                   </div>
 
-                  <div className="p-3 space-y-2">
+                  <div className="p-2.5 sm:p-3 space-y-2">
                     {phase.steps.map((step) => {
-                      const isDone = !!completedStepKeys[step.key];
+                      const doneLayers = Math.min(5, Math.max(0, completedSubstageCounts[step.key] || 0));
+                      const isDone = doneLayers >= 5;
+                      const isPartial = doneLayers > 0 && doneLayers < 5;
+                      const lumiParts = getSubstageAmounts(step.luminioCost);
+                      const compParts = getSubstageAmounts(step.compositeCost);
+                      const remLumi = lumiParts.slice(doneLayers).reduce((a, b) => a + b, 0);
+                      const remComp = compParts.slice(doneLayers).reduce((a, b) => a + b, 0);
+                      const perStageLumi = Math.round(step.luminioCost / 5);
+                      const perStageComp = step.compositeCost > 0 ? Math.round(step.compositeCost / 5) : 0;
+
                       return (
                         <div
                           key={step.key}
                           onClick={() => toggleStepCompleted(step.key)}
-                          className={`flex items-center justify-between gap-3 p-2.5 rounded-lg border transition-all cursor-pointer ${
+                          className={`flex items-start sm:items-center justify-between gap-2.5 sm:gap-3 p-2.5 rounded-lg border transition-all cursor-pointer ${
                             isDone
                               ? 'bg-emerald-950/20 border-emerald-500/30 opacity-60'
+                              : isPartial
+                              ? 'bg-emerald-950/10 border-emerald-500/40'
                               : step.isMansion
                               ? 'bg-amber-500/10 border-amber-500/30 hover:border-amber-400'
                               : 'bg-white/[0.03] border-white/10 hover:border-white/25'
                           }`}
                         >
-                          <div className="flex items-center gap-2.5 min-w-0">
+                          <div className="flex items-start sm:items-center gap-2 sm:gap-2.5 flex-1 min-w-0">
                             {isDone ? (
-                              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-1 sm:mt-0" />
                             ) : (
-                              <Circle className="w-4 h-4 text-gray-500 shrink-0" />
+                              <Circle className={`w-4 h-4 shrink-0 mt-1 sm:mt-0 ${isPartial ? 'text-emerald-400' : 'text-gray-500'}`} />
                             )}
                             <div className="relative shrink-0">
                               <img
@@ -1551,7 +1595,7 @@ const MansionCalculator: React.FC = () => {
                                 <LumiLevelBadge level={step.toLevel} size="xs" />
                               </div>
                             </div>
-                            <div className="min-w-0">
+                            <div className="min-w-0 flex-1">
                               <div className="flex items-center gap-1.5 flex-wrap">
                                 <span
                                   className={`text-xs font-semibold truncate ${
@@ -1569,24 +1613,55 @@ const MansionCalculator: React.FC = () => {
                                 >
                                   {step.isMansion ? t('mansion.legend_mansion', 'Mansión') : t('mansion.legend_prereq', 'Requisito')}
                                 </span>
+                                {isPartial && (
+                                  <span className="font-mono text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                                    {doneLayers}/5 ✓
+                                  </span>
+                                )}
                               </div>
                               <div className="font-mono text-[11px] text-gray-400">
                                 {SHORT_PRESTIGE_LABELS[step.fromLevel]} ➔{' '}
                                 <strong className="text-amber-300">
                                   {SHORT_PRESTIGE_LABELS[step.toLevel]}
                                 </strong>{' '}
-                                <span className="text-gray-500">({step.stepCost}{t('mansion.per_stage', '/etapa')})</span>
+                                <span className="text-gray-500">
+                                  ({perStageLumi.toLocaleString()}
+                                  {perStageComp > 0 ? ` + ${perStageComp}C` : ''}
+                                  {t('mansion.per_stage', '/etapa')})
+                                </span>
                               </div>
                               {showSubstages && (
                                 <div className="flex flex-wrap gap-1 mt-1.5">
-                                  {[1, 2, 3, 4, 5].map((stageNum) => (
-                                    <span
-                                      key={stageNum}
-                                      className="px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-500/25 text-[9px] font-mono text-amber-200"
-                                    >
-                                      .{stageNum} (+{step.stepCost.toLocaleString()})
-                                    </span>
-                                  ))}
+                                  {[1, 2, 3, 4, 5].map((stageNum) => {
+                                    const layerDone = stageNum <= doneLayers;
+                                    const lVal = lumiParts[stageNum - 1];
+                                    const cVal = compParts[stageNum - 1];
+                                    return (
+                                      <button
+                                        key={stageNum}
+                                        type="button"
+                                        onClick={(e) => handleSubstageClick(step.key, stageNum, e)}
+                                        title={
+                                          layerDone
+                                            ? `Capa .${stageNum} completada (clic para ajustar)`
+                                            : `Marcar capas .1 a .${stageNum} como hechas`
+                                        }
+                                        className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded border text-[9px] font-mono transition-all cursor-pointer ${
+                                          layerDone
+                                            ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-300 line-through'
+                                            : 'bg-amber-500/10 hover:bg-amber-500/25 border-amber-500/25 hover:border-amber-400/60 text-amber-200'
+                                        }`}
+                                      >
+                                        <span>{layerDone ? '✓' : ''}.{stageNum}</span>
+                                        <span className="font-bold">+{lVal.toLocaleString()}</span>
+                                        {cVal > 0 && (
+                                          <span className={layerDone ? 'text-emerald-300/80' : 'text-cyan-300 font-bold'}>
+                                            +{cVal}C
+                                          </span>
+                                        )}
+                                      </button>
+                                    );
+                                  })}
                                 </div>
                               )}
                               <div className="flex items-center gap-2 mt-1 font-mono text-[10px] text-gray-400 flex-wrap">
@@ -1610,12 +1685,17 @@ const MansionCalculator: React.FC = () => {
                           </div>
 
                           <div className="text-right shrink-0">
-                            <span className="font-mono text-xs font-bold text-amber-300 block">
-                              {step.luminioCost.toLocaleString()} {t('mansion.lumi_short', 'Lumi')}
+                            <span className={`font-mono text-xs font-bold block ${isDone ? 'text-emerald-400 line-through' : 'text-amber-300'}`}>
+                              {(isPartial ? remLumi : step.luminioCost).toLocaleString()} {t('mansion.lumi_short', 'Lumi')}
                             </span>
                             {step.compositeCost > 0 && (
-                              <span className="font-mono text-[10px] font-bold text-cyan-300 block">
-                                +{step.compositeCost.toLocaleString()} {t('mansion.comp_short', 'Comp.')}
+                              <span className={`font-mono text-[10px] font-bold block ${isDone ? 'text-emerald-400/70 line-through' : 'text-cyan-300'}`}>
+                                +{(isPartial ? remComp : step.compositeCost).toLocaleString()} {t('mansion.comp_short', 'Comp.')}
+                              </span>
+                            )}
+                            {isPartial && (
+                              <span className="font-mono text-[9px] text-gray-500 block">
+                                resta ({5 - doneLayers}/5)
                               </span>
                             )}
                           </div>
@@ -1655,24 +1735,35 @@ const MansionCalculator: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="p-3 space-y-2">
+                  <div className="p-2.5 sm:p-3 space-y-2">
                     {calculationResult.extraSteps.map((step) => {
-                      const isDone = !!completedStepKeys[step.key];
+                      const doneLayers = Math.min(5, Math.max(0, completedSubstageCounts[step.key] || 0));
+                      const isDone = doneLayers >= 5;
+                      const isPartial = doneLayers > 0 && doneLayers < 5;
+                      const lumiParts = getSubstageAmounts(step.luminioCost);
+                      const compParts = getSubstageAmounts(step.compositeCost);
+                      const remLumi = lumiParts.slice(doneLayers).reduce((a, b) => a + b, 0);
+                      const remComp = compParts.slice(doneLayers).reduce((a, b) => a + b, 0);
+                      const perStageLumi = Math.round(step.luminioCost / 5);
+                      const perStageComp = step.compositeCost > 0 ? Math.round(step.compositeCost / 5) : 0;
+
                       return (
                         <div
                           key={step.key}
                           onClick={() => toggleStepCompleted(step.key)}
-                          className={`flex items-center justify-between gap-3 p-2.5 rounded-lg border transition-all cursor-pointer ${
+                          className={`flex items-start sm:items-center justify-between gap-2.5 sm:gap-3 p-2.5 rounded-lg border transition-all cursor-pointer ${
                             isDone
                               ? 'bg-emerald-950/30 border-emerald-500/20 opacity-60'
+                              : isPartial
+                              ? 'bg-emerald-950/20 border-emerald-400/50'
                               : 'bg-black/40 border-emerald-500/25 hover:border-emerald-400/50'
                           }`}
                         >
-                          <div className="flex items-center gap-2.5 min-w-0">
+                          <div className="flex items-start sm:items-center gap-2 sm:gap-2.5 flex-1 min-w-0">
                             {isDone ? (
-                              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-1 sm:mt-0" />
                             ) : (
-                              <Circle className="w-4 h-4 text-emerald-400/60 shrink-0" />
+                              <Circle className={`w-4 h-4 shrink-0 mt-1 sm:mt-0 ${isPartial ? 'text-emerald-400' : 'text-emerald-400/60'}`} />
                             )}
                             <div className="relative shrink-0">
                               <img
@@ -1684,27 +1775,55 @@ const MansionCalculator: React.FC = () => {
                                 <LumiLevelBadge level={step.toLevel} size="xs" />
                               </div>
                             </div>
-                            <div>
-                              <div className="text-xs font-semibold text-white">
-                                {step.buildingName}
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-center gap-1.5 flex-wrap">
+                                <span className={`text-xs font-semibold truncate ${isDone ? 'line-through text-gray-400' : 'text-white'}`}>
+                                  {step.buildingName}
+                                </span>
+                                {isPartial && (
+                                  <span className="font-mono text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                                    {doneLayers}/5 ✓
+                                  </span>
+                                )}
                               </div>
                               <div className="font-mono text-[11px] text-gray-400">
                                 {SHORT_PRESTIGE_LABELS[step.fromLevel]} ➔{' '}
                                 <strong className="text-emerald-300">
                                   {SHORT_PRESTIGE_LABELS[step.toLevel]}
                                 </strong>{' '}
-                                <span className="text-gray-500">({step.stepCost}{t('mansion.per_stage', '/etapa')})</span>
+                                <span className="text-gray-500">
+                                  ({perStageLumi.toLocaleString()}
+                                  {perStageComp > 0 ? ` + ${perStageComp}C` : ''}
+                                  {t('mansion.per_stage', '/etapa')})
+                                </span>
                               </div>
                               {showSubstages && (
                                 <div className="flex flex-wrap gap-1 mt-1.5">
-                                  {[1, 2, 3, 4, 5].map((stageNum) => (
-                                    <span
-                                      key={stageNum}
-                                      className="px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-500/25 text-[9px] font-mono text-amber-200"
-                                    >
-                                      .{stageNum} (+{step.stepCost.toLocaleString()})
-                                    </span>
-                                  ))}
+                                  {[1, 2, 3, 4, 5].map((stageNum) => {
+                                    const layerDone = stageNum <= doneLayers;
+                                    const lVal = lumiParts[stageNum - 1];
+                                    const cVal = compParts[stageNum - 1];
+                                    return (
+                                      <button
+                                        key={stageNum}
+                                        type="button"
+                                        onClick={(e) => handleSubstageClick(step.key, stageNum, e)}
+                                        className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded border text-[9px] font-mono transition-all cursor-pointer ${
+                                          layerDone
+                                            ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-300 line-through'
+                                            : 'bg-amber-500/10 hover:bg-amber-500/25 border-amber-500/25 hover:border-amber-400/60 text-amber-200'
+                                        }`}
+                                      >
+                                        <span>{layerDone ? '✓' : ''}.{stageNum}</span>
+                                        <span className="font-bold">+{lVal.toLocaleString()}</span>
+                                        {cVal > 0 && (
+                                          <span className={layerDone ? 'text-emerald-300/80' : 'text-cyan-300 font-bold'}>
+                                            +{cVal}C
+                                          </span>
+                                        )}
+                                      </button>
+                                    );
+                                  })}
                                 </div>
                               )}
                               <div className="flex items-center gap-2 mt-1 font-mono text-[10px] text-gray-400 flex-wrap">
@@ -1728,12 +1847,17 @@ const MansionCalculator: React.FC = () => {
                           </div>
 
                           <div className="text-right shrink-0">
-                            <span className="font-mono text-xs font-bold text-emerald-300 block">
-                              {step.luminioCost.toLocaleString()} {t('mansion.lumi_short', 'Lumi')}
+                            <span className={`font-mono text-xs font-bold block ${isDone ? 'text-emerald-400 line-through' : 'text-emerald-300'}`}>
+                              {(isPartial ? remLumi : step.luminioCost).toLocaleString()} {t('mansion.lumi_short', 'Lumi')}
                             </span>
                             {step.compositeCost > 0 && (
-                              <span className="font-mono text-[10px] font-bold text-cyan-300 block">
-                                +{step.compositeCost.toLocaleString()} {t('mansion.comp_short', 'Comp.')}
+                              <span className={`font-mono text-[10px] font-bold block ${isDone ? 'text-emerald-400/70 line-through' : 'text-cyan-300'}`}>
+                                +{(isPartial ? remComp : step.compositeCost).toLocaleString()} {t('mansion.comp_short', 'Comp.')}
+                              </span>
+                            )}
+                            {isPartial && (
+                              <span className="font-mono text-[9px] text-gray-500 block">
+                                resta ({5 - doneLayers}/5)
                               </span>
                             )}
                           </div>
