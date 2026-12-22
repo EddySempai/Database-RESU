@@ -23,6 +23,7 @@ import { getHeroSkinMeta } from '../data/heroSkins';
 import { getHeroSpineConfig } from '../data/heroSpineData';
 import { getUnitIconUrl } from '../utils/unitIcons';
 import EquipamientoView from '../components/EquipamientoView';
+import SendToEventButton from '../components/SendToEventButton';
 
 const Spine2DViewer = React.lazy(() => import('../components/Spine2DViewer'));
 
@@ -1048,7 +1049,7 @@ const OperativoDetalle = () => {
                 </div>
               </div>
 
-              <div className="bg-yellow-900/10 border border-yellow-500/30 p-4 sm:p-6 text-center flex flex-col items-center justify-center relative overflow-hidden group rounded-sm">
+              <div className="bg-yellow-900/10 border border-yellow-500/30 p-4 sm:p-6 text-center flex flex-col items-center justify-center relative group rounded-sm">
                 <p className="font-mono text-gray-400 text-xs sm:text-sm uppercase mb-2 flex items-center justify-center gap-2 tracking-wider">
                   <img src="/recursos/contract.webp" alt="Contrato" className="w-4 h-4 sm:w-5 sm:h-5 object-contain shrink-0" />
                   {t('op_detail.total_contracts_req')}
@@ -1060,6 +1061,57 @@ const OperativoDetalle = () => {
                   </span>
                 </div>
                 <p className="text-[11px] sm:text-xs text-gray-500 mt-2 font-inter">{t('op_detail.contracts_note')}</p>
+                {(() => {
+                  const reqFiles = calculateRequiredContracts(currentStar, currentNode, targetStar, targetNode);
+                  const rar = (op.rarity || '').toLowerCase();
+                  const isEpic = rar.includes('epic') || rar.includes('épic') || rar.includes('エピック');
+                  const isRare = rar.includes('rar') || rar.includes('レア');
+                  const fileSuffix = isLegendaryHero ? 'legend' : isEpic ? 'epic' : isRare ? 'rare' : 'legend';
+                  const mythicFiles = isLegendaryHero ? mythicCalc.mythicFiles : 0;
+                  return (
+                    <div className="mt-4">
+                      <SendToEventButton
+                        size="sm"
+                        align="right"
+                        targets={[
+                          {
+                            mode: 'as',
+                            day: 2,
+                            detailEs: `Archivos (${op.name})${mythicFiles > 0 ? ' + Míticos' : ''}`,
+                            detailEn: `Hero Files (${op.name})${mythicFiles > 0 ? ' + Mythic' : ''}`,
+                            detailJa: `ファイル (${op.name})${mythicFiles > 0 ? '＋神話' : ''}`,
+                            entries: {
+                              [`d2_file_${fileSuffix}`]: reqFiles,
+                              ...(mythicFiles > 0 ? { d2_file_mythic: mythicFiles } : {}),
+                            },
+                          },
+                          {
+                            mode: 'as',
+                            day: 7,
+                            detailEs: `Archivos (${op.name})${mythicFiles > 0 ? ' + Míticos' : ''}`,
+                            detailEn: `Hero Files (${op.name})${mythicFiles > 0 ? ' + Mythic' : ''}`,
+                            detailJa: `ファイル (${op.name})${mythicFiles > 0 ? '＋神話' : ''}`,
+                            entries: {
+                              [`d7_file_${fileSuffix}`]: reqFiles,
+                              ...(mythicFiles > 0 ? { d7_file_mythic: mythicFiles } : {}),
+                            },
+                          },
+                          {
+                            mode: 'svs',
+                            day: 2,
+                            detailEs: `Archivos (${op.name})${mythicFiles > 0 ? ' + Míticos' : ''}`,
+                            detailEn: `Hero Files (${op.name})${mythicFiles > 0 ? ' + Mythic' : ''}`,
+                            detailJa: `ファイル (${op.name})${mythicFiles > 0 ? '＋神話' : ''}`,
+                            entries: {
+                              [`svs_d2_file_${fileSuffix}`]: reqFiles,
+                              ...(mythicFiles > 0 ? { svs_d2_file_mythic: mythicFiles } : {}),
+                            },
+                          },
+                        ]}
+                      />
+                    </div>
+                  );
+                })()}
               </div>
 
               {isLegendaryHero && (mythicCalc.mythicFiles > 0 || targetStar >= 6) && (

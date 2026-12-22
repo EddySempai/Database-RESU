@@ -23,6 +23,7 @@ import {
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useSound } from '../contexts/SoundContext';
+import SendToEventButton from '../components/SendToEventButton';
 import { 
   TREASURE_ITEMS, 
   TREASURE_EXCHANGE_RULES,
@@ -974,7 +975,54 @@ ${t('converters.clipboard.source')}`;
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <SendToEventButton
+                      size="sm"
+                      targets={[
+                        {
+                          mode: 'as',
+                          day: 7,
+                          detailEs: 'Minutos Const. / Inv. / Entr. (+Univ. en Const.)',
+                          detailEn: 'Build / Research / Train mins (+Univ. in Build)',
+                          detailJa: '建築・研究・訓練加速（汎用は建築へ合算）',
+                          entries: {
+                            d7_spd_build:
+                              speedupTotals.categoryTotals.building +
+                              speedupTotals.categoryTotals.universal,
+                            d7_spd_research: speedupTotals.categoryTotals.research,
+                            d7_spd_train: speedupTotals.categoryTotals.training,
+                          },
+                        },
+                        {
+                          mode: 'svs',
+                          day: 1,
+                          detailEs: 'Minutos Const. / Inv. / Entr. (+Univ. en Const.)',
+                          detailEn: 'Build / Research / Train mins (+Univ. in Build)',
+                          detailJa: '建築・研究・訓練加速（汎用は建築へ合算）',
+                          entries: {
+                            svs_d1_spd_build:
+                              speedupTotals.categoryTotals.building +
+                              speedupTotals.categoryTotals.universal,
+                            svs_d1_spd_research: speedupTotals.categoryTotals.research,
+                            svs_d1_spd_train: speedupTotals.categoryTotals.training,
+                          },
+                        },
+                        {
+                          mode: 'svs',
+                          day: 5,
+                          detailEs: 'Minutos Const. / Inv. / Entr. (+Univ. en Const.)',
+                          detailEn: 'Build / Research / Train mins (+Univ. in Build)',
+                          detailJa: '建築・研究・訓練加速（汎用は建築へ合算）',
+                          entries: {
+                            svs_d5_spd_build:
+                              speedupTotals.categoryTotals.building +
+                              speedupTotals.categoryTotals.universal,
+                            svs_d5_spd_research: speedupTotals.categoryTotals.research,
+                            svs_d5_spd_train: speedupTotals.categoryTotals.training,
+                          },
+                        },
+                      ]}
+                    />
                     <button
                       onClick={handleResetSpeedups}
                       className="px-3 py-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-xs font-mono text-gray-400 hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer"

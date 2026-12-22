@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { v4 as uuidv4 } from 'uuid';
 import {
@@ -47,8 +47,12 @@ import {
 import { analyzeScreenshot } from '../services/geminiService';
 import { useSound } from '../contexts/SoundContext';
 import { TACTICAL_EASE, TACTICAL_SPRING } from './MotionPrimitives';
+import {
+  EVENT_POINTS_STORAGE_KEY,
+  EVENT_POINTS_SYNC_EVENT,
+} from '../utils/eventPointsBridge';
 
-const STORAGE_KEY = 'resu_as_points_state_v1';
+const STORAGE_KEY = EVENT_POINTS_STORAGE_KEY;
 
 interface QueueItem {
   id: string;
@@ -297,6 +301,7 @@ const SpeedupPillInput: React.FC<{
 const EventPointsCalculator: React.FC = () => {
   const { i18n } = useTranslation();
   const { playHover, playClick } = useSound();
+  const [searchParams] = useSearchParams();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const lang = useMemo(() => {
@@ -305,10 +310,36 @@ const EventPointsCalculator: React.FC = () => {
     return 'es';
   }, [i18n.language]);
 
-  const [eventMode, setEventMode] = useState<'as' | 'svs'>('as');
-  const [selectedDay, setSelectedDay] = useState<number | 'summary'>(1);
+  const [eventMode, setEventMode] = useState<'as' | 'svs'>(() =>
+    searchParams.get('mode') === 'svs' ? 'svs' : 'as'
+  );
+  const [selectedDay, setSelectedDay] = useState<number | 'summary'>(() => {
+    const rawDay = searchParams.get('day');
+    if (rawDay === 'summary') return 'summary';
+    const parsed = Number(rawDay);
+    const maxDay = searchParams.get('mode') === 'svs' ? 5 : 7;
+    if (Number.isInteger(parsed) && parsed >= 1 && parsed <= maxDay) return parsed;
+    return 1;
+  });
   const [isUploading, setIsUploading] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    const modeParam = searchParams.get('mode');
+    const dayParam = searchParams.get('day');
+    if (modeParam === 'as' || modeParam === 'svs') {
+      setEventMode(modeParam);
+    }
+    if (dayParam === 'summary') {
+      setSelectedDay('summary');
+    } else if (dayParam) {
+      const parsed = Number(dayParam);
+      const maxDay = (modeParam || eventMode) === 'svs' ? 5 : 7;
+      if (Number.isInteger(parsed) && parsed >= 1 && parsed <= maxDay) {
+        setSelectedDay(parsed);
+      }
+    }
+  }, [searchParams]);
 
   // Asistente de CP (Poder de Combate: Construcciones + Investigaciones)
   const [showCpHelper, setShowCpHelper] = useState(false);
@@ -389,6 +420,25 @@ const EventPointsCalculator: React.FC = () => {
       // ignore
     }
   }, [quantities, targetGoals, queues, bag]);
+
+  // Sincronizar en vivo si otra calculadora (Mansión, Luminio, Villanos, Héroes, Conversores) envía recursos
+  useEffect(() => {
+    const handleExternalSync = () => {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed.quantities === 'object' && parsed.quantities !== null) {
+            setQuantities(parsed.quantities);
+          }
+        }
+      } catch {
+        // ignore
+      }
+    };
+    window.addEventListener(EVENT_POINTS_SYNC_EVENT, handleExternalSync);
+    return () => window.removeEventListener(EVENT_POINTS_SYNC_EVENT, handleExternalSync);
+  }, []);
 
   // Simulador de tropas (Día 3 AS o SvS)
   const computeTroopSimulation = (pointsTable: Record<number, number>) => {
