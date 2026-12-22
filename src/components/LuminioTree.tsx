@@ -274,6 +274,16 @@ const LuminioTree: React.FC<LuminioTreeProps> = ({ baseLevels, targetLevels, onB
                     },
                     {
                       mode: 'svs',
+                      day: 2,
+                      detailEs: 'Polvo de Luminio (×1,000 pts)',
+                      detailEn: 'Luminio Powder (×1,000 pts)',
+                      detailJa: 'ルミニオの粉 (×1,000pt)',
+                      entries: {
+                        svs_d2_lumi_powder: totalPowder,
+                      },
+                    },
+                    {
+                      mode: 'svs',
                       day: 5,
                       detailEs: 'Polvo de Luminio (×1,000 pts)',
                       detailEn: 'Luminio Powder (×1,000 pts)',

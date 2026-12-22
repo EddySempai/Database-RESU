@@ -1009,6 +1009,20 @@ ${t('converters.clipboard.source')}`;
                         },
                         {
                           mode: 'svs',
+                          day: 2,
+                          detailEs: 'Minutos Const. / Inv. / Entr. (+Univ. en Const.)',
+                          detailEn: 'Build / Research / Train mins (+Univ. in Build)',
+                          detailJa: '建築・研究・訓練加速（汎用は建築へ合算）',
+                          entries: {
+                            svs_d2_spd_build:
+                              speedupTotals.categoryTotals.building +
+                              speedupTotals.categoryTotals.universal,
+                            svs_d2_spd_research: speedupTotals.categoryTotals.research,
+                            svs_d2_spd_train: speedupTotals.categoryTotals.training,
+                          },
+                        },
+                        {
+                          mode: 'svs',
                           day: 5,
                           detailEs: 'Minutos Const. / Inv. / Entr. (+Univ. en Const.)',
                           detailEn: 'Build / Research / Train mins (+Univ. in Build)',
