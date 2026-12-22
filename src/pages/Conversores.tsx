@@ -1165,16 +1165,57 @@ ${t('converters.clipboard.source')}`;
                           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
                             {SPEEDUP_DENOMINATIONS.map(denom => {
                               const val = speedupInputs[catKey][denom.minutes] || 0;
+                              const rarityStyle =
+                                denom.minutes <= 1
+                                  ? {
+                                      card: 'bg-gradient-to-br from-slate-700/40 via-slate-900/75 to-[#090a0f] border-slate-500/40 hover:border-slate-400/70',
+                                      label: 'text-slate-200',
+                                      glow: 'drop-shadow-[0_0_8px_rgba(148,163,184,0.45)]',
+                                      input: 'bg-black/55 border-slate-500/40 focus:border-slate-300 text-slate-50',
+                                      btn: 'bg-slate-800/60 hover:bg-slate-700/80 border-slate-600/40 text-slate-300 hover:text-white',
+                                    }
+                                  : denom.minutes <= 5
+                                  ? {
+                                      card: 'bg-gradient-to-br from-emerald-800/50 via-emerald-950/75 to-[#07100c] border-emerald-500/45 hover:border-emerald-400/80',
+                                      label: 'text-emerald-300',
+                                      glow: 'drop-shadow-[0_0_10px_rgba(16,185,129,0.55)]',
+                                      input: 'bg-black/55 border-emerald-500/40 focus:border-emerald-300 text-emerald-50',
+                                      btn: 'bg-emerald-950/70 hover:bg-emerald-800/60 border-emerald-500/35 text-emerald-300 hover:text-white',
+                                    }
+                                  : denom.minutes <= 60
+                                  ? {
+                                      card: 'bg-gradient-to-br from-blue-800/50 via-blue-950/75 to-[#070b14] border-blue-500/45 hover:border-blue-400/80',
+                                      label: 'text-blue-300',
+                                      glow: 'drop-shadow-[0_0_10px_rgba(59,130,246,0.55)]',
+                                      input: 'bg-black/55 border-blue-500/40 focus:border-blue-300 text-blue-50',
+                                      btn: 'bg-blue-950/70 hover:bg-blue-800/60 border-blue-500/35 text-blue-300 hover:text-white',
+                                    }
+                                  : denom.minutes <= 180
+                                  ? {
+                                      card: 'bg-gradient-to-br from-purple-800/50 via-purple-950/75 to-[#0e0714] border-purple-500/45 hover:border-purple-400/80',
+                                      label: 'text-purple-300',
+                                      glow: 'drop-shadow-[0_0_10px_rgba(168,85,247,0.55)]',
+                                      input: 'bg-black/55 border-purple-500/40 focus:border-purple-300 text-purple-50',
+                                      btn: 'bg-purple-950/70 hover:bg-purple-800/60 border-purple-500/35 text-purple-300 hover:text-white',
+                                    }
+                                  : {
+                                      card: 'bg-gradient-to-br from-amber-700/50 via-amber-950/75 to-[#140e05] border-amber-500/50 hover:border-amber-400/85',
+                                      label: 'text-amber-300',
+                                      glow: 'drop-shadow-[0_0_12px_rgba(245,158,11,0.65)]',
+                                      input: 'bg-black/55 border-amber-500/45 focus:border-amber-300 text-amber-50',
+                                      btn: 'bg-amber-950/70 hover:bg-amber-800/60 border-amber-500/35 text-amber-300 hover:text-white',
+                                    };
+
                               return (
-                                <div key={denom.minutes} className="p-2.5 rounded-xl bg-neutral-950 border border-neutral-800 flex flex-col justify-between">
+                                <div key={denom.minutes} className={`p-2.5 rounded-xl border flex flex-col justify-between transition-all ${rarityStyle.card}`}>
                                   <div className="flex items-center justify-between mb-1.5">
-                                    <span className="text-xs font-mono font-bold text-gray-300 flex items-center gap-1.5">
+                                    <span className={`text-xs font-mono font-bold flex items-center gap-1.5 ${rarityStyle.label}`}>
                                       {cat.image && (
-                                        <img src={cat.image} alt="" className="w-4 h-4 object-contain opacity-85 shrink-0" />
+                                        <img src={cat.image} alt="" className={`w-5 h-5 object-contain shrink-0 ${rarityStyle.glow}`} />
                                       )}
                                       {denom.label}
                                     </span>
-                                    <span className="text-[10px] font-mono text-gray-500">{denom.minutes} min</span>
+                                    <span className="text-[10px] font-mono text-gray-400">{denom.minutes} min</span>
                                   </div>
                                   <input
                                     type="number"
@@ -1183,14 +1224,14 @@ ${t('converters.clipboard.source')}`;
                                     value={val === 0 ? '' : val}
                                     placeholder="0"
                                     onChange={e => handleUpdateSpeedup(catKey, denom.minutes, parseInt(e.target.value) || 0)}
-                                    className="w-full px-2 py-1.5 bg-neutral-900 border border-neutral-700 rounded font-mono text-sm text-white focus:outline-none focus:border-amber-500 mb-2"
+                                    className={`w-full px-2 py-1.5 border rounded font-mono text-sm focus:outline-none mb-2 ${rarityStyle.input}`}
                                   />
                                   <div className="flex gap-1">
                                     {[1, 5, 10].map(add => (
                                       <button
                                         key={add}
                                         onClick={() => handleAddSpeedupQuick(catKey, denom.minutes, add)}
-                                        className="flex-1 py-0.5 rounded bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-[10px] font-mono text-gray-400 hover:text-white cursor-pointer"
+                                        className={`flex-1 py-0.5 rounded border text-[10px] font-mono cursor-pointer transition-colors ${rarityStyle.btn}`}
                                       >
                                         +{add}
                                       </button>
