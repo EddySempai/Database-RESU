@@ -1049,8 +1049,8 @@ export const SVS_PREP_DAYS: EventDayConfig[] = [
     rules: [
       {
         id: 'svs_d3_potion_1',
-        label: 'Medicina de Avance I (Habilidad Villano)',
-        labelEn: 'Breakthrough Medicine I (Villain Skill)',
+        label: 'Poción de Avance I (Habilidad Villano)',
+        labelEn: 'Breakthrough Potion I (Villain Skill)',
         labelJa: '突破ポーション I 使用',
         pointsPerUnit: 600,
         icon: '/recursos/Item_Villain_Breakthrough_Basic.webp',
@@ -1062,8 +1062,8 @@ export const SVS_PREP_DAYS: EventDayConfig[] = [
       },
       {
         id: 'svs_d3_potion_2',
-        label: 'Carga de Demolición II (Habilidad Villano)',
-        labelEn: 'Demolition Charge II (Villain Skill)',
+        label: 'Poción de Avance II (Habilidad Villano)',
+        labelEn: 'Breakthrough Potion II (Villain Skill)',
         labelJa: '突破ポーション II 使用',
         pointsPerUnit: 3000,
         icon: '/recursos/Item_Villain_Breakthrough_Middle.webp',
@@ -1075,8 +1075,8 @@ export const SVS_PREP_DAYS: EventDayConfig[] = [
       },
       {
         id: 'svs_d3_potion_3',
-        label: 'Carga de Demolición III (Habilidad Villano)',
-        labelEn: 'Demolition Charge III (Villain Skill)',
+        label: 'Poción de Avance III (Habilidad Villano)',
+        labelEn: 'Breakthrough Potion III (Villain Skill)',
         labelJa: '突破ポーション III 使用',
         pointsPerUnit: 6000,
         icon: '/recursos/Item_Villain_Breakthrough_Advanced.webp',

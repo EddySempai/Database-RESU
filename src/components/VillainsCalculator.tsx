@@ -15,6 +15,7 @@ import {
   TacticalReveal,
   TACTICAL_SPRING,
 } from './MotionPrimitives';
+import SendToEventButton from './SendToEventButton';
 
 const VillainsCalculator: React.FC = () => {
   const { i18n, t } = useTranslation();
@@ -100,12 +101,43 @@ const VillainsCalculator: React.FC = () => {
               {t('villains.title', 'CALCULADORA DE VILLANOS Y DESPERTAR')}
             </h2>
           </div>
-          <a
-            href="/guias/ruinas-y-villanos-maestros"
-            className="text-xs font-mono text-amber-400 hover:text-amber-300 border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 rounded-lg transition-colors self-start sm:self-center"
-          >
-            {t('villains.guide_link', 'Ver Guía de Ruinas ➔')}
-          </a>
+          <div className="flex flex-wrap items-center gap-2 self-start sm:self-center">
+            <SendToEventButton
+              size="sm"
+              targets={[
+                {
+                  mode: 'as',
+                  day: 6,
+                  detailEs: `Pociones I/II/III (${villain.name})`,
+                  detailEn: `Potions I/II/III (${villain.name})`,
+                  detailJa: `突破ポーション I/II/III (${villain.name})`,
+                  entries: {
+                    d6_potion_1: cost.drug1,
+                    d6_potion_2: cost.drug2,
+                    d6_potion_3: cost.drug3,
+                  },
+                },
+                {
+                  mode: 'svs',
+                  day: 3,
+                  detailEs: `Pociones I/II/III (${villain.name})`,
+                  detailEn: `Potions I/II/III (${villain.name})`,
+                  detailJa: `突破ポーション I/II/III (${villain.name})`,
+                  entries: {
+                    svs_d3_potion_1: cost.drug1,
+                    svs_d3_potion_2: cost.drug2,
+                    svs_d3_potion_3: cost.drug3,
+                  },
+                },
+              ]}
+            />
+            <a
+              href="/guias/ruinas-y-villanos-maestros"
+              className="text-xs font-mono text-amber-400 hover:text-amber-300 border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 rounded-lg transition-colors"
+            >
+              {t('villains.guide_link', 'Ver Guía de Ruinas ➔')}
+            </a>
+          </div>
         </div>
 
         {/* Villain Selector Cards — Modern 4-column Tactical Cards */}

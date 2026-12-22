@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, Sword, Shield, ChevronRight, Star, Sparkles, Info } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { getHeroSpineConfig } from '../data/heroSpineData';
+import SendToEventButton from './SendToEventButton';
 
 const Spine2DViewer = React.lazy(() => import('./Spine2DViewer'));
 import { 
@@ -833,6 +834,60 @@ export default function EquipamientoView({ op }: EquipamientoViewProps) {
               </div>
             </div>
           )}
+        </div>
+
+        {/* Botón para enviar directamente a la Calculadora de Puntos AS / SvS */}
+        <div className="flex justify-end mb-4">
+          <SendToEventButton
+            size="sm"
+            targets={[
+              {
+                mode: 'as',
+                day: 4,
+                detailEs: `Kits Míticos (${op.name})`,
+                detailEn: `Mythic Kits (${op.name})`,
+                detailJa: `神話装備キット (${op.name})`,
+                entries: {
+                  d4_mythic_kit: totalKits,
+                },
+              },
+              {
+                mode: 'as',
+                day: 5,
+                detailEs: `Comp. (+) y Exclusiva (${op.name})`,
+                detailEn: `Mod Comp. & Exclusive (${op.name})`,
+                detailJa: `改造パーツ＆専用装備 (${op.name})`,
+                entries: {
+                  d5_gear_comp: totalPlus,
+                  d5_excl_shard: uniqueFrags,
+                },
+              },
+              {
+                mode: 'svs',
+                day: 4,
+                detailEs: `Comp., Exclusiva y Kits Míticos (${op.name})`,
+                detailEn: `Mod, Exclusive & Mythic Kits (${op.name})`,
+                detailJa: `改造・専用・神話キット (${op.name})`,
+                entries: {
+                  svs_d4_gear_comp: totalPlus,
+                  svs_d4_excl_shard: uniqueFrags,
+                  svs_d4_mythic_kit: totalKits,
+                },
+              },
+              {
+                mode: 'svs',
+                day: 5,
+                detailEs: `Comp., Exclusiva y Kits Míticos (${op.name})`,
+                detailEn: `Mod, Exclusive & Mythic Kits (${op.name})`,
+                detailJa: `改造・専用・神話キット (${op.name})`,
+                entries: {
+                  svs_d5_gear_comp: totalPlus,
+                  svs_d5_excl_shard: uniqueFrags,
+                  svs_d5_mythic_kit: totalKits,
+                },
+              },
+            ]}
+          />
         </div>
 
         {/* 2. TABLA EXPANDIBLE / RIBBON DE EQUIVALENCIAS DE MATERIALES DE EXP */}

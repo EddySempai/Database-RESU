@@ -15,6 +15,7 @@ import type { Step } from 'react-joyride';
 import { X, Shield, Crosshair, Droplet, Check } from 'lucide-react';
 import { useOnboarding, OnboardingTour, TutorialButton } from './OnboardingTour';
 import { motion, AnimatePresence } from 'framer-motion';
+import SendToEventButton from './SendToEventButton';
 
 interface LuminioTreeProps {
   baseLevels: Record<string, number>;
@@ -198,58 +199,131 @@ const LuminioTree: React.FC<LuminioTreeProps> = ({ baseLevels, targetLevels, onB
       
       {/* Summary Module */}
       <div className="bg-gradient-to-t from-black/95 via-yellow-900/10 to-black/60 border-t border-yellow-900/30 p-4 sm:p-6 md:p-8 flex flex-col items-center tour-luminio-results">
-        <h3 className="text-base sm:text-xl font-mono text-yellow-500/70 mb-4 tracking-wider sm:tracking-widest uppercase text-center">{t('luminio.total_resources', 'Recursos Totales Requeridos')}</h3>
-        <div className="flex flex-wrap justify-center gap-4 sm:gap-6 md:gap-12 w-full max-w-4xl">
-          
-          {/* Powder */}
-          <SpotlightCard glowColor="rgba(234, 179, 8, 0.28)" className="bg-gray-900/80 border border-yellow-500/40 rounded-2xl p-6 flex-1 min-w-[200px] shadow-[0_0_30px_rgba(234,179,8,0.15)] hover:shadow-[0_0_40px_rgba(234,179,8,0.28)] transition-shadow">
-            <div className="flex flex-col items-center">
-              <span className="text-sm font-mono text-yellow-300 mb-2 drop-shadow-[0_0_5px_rgba(253,224,71,0.5)]">{t('luminio.powder', 'Polvo de Luminio')}</span>
-              <span className="text-3xl md:text-5xl font-bebas text-transparent bg-clip-text bg-gradient-to-b from-white to-yellow-300 tracking-widest drop-shadow-[0_2px_10px_rgba(234,179,8,0.5)]">
-                <AnimatedNumber value={calculateTotalPowder()} />
-              </span>
-            </div>
-          </SpotlightCard>
-
-          {/* Stones */}
-          <SpotlightCard glowColor="rgba(217, 119, 6, 0.28)" className="bg-gray-900/80 border border-amber-600/40 rounded-2xl p-6 flex-1 min-w-[200px] shadow-[0_0_30px_rgba(217,119,6,0.15)] hover:shadow-[0_0_40px_rgba(217,119,6,0.28)] transition-shadow">
-            <div className="flex flex-col items-center">
-              <span className="text-sm font-mono text-amber-400 mb-2 drop-shadow-[0_0_5px_rgba(245,158,11,0.5)]">{t('luminio.stones', 'Piedras de Luminio')}</span>
-              <span className="text-3xl md:text-5xl font-bebas text-transparent bg-clip-text bg-gradient-to-b from-white to-amber-200 tracking-widest drop-shadow-[0_2px_10px_rgba(217,119,6,0.5)]">
-                <AnimatedNumber value={calculateTotalStones()} />
-              </span>
-            </div>
-          </SpotlightCard>
-
-          {/* Live Combat Power (CP) Gained */}
-          {(() => {
-            const totalCpGain = LUMINIO_NODES.reduce((sum, node) => {
-              return sum + getLuminioNodeCpDelta(
-                node.id,
-                node.defaultName,
-                node.maxLevel,
-                baseLevels[node.id] || 0,
-                targetLevels[node.id] || 0
-              );
-            }, 0);
-            return (
-              <SpotlightCard glowColor="rgba(16, 185, 129, 0.28)" className="bg-gray-900/80 border border-emerald-500/40 rounded-2xl p-6 flex-1 min-w-[220px] shadow-[0_0_30px_rgba(16,185,129,0.15)] hover:shadow-[0_0_40px_rgba(16,185,129,0.28)] transition-shadow">
-                <div className="flex flex-col items-center">
-                  <span className="text-sm font-mono text-emerald-300 mb-2 drop-shadow-[0_0_5px_rgba(16,185,129,0.5)]">
-                    {t('luminio.cp_gain', 'Poder (CP) Ganado')}
-                  </span>
-                  <span className="text-3xl md:text-5xl font-bebas text-transparent bg-clip-text bg-gradient-to-b from-white to-emerald-300 tracking-widest drop-shadow-[0_2px_10px_rgba(16,185,129,0.5)]">
-                    <AnimatedNumber value={totalCpGain} prefix="+" />
-                  </span>
-                  <span className="text-[10px] font-mono text-gray-400 mt-2 text-center">
-                    T11: {(LUMINIO_T11_BRANCH_CP / 1e6).toFixed(2)}M / rama • Máx ×3: {(LUMINIO_ALL_BRANCHES_MAX_CP / 1e6).toFixed(2)}M ({LUMINIO_BRANCH_MAX_CP.toLocaleString()} c/u)
-                  </span>
-                </div>
-              </SpotlightCard>
+        {(() => {
+          const totalPowder = calculateTotalPowder();
+          const totalStones = calculateTotalStones();
+          const totalCpGain = LUMINIO_NODES.reduce((sum, node) => {
+            return sum + getLuminioNodeCpDelta(
+              node.id,
+              node.defaultName,
+              node.maxLevel,
+              baseLevels[node.id] || 0,
+              targetLevels[node.id] || 0
             );
-          })()}
+          }, 0);
+          return (
+            <>
+              <div className="w-full max-w-4xl flex flex-col sm:flex-row items-center justify-between gap-3 mb-4">
+                <h3 className="text-base sm:text-xl font-mono text-yellow-500/70 tracking-wider sm:tracking-widest uppercase text-center sm:text-left">
+                  {t('luminio.total_resources', 'Recursos Totales Requeridos')}
+                </h3>
+                <SendToEventButton
+                  size="sm"
+                  targets={[
+                    {
+                      mode: 'as',
+                      day: 1,
+                      detailEs: 'Polvo de Luminio + CP Investigación',
+                      detailEn: 'Luminio Powder + Research CP',
+                      detailJa: 'ルミニオの粉＋研究CP',
+                      entries: {
+                        d1_lumi_powder: totalPowder,
+                        d1_power_research: totalCpGain,
+                      },
+                    },
+                    {
+                      mode: 'as',
+                      day: 4,
+                      detailEs: 'Solo CP Investigación (×10 pts)',
+                      detailEn: 'Research CP only (×10 pts)',
+                      detailJa: '研究CPのみ (×10pt)',
+                      entries: {
+                        d4_power_research: totalCpGain,
+                      },
+                    },
+                    {
+                      mode: 'as',
+                      day: 5,
+                      detailEs: 'Polvo de Luminio + CP Investigación',
+                      detailEn: 'Luminio Powder + Research CP',
+                      detailJa: 'ルミニオの粉＋研究CP',
+                      entries: {
+                        d5_lumi_powder: totalPowder,
+                        d5_power_research: totalCpGain,
+                      },
+                    },
+                    {
+                      mode: 'as',
+                      day: 7,
+                      detailEs: 'Polvo de Luminio (×600 pts)',
+                      detailEn: 'Luminio Powder (×600 pts)',
+                      detailJa: 'ルミニオの粉 (×600pt)',
+                      entries: {
+                        d7_lumi_powder: totalPowder,
+                      },
+                    },
+                    {
+                      mode: 'svs',
+                      day: 1,
+                      detailEs: 'Polvo de Luminio (×1,000 pts)',
+                      detailEn: 'Luminio Powder (×1,000 pts)',
+                      detailJa: 'ルミニオの粉 (×1,000pt)',
+                      entries: {
+                        svs_d1_lumi_powder: totalPowder,
+                      },
+                    },
+                    {
+                      mode: 'svs',
+                      day: 5,
+                      detailEs: 'Polvo de Luminio (×1,000 pts)',
+                      detailEn: 'Luminio Powder (×1,000 pts)',
+                      detailJa: 'ルミニオの粉 (×1,000pt)',
+                      entries: {
+                        svs_d5_lumi_powder: totalPowder,
+                      },
+                    },
+                  ]}
+                />
+              </div>
+              <div className="flex flex-wrap justify-center gap-4 sm:gap-6 md:gap-12 w-full max-w-4xl">
+                {/* Powder */}
+                <SpotlightCard glowColor="rgba(234, 179, 8, 0.28)" className="bg-gray-900/80 border border-yellow-500/40 rounded-2xl p-6 flex-1 min-w-[200px] shadow-[0_0_30px_rgba(234,179,8,0.15)] hover:shadow-[0_0_40px_rgba(234,179,8,0.28)] transition-shadow">
+                  <div className="flex flex-col items-center">
+                    <span className="text-sm font-mono text-yellow-300 mb-2 drop-shadow-[0_0_5px_rgba(253,224,71,0.5)]">{t('luminio.powder', 'Polvo de Luminio')}</span>
+                    <span className="text-3xl md:text-5xl font-bebas text-transparent bg-clip-text bg-gradient-to-b from-white to-yellow-300 tracking-widest drop-shadow-[0_2px_10px_rgba(234,179,8,0.5)]">
+                      <AnimatedNumber value={totalPowder} />
+                    </span>
+                  </div>
+                </SpotlightCard>
 
-        </div>
+                {/* Stones */}
+                <SpotlightCard glowColor="rgba(217, 119, 6, 0.28)" className="bg-gray-900/80 border border-amber-600/40 rounded-2xl p-6 flex-1 min-w-[200px] shadow-[0_0_30px_rgba(217,119,6,0.15)] hover:shadow-[0_0_40px_rgba(217,119,6,0.28)] transition-shadow">
+                  <div className="flex flex-col items-center">
+                    <span className="text-sm font-mono text-amber-400 mb-2 drop-shadow-[0_0_5px_rgba(245,158,11,0.5)]">{t('luminio.stones', 'Piedras de Luminio')}</span>
+                    <span className="text-3xl md:text-5xl font-bebas text-transparent bg-clip-text bg-gradient-to-b from-white to-amber-200 tracking-widest drop-shadow-[0_2px_10px_rgba(217,119,6,0.5)]">
+                      <AnimatedNumber value={totalStones} />
+                    </span>
+                  </div>
+                </SpotlightCard>
+
+                {/* Live Combat Power (CP) Gained */}
+                <SpotlightCard glowColor="rgba(16, 185, 129, 0.28)" className="bg-gray-900/80 border border-emerald-500/40 rounded-2xl p-6 flex-1 min-w-[220px] shadow-[0_0_30px_rgba(16,185,129,0.15)] hover:shadow-[0_0_40px_rgba(16,185,129,0.28)] transition-shadow">
+                  <div className="flex flex-col items-center">
+                    <span className="text-sm font-mono text-emerald-300 mb-2 drop-shadow-[0_0_5px_rgba(16,185,129,0.5)]">
+                      {t('luminio.cp_gain', 'Poder (CP) Ganado')}
+                    </span>
+                    <span className="text-3xl md:text-5xl font-bebas text-transparent bg-clip-text bg-gradient-to-b from-white to-emerald-300 tracking-widest drop-shadow-[0_2px_10px_rgba(16,185,129,0.5)]">
+                      <AnimatedNumber value={totalCpGain} prefix="+" />
+                    </span>
+                    <span className="text-[10px] font-mono text-gray-400 mt-2 text-center">
+                      T11: {(LUMINIO_T11_BRANCH_CP / 1e6).toFixed(2)}M / rama • Máx ×3: {(LUMINIO_ALL_BRANCHES_MAX_CP / 1e6).toFixed(2)}M ({LUMINIO_BRANCH_MAX_CP.toLocaleString()} c/u)
+                    </span>
+                  </div>
+                </SpotlightCard>
+              </div>
+            </>
+          );
+        })()}
       </div>
       {/* Node Upgrade Modal Portal (renders in document.body to follow viewport exactly) */}
       {typeof document !== 'undefined' && createPortal(

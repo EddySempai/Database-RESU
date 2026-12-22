@@ -23,6 +23,7 @@ import {
   mapExcelBuildingToCpId
 } from '../data/buildingCpData';
 import { RARE_EARTH_MILESTONES } from '../data/exchangeRulesP2';
+import SendToEventButton from './SendToEventButton';
 import {
   Castle,
   CheckCircle2,
@@ -1362,22 +1363,86 @@ const MansionCalculator: React.FC = () => {
                 </h3>
               </div>
 
-              <button
-                onClick={handleCopyRoadmap}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 font-mono text-xs transition-all cursor-pointer shrink-0"
-              >
-                {copiedPlan ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
-                    <span className="text-emerald-300">{t('mansion.btn_copied', '¡Copiado!')}</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5" />
-                    <span>{t('mansion.btn_copy_plan', 'Copiar Plan')}</span>
-                  </>
-                )}
-              </button>
+              <div className="flex flex-wrap items-center justify-end gap-2 shrink-0">
+                <SendToEventButton
+                  size="sm"
+                  targets={[
+                    {
+                      mode: 'as',
+                      day: 1,
+                      detailEs: 'Luminio + Compuesto + CP Construcción',
+                      detailEn: 'Luminio + Composite + Build CP',
+                      detailJa: 'ルミニオ＋精製＋建築CP',
+                      entries: {
+                        d1_lumi_stone: calculationResult.activeLuminioNeeded,
+                        d1_lumi_composite: calculationResult.activeCompositeNeeded,
+                        d1_power_build: calculationResult.activeCpGain,
+                      },
+                    },
+                    {
+                      mode: 'as',
+                      day: 5,
+                      detailEs: 'Luminio + Compuesto + CP Construcción',
+                      detailEn: 'Luminio + Composite + Build CP',
+                      detailJa: 'ルミニオ＋精製＋建築CP',
+                      entries: {
+                        d5_lumi_stone: calculationResult.activeLuminioNeeded,
+                        d5_lumi_composite: calculationResult.activeCompositeNeeded,
+                        d5_power_build: calculationResult.activeCpGain,
+                      },
+                    },
+                    {
+                      mode: 'as',
+                      day: 7,
+                      detailEs: 'Luminio + Compuesto',
+                      detailEn: 'Luminio + Composite',
+                      detailJa: 'ルミニオ＋精製',
+                      entries: {
+                        d7_lumi_stone: calculationResult.activeLuminioNeeded,
+                        d7_lumi_composite: calculationResult.activeCompositeNeeded,
+                      },
+                    },
+                    {
+                      mode: 'svs',
+                      day: 1,
+                      detailEs: 'Luminio (×2k) + Compuesto (×30k)',
+                      detailEn: 'Luminio (×2k) + Composite (×30k)',
+                      detailJa: 'ルミニオ(×2k)＋精製(×30k)',
+                      entries: {
+                        svs_d1_lumi_stone: calculationResult.activeLuminioNeeded,
+                        svs_d1_lumi_composite: calculationResult.activeCompositeNeeded,
+                      },
+                    },
+                    {
+                      mode: 'svs',
+                      day: 5,
+                      detailEs: 'Luminio (×2k) + Compuesto (×30k)',
+                      detailEn: 'Luminio (×2k) + Composite (×30k)',
+                      detailJa: 'ルミニオ(×2k)＋精製(×30k)',
+                      entries: {
+                        svs_d5_lumi_stone: calculationResult.activeLuminioNeeded,
+                        svs_d5_lumi_composite: calculationResult.activeCompositeNeeded,
+                      },
+                    },
+                  ]}
+                />
+                <button
+                  onClick={handleCopyRoadmap}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 font-mono text-[11px] transition-all cursor-pointer shrink-0"
+                >
+                  {copiedPlan ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-emerald-400" />
+                      <span className="text-emerald-300">{t('mansion.btn_copied', '¡Copiado!')}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>{t('mansion.btn_copy_plan', 'Copiar Plan')}</span>
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mt-3 mb-4">
