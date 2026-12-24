@@ -492,11 +492,11 @@ const MortemShieldGroggyScene: React.FC = () => {
         >
           {phase === 'defense' ? (
             <>
-              <strong className="text-cyan-300">QUÉ HACER AHORA:</strong> No gastes ataques individuales (0.5×, 0 daño al escudo y 36.8% hospital). Llena rápido la <strong>Rally (máx. 15 personas)</strong>: al completar su capacidad (~1.2M con 6–8 cuentas altas) <strong>y llegar todas las marchas a la base del líder</strong>, sale sin esperar los 5 min y solo genera <strong>2% de heridos</strong>. ¡Pégate al líder de rally!
+              <strong className="text-cyan-300">QUÉ HACER AHORA (30 min · 0 Estamina):</strong> No ataques solo (0.5×, 0 al escudo, 2–3h de hospital). Llena la <strong>Rally (máx. 15 personas)</strong>: al completar su capacidad (~1.2M con 6–8 cuentas altas) <strong>y llegar todos a la base del líder</strong>, sale al instante (2% heridos). Mientras tanto, cura en <strong>lotes de ~1h con ayudas</strong>.
             </>
           ) : (
             <>
-              <strong className="text-amber-300">¡ATURDIMIENTO ACTIVO (~1m 30s inicial, baja cada ciclo)!</strong> Dispara tus <strong>4 marchas permitidas</strong> (de tus 6 totales) con el preset vulnerable (70/15/15). Pegado a Mortem (~24–25s ida y vuelta) cada golpe vale <strong>4.5 ataques</strong> en escudo.
+              <strong className="text-amber-300">¡ATURDIMIENTO ACTIVO (~1m 30s inicial, baja cada ciclo)!</strong> Dispara tus <strong>4 de 6 marchas</strong> con el preset vulnerable (70/15/15). Pegado al borde de la zona 8×8 (~24–25s ida y vuelta), cada golpe vale <strong>4.5 ataques</strong> (fatiga ~12 pts/golpe ➔ 100 = 3 min descanso).
             </>
           )}
         </div>

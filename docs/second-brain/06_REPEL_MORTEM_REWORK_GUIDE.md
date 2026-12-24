@@ -12,10 +12,14 @@ La remodelación de **Repeler a Mortem** elimina el "golpear sin parar con todo 
 2. **Bucle de 2 Estados (`Defensa` ⇄ `Aturdimiento / Groggy`) y Duración Decreciente:**
    - En **Estado de Defensa**, tu daño está **penalizado al 50% (`0.5×`)** en ataque individual y al **20% (`0.2×`)** en rally. **Los ataques individuales NO bajan la barra de defensa.**
    - Cuando la barra de defensa llega a `0` (**Colapso de Defensa**), Mortem entra en **Estado de Aturdimiento (Groggy)** — empieza durando **~1 min 30s (90s)** y **ese tiempo se va reduciendo en cada derribo** —, tu daño se **TRIPLICA** (`1.5×` individual / `0.6×` rally) y revela un **Tipo de Tropa Vulnerable** (**Defensor**, **Atacante** o **Ranger**) con un bono adicional de **`×1.5` (`+50%`)**.
-3. **Sistema de Fatiga de Héroes:** Usar repetidamente al mismo héroe llena su barra de fatiga y lo envía a **recuperación temporal** (bloqueado contra Mortem). **Regla clave:** la fatiga se suma al aplicarse el resultado del combate, *NO* durante la espera del rally.
-4. **Coste Real de Hospital (Heridos Graves):**
-   - **Ataque Individual:** **`36.8%`** de heridos graves (mucho daño de HP, alto coste de hospital).
-   - **Ataque de Concentración (Rally):** **`2.0%`** de heridos graves (**18× menos hospital**, ideal para romper defensa y para cuentas F2P / bajo stock de aceleradores de curación).
+3. **Cero Estamina + Sistema de Fatiga Exacto:** Atacar a Mortem **NO gasta estamina (0 energía)**. En su lugar, cada golpe/rally suma **~12 puntos de fatiga** a esos héroes; al llegar a **100**, quedan bloqueados en recuperación durante **~3 minutos**. **Regla clave:** la fatiga se suma al aplicarse el resultado del combate, *NO* durante la espera del rally.
+4. **Duración, Invocación y Zona Prohibida 8×8:**
+   - Al invocarlo, hay una animación de **2 minutos y medio (`2m 30s`)** antes de que salga, y luego el combate dura exactamente **30 minutos**.
+   - Mortem genera un **cuadro prohibido de ~8×8** a su alrededor donde nadie puede teletransportarse — por eso el viaje mínimo pegado al borde del cuadro es de **~24–25 segundos**. El R4/R5 debe invocarlo en un terreno despejado (sin torres, laboratorios, nodos de farmeo, minas de alianza ni zombis/B.O.W. alrededor) para que toda la alianza pueda rodearlo.
+5. **Coste Real de Hospital y Curación en Lotes Gratis:**
+   - **Ataque Individual:** **`36.8%`** de heridos graves (pegar en escudo mete 2–3h de curación / ~5,000 tropas).
+   - **Ataque de Concentración (Rally):** **`2.0%`** de heridos graves (**18× menos hospital**).
+   - **Curación sin aceleradores:** cura en **lotes de ~1 hora** pidiendo ayuda de alianza (~10–15 ayudas recortan ~4 min c/u y sale casi instantáneo). Ritmo continuo: *mandas rally/marcha ➔ curas lote con ayudas ➔ vuelves a mandar*.
 5. **Recompensas Compartidas de Alianza:** Al cerrar el evento, todos los miembros que hayan atacado al menos **1 vez** reciben el **rango más alto de daño acumulado de la alianza** (Grados 1 a 30, desde `500K` hasta `60B`). Además, en **Preparación Previa**, cada punto reclamado te da **1 Moneda de Alianza** incluso después de maximizar el buff a Nivel 10.
 
 ---
@@ -30,7 +34,7 @@ La remodelación de **Repeler a Mortem** elimina el "golpear sin parar con todo 
 | **Aturdimiento (Groggy)** | **Individual + Tropa Vulnerable** | **`2.25×`** *(4.5× vs Defensa)* | — | 36.8% | **MÁXIMO DAÑO DEL JUEGO** (A-Team + Buffs activos) |
 | **Aturdimiento (Groggy)** | **Rally + Tropa Vulnerable** | **`0.9×`** *(4.5× vs Rally Defensa)* | — | **2.0%** | Ideal para cuentas que cuidan hospital o ranura sobrante |
 
-> **Conclusión matemática:** Un solo golpe individual de tu **A-Team** en **Groggy con tropa vulnerable (`2.25×`)** equivale a **4.5 ataques** hechos en Estado de Defensa (`0.5×`), consumiendo **4.5 veces menos fatiga, menos estamina (`30` por ataque) y menos hospital**.
+> **Conclusión matemática:** Un solo golpe individual de tu **A-Team** en **Groggy con tropa vulnerable (`2.25×`)** equivale a **4.5 ataques** hechos en Estado de Defensa (`0.5×`), consumiendo **4.5 veces menos fatiga (`~12 pts/golpe`) y menos hospital** (sin gastar estamina).
 
 ---
 

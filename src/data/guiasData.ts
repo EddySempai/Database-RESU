@@ -60,9 +60,9 @@ export const GUIAS_DATA: GuideDossier[] = [
     isHero: true,
     takeaways: [
       'Preparación (2 Días): 32 jugadores haciendo solo las 3 misiones gratis (Infectados, B.O.W. y 40M Recursos) llegan a Buff Nv. 10 (×9.5 de daño) sin gastar 1 sola gema.',
-      '4 de 6 Marchas y Evento Exclusivo del Clan: Es un evento cerrado de tu alianza (nadie externo interfiere, solo evita activarlo junto con otro evento). Aunque tengas 6 marchas, solo puedes enviar un máximo de 4 a Mortem (las otras 2 quedan libres para otras misiones).',
-      'Rally de 5 min que sale al llegar todos: En Escudo, NUNCA ataques solo (0.5× daño, 0 al escudo, 36.8% hospital). La rally (máx. 15 personas) sale en cuanto se llena su capacidad (ej. 1.2M con 6–8 jugadores de ~140K tropas) Y llegan a la base del líder todas las marchas unidas. ¡Colóquense pegados al líder de rally!',
-      'Ventana de Aturdimiento (Groggy): Empieza en ~1 min 30s y se acorta en cada derribo. Pegado a Mortem (~24–25s ida y vuelta), con Excella (+30% vel.) y buff de capacidad (+10%/+25%: 140K ➔ 170K tropas), metes golpes máximos de ×2.25.'
+      'Invocación, Zona 8×8 y 30 Minutos: Es un evento exclusivo de tu alianza (evita activarlo junto con otro evento). Invócalo en un terreno despejado sin torres ni nodos cerca: Mortem genera un cuadro prohibido de ~8×8 alrededor (por eso el viaje mínimo pegado al borde es ~24–25s). Tarda 2m 30s en aparecer y dura 30 minutos exactos.',
+      '0 Estamina, 4 de 6 Marchas y Rally Instantánea: Atacar NO gasta estamina, pero suma ~12 pts de fatiga por golpe (al llegar a 100 el héroe descansa ~3 min). Puedes usar 4 de tus 6 marchas. En Escudo, llena la Rally (máx. 15 personas; 6–8 cuentas altas llenan ~1.2M) estando pegados al líder para que salga al instante al llegar todos.',
+      'Groggy + Curación en Lotes Gratis: El aturdimiento empieza en ~1m 30s y se acorta en cada derribo. Activa Capacidad (+10%/+25%: 140K ➔ 170K) + Excella (+30% vel.), y cura tus heridos en lotes de ~1h con ayudas de alianza (se curan casi al instante sin gastar aceleradores).'
     ],
     sections: [
       {
@@ -78,23 +78,23 @@ export const GUIAS_DATA: GuideDossier[] = [
         points: [
           'Día 1 y Día 2 repiten las mismas misiones (se reinician al cambio de día): 60 Infectados, 42 B.O.W. y 40M de Recursos son 100% F2P y dan 2,520 pts/día (5,040 en 2 días).',
           'Cada punto reclamado te da además 1 Moneda de Alianza gratis, incluso después de que el buff llegue a los 160,000 pts (Nivel 10).',
-          'Coordinación del clan: Mortem es exclusivo de tu alianza (nadie externo puede interferir), así que evita activarlo al mismo tiempo que otro evento para no dividir marchas ni perder tiempo.'
+          'Dónde invocarlo: Mortem es exclusivo de tu clan (nadie externo interfiere, solo evita activarlo a la vez que otro evento). El R4/R5 debe invocarlo en un claro sin torres, laboratorios, nodos ni minas de alianza alrededor para que todos puedan rodear el cuadro prohibido de 8×8. Tarda 2m 30s en aparecer y la pelea dura exactamente 30 minutos.'
         ]
       },
       {
-        title: '2. El Bucle Escudo ⇄ Groggy (Rally Instantánea y Tiempos Reales)',
+        title: '2. El Bucle Escudo ⇄ Groggy (Rally Instantánea, 0 Estamina y Fatiga)',
         narrative:
-          'El mayor error en el nuevo Mortem es lanzar ataques individuales cuando tiene el escudo arriba: solo haces 0.5× de daño, NO bajas la barra de defensa (180 pts, +15% cada ciclo), llenas tu hospital (36.8% heridos graves) y fatigas a tus mejores héroes. En su lugar, la alianza rompe el escudo con Rally: aunque el temporizador es de 5 minutos, en cuanto se llena la capacidad de tropas (ej. 1M–1.2M, tope 15 personas; 6 a 8 cuentas altas de ~140K tropas la llenan rápido) la rally puede salir sin esperar los 5 min — PERO el líder no arranca hasta que la última marcha que se unió llegue físicamente a su base. Si alguien se une desde lejos, frena a toda la rally. Por eso la alianza debe agruparse pegada a los líderes de rally más poderosos (que a su vez están pegados a Mortem). Al caer la barra a 0 empieza el Aturdimiento (Groggy): dura ~1 minuto y medio al inicio y se va acortando en cada derribo, momento exacto para desatar tus 4 marchas por ×2.25 de daño.',
+          'Atacar a Mortem NO gasta estamina, pero cada combate suma ~12 puntos de fatiga a tus héroes (al llegar a 100 quedan bloqueados ~3 minutos). Por eso el mayor error es lanzar ataques individuales cuando tiene el escudo arriba: solo haces 0.5× de daño, NO bajas la barra de defensa (180 pts, +15% cada ciclo), acumulas 2–3 horas de hospital (36.8% heridos graves) y fatigas a tu Equipo A. En su lugar, la alianza rompe el escudo con Rally: aunque marca 5 minutos, en cuanto se llena la capacidad de tropas (ej. 1M–1.2M, tope 15 personas; 6 a 8 cuentas altas de ~140K tropas la llenan rápido) Y llegan a la base del líder todas las marchas unidas, la rally sale al instante con solo 2% de heridos. Al caer el escudo empieza el Aturdimiento (Groggy): dura ~1 min 30s al inicio y se va acortando en cada derribo — momento exacto para desatar tus 4 marchas por ×2.25.',
         sceneId: 'mortem-shield-groggy',
         callout: {
-          label: '4 de 6 Marchas y Viaje de ~24–25s',
-          text: 'Aunque tengas 6 marchas disponibles, solo puedes mandar 4 contra Mortem (puedes usar las otras 2 en misiones aparte). Estar teletransportado pegado al jefe reduce el viaje mínimo de ida y vuelta a ~24–25 segundos.',
+          label: 'Zona 8×8, 4 de 6 Marchas y Curación sin Aceleradores',
+          text: 'Solo puedes mandar 4 de tus 6 marchas contra Mortem. Pegado al borde del cuadro 8×8 el viaje mínimo es ~24–25s. No gastes aceleradores de curación: cura en lotes de ~1 hora pidiendo ayuda a la alianza (con ~10–15 ayudas sale casi instantáneo mientras sigues atacando).',
           tone: 'tip'
         },
         points: [
-          'Llenar la rally + estar cerca del líder = salida inmediata: aunque se complete el cupo (6–8 cuentas altas llenan ~1.2M; máx. 15 personas), el líder debe esperar a que todos los que se unieron lleguen a su base antes de salir. Agrupense junto a los líderes de rally.',
-          'La fatiga de héroes solo se suma al terminar el combate, nunca mientras esperas en rally: entra con Equipo B en Escudo y guarda tu Equipo A intacto para los ~90s iniciales de Groggy (que luego se acortan en cada ciclo).',
-          'Cuando el escudo baje de 25 puntos con la última rally en camino, ten ya lista la pantalla de ataque individual para disparar en el segundo 0 del aturdimiento.'
+          'Llenar la rally + estar cerca del líder = salida inmediata: aunque se complete el cupo (6–8 cuentas altas llenan ~1.2M; máx. 15 personas), el líder debe esperar a que todos los que se unieron lleguen a su base antes de salir. Agrupense junto a los líderes de rally en el borde del cuadro 8×8.',
+          'Ritmo continuo de curación: manda marcha/rally ➔ cura un lote de ~1h con ayudas de alianza ➔ vuelve a mandar. Así evitas quedarte sin tropas ni quemar aceleradores durante los 30 minutos.',
+          'Gestión de fatiga (~12 pts/golpe ➔ 100 = 3 min de descanso): la fatiga solo se suma al terminar el combate, nunca esperando en rally. Entra con Equipo B en Escudo y guarda tu Equipo A fresco para Groggy.'
         ]
       },
       {
