@@ -8,10 +8,10 @@
 
 La remodelación de **Repeler a Mortem** elimina el "golpear sin parar con todo desde el minuto 0" y lo convierte en un **bucle táctico de 2 fases** donde **el timing, la gestión de fatiga y la coordinación de rallies multiplican tu daño hasta ×4.5**:
 
-1. **4 Ranuras Exclusivas de Despliegue:** Ahora tienes **4 marchas dedicadas solo para Mortem** (no bloquean tu farm ni otras marchas del mapa, pero solo puede haber **1 Concentración / Rally activa a la vez por alianza** contra el mismo Mortem).
-2. **Bucle de 2 Estados (`Defensa` ⇄ `Aturdimiento / Groggy`):**
+1. **Tope Real de Marchas (4 de 6) y Evento Exclusivo del Clan:** Es un evento cerrado de tu alianza (nadie externo puede interferir; solo evita activarlo al mismo tiempo que otro evento). Aunque tengas **6 marchas totales**, contra Mortem **solo puedes enviar un máximo de 4 marchas a la vez** (las otras 2 quedan libres para otras misiones).
+2. **Bucle de 2 Estados (`Defensa` ⇄ `Aturdimiento / Groggy`) y Duración Decreciente:**
    - En **Estado de Defensa**, tu daño está **penalizado al 50% (`0.5×`)** en ataque individual y al **20% (`0.2×`)** en rally. **Los ataques individuales NO bajan la barra de defensa.**
-   - Cuando la barra de defensa llega a `0` (**Colapso de Defensa**), Mortem entra en **Estado de Aturdimiento (Groggy)**, tu daño se **TRIPLICA** (`1.5×` individual / `0.6×` rally) y revela un **Tipo de Tropa Vulnerable** (**Defensor**, **Atacante** o **Ranger**) con un bono adicional de **`×1.5` (`+50%`)**.
+   - Cuando la barra de defensa llega a `0` (**Colapso de Defensa**), Mortem entra en **Estado de Aturdimiento (Groggy)** — empieza durando **~1 min 30s (90s)** y **ese tiempo se va reduciendo en cada derribo** —, tu daño se **TRIPLICA** (`1.5×` individual / `0.6×` rally) y revela un **Tipo de Tropa Vulnerable** (**Defensor**, **Atacante** o **Ranger**) con un bono adicional de **`×1.5` (`+50%`)**.
 3. **Sistema de Fatiga de Héroes:** Usar repetidamente al mismo héroe llena su barra de fatiga y lo envía a **recuperación temporal** (bloqueado contra Mortem). **Regla clave:** la fatiga se suma al aplicarse el resultado del combate, *NO* durante la espera del rally.
 4. **Coste Real de Hospital (Heridos Graves):**
    - **Ataque Individual:** **`36.8%`** de heridos graves (mucho daño de HP, alto coste de hospital).
@@ -48,9 +48,10 @@ La remodelación de **Repeler a Mortem** elimina el "golpear sin parar con todo 
 | **Tramo 4 (`≥ 3.0×`)** | **`-22`** | **`-44`** |
 
 - **Grieta de Defensa (*Ataque Concentrado*):** En cada barra existen **3 a 4 puntos ocultos** distribuidos entre el `8%` y el `85%` de la barra (separados al menos `45` puntos entre sí). Cuando un rally cruza uno de esos puntos, activa un efecto visual especial y **duplica (`+100%`) la reducción de barra**.
-- **Truco de Alianza para romper en tiempo récord:**
-  - Como **solo puede haber 1 rally activo a la vez**, designad a **1 o 2 líderes de rally con máxima capacidad y tiempo de espera mínimo (1 minuto)** que estén **pegados al lado de Mortem** (teletransporte junto al jefe = menos segundos de viaje).
-  - Si un jugador con marcha pequeña lanza un rally lento de 5 min lejos del jefe, **bloquea a toda la alianza** durante 5 minutos y apenas baja `-8` puntos en lugar de `-22`. **Solo los líderes designados lanzan rally.**
+- **Truco de Alianza para romper en tiempo récord (Experiencia Real In-Game):**
+  - La rally tiene un temporizador de **5 minutos**, **PERO en cuanto se llena la capacidad total de tropas (ej. 1M–1.2M), sale automáticamente al instante** sin esperar los 5 minutos.
+  - El tope de participantes por rally es de **15 personas**. Para llenar una rally de **~1,200,000 tropas**, bastan **6 a 8 jugadores de nivel alto** enviando **~140,000 tropas** cada uno (o menos si activan el buff de capacidad `+10%`/`+25%` que sube de `~140K` a `~170K`).
+  - **Tiempo mínimo de viaje:** estando teletransportado pegado a Mortem, el mínimo real de ida y vuelta ronda los **24–25 segundos**.
 
 ---
 

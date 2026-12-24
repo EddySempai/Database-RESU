@@ -60,9 +60,9 @@ export const GUIAS_DATA: GuideDossier[] = [
     isHero: true,
     takeaways: [
       'Preparación (2 Días): 32 jugadores haciendo solo las 3 misiones gratis (Infectados, B.O.W. y 40M Recursos) llegan a Buff Nv. 10 (×9.5 de daño) sin gastar 1 sola gema.',
-      'En Escudo (Defensa): NUNCA ataques solo (0.5× daño, 0 al escudo y 36.8% de hospital). Únete con Equipo B al Rally para romper la barra con solo 2% de heridos.',
-      'En Aturdimiento (Groggy): Tu daño salta a ×2.25 (4.5× más que en escudo). Dispara tus 4 ranuras exclusivas usando el preset 70/15/15 del tipo vulnerable.',
-      '5 min antes: Activa los 4 Villanos (Excella +30% velocidad es oro para meter golpes extra), equipa el Estuche de Umbrella (+90.35% ATQ) y teletranspórtate pegado a Mortem.'
+      '4 de 6 Marchas y Evento Exclusivo del Clan: Es un evento cerrado de tu alianza (nadie externo interfiere, solo evita activarlo junto con otro evento). Aunque tengas 6 marchas, solo puedes enviar un máximo de 4 a Mortem (las otras 2 quedan libres para otras misiones).',
+      'Rally de 5 min que sale al llenarse: En Escudo, NUNCA ataques solo (0.5× daño, 0 al escudo, 36.8% hospital). La rally (máx. 15 personas) sale al instante en cuanto llena su capacidad (ej. 1.2M con 6–8 jugadores de ~140K tropas), con solo 2% de heridos.',
+      'Ventana de Aturdimiento (Groggy): Empieza en ~1 min 30s y se acorta en cada derribo. Pegado a Mortem (~24–25s ida y vuelta), con Excella (+30% vel.) y buff de capacidad (+10%/+25%: 140K ➔ 170K tropas), metes golpes máximos de ×2.25.'
     ],
     sections: [
       {
@@ -77,22 +77,24 @@ export const GUIAS_DATA: GuideDossier[] = [
         },
         points: [
           'Día 1 y Día 2 repiten las mismas misiones (se reinician al cambio de día): 60 Infectados, 42 B.O.W. y 40M de Recursos son 100% F2P y dan 2,520 pts/día (5,040 en 2 días).',
-          'Cada punto reclamado te da además 1 Moneda de Alianza gratis, incluso después de que el buff llegue a los 160,000 pts (Nivel 10).'
+          'Cada punto reclamado te da además 1 Moneda de Alianza gratis, incluso después de que el buff llegue a los 160,000 pts (Nivel 10).',
+          'Coordinación del clan: Mortem es exclusivo de tu alianza (nadie externo puede interferir), así que evita activarlo al mismo tiempo que otro evento para no dividir marchas ni perder tiempo.'
         ]
       },
       {
-        title: '2. El Bucle Escudo ⇄ Groggy (Por Qué Esperar Multiplica ×4.5)',
+        title: '2. El Bucle Escudo ⇄ Groggy (Rally Instantánea y Tiempos Reales)',
         narrative:
-          'El mayor error en el nuevo Mortem es lanzar ataques individuales cuando tiene el escudo arriba: solo haces 0.5× de daño, NO bajas la barra de defensa (180 pts, +15% cada ciclo), llenas tu hospital (36.8% heridos graves) y fatigas a tus mejores héroes. En lugar de eso, solo 1 o 2 líderes pegados a Mortem lanzan Rally de 1 minuto (solo puede haber 1 rally activo a la vez) mientras todos entran con su Equipo B (2% heridos). Al cruzar una Grieta oculta el escudo cae el doble (-44) y al llegar a 0 estalla la ventana Groggy: ahí desatas tus 4 ranuras exclusivas con tu Equipo A por 2.25× de daño.',
+          'El mayor error en el nuevo Mortem es lanzar ataques individuales cuando tiene el escudo arriba: solo haces 0.5× de daño, NO bajas la barra de defensa (180 pts, +15% cada ciclo), llenas tu hospital (36.8% heridos graves) y fatigas a tus mejores héroes. En su lugar, la alianza rompe el escudo con Rally: aunque la espera es de 5 minutos, en cuanto se llena la capacidad total de tropas (ej. 1M–1.2M) la rally sale automáticamente al instante. El límite es de 15 personas por rally, pero con solo 6 a 8 jugadores de nivel alto (~140,000 tropas c/u) la llenas de golpe y sale disparada con apenas 2% de heridos. Al caer la barra a 0 empieza el Aturdimiento (Groggy): dura ~1 minuto y medio al inicio y se va reduciendo en cada derribo, momento exacto para desatar tus 4 marchas por ×2.25 de daño.',
         sceneId: 'mortem-shield-groggy',
         callout: {
-          label: 'Truco de Fatiga de Héroes',
-          text: 'La fatiga solo se suma al terminar el combate, nunca durante la espera del rally. Guarda intacto a tu Equipo A durante el Escudo para que rinda al 100% en Groggy.',
+          label: '4 de 6 Marchas y Viaje de ~24–25s',
+          text: 'Aunque tengas 6 marchas disponibles, solo puedes mandar 4 contra Mortem (puedes usar las otras 2 en misiones aparte). Estar teletransportado pegado al jefe reduce el viaje mínimo de ida y vuelta a ~24–25 segundos.',
           tone: 'tip'
         },
         points: [
-          'Teletransporta a los 2 líderes de rally pegados a Mortem: un rally lento de 5 minutos lejos del jefe bloquea a toda la alianza y hace perder ventanas completas de Groggy.',
-          'Cuando el escudo baje de 25 puntos con el último rally en camino, ten ya abierta la pantalla de ataque individual para disparar en el segundo 0 del aturdimiento.'
+          'Llenar la rally = salida inmediata: prioriza que los miembros más fuertes entren rápido a la rally (6–8 cuentas llenan ~1.2M sin esperar los 5 minutos; tope máximo 15 participantes).',
+          'La fatiga de héroes solo se suma al terminar el combate, nunca mientras esperas en rally: entra con Equipo B en Escudo y guarda tu Equipo A intacto para los ~90s iniciales de Groggy (que luego se acortan en cada ciclo).',
+          'Cuando el escudo baje de 25 puntos con la última rally en camino, ten ya lista la pantalla de ataque individual para disparar en el segundo 0 del aturdimiento.'
         ]
       },
       {
@@ -106,31 +108,31 @@ export const GUIAS_DATA: GuideDossier[] = [
           tone: 'warn'
         },
         points: [
-          'Si tienes poco stock de curación o tu hospital se acerca al límite, usa tu 4.ª ranura para unirte al Rally durante Groggy (0.9× de daño pero solo 2% de heridos graves).',
+          'De tus 4 marchas permitidas contra Mortem, puedes usar 3 en ataque individual (×2.25) y reservar la 4.ª para unirte a la Rally durante Groggy (0.9× de daño pero solo 2% de heridos graves) si cuidas tu hospital.',
           'Recompensas compartidas de alianza: con solo atacar 1 vez, recibes el grado más alto alcanzado por toda tu alianza (30 grados, desde 500K hasta 60B) y Cápsulas Legendarias de Llavero.'
         ]
       },
       {
-        title: '4. Ritual de los 5 Minutos Antes (Combo Villanos + Estuche Umbrella)',
+        title: '4. Ritual de los 5 Minutos Antes (Villanos + Capacidad + Estuche Umbrella)',
         narrative:
-          'Cinco minutos antes de que termine la cuenta regresiva de invocación, enciende tus buffs de 2 horas de golpe. El más infravalorado es Mando de la Reina de Excella (+30% velocidad de despliegue): al estar teletransportado junto a Mortem, reduce el viaje de ida y vuelta a pocos segundos y te regala 1 o 2 ataques completos extra de tu Equipo A en cada ventana de Groggy.',
+          'Cinco minutos antes de que termine la cuenta regresiva de invocación, enciende tus buffs de golpe. Además de los 4 Villanos y el Estuche de Umbrella, activar el buff de Capacidad de Despliegue (+10% o +25%, con ítem o gemas) te sube una marcha típica de ~140,000 a ~170,000 tropas: haces mucho más daño por golpe y llenas las rallies aún más rápido. Súmale Mando de la Reina de Excella (+30% velocidad) estando pegado a Mortem (~24–25s ida y vuelta) para exprimir cada segundo antes de que se acorte la ventana de Groggy.',
         sceneId: 'mortem-villains-combo',
         callout: {
           label: 'Checklist exprés T-5 min',
-          text: '4 Villanos (HUNK + Wesker + Excella + Krauser) + Llavero Estuche de Umbrella (+90.35% ATQ) + Buff de Ataque y Capacidad de Despliegue + Teletransporte pegado a Mortem.',
+          text: '4 Villanos (HUNK + Wesker + Excella + Krauser) + Buff de Capacidad (+10%/+25%: 140K ➔ 170K tropas) + Llavero Estuche de Umbrella (+90.35% ATQ) + Teletransporte pegado a Mortem.',
           tone: 'tip'
         },
         points: [
-          'HUNK con su arma exclusiva (LE 5) aporta además +25% ATQ en concentraciones: es el líder de rally ideal si lideras la fase de rotura de escudo.',
+          'HUNK con su arma exclusiva (LE 5) aporta además +25% ATQ en concentraciones: es el líder de rally ideal para la fase de rotura de escudo.',
           'Nunca salgas de la alianza antes de que termine el recuento final del evento o perderás las recompensas compartidas y de ranking.'
         ]
       }
     ],
     mistakes: [
       'Atacar en individual durante Estado de Defensa (0.5× daño, 0 al escudo, 36.8% de hospital y fatigas a tu Equipo A antes de Groggy).',
-      'Enviar 100% de la tropa vulnerable sin el 15% de Defensores al frente (penalización real de daño).',
-      'Dejar que cualquiera lance un Rally lento de 5 min lejos del jefe (bloquea el único rally simultáneo de toda la alianza).',
-      'Olvidar activar la velocidad de marcha de Excella (+30%) o luchar lejos sin teletransportarte pegado a Mortem.'
+      'Activar Mortem al mismo tiempo que otro evento de alianza (divide marchas y hace perder coordinación y tiempo).',
+      'No llenar rápido la capacidad de la rally: si no se completa el cupo de tropas (ej. 1M–1.2M), se queda esperando los 5 minutos completos en vez de salir al instante.',
+      'Enviar 100% de la tropa vulnerable sin el 15% de Defensores al frente (penalización real de daño) o pelear lejos sin teletransportarte pegado (~24–25s ida y vuelta).'
     ]
   },
   {

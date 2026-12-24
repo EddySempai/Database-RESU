@@ -373,7 +373,7 @@ const MortemShieldGroggyScene: React.FC = () => {
               <img src="/edificios/UI_L_Headquarter_01.webp" alt="Colmena" className="w-11 h-11 sm:w-14 sm:h-14 object-contain" />
             </div>
             <span className="font-mono text-[9px] uppercase text-gray-300 font-bold">
-              {phase === 'defense' ? 'Equipo B (Rally)' : '4 Ranuras (Equipo A)'}
+              {phase === 'defense' ? 'Rally Llena ➔ Sale Ya' : '4 de 6 Marchas (A-Team)'}
             </span>
             <div className="flex items-center gap-1 px-1.5 py-0.5 rounded bg-black/75 border border-white/10 font-mono text-[9px]">
               <img src="/edificios/UI_L_Hospital_01.webp" alt="Hospital" className="w-3.5 h-3.5 object-contain" />
@@ -492,11 +492,11 @@ const MortemShieldGroggyScene: React.FC = () => {
         >
           {phase === 'defense' ? (
             <>
-              <strong className="text-cyan-300">QUÉ HACER AHORA:</strong> No gastes ataques individuales (`0.5×`, `0` daño al escudo y `36.8%` hospital). Únete con tu <strong>Equipo B</strong> al Rally del líder designado para romper la barra rápido con solo <strong>2% de heridos</strong> y guardar tu Equipo A sin fatiga.
+              <strong className="text-cyan-300">QUÉ HACER AHORA:</strong> No gastes ataques individuales (0.5×, 0 daño al escudo y 36.8% hospital). Llena rápido la <strong>Rally (máx. 15 personas)</strong>: al completar su capacidad (~1.2M con 6–8 cuentas altas de ~140K tropas), <strong>sale al instante sin esperar los 5 min</strong> y solo genera <strong>2% de heridos</strong>.
             </>
           ) : (
             <>
-              <strong className="text-amber-300">¡VENTANA DE ORO (×4.5 DAÑO!):</strong> En cuanto cae el escudo, dispara tus <strong>4 ranuras exclusivas</strong> usando el preset de la tropa vulnerable (`70/15/15`). Un golpe aquí vale lo mismo que <strong>4.5 ataques</strong> en escudo.
+              <strong className="text-amber-300">¡ATURDIMIENTO ACTIVO (~1m 30s inicial, baja cada ciclo)!</strong> Dispara tus <strong>4 marchas permitidas</strong> (de tus 6 totales) con el preset vulnerable (70/15/15). Pegado a Mortem (~24–25s ida y vuelta) cada golpe vale <strong>4.5 ataques</strong> en escudo.
             </>
           )}
         </div>
@@ -767,7 +767,7 @@ const MortemVillainsComboScene: React.FC = () => {
           <div className="flex items-center gap-2">
             <Sparkles size={15} className="text-amber-400 shrink-0" />
             <span>
-              <strong>Clave de tiempo:</strong> El <strong>+30% de velocidad de Excella</strong> + teletransportarte pegado a Mortem te deja meter <strong>1 o 2 golpes extra de Equipo A</strong> en cada Groggy.
+              <strong>Clave real en combate:</strong> Activa <strong>Capacidad (+10%/+25%: ~140K ➔ 170K tropas)</strong> + <strong>Excella (+30% vel.)</strong> pegado a Mortem (<strong>~24–25s ida y vuelta</strong>) para exprimir los <strong>~90s</strong> de Groggy antes de que se acorten en cada ciclo.
             </span>
           </div>
           <span className="shrink-0 px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 font-mono text-[10px] font-bold text-emerald-200 flex items-center gap-1">
