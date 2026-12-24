@@ -492,7 +492,7 @@ const MortemShieldGroggyScene: React.FC = () => {
         >
           {phase === 'defense' ? (
             <>
-              <strong className="text-cyan-300">QUÉ HACER AHORA:</strong> No gastes ataques individuales (0.5×, 0 daño al escudo y 36.8% hospital). Llena rápido la <strong>Rally (máx. 15 personas)</strong>: al completar su capacidad (~1.2M con 6–8 cuentas altas de ~140K tropas), <strong>sale al instante sin esperar los 5 min</strong> y solo genera <strong>2% de heridos</strong>.
+              <strong className="text-cyan-300">QUÉ HACER AHORA:</strong> No gastes ataques individuales (0.5×, 0 daño al escudo y 36.8% hospital). Llena rápido la <strong>Rally (máx. 15 personas)</strong>: al completar su capacidad (~1.2M con 6–8 cuentas altas) <strong>y llegar todas las marchas a la base del líder</strong>, sale sin esperar los 5 min y solo genera <strong>2% de heridos</strong>. ¡Pégate al líder de rally!
             </>
           ) : (
             <>

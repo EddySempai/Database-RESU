@@ -1,10 +1,11 @@
 ﻿# 🎮 Contexto del Juego, Sistemas y Eventos (Resident Evil: Survival Unit)
 
-## 1. Tipos de Unidades y Clases de Héroes
+## 1. Tipos de Unidades, Clases de Héroes y Mecánica de Rallies
 En *Resident Evil: Survival Unit*, cada operativo comanda un tipo específico de tropa:
 - **Defensor (Infantería / Escudo):** Vanguardia encargada de absorber el daño frontal. Icono: `UI_Hero_Infantry.webp`.
 - **Atacante (Armamento Pesado):** Daño sostenido y de área desde la línea media/trasera. Icono: `UI_Hero_Heavy.webp`.
 - **Ranger (Rifle / Francotirador):** Letalidad explosiva a objetivo único y control desde la retaguardia. Icono: `UI_Hero_Rifle.webp`.
+- **Mecánica Oficial de Concentraciones (Rallies):** Cuando un líder arma una rally (ej. 5 min, máx. **15 participantes**), si se llena la capacidad total de tropas puede salir antes de que acabe el reloj, **PERO nunca parte hasta que lleguen físicamente a la base del líder TODAS las marchas que se unieron**. Por ello, los jugadores deben ubicarse cerca de los líderes de rally más poderosos para evitar retrasos.
 
 ---
 

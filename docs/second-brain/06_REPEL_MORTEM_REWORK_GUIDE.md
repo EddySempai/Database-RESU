@@ -49,7 +49,8 @@ La remodelación de **Repeler a Mortem** elimina el "golpear sin parar con todo 
 
 - **Grieta de Defensa (*Ataque Concentrado*):** En cada barra existen **3 a 4 puntos ocultos** distribuidos entre el `8%` y el `85%` de la barra (separados al menos `45` puntos entre sí). Cuando un rally cruza uno de esos puntos, activa un efecto visual especial y **duplica (`+100%`) la reducción de barra**.
 - **Truco de Alianza para romper en tiempo récord (Experiencia Real In-Game):**
-  - La rally tiene un temporizador de **5 minutos**, **PERO en cuanto se llena la capacidad total de tropas (ej. 1M–1.2M), sale automáticamente al instante** sin esperar los 5 minutos.
+  - La rally tiene un temporizador de **5 minutos**, **PERO en cuanto se llena la capacidad total de tropas (ej. 1M–1.2M) Y llegan físicamente a la base del líder todas las marchas que se unieron**, la rally sale de inmediato sin esperar los 5 minutos.
+  - Si un miembro lejos del líder se une a la rally, **todo el grupo queda retenido esperando a que esa marcha llegue a la casa del líder** antes de poder salir. Por eso la alianza debe posicionarse en colmena **pegada a los líderes de rally más poderosos** (y estos pegados a Mortem).
   - El tope de participantes por rally es de **15 personas**. Para llenar una rally de **~1,200,000 tropas**, bastan **6 a 8 jugadores de nivel alto** enviando **~140,000 tropas** cada uno (o menos si activan el buff de capacidad `+10%`/`+25%` que sube de `~140K` a `~170K`).
   - **Tiempo mínimo de viaje:** estando teletransportado pegado a Mortem, el mínimo real de ida y vuelta ronda los **24–25 segundos**.
 
