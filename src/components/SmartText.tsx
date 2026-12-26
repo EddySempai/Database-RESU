@@ -84,6 +84,11 @@ const KEYWORD_RULES: KeywordRule[] = [
     title: 'Ver Dossier: Repeler a Mortem'
   },
   {
+    terms: ['motor de combate', '100 turnos', 'triángulo de ventaja', 'top 4 joiners', 'fórmula de daño'],
+    href: '/guias/motor-de-combate-100-turnos',
+    title: 'Ver Dossier: Motor de Combate (100 Turnos)'
+  },
+  {
     terms: ['cumbre de ases', 'cumbres de ases', 'ace summit'],
     href: '/guias/cumbre-de-ases',
     title: 'Ver Dossier: Cumbre de Ases'

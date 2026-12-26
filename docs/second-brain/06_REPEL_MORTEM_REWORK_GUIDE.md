@@ -9,13 +9,17 @@
 La remodelación de **Repeler a Mortem** elimina el "golpear sin parar con todo desde el minuto 0" y lo convierte en un **bucle táctico de 2 fases** donde **el timing, la gestión de fatiga y la coordinación de rallies multiplican tu daño hasta ×4.5**:
 
 1. **Tope Real de Marchas (4 de 6) y Evento Exclusivo del Clan:** Es un evento cerrado de tu alianza (nadie externo puede interferir; solo evita activarlo al mismo tiempo que otro evento). Aunque tengas **6 marchas totales**, contra Mortem **solo puedes enviar un máximo de 4 marchas a la vez** (las otras 2 quedan libres para otras misiones).
-2. **Bucle de 2 Estados (`Defensa` ⇄ `Aturdimiento / Groggy`) y Duración Decreciente:**
+2. **Bucle de 2 Estados (`Defensa` ⇄ `Aturdimiento / Groggy`) y Duración Exacta (`EventWorldBossCommonSheet`):**
    - En **Estado de Defensa**, tu daño está **penalizado al 50% (`0.5×`)** en ataque individual y al **20% (`0.2×`)** en rally. **Los ataques individuales NO bajan la barra de defensa.**
-   - Cuando la barra de defensa llega a `0` (**Colapso de Defensa**), Mortem entra en **Estado de Aturdimiento (Groggy)** — empieza durando **~1 min 30s (90s)** y **ese tiempo se va reduciendo en cada derribo** —, tu daño se **TRIPLICA** (`1.5×` individual / `0.6×` rally) y revela un **Tipo de Tropa Vulnerable** (**Defensor**, **Atacante** o **Ranger**) con un bono adicional de **`×1.5` (`+50%`)**.
-3. **Cero Estamina + Sistema de Fatiga Exacto:** Atacar a Mortem **NO gasta estamina (0 energía)**. En su lugar, cada golpe/rally suma **~12 puntos de fatiga** a esos héroes; al llegar a **100**, quedan bloqueados en recuperación durante **~3 minutos**. **Regla clave:** la fatiga se suma al aplicarse el resultado del combate, *NO* durante la espera del rally.
-4. **Duración, Invocación y Zona Prohibida 8×8:**
-   - Al invocarlo, hay una animación de **2 minutos y medio (`2m 30s`)** antes de que salga, y luego el combate dura exactamente **30 minutos**.
-   - Mortem genera un **cuadro prohibido de ~8×8** a su alrededor donde nadie puede teletransportarse — por eso el viaje mínimo pegado al borde del cuadro es de **~24–25 segundos**. El R4/R5 debe invocarlo en un terreno despejado (sin torres, laboratorios, nodos de farmeo, minas de alianza ni zombis/B.O.W. alrededor) para que toda la alianza pueda rodearlo.
+   - Cuando la barra de defensa llega a `0` (**Colapso de Defensa**, máx. `10` roturas), Mortem entra en **Estado de Aturdimiento (Groggy)** — empieza durando **`2:00` (120s)** y baja **`-15s`** por cada derribo (`2:00 ➔ 1:45 ➔ 1:30 ➔ mínimo 1:15`) —, tu daño se **TRIPLICA** (`1.5×` individual / `0.6×` rally) y revela un **Tipo de Tropa Vulnerable** (**Defensor**, **Atacante** o **Ranger**) con un bono adicional de **`×1.5` (`+50%`)**.
+3. **Cero Estamina + Sistema de Fatiga Exacto (`EventWorldBossCommonSheet`):** Atacar a Mortem **NO gasta estamina (0 energía)**. Tope de fatiga **`100`** ➔ recuperación exacta de **`2:00` minutos**:
+   - **Ataque individual en Escudo:** **`+25` fatiga** (4 golpes bloquean al héroe).
+   - **Concentración (Rally):** **`+25` fatiga** (usar siempre Equipo B).
+   - **Ataque individual en Groggy:** **`+12` fatiga** (¡la mitad! Permite **8 golpes** antes de fatigarse).
+   - **Regla clave:** la fatiga se suma al aplicarse el resultado del combate, *NO* durante la espera del rally.
+4. **Duración, Invocación y Zona Prohibida (`5` casillas de margen / cuadro ~8×8):**
+   - Preparación de invocación **`3:00`**, seguido de exactamente **`30:00` minutos** de combate.
+   - Mortem exige un margen mínimo de **`5` casillas** alrededor (`WorldBossSummonTerritoryMinDistance = 5`), formando el cuadro prohibido donde nadie puede teletransportarse (viaje mínimo pegado al borde: **~24–25 segundos**). El R4/R5 debe invocarlo en un claro despejado (sin torres, laboratorios, nodos, minas de alianza ni zombis/B.O.W.).
 5. **Coste Real de Hospital y Curación en Lotes Gratis:**
    - **Ataque Individual:** **`36.8%`** de heridos graves (pegar en escudo mete 2–3h de curación / ~5,000 tropas).
    - **Ataque de Concentración (Rally):** **`2.0%`** de heridos graves (**18× menos hospital**).

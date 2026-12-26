@@ -60,9 +60,9 @@ export const GUIAS_DATA: GuideDossier[] = [
     isHero: true,
     takeaways: [
       'Preparación (2 Días): 32 jugadores haciendo solo las 3 misiones gratis (Infectados, B.O.W. y 40M Recursos) llegan a Buff Nv. 10 (×9.5 de daño) sin gastar 1 sola gema.',
-      'Invocación, Zona 8×8 y 30 Minutos: Es un evento exclusivo de tu alianza (evita activarlo junto con otro evento). Invócalo en un terreno despejado sin torres ni nodos cerca: Mortem genera un cuadro prohibido de ~8×8 alrededor (por eso el viaje mínimo pegado al borde es ~24–25s). Tarda 2m 30s en aparecer y dura 30 minutos exactos.',
-      '0 Estamina, 4 de 6 Marchas y Rally Instantánea: Atacar NO gasta estamina, pero suma ~12 pts de fatiga por golpe (al llegar a 100 el héroe descansa ~3 min). Puedes usar 4 de tus 6 marchas. En Escudo, llena la Rally (máx. 15 personas; 6–8 cuentas altas llenan ~1.2M) estando pegados al líder para que salga al instante al llegar todos.',
-      'Groggy + Curación en Lotes Gratis: El aturdimiento empieza en ~1m 30s y se acorta en cada derribo. Activa Capacidad (+10%/+25%: 140K ➔ 170K) + Excella (+30% vel.), y cura tus heridos en lotes de ~1h con ayudas de alianza (se curan casi al instante sin gastar aceleradores).'
+      'Invocación, Zona 8×8 y 30 Minutos: Evento exclusivo de tu alianza (evita activarlo junto con otro evento). Invócalo en un claro sin torres ni nodos cerca: deja 5 casillas mínimas alrededor (cuadro prohibido ~8×8 ➔ viaje mínimo ~24–25s). Preparación de 3:00 y pelea de 30:00 exactos.',
+      '0 Estamina y Fatiga Exacta (+25 vs +12): Atacar NO gasta estamina, pero en Escudo o Rally suma +25 de fatiga (4 golpes = bloqueo de 2 min), mientras que atacar solo en Groggy suma solo +12 (8 golpes antes de fatigarte, ¡la mitad!). Puedes usar 4 de tus 6 marchas.',
+      'Groggy Exacto (2:00 ➔ 1:15) + Curación Gratis: El aturdimiento dura 2:00 la 1.ª vez y baja -15s cada ciclo (2:00 ➔ 1:45 ➔ 1:30 ➔ 1:15 mín.). Activa Capacidad (+10%/+25%: 140K ➔ 170K) + Excella (+30% vel.), y cura en lotes de ~1h con ayudas de alianza.'
     ],
     sections: [
       {
@@ -78,23 +78,23 @@ export const GUIAS_DATA: GuideDossier[] = [
         points: [
           'Día 1 y Día 2 repiten las mismas misiones (se reinician al cambio de día): 60 Infectados, 42 B.O.W. y 40M de Recursos son 100% F2P y dan 2,520 pts/día (5,040 en 2 días).',
           'Cada punto reclamado te da además 1 Moneda de Alianza gratis, incluso después de que el buff llegue a los 160,000 pts (Nivel 10).',
-          'Dónde invocarlo: Mortem es exclusivo de tu clan (nadie externo interfiere, solo evita activarlo a la vez que otro evento). El R4/R5 debe invocarlo en un claro sin torres, laboratorios, nodos ni minas de alianza alrededor para que todos puedan rodear el cuadro prohibido de 8×8. Tarda 2m 30s en aparecer y la pelea dura exactamente 30 minutos.'
+          'Dónde invocarlo: Mortem es exclusivo de tu clan (nadie externo interfiere, solo evita activarlo a la vez que otro evento). El R4/R5 debe invocarlo en un claro sin torres, laboratorios, nodos ni minas de alianza alrededor para que todos rodeen el margen de 5 casillas (zona prohibida ~8×8). Preparación de 3 min y combate de 30 minutos exactos.'
         ]
       },
       {
-        title: '2. El Bucle Escudo ⇄ Groggy (Rally Instantánea, 0 Estamina y Fatiga)',
+        title: '2. El Bucle Escudo ⇄ Groggy (Fatiga +25 vs +12 y Tiempos Exactos)',
         narrative:
-          'Atacar a Mortem NO gasta estamina, pero cada combate suma ~12 puntos de fatiga a tus héroes (al llegar a 100 quedan bloqueados ~3 minutos). Por eso el mayor error es lanzar ataques individuales cuando tiene el escudo arriba: solo haces 0.5× de daño, NO bajas la barra de defensa (180 pts, +15% cada ciclo), acumulas 2–3 horas de hospital (36.8% heridos graves) y fatigas a tu Equipo A. En su lugar, la alianza rompe el escudo con Rally: aunque marca 5 minutos, en cuanto se llena la capacidad de tropas (ej. 1M–1.2M, tope 15 personas; 6 a 8 cuentas altas de ~140K tropas la llenan rápido) Y llegan a la base del líder todas las marchas unidas, la rally sale al instante con solo 2% de heridos. Al caer el escudo empieza el Aturdimiento (Groggy): dura ~1 min 30s al inicio y se va acortando en cada derribo — momento exacto para desatar tus 4 marchas por ×2.25.',
+          'Atacar a Mortem NO gasta estamina, pero la fatiga cambia por completo según la fase: pegar solo en Escudo o en Rally suma +25 puntos de fatiga (en 4 golpes bloqueas al héroe 2 minutos), mientras que atacar solo en Aturdimiento (Groggy) suma apenas +12 puntos (¡te da 8 golpes completos antes de llegar a 100!). Por eso en Escudo la alianza rompe la barra únicamente con Rally usando Equipo B (2% heridos): aunque marca 5 minutos, en cuanto se llena la capacidad (ej. 1M–1.2M, tope 15 personas; 6–8 cuentas altas de ~140K tropas la llenan rápido) Y llegan a la base del líder todas las marchas unidas, sale al instante. Al caer el escudo comienza Groggy: dura 2:00 el 1.er derribo y baja -15s en cada ciclo (2:00 ➔ 1:45 ➔ 1:30 ➔ mínimo 1:15, máx. 10 roturas).',
         sceneId: 'mortem-shield-groggy',
         callout: {
           label: 'Zona 8×8, 4 de 6 Marchas y Curación sin Aceleradores',
-          text: 'Solo puedes mandar 4 de tus 6 marchas contra Mortem. Pegado al borde del cuadro 8×8 el viaje mínimo es ~24–25s. No gastes aceleradores de curación: cura en lotes de ~1 hora pidiendo ayuda a la alianza (con ~10–15 ayudas sale casi instantáneo mientras sigues atacando).',
+          text: 'Solo puedes mandar 4 de tus 6 marchas contra Mortem. Pegado al borde de las 5 casillas de margen el viaje mínimo es ~24–25s. No gastes aceleradores de curación: cura en lotes de ~1 hora pidiendo ayuda a la alianza (con ~10–15 ayudas sale casi instantáneo mientras sigues atacando).',
           tone: 'tip'
         },
         points: [
           'Llenar la rally + estar cerca del líder = salida inmediata: aunque se complete el cupo (6–8 cuentas altas llenan ~1.2M; máx. 15 personas), el líder debe esperar a que todos los que se unieron lleguen a su base antes de salir. Agrupense junto a los líderes de rally en el borde del cuadro 8×8.',
           'Ritmo continuo de curación: manda marcha/rally ➔ cura un lote de ~1h con ayudas de alianza ➔ vuelve a mandar. Así evitas quedarte sin tropas ni quemar aceleradores durante los 30 minutos.',
-          'Gestión de fatiga (~12 pts/golpe ➔ 100 = 3 min de descanso): la fatiga solo se suma al terminar el combate, nunca esperando en rally. Entra con Equipo B en Escudo y guarda tu Equipo A fresco para Groggy.'
+          'Fatiga exacta (+25 Escudo/Rally vs +12 Groggy ➔ 2:00 min de descanso): la fatiga solo se suma al terminar el combate, nunca esperando en rally. Usa Equipo B en Rally y guarda tu Equipo A intacto para meter hasta 8 golpes seguidos en Groggy.'
         ]
       },
       {
@@ -133,6 +133,86 @@ export const GUIAS_DATA: GuideDossier[] = [
       'Activar Mortem al mismo tiempo que otro evento de alianza (divide marchas y hace perder coordinación y tiempo).',
       'Unirse a una rally desde muy lejos: aunque la rally se llene rápido, el líder no puede salir hasta que tu marcha llegue físicamente a su base, frenando a toda la alianza.',
       'Enviar 100% de la tropa vulnerable sin el 15% de Defensores al frente (penalización real de daño) o pelear lejos sin teletransportarte pegado (~24–25s ida y vuelta).'
+    ]
+  },
+  {
+    id: 12,
+    slug: 'motor-de-combate-100-turnos',
+    category: 'combat',
+    categoryLabel: 'Mecánicas de Combate',
+    badge: 'DATAMINE v1.13.1',
+    badgeColor: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40',
+    title: 'Motor de Combate: 100 Turnos, Fórmula N^0.6 y Rallies',
+    desc: 'Descubre visualmente cómo calcula el juego cada batalla por detrás: el triángulo +20%/-10%, por qué duplicar tropas solo suma ×1.52 de daño y la regla secreta de los Top 4 Joiners en Rallies.',
+    image: '/og-image.png',
+    readTime: '4 min',
+    difficulty: 'Experto',
+    difficultyLevel: 'Experto',
+    color: 'from-cyan-950/60 via-[#070d14] to-[#050505]',
+    borderColor: 'border-cyan-500/40 hover:border-cyan-400',
+    glowColor: 'group-hover:shadow-[0_0_35px_rgba(6,182,212,0.22)]',
+    iconBg: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40',
+    iconName: 'Crosshair',
+    gridSpan: 'col-span-12 lg:col-span-4 min-h-[320px]',
+    takeaways: [
+      'Triángulo Oficial (+20% / -10%): Defensor vence a Ranger (+20%), Ranger vence a Atacante (+20%) y Atacante vence a Defensor (+20%). Contra tu counter pierdes -10%.',
+      'Fórmula de Tropas (N^0.6): Duplicar el tamaño de tu marcha NO duplica tu daño (2^0.6 = 1.52×). Por eso las tropas de Tier alto (T10/T11) y tus porcentajes de ATQ/Penetración pesan más que rellenar con Tiers bajos.',
+      'Regla Secreta de Rallies (Top 4 Joiners): Al unirte a una Rally, el juego SOLO activa la 1.ª habilidad de campo (Slot 0) de los 4 miembros con mayor nivel de habilidad. Además, la rally espera a que todos lleguen físicamente a la base del líder.',
+      'Muertes Reales por Modo: Atacar en PvP tiene 35% de muertes definitivas (10% heridos), mientras que Defender en PvP, Lab. de Vacunas y Guerra de Hierbas tienen 0% de muertes (mientras tu hospital no se llene).'
+    ],
+    sections: [
+      {
+        title: '1. El Triángulo de Ventaja (+20% / -10%), Críticos y Evasión',
+        narrative:
+          'Cada batalla en el mapa mundial dura un máximo de 100 turnos. En cada intercambio, el motor aplica primero el triángulo de clases: tener ventaja otorga +20% de daño y luchar en desventaja penaliza -10%. Además, los golpes críticos tienen un tope oficial de ×2.0 de daño, la evasión tiene un tope de 20% (máximo 3 esquivas) y los contraataques infligen un 50% del daño base.',
+        sceneId: 'combat-triangle-sim',
+        callout: {
+          label: 'Por qué 1% de counter pesa tanto',
+          text: 'Un diferencial de +20% a favor frente a -10% en contra supone una brecha de 30 puntos porcentuales en cada uno de los 100 turnos de intercambio.',
+          tone: 'metric'
+        },
+        points: [
+          'Defensor (Infantería) protege tu frente y castiga a los Rangers (+20%), pero sufre contra Atacantes (-10%).',
+          'Ranger (Rifle) destroza a los Atacantes (+20%), pero cae rápido si los Defensores enemigos aguantan.',
+          'Atacante (Armamento Pesado) rompe a los Defensores enemigos (+20%), abriendo paso al resto de tu formación.'
+        ]
+      },
+      {
+        title: '2. La Fórmula N^0.6: Por Qué el Tier y los Stats Ganan al Volumen',
+        narrative:
+          'Muchos jugadores creen que mandar el doble de tropas hace exactamente el doble de daño, pero el motor real usa un exponente de 0.6 (N^0.6 × coeficiente 1.8) con peso simétrico 1:1:1:1 entre Ataque, Defensa, Salud y Penetración. Esto significa que duplicar tropas solo multiplica tu potencia por ×1.52. Mezclar tropas de Tier bajo de relleno apenas suma daño y además llena tu hospital antes.',
+        sceneId: 'combat-n06-curve',
+        callout: {
+          label: 'Equilibrio 1:1:1:1',
+          text: 'Como ATQ, DEF, HP y Penetración tienen corrección 1.0 exacta en la fórmula, subir un stat rezagado (ej. Penetración o Salud) da más rendimiento real que acumular solo Ataque.',
+          tone: 'tip'
+        },
+        points: [
+          'Usa el slider interactivo de arriba para comprobar cómo 2× tropas = ×1.52 de daño, mientras que subir Tier + Stats escala de forma directa.',
+          'En eventos como Mortem o SvS, prioriza siempre marchas limpias de tus Tiers más altos (T10/T11) antes que mezclar T8/T9.'
+        ]
+      },
+      {
+        title: '3. Regla Top-4 Joiners en Rallies y Heridos/Muertes por Modo',
+        narrative:
+          'Cuando 15 jugadores se unen a una Rally, el juego no suma las habilidades de los 15: solo toma la 1.ª habilidad de campo (Slot 0) de los 4 participantes con el nivel de habilidad más alto. Y recuerda la mecánica de salida: aunque la rally se llene rápido, el líder no puede salir hasta que lleguen físicamente a su base todas las marchas unidas. Por último, conoce las bajas reales de cada modo antes de atacar:',
+        sceneId: 'combat-rally-top4',
+        callout: {
+          label: 'Cuidado al atacar en PvP',
+          text: 'Atacar una base enemiga en PvP convierte el 35% de tus bajas en muertes definitivas (10% heridos). En cambio, defender (35% heridos), Lab. de Vacunas y Guerra de Hierbas tienen 0% muertes mientras tu hospital tenga espacio.',
+          tone: 'warn'
+        },
+        points: [
+          'Para unirte a una Rally, pon en el 1.er puesto de héroe (Slot 0) al operativo que mejor buff de campo aporte al nivel más alto posible.',
+          'En PvE y Defensa de Alianza solo sufres 0.2% de heridos graves y 0% muertes.'
+        ]
+      }
+    ],
+    mistakes: [
+      'Unirse a una Rally con un héroe de recolección o nivel 1 en el 1.er slot (puedes desplazar un buff bueno o aportar 0 al Top 4).',
+      'Rellenar una marcha de T10/T11 con tropas T7/T8 pensando que "más cantidad siempre es mejor" (la curva N^0.6 da poco daño extra y satura el hospital).',
+      'Atacar bases enemigas en PvP sin saber que el atacante sufre 35% de muertes definitivas frente al 0% del defensor.',
+      'Ignorar el triángulo +20% / -10% al espiar la composición rival antes de un choque.'
     ]
   },
   {
