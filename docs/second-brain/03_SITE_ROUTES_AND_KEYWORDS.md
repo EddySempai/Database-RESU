@@ -12,7 +12,7 @@
 - `/herramientas` — Calculadoras Tácticas (*Puntos de Eventos AS 7 Días & SvS 5 Días de Preparación completos + Simulador de Tropas T1–T11/OCR + Asistente de CP oficial de 17 edificios y 723 investigaciones* en `EventPointsCalculator.tsx`, *Mansión P1–P10*, *Luminio con límites reales `ResearchLevelSheet` P1–P5 y dependencias parciales*, *Tesoros Míticos calibrados*, *Joyas*, *Villanos* y *Red Queen*).
 - `/conversores` — Centro de Conversores Tácticos (*Intercambio de Tesoros*, *Aceleradores*, *Mochila Segura*, *Polvo/Piedras de Luminio*).
 - `/guias` — Centro de Guías y Dossiers Tácticos (Spotlight con *Repeler a Mortem*, *Cumbre de Ases* y *Ruinas y Villanos Maestros*).
-- `/guias/:slug` — Guías interactivas (`repeler-a-mortem`, `cumbre-de-ases`, `asalto-laboratorio-vacunas`, `defensa-de-la-alianza`, `en-busca-de-hierbas`, `protocolo-primeros-7-dias`, `optimizacion-equipamiento`, **`guia-maestra-llaveros`**, `mansion-nivel-1-a-30`, **`ruinas-y-villanos-maestros`**).
+- `/guias/:slug` — Guías interactivas (`repeler-a-mortem`, **`motor-de-combate-100-turnos`**, `cumbre-de-ases`, `asalto-laboratorio-vacunas`, `defensa-de-la-alianza`, `en-busca-de-hierbas`, `protocolo-primeros-7-dias`, `optimizacion-equipamiento`, **`guia-maestra-llaveros`**, `mansion-nivel-1-a-30`, **`ruinas-y-villanos-maestros`**).
 
 *Todas las rutas anteriores (62 URLs incluyendo los 9 artículos de noticias, 10 guías y 35 operativos con HUNK) están indexadas en `public/sitemap.xml`; `ComingSoon.tsx` y `/admin/*` (`X-Robots-Tag`) emiten `noindex, nofollow` para evitar Soft 404 en Google Search Console.*
 
@@ -29,6 +29,7 @@ Cualquier mención en el cuerpo de una noticia o guía a estos términos se resa
 - **Hoja de Ruta de Mansión / Mansión Nivel 1 a 30 / Requisitos de Mansión** ➔ `/guias/mansion-nivel-1-a-30`
 - **Comparador** ➔ `/comparador`
 - **Mortem / Repeler a Mortem** ➔ `/guias/repeler-a-mortem`
+- **Motor de Combate / 100 Turnos / Triángulo de Ventaja / Top 4 Joiners / Fórmula de Daño** ➔ `/guias/motor-de-combate-100-turnos`
 - **Cumbre de Ases / Ace Summit** ➔ `/guias/cumbre-de-ases`
 - **Guerra de Hierbas / Herb War** ➔ `/guias/guerra-de-hierbas`
 - **Nombres de Operativos (los 34 incluyendo Albert Wesker, Agente Leon S. Kennedy, Ada Wong RE4, etc.)** ➔ `/heroes/:id`

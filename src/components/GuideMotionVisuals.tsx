@@ -18,7 +18,10 @@ export type GuideSceneId =
   | 'mortem-prep-convoy'
   | 'mortem-shield-groggy'
   | 'mortem-troop-ratio'
-  | 'mortem-villains-combo';
+  | 'mortem-villains-combo'
+  | 'combat-triangle-sim'
+  | 'combat-n06-curve'
+  | 'combat-rally-top4';
 
 /** Reusable crisp SVG tactical armored convoy truck with spinning wheels & headlight beam */
 const TacticalTruck: React.FC<{
@@ -492,11 +495,11 @@ const MortemShieldGroggyScene: React.FC = () => {
         >
           {phase === 'defense' ? (
             <>
-              <strong className="text-cyan-300">QUÉ HACER AHORA (30 min · 0 Estamina):</strong> No ataques solo (0.5×, 0 al escudo, 2–3h de hospital). Llena la <strong>Rally (máx. 15 personas)</strong>: al completar su capacidad (~1.2M con 6–8 cuentas altas) <strong>y llegar todos a la base del líder</strong>, sale al instante (2% heridos). Mientras tanto, cura en <strong>lotes de ~1h con ayudas</strong>.
+              <strong className="text-cyan-300">QUÉ HACER AHORA (30 min · 0 Estamina):</strong> No ataques solo (0.5×, 0 al escudo, <strong>+25 fatiga</strong>). Llena la <strong>Rally (máx. 15 personas, +25 fatiga ➔ Equipo B)</strong>: al completar su capacidad (~1.2M) <strong>y llegar todos a la base del líder</strong>, sale al instante (2% heridos). Cura en <strong>lotes de ~1h con ayudas</strong>.
             </>
           ) : (
             <>
-              <strong className="text-amber-300">¡ATURDIMIENTO ACTIVO (~1m 30s inicial, baja cada ciclo)!</strong> Dispara tus <strong>4 de 6 marchas</strong> con el preset vulnerable (70/15/15). Pegado al borde de la zona 8×8 (~24–25s ida y vuelta), cada golpe vale <strong>4.5 ataques</strong> (fatiga ~12 pts/golpe ➔ 100 = 3 min descanso).
+              <strong className="text-amber-300">¡ATURDIMIENTO ACTIVO (2:00 ➔ -15s/ciclo ➔ mín 1:15)!</strong> Dispara tus <strong>4 de 6 marchas</strong> con el preset vulnerable (70/15/15). En Groggy solo sumas <strong>+12 fatiga</strong> (8 golpes antes de 2 min de descanso) y cada golpe vale <strong>×4.5</strong>.
             </>
           )}
         </div>
@@ -767,13 +770,323 @@ const MortemVillainsComboScene: React.FC = () => {
           <div className="flex items-center gap-2">
             <Sparkles size={15} className="text-amber-400 shrink-0" />
             <span>
-              <strong>Clave real en combate:</strong> Activa <strong>Capacidad (+10%/+25%: ~140K ➔ 170K tropas)</strong> + <strong>Excella (+30% vel.)</strong> pegado a Mortem (<strong>~24–25s ida y vuelta</strong>) para exprimir los <strong>~90s</strong> de Groggy antes de que se acorten en cada ciclo.
+              <strong>Clave real en combate:</strong> Activa <strong>Capacidad (+10%/+25%: ~140K ➔ 170K tropas)</strong> + <strong>Excella (+30% vel.)</strong> pegado al margen 8×8 (<strong>~24–25s ida y vuelta</strong>) para exprimir los <strong>2:00 ➔ 1:15</strong> de Groggy con solo <strong>+12 fatiga</strong> por golpe.
             </span>
           </div>
           <span className="shrink-0 px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 font-mono text-[10px] font-bold text-emerald-200 flex items-center gap-1">
             <Flame size={12} /> Combo 2h Activo
           </span>
         </div>
+      </div>
+    </div>
+  );
+};
+
+/* ============================================================================
+   SCENE 5: TRIÁNGULO DE VENTAJA (+20% / -10%) + CRÍTICO ×2.0 Y EVASIÓN 20%
+   ============================================================================ */
+const CombatTriangleScene: React.FC = () => {
+  const [selected, setSelected] = useState<'defender' | 'ranger' | 'attacker'>('defender');
+
+  const classes = {
+    defender: {
+      name: 'Defensor',
+      sub: 'Infantería / Escudo',
+      icon: '/icons/units/UI_Hero_Infantry.webp',
+      beats: 'Ranger',
+      losesTo: 'Atacante',
+      color: 'emerald',
+      ring: 'border-emerald-400 bg-emerald-950/45 shadow-[0_0_22px_rgba(16,185,129,0.3)]',
+    },
+    ranger: {
+      name: 'Ranger',
+      sub: 'Rifle / Francotirador',
+      icon: '/icons/units/UI_Hero_Rifle.webp',
+      beats: 'Atacante',
+      losesTo: 'Defensor',
+      color: 'red',
+      ring: 'border-red-400 bg-red-950/45 shadow-[0_0_22px_rgba(239,68,68,0.3)]',
+    },
+    attacker: {
+      name: 'Atacante',
+      sub: 'Armamento Pesado',
+      icon: '/icons/units/UI_Hero_Heavy.webp',
+      beats: 'Defensor',
+      losesTo: 'Ranger',
+      color: 'blue',
+      ring: 'border-blue-400 bg-blue-950/45 shadow-[0_0_22px_rgba(59,130,246,0.3)]',
+    },
+  };
+
+  const cur = classes[selected];
+
+  return (
+    <div className="rounded-2xl overflow-hidden border border-cyan-500/30 bg-gradient-to-br from-[#07111a] via-[#09090d] to-[#050507] shadow-xl">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-black/65 border-b border-white/[0.08]">
+        <span className="font-mono text-[10px] uppercase tracking-widest text-cyan-300 font-bold flex items-center gap-1.5">
+          <Crosshair size={12} /> Triángulo Oficial (100 Turnos · Toca una clase)
+        </span>
+        <span className="font-mono text-[10px] text-amber-300 font-bold">
+          Crítico Máx: ×2.0 · Evasión Máx: 20% · Contraataque: 50%
+        </span>
+      </div>
+
+      <div className="p-4 sm:p-5 space-y-4">
+        <div className="grid grid-cols-3 gap-2.5">
+          {(['defender', 'ranger', 'attacker'] as const).map((key) => {
+            const item = classes[key];
+            const isSel = selected === key;
+            const isStrongAgainst = cur.beats === item.name;
+            const isWeakAgainst = cur.losesTo === item.name;
+            return (
+              <motion.button
+                key={key}
+                type="button"
+                whileTap={{ scale: 0.97 }}
+                onClick={() => setSelected(key)}
+                className={`relative rounded-xl border p-3 text-center cursor-pointer transition-all ${
+                  isSel
+                    ? item.ring
+                    : isStrongAgainst
+                    ? 'border-emerald-500/45 bg-emerald-950/20'
+                    : isWeakAgainst
+                    ? 'border-red-500/45 bg-red-950/20'
+                    : 'border-white/10 bg-black/50 hover:border-white/25'
+                }`}
+              >
+                <img src={item.icon} alt={item.name} className="w-11 h-11 object-contain mx-auto mb-1.5" />
+                <div className="font-bebas text-lg text-white leading-none">{item.name}</div>
+                <div className="font-mono text-[9px] text-gray-400 mt-0.5 truncate">{item.sub}</div>
+                {!isSel && isStrongAgainst && (
+                  <span className="mt-1.5 inline-block px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/50 font-mono text-[9px] font-bold text-emerald-300">
+                    {cur.name} +20% ✓
+                  </span>
+                )}
+                {!isSel && isWeakAgainst && (
+                  <span className="mt-1.5 inline-block px-1.5 py-0.5 rounded bg-red-500/20 border border-red-400/50 font-mono text-[9px] font-bold text-red-300">
+                    {cur.name} -10% ✕
+                  </span>
+                )}
+                {isSel && (
+                  <span className="mt-1.5 inline-block px-1.5 py-0.5 rounded bg-white/15 font-mono text-[9px] font-bold text-white">
+                    SELECCIONADA
+                  </span>
+                )}
+              </motion.button>
+            );
+          })}
+        </div>
+
+        <div className="rounded-xl bg-black/65 border border-white/10 p-3 flex flex-wrap items-center justify-between gap-2 text-xs font-inter text-gray-200">
+          <span>
+            <strong className="text-white">{cur.name}</strong> inflige{' '}
+            <strong className="text-emerald-300">+20% de daño</strong> contra{' '}
+            <strong className="text-emerald-200">{cur.beats}</strong> y sufre{' '}
+            <strong className="text-red-300">-10% de penalización</strong> frente a{' '}
+            <strong className="text-red-200">{cur.losesTo}</strong> en cada uno de los 100 turnos.
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/* ============================================================================
+   SCENE 6: SIMULADOR INTERACTIVO DE LA FÓRMULA N^0.6 (VOLUMEN VS STATS)
+   ============================================================================ */
+const CombatN06CurveScene: React.FC = () => {
+  const [troopsK, setTroopsK] = useState(140);
+  const baseTroops = 100;
+  const linearMult = troopsK / baseTroops;
+  const realMult = Math.pow(troopsK / baseTroops, 0.6);
+  const gapPct = Math.round(((linearMult - realMult) / linearMult) * 100);
+
+  return (
+    <div className="rounded-2xl overflow-hidden border border-amber-500/30 bg-gradient-to-br from-[#140e06] via-[#09090d] to-[#050507] shadow-xl">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-black/65 border-b border-white/[0.08]">
+        <span className="font-mono text-[10px] uppercase tracking-widest text-amber-300 font-bold flex items-center gap-1.5">
+          <Zap size={12} /> Simulador Real · Exponente N^0.6 (Coef. 1.8)
+        </span>
+        <span className="font-mono text-[10px] text-cyan-300 font-bold">
+          ATQ : DEF : HP : PEN = 1 : 1 : 1 : 1
+        </span>
+      </div>
+
+      <div className="p-4 sm:p-5 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <label className="font-mono text-xs text-gray-300">
+            Tamaño de tu marcha:{' '}
+            <strong className="text-amber-300 text-sm">{troopsK.toLocaleString()}K tropas</strong>{' '}
+            <span className="text-gray-500">(vs base 100K)</span>
+          </label>
+          <div className="flex gap-1.5">
+            {[100, 140, 170, 200, 300].map((val) => (
+              <button
+                key={val}
+                type="button"
+                onClick={() => setTroopsK(val)}
+                className={`px-2 py-0.5 rounded font-mono text-[10px] border cursor-pointer transition-colors ${
+                  troopsK === val
+                    ? 'bg-amber-500 text-black border-amber-400 font-bold'
+                    : 'bg-black/60 text-gray-300 border-white/10 hover:border-amber-400/50'
+                }`}
+              >
+                {val}K
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <input
+          type="range"
+          min={50}
+          max={300}
+          step={10}
+          value={troopsK}
+          onChange={(e) => setTroopsK(Number(e.target.value))}
+          className="w-full accent-amber-400 cursor-pointer"
+        />
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="rounded-xl bg-black/60 border border-white/10 p-3">
+            <div className="flex justify-between font-mono text-[10px] mb-1">
+              <span className="text-gray-400">Lo que muchos creen (Lineal ×1.0)</span>
+              <span className="text-gray-300 font-bold">×{linearMult.toFixed(2)}</span>
+            </div>
+            <div className="h-2.5 rounded-full bg-white/[0.06] overflow-hidden">
+              <motion.div
+                className="h-full bg-gray-500"
+                animate={{ width: `${Math.min(100, (linearMult / 3) * 100)}%` }}
+                transition={{ duration: 0.25 }}
+              />
+            </div>
+          </div>
+
+          <div className="rounded-xl bg-amber-950/25 border border-amber-500/35 p-3">
+            <div className="flex justify-between font-mono text-[10px] mb-1">
+              <span className="text-amber-300 font-bold">Fórmula real del juego (N^0.6)</span>
+              <span className="text-amber-200 font-bold">×{realMult.toFixed(2)}</span>
+            </div>
+            <div className="h-2.5 rounded-full bg-white/[0.06] overflow-hidden">
+              <motion.div
+                className="h-full bg-gradient-to-r from-amber-500 to-yellow-300"
+                animate={{ width: `${Math.min(100, (realMult / 3) * 100)}%` }}
+                transition={{ duration: 0.25 }}
+              />
+            </div>
+          </div>
+        </div>
+
+        <p className="text-xs text-gray-300 font-inter leading-relaxed">
+          Con <strong className="text-white">{troopsK}K tropas</strong> ({linearMult.toFixed(2)}× volumen), tu daño real por volumen es{' '}
+          <strong className="text-amber-300">×{realMult.toFixed(2)}</strong>
+          {gapPct > 0 ? ` (${gapPct}% menos que una escala lineal)` : ''}. Por eso subir{' '}
+          <strong className="text-cyan-300">Tier (T10/T11) y porcentajes (ATQ/Penetración/Salud)</strong> multiplica mucho más que rellenar con tropas de Tier bajo.
+        </p>
+      </div>
+    </div>
+  );
+};
+
+/* ============================================================================
+   SCENE 7: REGLA TOP-4 JOINERS (SLOT 0) Y RATIOS REALES DE BAJAS POR MODO
+   ============================================================================ */
+const CombatRallyTop4Scene: React.FC = () => {
+  const [view, setView] = useState<'rally' | 'modes'>('rally');
+
+  const joiners = [
+    { name: 'Joiner #1', hero: 'HUNK', lvl: 5, active: true },
+    { name: 'Joiner #2', hero: 'Ada RE4', lvl: 5, active: true },
+    { name: 'Joiner #3', hero: 'Wesker', lvl: 5, active: true },
+    { name: 'Joiner #4', hero: 'Ag. Leon', lvl: 4, active: true },
+    { name: 'Joiners #5–15', hero: 'Otros 11', lvl: 3, active: false },
+  ];
+
+  const modes = [
+    { mode: 'PvP · Atacante', wounded: '10%', dead: '35%', tone: 'border-red-500/40 bg-red-950/30', deadColor: 'text-red-400' },
+    { mode: 'PvP · Defensor', wounded: '35%', dead: '0%*', tone: 'border-emerald-500/35 bg-emerald-950/20', deadColor: 'text-emerald-300' },
+    { mode: 'Lab. Vacunas', wounded: '30–45%', dead: '0%', tone: 'border-cyan-500/35 bg-cyan-950/20', deadColor: 'text-emerald-300' },
+    { mode: 'Guerra Hierbas', wounded: '35%', dead: '0%', tone: 'border-emerald-500/35 bg-emerald-950/20', deadColor: 'text-emerald-300' },
+    { mode: 'PvE / Def. Alianza', wounded: '0.2%', dead: '0%', tone: 'border-blue-500/35 bg-blue-950/20', deadColor: 'text-emerald-300' },
+  ];
+
+  return (
+    <div className="rounded-2xl overflow-hidden border border-purple-500/30 bg-gradient-to-br from-[#110817] via-[#09090d] to-[#050507] shadow-xl">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-black/65 border-b border-white/[0.08]">
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setView('rally')}
+            className={`px-2.5 py-1 rounded-lg font-mono text-[10px] uppercase font-bold cursor-pointer transition-all ${
+              view === 'rally'
+                ? 'bg-purple-600 text-white'
+                : 'bg-white/[0.05] text-gray-400 hover:text-white'
+            }`}
+          >
+            1. Regla Top-4 Joiners (Slot 0)
+          </button>
+          <button
+            type="button"
+            onClick={() => setView('modes')}
+            className={`px-2.5 py-1 rounded-lg font-mono text-[10px] uppercase font-bold cursor-pointer transition-all ${
+              view === 'modes'
+                ? 'bg-red-600 text-white'
+                : 'bg-white/[0.05] text-gray-400 hover:text-white'
+            }`}
+          >
+            2. Heridos vs Muertes por Modo
+          </button>
+        </div>
+      </div>
+
+      <div className="p-4 sm:p-5">
+        {view === 'rally' ? (
+          <div className="space-y-3">
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+              {joiners.map((j) => (
+                <div
+                  key={j.name}
+                  className={`rounded-xl border p-2.5 text-center ${
+                    j.active
+                      ? 'border-emerald-400/55 bg-emerald-950/25'
+                      : 'border-white/10 bg-black/50 opacity-50'
+                  }`}
+                >
+                  <div className="font-mono text-[9px] uppercase text-gray-400">{j.name}</div>
+                  <div className="font-bebas text-lg text-white leading-tight mt-0.5">{j.hero}</div>
+                  <div
+                    className={`font-mono text-[10px] font-bold mt-1 ${
+                      j.active ? 'text-emerald-300' : 'text-gray-500'
+                    }`}
+                  >
+                    {j.active ? `Slot 0 · Nv.${j.lvl} ✓` : 'No aplica ✕'}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p className="text-xs text-gray-300 font-inter leading-relaxed">
+              En una Rally de hasta <strong className="text-white">15 personas</strong>, el motor solo activa la{' '}
+              <strong className="text-emerald-300">1.ª habilidad de campo (Slot 0)</strong> de los{' '}
+              <strong className="text-emerald-300">4 miembros con mayor nivel de habilidad</strong>. Además, la rally espera a que{' '}
+              <strong className="text-amber-300">todas las marchas lleguen a la base del líder</strong> antes de partir.
+            </p>
+          </div>
+        ) : (
+          <div className="space-y-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-5 gap-2">
+              {modes.map((m) => (
+                <div key={m.mode} className={`rounded-xl border p-2.5 ${m.tone}`}>
+                  <div className="font-mono text-[10px] font-bold text-white mb-1">{m.mode}</div>
+                  <div className="font-mono text-[10px] text-amber-300">Heridos: {m.wounded}</div>
+                  <div className={`font-mono text-xs font-bold ${m.deadColor}`}>Muertes: {m.dead}</div>
+                </div>
+              ))}
+            </div>
+            <p className="text-[11px] text-gray-400 font-mono">
+              * En PvP Defensa las muertes son 0% siempre que tu hospital tenga capacidad libre.
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -792,6 +1105,12 @@ export const GuideMotionVisual: React.FC<{ sceneId: GuideSceneId }> = ({ sceneId
       return <MortemTroopRatioScene />;
     case 'mortem-villains-combo':
       return <MortemVillainsComboScene />;
+    case 'combat-triangle-sim':
+      return <CombatTriangleScene />;
+    case 'combat-n06-curve':
+      return <CombatN06CurveScene />;
+    case 'combat-rally-top4':
+      return <CombatRallyTop4Scene />;
     default:
       return null;
   }
