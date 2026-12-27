@@ -989,18 +989,60 @@ const CombatN06CurveScene: React.FC = () => {
 };
 
 /* ============================================================================
-   SCENE 7: REGLA TOP-4 JOINERS (SLOT 0) Y RATIOS REALES DE BAJAS POR MODO
+   SCENE 7: REGLA TOP-4 JOINERS (SLOT 0) CON ICONOS REALES + BAJAS POR MODO
    ============================================================================ */
 const CombatRallyTop4Scene: React.FC = () => {
   const [view, setView] = useState<'rally' | 'modes'>('rally');
+  const [activeJoinerIdx, setActiveJoinerIdx] = useState<number>(0);
 
   const joiners = [
-    { name: 'Joiner #1', hero: 'HUNK', lvl: 5, active: true },
-    { name: 'Joiner #2', hero: 'Ada RE4', lvl: 5, active: true },
-    { name: 'Joiner #3', hero: 'Wesker', lvl: 5, active: true },
-    { name: 'Joiner #4', hero: 'Ag. Leon', lvl: 4, active: true },
-    { name: 'Joiners #5–15', hero: 'Otros 11', lvl: 3, active: false },
+    {
+      name: 'Joiner #1',
+      hero: 'HUNK',
+      portrait: '/operativos/character-HUNK-visual.webp',
+      skillIcon: '/icons/skill/Icon_Skill_213022.webp',
+      skillName: 'La Parca',
+      shortEffect: '+25% daño recibido',
+      fullEffect: 'Aumenta hasta un +25% el daño que reciben los enemigos contra toda la rally.',
+      lvl: 5,
+      active: true,
+    },
+    {
+      name: 'Joiner #2',
+      hero: 'Ada (RE4)',
+      portrait: '/operativos/character-AdaRE4-visual.webp',
+      skillIcon: '/icons/skill/Icon_Skill_213021.webp',
+      skillName: 'Carga extra',
+      shortEffect: '+30% daño (20% prob)',
+      fullEffect: 'Otorga hasta 20% de probabilidad de aumentar un +30% el daño infligido.',
+      lvl: 5,
+      active: true,
+    },
+    {
+      name: 'Joiner #3',
+      hero: 'BSAA Chris',
+      portrait: '/operativos/character-BsaaChrisRedfield-visual.webp',
+      skillIcon: '/icons/skill/Icon_Skill_213017.webp',
+      skillName: 'Potencia de Fuego',
+      shortEffect: '+Penetración escuadrón',
+      fullEffect: 'Aumenta la Penetración de todo el escuadrón aliado durante el combate.',
+      lvl: 5,
+      active: true,
+    },
+    {
+      name: 'Joiner #4',
+      hero: 'Wesker',
+      portrait: '/operativos/character-AlbertWesker-visual.webp',
+      skillIcon: '/icons/skill/Icon_Skill_213019.webp',
+      skillName: 'Control absoluto',
+      shortEffect: 'Buff combate (25% prob)',
+      fullEffect: '25% de probabilidad en combate de potenciar el rendimiento de toda la rally.',
+      lvl: 5,
+      active: true,
+    },
   ];
+
+  const selectedJoiner = joiners[activeJoinerIdx] || joiners[0];
 
   const modes = [
     { mode: 'PvP · Atacante', wounded: '10%', dead: '35%', tone: 'border-red-500/40 bg-red-950/30', deadColor: 'text-red-400' },
@@ -1023,7 +1065,7 @@ const CombatRallyTop4Scene: React.FC = () => {
                 : 'bg-white/[0.05] text-gray-400 hover:text-white'
             }`}
           >
-            1. Regla Top-4 Joiners (Slot 0)
+            1. Top-4 Joiners (1.ª Habilidad)
           </button>
           <button
             type="button"
@@ -1037,48 +1079,104 @@ const CombatRallyTop4Scene: React.FC = () => {
             2. Heridos vs Muertes por Modo
           </button>
         </div>
+        <span className="font-mono text-[10px] text-purple-300/90">
+          {view === 'rally' ? 'Toca un héroe para ver su 1.ª habilidad' : 'Hospital y bajas oficiales'}
+        </span>
       </div>
 
       <div className="p-4 sm:p-5">
         {view === 'rally' ? (
-          <div className="space-y-3">
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
-              {joiners.map((j) => (
-                <div
-                  key={j.name}
-                  className={`rounded-xl border p-2.5 text-center ${
-                    j.active
-                      ? 'border-emerald-400/55 bg-emerald-950/25'
-                      : 'border-white/10 bg-black/50 opacity-50'
-                  }`}
-                >
-                  <div className="font-mono text-[9px] uppercase text-gray-400">{j.name}</div>
-                  <div className="font-bebas text-lg text-white leading-tight mt-0.5">{j.hero}</div>
-                  <div
-                    className={`font-mono text-[10px] font-bold mt-1 ${
-                      j.active ? 'text-emerald-300' : 'text-gray-500'
+          <div className="space-y-3.5">
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+              {joiners.map((j, idx) => {
+                const isSel = activeJoinerIdx === idx;
+                return (
+                  <button
+                    key={j.name}
+                    type="button"
+                    onClick={() => setActiveJoinerIdx(idx)}
+                    className={`group relative overflow-hidden rounded-xl border p-2.5 text-center cursor-pointer transition-all ${
+                      isSel
+                        ? 'border-emerald-400 bg-emerald-950/40 shadow-[0_0_20px_rgba(16,185,129,0.28)]'
+                        : 'border-emerald-500/35 bg-emerald-950/15 hover:border-emerald-400/70'
                     }`}
                   >
-                    {j.active ? `Slot 0 · Nv.${j.lvl} ✓` : 'No aplica ✕'}
-                  </div>
+                    {/* Hero portrait + Slot 0 Skill Icon */}
+                    <div className="relative mx-auto w-14 h-14 mb-1.5">
+                      <img
+                        src={j.portrait}
+                        alt={j.hero}
+                        className="w-14 h-14 rounded-xl object-cover object-top border border-white/15 bg-black/60"
+                      />
+                      <img
+                        src={j.skillIcon}
+                        alt={j.skillName}
+                        className="w-7 h-7 rounded-full object-contain bg-black border-2 border-emerald-400 shadow-[0_0_10px_rgba(16,185,129,0.65)] absolute -bottom-1.5 -right-1.5"
+                      />
+                    </div>
+                    <div className="font-mono text-[9px] uppercase text-emerald-300/90 font-bold">{j.name}</div>
+                    <div className="font-bebas text-lg text-white leading-tight">{j.hero}</div>
+                    <div className="font-mono text-[9px] text-amber-300 truncate mt-0.5">{j.skillName}</div>
+                    <div className="font-mono text-[9px] font-bold text-emerald-300 mt-0.5">
+                      1.ª Hab. Nv.{j.lvl} ✓
+                    </div>
+                  </button>
+                );
+              })}
+
+              {/* Joiners #5-15 excluded */}
+              <div className="col-span-2 sm:col-span-1 rounded-xl border border-white/10 bg-black/50 p-2.5 text-center flex flex-col items-center justify-center opacity-55">
+                <div className="w-11 h-11 rounded-full bg-white/[0.04] border border-dashed border-gray-600 flex items-center justify-center font-mono text-xs text-gray-400 mb-1.5">
+                  +11
                 </div>
-              ))}
+                <div className="font-mono text-[9px] uppercase text-gray-400">Joiners #5–15</div>
+                <div className="font-bebas text-base text-gray-300 leading-tight mt-0.5">Otros 11</div>
+                <div className="font-mono text-[9px] font-bold text-gray-500 mt-1">
+                  Habilidad NO suma ✕
+                </div>
+              </div>
             </div>
+
+            {/* Selected Joiner Detail Bar */}
+            <div className="rounded-xl bg-black/65 border border-emerald-500/30 p-3 flex items-center gap-3">
+              <img
+                src={selectedJoiner.skillIcon}
+                alt={selectedJoiner.skillName}
+                className="w-11 h-11 rounded-full object-contain bg-black border border-emerald-400/60 shrink-0 shadow-[0_0_12px_rgba(16,185,129,0.45)]"
+              />
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-bebas text-lg text-white leading-none">
+                    {selectedJoiner.hero} — {selectedJoiner.skillName}
+                  </span>
+                  <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/40 font-mono text-[9px] font-bold text-emerald-300">
+                    1.ª Habilidad de Campo (Slot 0)
+                  </span>
+                </div>
+                <p className="text-xs text-gray-300 font-inter mt-1 leading-snug">
+                  {selectedJoiner.fullEffect}
+                </p>
+              </div>
+            </div>
+
             <p className="text-xs text-gray-300 font-inter leading-relaxed">
               En una Rally de hasta <strong className="text-white">15 personas</strong>, el motor solo activa la{' '}
-              <strong className="text-emerald-300">1.ª habilidad de campo (Slot 0)</strong> de los{' '}
-              <strong className="text-emerald-300">4 miembros con mayor nivel de habilidad</strong>. Además, la rally espera a que{' '}
-              <strong className="text-amber-300">todas las marchas lleguen a la base del líder</strong> antes de partir.
+              <strong className="text-emerald-300">1.ª habilidad de campo</strong> de los{' '}
+              <strong className="text-emerald-300">4 miembros con mayor nivel de habilidad</strong>. Y recuerda: aunque se llene rápido, la rally espera a que{' '}
+              <strong className="text-amber-300">todas las marchas lleguen a la base del líder</strong> antes de salir.
             </p>
           </div>
         ) : (
-          <div className="space-y-2.5">
+          <div className="space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-5 gap-2">
               {modes.map((m) => (
                 <div key={m.mode} className={`rounded-xl border p-2.5 ${m.tone}`}>
                   <div className="font-mono text-[10px] font-bold text-white mb-1">{m.mode}</div>
-                  <div className="font-mono text-[10px] text-amber-300">Heridos: {m.wounded}</div>
-                  <div className={`font-mono text-xs font-bold ${m.deadColor}`}>Muertes: {m.dead}</div>
+                  <div className="font-mono text-[10px] text-amber-300 flex items-center gap-1">
+                    <img src="/edificios/UI_L_Hospital_01.webp" alt="" className="w-3.5 h-3.5 object-contain" />
+                    <span>Heridos: {m.wounded}</span>
+                  </div>
+                  <div className={`font-mono text-xs font-bold mt-0.5 ${m.deadColor}`}>Muertes: {m.dead}</div>
                 </div>
               ))}
             </div>
