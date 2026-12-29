@@ -82,7 +82,22 @@ export const GUIAS_DATA: GuideDossier[] = [
         ]
       },
       {
-        title: '2. El Bucle Escudo ⇄ Groggy (Fatiga +25 vs +12 y Tiempos Exactos)',
+        title: '2. Mapa de Invocación: Zona Roja (~14×14) y Anillo de Rally',
+        narrative:
+          'Antes de que empiece la cuenta regresiva de 3 minutos, el R4/R5 debe invocar el cuadro verde 4×4 de Mortem en un terreno despejado (sin torres, fábricas ni nodos alrededor). Al aparecer, Mortem bloquea un rombo rojo prohibido de ~14×14 casillas (5 casillas de margen). El lugar perfecto para trasladar tu base es justo tocando el borde exterior de la línea roja — y pegado a los líderes de rally más poderosos — para lograr el viaje mínimo de ~24–25 segundos y que las rallies salgan sin esperar a nadie.',
+        sceneId: 'mortem-spawn-zone',
+        callout: {
+          label: 'Efecto "Esperar al amigo" en Rally',
+          text: 'Aunque la rally llene su capacidad en segundos, el líder NO puede salir hasta que la última marcha unida llegue físicamente a su base. Agruparse pegados al líder ahorra minutos enteros en los 30 min de pelea.',
+          tone: 'warn'
+        },
+        points: [
+          'Toca los 3 pasos del mapa interactivo de arriba para ver el cuadro 4×4 de invocación, la zona roja prohibida y cómo formar el anillo alrededor del líder.',
+          'Recuerda que Mortem es exclusivo de tu clan: solo evita activarlo a la vez que otro evento de alianza.'
+        ]
+      },
+      {
+        title: '3. El Bucle Escudo ⇄ Groggy (Fatiga +25 vs +12 y Tiempos Exactos)',
         narrative:
           'Atacar a Mortem NO gasta estamina, pero la fatiga cambia por completo según la fase: pegar solo en Escudo o en Rally suma +25 puntos de fatiga (en 4 golpes bloqueas al héroe 2 minutos), mientras que atacar solo en Aturdimiento (Groggy) suma apenas +12 puntos (¡te da 8 golpes completos antes de llegar a 100!). Por eso en Escudo la alianza rompe la barra únicamente con Rally usando Equipo B (2% heridos): aunque marca 5 minutos, en cuanto se llena la capacidad (ej. 1M–1.2M, tope 15 personas; 6–8 cuentas altas de ~140K tropas la llenan rápido) Y llegan a la base del líder todas las marchas unidas, sale al instante. Al caer el escudo comienza Groggy: dura 2:00 el 1.er derribo y baja -15s en cada ciclo (2:00 ➔ 1:45 ➔ 1:30 ➔ mínimo 1:15, máx. 10 roturas).',
         sceneId: 'mortem-shield-groggy',
@@ -98,7 +113,7 @@ export const GUIAS_DATA: GuideDossier[] = [
         ]
       },
       {
-        title: '3. Presets de Tropa: La Regla 70/15/15 (Evita el 100% Puro)',
+        title: '4. Presets de Tropa: La Regla 70/15/15 (Evita el 100% Puro)',
         narrative:
           'Al entrar en Aturdimiento, Mortem muestra un icono con su punto débil (Atacante, Ranger o Defensor) que otorga +50% extra de daño (×1.5). Mucha gente comete el error de enviar 100% de esa sola tropa, pero el propio juego penaliza las marchas puras porque pierdes línea frontal y sinergias. Guarda 3 presets antes de empezar y toca el correcto en cuanto veas el icono:',
         sceneId: 'mortem-troop-ratio',
@@ -113,7 +128,7 @@ export const GUIAS_DATA: GuideDossier[] = [
         ]
       },
       {
-        title: '4. Ritual de los 5 Minutos Antes (Villanos + Capacidad + Estuche Umbrella)',
+        title: '5. Ritual de los 5 Minutos Antes (Villanos + Capacidad + Estuche Umbrella)',
         narrative:
           'Cinco minutos antes de que termine la cuenta regresiva de invocación, enciende tus buffs de golpe. Además de los 4 Villanos y el Estuche de Umbrella, activar el buff de Capacidad de Despliegue (+10% o +25%, con ítem o gemas) te sube una marcha típica de ~140,000 a ~170,000 tropas: haces mucho más daño por golpe y llenas las rallies aún más rápido. Súmale Mando de la Reina de Excella (+30% velocidad) estando pegado a Mortem (~24–25s ida y vuelta) para exprimir cada segundo antes de que se acorte la ventana de Groggy.',
         sceneId: 'mortem-villains-combo',

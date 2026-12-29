@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, Suspense } from 'react';
 import { motion } from 'framer-motion';
 import {
   Play,
@@ -11,11 +11,15 @@ import {
   Clock,
   Sparkles,
   Crosshair,
+  MapPin,
 } from 'lucide-react';
 import { useMotion } from '../contexts/MotionContext';
 
+const Spine2DViewer = React.lazy(() => import('./Spine2DViewer'));
+
 export type GuideSceneId =
   | 'mortem-prep-convoy'
+  | 'mortem-spawn-zone'
   | 'mortem-shield-groggy'
   | 'mortem-troop-ratio'
   | 'mortem-villains-combo'
@@ -457,26 +461,43 @@ const MortemShieldGroggyScene: React.FC = () => {
               </div>
             </div>
 
-            <div className="relative">
-              <motion.img
-                src="/guias/Mortem_Form2.webp"
-                alt="Mortem"
-                animate={
-                  animationsEnabled
-                    ? phase === 'groggy'
-                      ? { x: [-3, 3, -2, 2, 0], filter: 'brightness(1.25) drop-shadow(0 0 18px rgba(245,158,11,0.75))' }
-                      : { y: [0, -4, 0], filter: 'drop-shadow(0 0 14px rgba(59,130,246,0.55))' }
-                    : {}
-                }
-                transition={{ duration: phase === 'groggy' ? 0.5 : 2.2, repeat: Infinity }}
-                className="w-28 h-28 sm:w-36 sm:h-36 object-contain select-none"
-              />
+            <div className="relative w-32 h-32 sm:w-40 sm:h-40 flex items-center justify-center">
+              <div
+                className="w-full h-full flex items-center justify-center transition-all duration-300"
+                style={{
+                  filter:
+                    phase === 'groggy'
+                      ? 'brightness(1.2) drop-shadow(0 0 18px rgba(245,158,11,0.75))'
+                      : 'drop-shadow(0 0 14px rgba(59,130,246,0.55))',
+                }}
+              >
+                <Suspense
+                  fallback={
+                    <img
+                      src="/guias/Mortem_Form2.webp"
+                      alt="Mortem"
+                      className="w-28 h-28 sm:w-36 sm:h-36 object-contain select-none"
+                    />
+                  }
+                >
+                  <Spine2DViewer
+                    frameless
+                    skelUrl="/spine/mortem/mortem.skel"
+                    atlasUrl="/spine/mortem/mortem.atlas"
+                    animation="000_Idle"
+                    scale={1.1}
+                    title="Mortem 2.5D"
+                    fallbackSrc="/guias/Mortem_Form2.webp"
+                    fallbackClassName="w-28 h-28 sm:w-36 sm:h-36 object-contain select-none"
+                  />
+                </Suspense>
+              </div>
               {phase === 'groggy' && (
                 <motion.div
                   initial={{ scale: 0.7, opacity: 0 }}
                   animate={{ scale: [1, 1.08, 1], opacity: 1 }}
                   transition={{ duration: 0.8, repeat: Infinity }}
-                  className="absolute -bottom-1 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-md bg-amber-500 text-black font-mono text-[9px] font-extrabold uppercase whitespace-nowrap shadow-lg"
+                  className="absolute -bottom-1 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-md bg-amber-500 text-black font-mono text-[9px] font-extrabold uppercase whitespace-nowrap shadow-lg z-20"
                 >
                   DÉBIL: ATACANTE ×1.5
                 </motion.div>
@@ -1191,12 +1212,408 @@ const CombatRallyTop4Scene: React.FC = () => {
 };
 
 /* ============================================================================
+   SCENE 1B: MAPA ISOMÉTRICO DE INVOCACIÓN (4x4, ZONA ROJA ~14x14 Y ANILLO RALLY)
+   ============================================================================ */
+const MortemSpawnZoneScene: React.FC = () => {
+  const { animationsEnabled } = useMotion();
+  const [step, setStep] = useState<'summon' | 'redzone' | 'rally'>('redzone');
+
+  // Isometric diamond helper centered at (320, 175), tile half-width=20, half-height=11
+  const isoPoint = (gx: number, gy: number) => ({
+    x: 320 + (gx - gy) * 20,
+    y: 175 + (gx + gy) * 11,
+  });
+
+  const diamondPath = (cx: number, cy: number, radius: number) => {
+    const top = isoPoint(cx - radius, cy - radius);
+    const right = isoPoint(cx + radius, cy - radius);
+    const bottom = isoPoint(cx + radius, cy + radius);
+    const left = isoPoint(cx - radius, cy + radius);
+    return `M ${top.x} ${top.y} L ${right.x} ${right.y} L ${bottom.x} ${bottom.y} L ${left.x} ${left.y} Z`;
+  };
+
+  // Bases positioned right on the outer edge of the red zone (radius 7)
+  const allyRingBases = [
+    { id: 'leader', gx: -8.3, gy: 1.5, label: 'Líder Rally ★', isLeader: true },
+    { id: 'a1', gx: -8.4, gy: -1.4, label: 'Aliado', isLeader: false },
+    { id: 'a2', gx: -8.3, gy: 4.3, label: 'Aliado', isLeader: false },
+    { id: 'a3', gx: -5.4, gy: 8.2, label: 'Aliado', isLeader: false },
+    { id: 'a4', gx: -2.0, gy: 8.4, label: 'Aliado', isLeader: false },
+    { id: 'a5', gx: 1.8, gy: 8.3, label: 'Aliado', isLeader: false },
+  ];
+
+  const farAlly = { gx: 8.8, gy: 6.2 };
+  const leaderPos = isoPoint(-8.3, 1.5);
+  const bossPos = isoPoint(0, 0);
+  const farPos = isoPoint(farAlly.gx, farAlly.gy);
+
+  return (
+    <div className="rounded-2xl overflow-hidden border border-red-500/35 bg-gradient-to-br from-[#140709] via-[#09090d] to-[#050507] shadow-[0_16px_45px_rgba(0,0,0,0.72)]">
+      {/* Top Interactive Step Tabs */}
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-black/70 border-b border-white/[0.08]">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {[
+            { id: 'summon' as const, label: '1. Invocar (4×4)' },
+            { id: 'redzone' as const, label: '2. Zona Roja (~14×14)' },
+            { id: 'rally' as const, label: '3. Anillo de Rally' },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setStep(tab.id)}
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-mono text-[10px] uppercase font-bold cursor-pointer transition-all ${
+                step === tab.id
+                  ? tab.id === 'summon'
+                    ? 'bg-emerald-600 text-white shadow-[0_0_14px_rgba(16,185,129,0.45)]'
+                    : tab.id === 'redzone'
+                    ? 'bg-red-600 text-white shadow-[0_0_14px_rgba(239,68,68,0.45)]'
+                    : 'bg-amber-500 text-black shadow-[0_0_14px_rgba(245,158,11,0.5)]'
+                  : 'bg-white/[0.05] text-gray-400 hover:text-white'
+              }`}
+            >
+              <MapPin size={11} />
+              <span>{tab.label}</span>
+            </button>
+          ))}
+        </div>
+
+        <span className="font-mono text-[10px] text-amber-300 font-bold">
+          {step === 'summon'
+            ? 'Terreno despejado'
+            : step === 'redzone'
+            ? 'Prep: 3:00 · Pelea: 30:00'
+            : 'Viaje mín: ~24–25s'}
+        </span>
+      </div>
+
+      {/* Isometric Tactical Map + Live Mortem 2.5D Spine */}
+      <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] min-h-[260px] max-h-[390px] bg-[radial-gradient(circle_at_50%_48%,rgba(127,29,29,0.22),rgba(7,8,11,0.98)_72%)] overflow-hidden">
+        {/* Isometric Grid SVG */}
+        <svg
+          viewBox="0 0 640 360"
+          className="absolute inset-0 w-full h-full select-none pointer-events-none"
+          preserveAspectRatio="xMidYMid meet"
+        >
+          {/* Outer playable terrain diamond */}
+          <path
+            d={diamondPath(0, 0, 11)}
+            fill="rgba(255,255,255,0.015)"
+            stroke="rgba(255,255,255,0.06)"
+            strokeWidth="1"
+          />
+
+          {/* Isometric grid lines */}
+          {Array.from({ length: 15 }, (_, i) => i - 7).map((idx) => {
+            const a1 = isoPoint(idx, -7);
+            const a2 = isoPoint(idx, 7);
+            const b1 = isoPoint(-7, idx);
+            const b2 = isoPoint(7, idx);
+            return (
+              <g key={idx}>
+                <line
+                  x1={a1.x}
+                  y1={a1.y}
+                  x2={a2.x}
+                  y2={a2.y}
+                  stroke={step === 'redzone' || step === 'rally' ? 'rgba(239,68,68,0.28)' : 'rgba(255,255,255,0.09)'}
+                  strokeWidth="1"
+                />
+                <line
+                  x1={b1.x}
+                  y1={b1.y}
+                  x2={b2.x}
+                  y2={b2.y}
+                  stroke={step === 'redzone' || step === 'rally' ? 'rgba(239,68,68,0.28)' : 'rgba(255,255,255,0.09)'}
+                  strokeWidth="1"
+                />
+              </g>
+            );
+          })}
+
+          {/* Prohibited Red Zone (~14x14 diamond = 5-tile margin around 4x4 boss) */}
+          {(step === 'redzone' || step === 'rally') && (
+            <>
+              <path
+                d={diamondPath(0, 0, 7)}
+                fill="rgba(220,38,38,0.22)"
+                stroke="rgba(248,113,113,0.8)"
+                strokeWidth="2"
+              />
+              {/* Optimal teleport edge glow just outside red border */}
+              <path
+                d={diamondPath(0, 0, 8.2)}
+                fill="none"
+                stroke="rgba(52,211,153,0.45)"
+                strokeWidth="1.5"
+                strokeDasharray="6 5"
+              />
+            </>
+          )}
+
+          {/* 4x4 Green Summon Footprint */}
+          <path
+            d={diamondPath(0, 0, 2)}
+            fill={step === 'summon' ? 'rgba(34,197,94,0.34)' : 'rgba(239,68,68,0.22)'}
+            stroke={step === 'summon' ? '#4ade80' : '#f87171'}
+            strokeWidth="2"
+          />
+
+          {/* Red pulsing halo under Mortem */}
+          {(step === 'redzone' || step === 'rally') && (
+            <ellipse
+              cx={bossPos.x}
+              cy={bossPos.y + 4}
+              rx="64"
+              ry="34"
+              fill="rgba(239,68,68,0.18)"
+              stroke="rgba(248,113,113,0.85)"
+              strokeWidth="2"
+            />
+          )}
+
+          {/* Step 1: Obstacles blocking bad spawn spots */}
+          {step === 'summon' && (
+            <>
+              {[
+                { gx: 4.5, gy: -4.2, label: 'Torre' },
+                { gx: 5.5, gy: 2.5, label: 'Fábrica' },
+                { gx: -5.2, gy: -3.5, label: 'Nodo Nv.8' },
+              ].map((obs) => {
+                const p = isoPoint(obs.gx, obs.gy);
+                return (
+                  <g key={obs.label}>
+                    <path
+                      d={diamondPath(obs.gx, obs.gy, 1)}
+                      fill="rgba(239,68,68,0.35)"
+                      stroke="#f87171"
+                      strokeWidth="1.2"
+                    />
+                    <text
+                      x={p.x}
+                      y={p.y + 3}
+                      textAnchor="middle"
+                      fill="#fecaca"
+                      fontSize="9"
+                      fontFamily="monospace"
+                      fontWeight="700"
+                    >
+                      ✕ {obs.label}
+                    </text>
+                  </g>
+                );
+              })}
+            </>
+          )}
+
+          {/* Step 2: Blocked teleport inside red zone vs Allowed edge */}
+          {step === 'redzone' && (() => {
+            const badP = isoPoint(-3.5, 3.2);
+            const goodP = isoPoint(-8.2, 2.2);
+            return (
+              <>
+                <g>
+                  <circle cx={badP.x} cy={badP.y} r="13" fill="rgba(127,29,29,0.85)" stroke="#f87171" strokeWidth="1.5" />
+                  <text x={badP.x} y={badP.y + 4} textAnchor="middle" fill="#fecaca" fontSize="11" fontWeight="700">✕</text>
+                  <text x={badP.x} y={badP.y + 24} textAnchor="middle" fill="#fca5a5" fontSize="9" fontFamily="monospace" fontWeight="700">
+                    Bloqueado (Zona Roja)
+                  </text>
+                </g>
+                <g>
+                  <circle cx={goodP.x} cy={goodP.y} r="15" fill="rgba(6,78,59,0.9)" stroke="#34d399" strokeWidth="2" />
+                  <text x={goodP.x} y={goodP.y + 4} textAnchor="middle" fill="#a7f3d0" fontSize="12" fontWeight="700">✓</text>
+                  <line
+                    x1={goodP.x + 12}
+                    y1={goodP.y - 6}
+                    x2={bossPos.x - 28}
+                    y2={bossPos.y + 6}
+                    stroke="#38bdf8"
+                    strokeWidth="2"
+                    strokeDasharray="5 4"
+                  />
+                  <rect x={(goodP.x + bossPos.x) / 2 - 44} y={(goodP.y + bossPos.y) / 2 - 14} width="88" height="17" rx="4" fill="rgba(0,0,0,0.85)" stroke="#38bdf8" strokeWidth="1" />
+                  <text x={(goodP.x + bossPos.x) / 2} y={(goodP.y + bossPos.y) / 2 - 2} textAnchor="middle" fill="#7dd3fc" fontSize="9" fontFamily="monospace" fontWeight="700">
+                    ~24–25s ida/vuelta
+                  </text>
+                </g>
+              </>
+            );
+          })()}
+
+          {/* Step 3: Alliance Hive Ring + Rally Leader + Pizza Effect */}
+          {step === 'rally' && (
+            <>
+              {/* Fast join lines to Rally Leader */}
+              {allyRingBases
+                .filter((b) => !b.isLeader)
+                .map((b) => {
+                  const bp = isoPoint(b.gx, b.gy);
+                  return (
+                    <line
+                      key={`line-${b.id}`}
+                      x1={bp.x}
+                      y1={bp.y}
+                      x2={leaderPos.x}
+                      y2={leaderPos.y}
+                      stroke="#34d399"
+                      strokeWidth="1.6"
+                      strokeDasharray="4 3"
+                    />
+                  );
+                })}
+
+              {/* Leader Rally launch line to Mortem */}
+              <line
+                x1={leaderPos.x}
+                y1={leaderPos.y}
+                x2={bossPos.x - 22}
+                y2={bossPos.y + 4}
+                stroke="#f59e0b"
+                strokeWidth="3"
+                strokeDasharray="7 4"
+              />
+
+              {/* Slow far ally delaying the whole rally */}
+              <line
+                x1={farPos.x}
+                y1={farPos.y}
+                x2={leaderPos.x}
+                y2={leaderPos.y}
+                stroke="#ef4444"
+                strokeWidth="2"
+                strokeDasharray="4 4"
+              />
+              <circle cx={farPos.x} cy={farPos.y} r="11" fill="rgba(127,29,29,0.9)" stroke="#f87171" strokeWidth="1.5" />
+              <text x={farPos.x} y={farPos.y + 3} textAnchor="middle" fill="#fecaca" fontSize="9" fontFamily="monospace" fontWeight="700">
+                !
+              </text>
+              <text x={farPos.x - 10} y={farPos.y + 22} textAnchor="middle" fill="#fca5a5" fontSize="9" fontFamily="monospace" fontWeight="700">
+                Lejos = frena la rally
+              </text>
+
+              {/* Ring Bases */}
+              {allyRingBases.map((b) => {
+                const p = isoPoint(b.gx, b.gy);
+                return (
+                  <g key={b.id}>
+                    <circle
+                      cx={p.x}
+                      cy={p.y}
+                      r={b.isLeader ? 14 : 9}
+                      fill={b.isLeader ? 'rgba(180,83,9,0.95)' : 'rgba(6,78,59,0.9)'}
+                      stroke={b.isLeader ? '#fbbf24' : '#34d399'}
+                      strokeWidth={b.isLeader ? 2.2 : 1.4}
+                    />
+                    <text
+                      x={p.x}
+                      y={p.y + 3}
+                      textAnchor="middle"
+                      fill="#ffffff"
+                      fontSize={b.isLeader ? '10' : '8'}
+                      fontFamily="monospace"
+                      fontWeight="700"
+                    >
+                      {b.isLeader ? '★' : 'HQ'}
+                    </text>
+                    {b.isLeader && (
+                      <text
+                        x={p.x}
+                        y={p.y - 19}
+                        textAnchor="middle"
+                        fill="#fde68a"
+                        fontSize="9"
+                        fontFamily="monospace"
+                        fontWeight="700"
+                      >
+                        Líder Rally
+                      </text>
+                    )}
+                  </g>
+                );
+              })}
+            </>
+          )}
+        </svg>
+
+        {/* Live 2.5D Spine Mortem Positioned Exactly on Center 4x4 Tile */}
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center -translate-y-4 sm:-translate-y-5">
+          <div className="w-36 h-36 sm:w-48 sm:h-48 flex items-center justify-center drop-shadow-[0_10px_24px_rgba(239,68,68,0.55)]">
+            <Suspense
+              fallback={
+                <img
+                  src="/guias/Mortem_Form2.webp"
+                  alt="Mortem"
+                  className="w-28 h-28 sm:w-36 sm:h-36 object-contain"
+                />
+              }
+            >
+              <Spine2DViewer
+                frameless
+                skelUrl="/spine/mortem/mortem.skel"
+                atlasUrl="/spine/mortem/mortem.atlas"
+                animation="000_Idle"
+                scale={1.15}
+                title="Mortem 2.5D"
+                fallbackSrc="/guias/Mortem_Form2.webp"
+                fallbackClassName="w-28 h-28 sm:w-36 sm:h-36 object-contain"
+              />
+            </Suspense>
+          </div>
+        </div>
+
+        {/* Floating In-Game Style Badge */}
+        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-3 py-1 rounded-full bg-black/85 border border-white/15 backdrop-blur-md">
+          <span
+            className={`w-2 h-2 rounded-full ${
+              animationsEnabled ? 'animate-pulse' : ''
+            } ${
+              step === 'summon'
+                ? 'bg-emerald-400'
+                : step === 'redzone'
+                ? 'bg-red-500'
+                : 'bg-amber-400'
+            }`}
+          />
+          <span className="font-mono text-[10px] sm:text-[11px] font-bold text-white whitespace-nowrap">
+            {step === 'summon'
+              ? 'Huella Verde 4×4 · Invocar en claro libre'
+              : step === 'redzone'
+              ? 'Mortem · Zona Roja ~14×14 · El combate comienza en: 00:02:36'
+              : 'Líder en borde rojo + Aliados pegados = Rally instantánea'}
+          </span>
+        </div>
+      </div>
+
+      {/* Explanatory Footer */}
+      <div className="p-3.5 sm:p-4 bg-black/60 border-t border-white/[0.08] text-xs font-inter text-gray-200 leading-relaxed">
+        {step === 'summon' && (
+          <>
+            <strong className="text-emerald-300">PASO 1 · INVOCAR EN CLARO DESPEJADO:</strong> El R4/R5 coloca el cuadro verde de <strong>4×4</strong> lejos de torres, fábricas, laboratorios y nodos de farmeo para dejar libre el borde exterior donde se teletransportará toda la alianza.
+          </>
+        )}
+        {step === 'redzone' && (
+          <>
+            <strong className="text-red-300">PASO 2 · ZONA ROJA PROHIBIDA (~14×14):</strong> Al invocarlo, Mortem bloquea <strong>5 casillas de margen</strong> alrededor. Nadie puede trasladar su base dentro del área roja: colócate <strong>justo tocando la línea roja exterior</strong> para lograr el viaje mínimo de <strong>~24–25 segundos</strong>.
+          </>
+        )}
+        {step === 'rally' && (
+          <>
+            <strong className="text-amber-300">PASO 3 · ANILLO JUNTO AL LÍDER DE RALLY:</strong> Aunque la rally se llene rápido (6–8 cuentas altas llenan ~1.2M), el líder <strong>no sale hasta que todas las marchas unidas lleguen a su base</strong>. Si alguien se une desde lejos, frena a todo el clan. ¡Pégate al líder!
+          </>
+        )}
+      </div>
+    </div>
+  );
+};
+
+/* ============================================================================
    DISPATCHER COMPONENT
    ============================================================================ */
 export const GuideMotionVisual: React.FC<{ sceneId: GuideSceneId }> = ({ sceneId }) => {
   switch (sceneId) {
     case 'mortem-prep-convoy':
       return <MortemPrepConvoyScene />;
+    case 'mortem-spawn-zone':
+      return <MortemSpawnZoneScene />;
     case 'mortem-shield-groggy':
       return <MortemShieldGroggyScene />;
     case 'mortem-troop-ratio':
