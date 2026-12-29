@@ -59,7 +59,7 @@ export const GUIAS_DATA: GuideDossier[] = [
     gridSpan: 'col-span-12 lg:col-span-8 min-h-[320px]',
     isHero: true,
     takeaways: [
-      'Preparación (2 Días) — Ojo con el Reinicio a 0: Cada paso de misión se reinicia a cero al completarse. Cerrar 8/8 al día exige 79.7M de Recursos (0⚡, la mejor F2P), 222 Infectados (2,220⚡) o 160 B.O.W. (4,000⚡).',
+      'Preparación (2 Días) — Ojo con el Reinicio a 0: Cada paso de misión se reinicia a cero al completarse. Cerrar 8/8 al día exige 79.7M de Recursos (0⚡), 160 B.O.W. (¡unirte a rallies de tu alianza cuenta gratis sin gastar tú los 25⚡!) o 222 Infectados (2,220⚡).',
       'Invocación, Zona 8×8 y 30 Minutos: Evento exclusivo de tu alianza (evita activarlo junto con otro evento). Invócalo en un claro sin torres ni nodos cerca: deja 5 casillas mínimas alrededor (cuadro prohibido ~8×8 ➔ viaje mínimo ~24–25s). Preparación de 3:00 y pelea de 30:00 exactos.',
       '0 Estamina y Fatiga Exacta (+25 vs +12): Atacar NO gasta estamina, pero en Escudo o Rally suma +25 de fatiga (4 golpes = bloqueo de 2 min), mientras que atacar solo en Groggy suma solo +12 (8 golpes antes de fatigarte, ¡la mitad!). Puedes usar 4 de tus 6 marchas.',
       'Groggy Exacto (2:00 ➔ 1:15) + Curación Gratis: El aturdimiento dura 2:00 la 1.ª vez y baja -15s cada ciclo (2:00 ➔ 1:45 ➔ 1:30 ➔ 1:15 mín.). Activa Capacidad (+10%/+25%: 140K ➔ 170K) + Excella (+30% vel.), y cura en lotes de ~1h con ayudas de alianza.'
@@ -68,16 +68,16 @@ export const GUIAS_DATA: GuideDossier[] = [
       {
         title: '1. Preparación (2 Días): Misiones que se Reinician a 0 y Energía Real',
         narrative:
-          'Durante los 2 días de Preparación Previa tu alianza sube el daño contra Mortem desde ×1.1 hasta ×9.5 (+850%). Pero hay una trampa que casi nadie explica: cada vez que completas un paso de misión, el contador vuelve a 0. Es decir, para llegar al paso 8/8 en un día NO son 40M de recursos ni 60 infectados, sino la suma acumulada de los 8 pasos: 79.7M de Recursos (0 energía), 222 Infectados (2,220 energía a 10⚡ c/u) y 160 B.O.W. (4,000 energía a 25⚡ c/u). Como al día recibes 290⚡ fijos (120 + 120 de botes + 50 del libro) más hasta 288⚡ de regeneración pasiva (1 cada 5 min si no dejas que se trabe en el tope de 240), Recolección es tu mejor fuente gratis y para cerrar Infectados/B.O.W. al 8/8 necesitas latas ahorradas.',
+          'Durante los 2 días de Preparación Previa tu alianza sube el daño contra Mortem desde ×1.1 hasta ×9.5 (+850%). Pero hay una trampa que casi nadie explica: cada vez que completas un paso de misión, el contador vuelve a 0. Es decir, para llegar al paso 8/8 en un día NO son 40M de recursos ni 60 infectados, sino la suma acumulada de los 8 pasos: 79.7M de Recursos (0⚡), 160 B.O.W. y 222 Infectados (2,220⚡ a 10⚡ c/u). ¡Gran ventaja en B.O.W.!: solo quien inicia la rally paga los 25⚡, pero unirte a las rallies de B.O.W. de tus compañeros también cuenta para tu misión, así que entre toda la alianza pueden sacar los 160 sin quemar tanta energía.',
         sceneId: 'mortem-prep-convoy',
         callout: {
-          label: 'Regla de Oro de Energía (Tope 240⚡)',
-          text: 'Nunca dejes tu barra llena en 240/240 o perderás la regeneración de 1⚡ cada 5 min (+288⚡/día). Además, Infectados (10⚡) cuesta casi la mitad de energía que B.O.W. (25⚡) por los mismos 840 puntos.',
+          label: 'Regla de Oro: Tope 240⚡ + Rallies de B.O.W. Compartidas',
+          text: 'Recibes 290⚡ fijos al día (120 + 120 botes + 50 libro) más hasta +288⚡ de regeneración (1⚡ cada 5 min si no la dejas trabarse en 240). Únete siempre a todas las rallies de B.O.W. del clan para avanzar los 160 sin gastar tú los 25⚡.',
           tone: 'metric'
         },
         points: [
-          'Totales reales acumulados por día (8/8 = 840 pts): Recolección = 79.7M (0⚡) | Infectados = 222 (2,220⚡) | B.O.W. = 160 (4,000⚡). Se reinician del Día 1 al Día 2.',
-          'Los pasos 6, 7 y 8 dan el 57% de los puntos (480 de 840 pts), pero exigen muchas latas en Infectados/B.O.W.: prioriza siempre cerrar Recolección (0⚡) y gastar tu energía diaria en Infectados.',
+          'Totales reales acumulados por día (8/8 = 840 pts): Recolección = 79.7M (0⚡) | B.O.W. = 160 (25⚡ el líder, 0⚡ al unirte a rallies de la alianza) | Infectados = 222 (2,220⚡).',
+          'Los pasos 6, 7 y 8 dan el 57% de los puntos (480 de 840 pts): prioriza cerrar Recolección (0⚡), únete a todas las rallies de B.O.W. del clan y usa tu energía diaria en Infectados.',
           'Cada punto reclamado te da además 1 Moneda de Alianza gratis, incluso después de que el buff llegue a los 160,000 pts (Nivel 10).'
         ]
       },

@@ -101,7 +101,7 @@ La Preparación Previa dura **2 días** con **las mismas 7 categorías cada día
 - **Cada paso se reinicia a `0` al completarlo** (los requisitos se **suman** entre sí, NO es solo el último valor):
   - **Recolectar Recursos (`0` energía):** `200K + 500K + 1M + 3M + 5M + 10M + 20M + 40M` = **`79.7M` acumulados al día** (`840 pts`). Única misión 100% gratis sin límite de energía.
   - **Eliminar Infectados (`10` energía c/u):** `3 + 7 + 12 + 20 + 30 + 40 + 50 + 60` = **`222` infectados al día** = **`2,220` energía**.
-  - **Atacar B.O.W. (`25` energía c/u):** `3 + 6 + 10 + 15 + 21 + 28 + 35 + 42` = **`160` B.O.W. al día** = **`4,000` energía**.
+  - **Atacar B.O.W. (`25` energía solo el líder / `0` al unirte):** `3 + 6 + 10 + 15 + 21 + 28 + 35 + 42` = **`160` B.O.W. al día**. ¡Unirse a las rallies de B.O.W. de otros miembros de tu alianza cuenta para tu misión sin gastar tú los `25⚡`, por lo que los `160` B.O.W. se completan en equipo!
 - **Economía oficial de Energía diaria:**
   - **Botes gratuitos diarios:** `120` al reinicio + `120` a mitad del día = **`240⚡`**.
   - **Libro de Supervivencia (cada ~20–22h):** **`+50⚡`** (total fijo = **`290⚡/día`**).

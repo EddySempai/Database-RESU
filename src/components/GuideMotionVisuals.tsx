@@ -129,19 +129,19 @@ const MortemPrepConvoyScene: React.FC = () => {
     },
     bow: {
       title: 'Atacar B.O.W. (Rallies)',
-      badge: '25 Energía / rally',
-      totalLabel: '160 B.O.W. = 4,000 Energía',
+      badge: '25⚡ Líder · 0⚡ al Unirte',
+      totalLabel: '160 B.O.W. entre toda la alianza',
       steps: [
-        { req: '3', cum: '3 (75⚡)', pts: 50 },
-        { req: '6', cum: '9 (225⚡)', pts: 60 },
-        { req: '10', cum: '19 (475⚡)', pts: 70 },
-        { req: '15', cum: '34 (850⚡)', pts: 80 },
-        { req: '21', cum: '55 (1,375⚡)', pts: 100 },
-        { req: '28', cum: '83 (2,075⚡)', pts: 120 },
-        { req: '35', cum: '118 (2,950⚡)', pts: 160 },
-        { req: '42', cum: '160 (4,000⚡)', pts: 200 },
+        { req: '3', cum: '3 B.O.W.', pts: 50 },
+        { req: '6', cum: '9 B.O.W.', pts: 60 },
+        { req: '10', cum: '19 B.O.W.', pts: 70 },
+        { req: '15', cum: '34 B.O.W.', pts: 80 },
+        { req: '21', cum: '55 B.O.W.', pts: 100 },
+        { req: '28', cum: '83 B.O.W.', pts: 120 },
+        { req: '35', cum: '118 B.O.W.', pts: 160 },
+        { req: '42', cum: '160 B.O.W.', pts: 200 },
       ],
-      note: 'Cada B.O.W. gasta 25⚡ (2.5× más que un infectado). Cerrar 8/8 exige 160 B.O.W. = 4,000⚡ por los mismos 840 pts. Si tienes poca energía, prioriza primero Infectados (2,220⚡) y Recolección (0⚡).',
+      note: '¡Truco de alianza! Solo quien inicia la rally paga los 25⚡: si te unes a las rallies de B.O.W. de tus compañeros TAMBIÉN cuenta para tu misión sin gastar tú los 25⚡. Mantente atento al chat/rallies para cerrar los 160 B.O.W. entre todo el clan.',
     },
   };
 
@@ -1377,29 +1377,47 @@ const MortemSpawnZoneScene: React.FC = () => {
             />
           )}
 
-          {/* Step 1: Obstacles blocking bad spawn spots */}
+          {/* Step 1: Real Game Sprites of Obstacles blocking bad spawn spots */}
           {step === 'summon' && (
             <>
               {[
-                { gx: 4.5, gy: -4.2, label: 'Torre' },
-                { gx: 5.5, gy: 2.5, label: 'Fábrica' },
-                { gx: -5.2, gy: -3.5, label: 'Nodo Nv.8' },
+                { gx: 4.6, gy: -4.2, label: 'Torre Alianza', img: '/guias/motion/FM_AllyTower_01.webp', size: 44 },
+                { gx: 5.4, gy: 2.8, label: 'Fábrica Alianza', img: '/guias/motion/FM_Ally_Metal.webp', size: 48 },
+                { gx: -5.2, gy: -3.6, label: 'Inst. Combustible', img: '/guias/motion/FM_Ally_Oil.webp', size: 46 },
               ].map((obs) => {
                 const p = isoPoint(obs.gx, obs.gy);
                 return (
                   <g key={obs.label}>
                     <path
-                      d={diamondPath(obs.gx, obs.gy, 1)}
-                      fill="rgba(239,68,68,0.35)"
+                      d={diamondPath(obs.gx, obs.gy, 1.15)}
+                      fill="rgba(239,68,68,0.28)"
                       stroke="#f87171"
                       strokeWidth="1.2"
                     />
+                    <image
+                      href={obs.img}
+                      x={p.x - obs.size / 2}
+                      y={p.y - obs.size * 0.72}
+                      width={obs.size}
+                      height={obs.size}
+                      preserveAspectRatio="xMidYMid meet"
+                    />
+                    <rect
+                      x={p.x - 42}
+                      y={p.y + 11}
+                      width="84"
+                      height="14"
+                      rx="3"
+                      fill="rgba(0,0,0,0.82)"
+                      stroke="rgba(248,113,113,0.55)"
+                      strokeWidth="0.8"
+                    />
                     <text
                       x={p.x}
-                      y={p.y + 3}
+                      y={p.y + 21}
                       textAnchor="middle"
                       fill="#fecaca"
-                      fontSize="9"
+                      fontSize="8.5"
                       fontFamily="monospace"
                       fontWeight="700"
                     >
@@ -1411,24 +1429,41 @@ const MortemSpawnZoneScene: React.FC = () => {
             </>
           )}
 
-          {/* Step 2: Blocked teleport inside red zone vs Allowed edge */}
+          {/* Step 2: Blocked teleport inside red zone vs Allowed edge (with real Mansion sprites) */}
           {step === 'redzone' && (() => {
             const badP = isoPoint(-3.5, 3.2);
             const goodP = isoPoint(-8.2, 2.2);
             return (
               <>
-                <g>
-                  <circle cx={badP.x} cy={badP.y} r="13" fill="rgba(127,29,29,0.85)" stroke="#f87171" strokeWidth="1.5" />
-                  <text x={badP.x} y={badP.y + 4} textAnchor="middle" fill="#fecaca" fontSize="11" fontWeight="700">✕</text>
-                  <text x={badP.x} y={badP.y + 24} textAnchor="middle" fill="#fca5a5" fontSize="9" fontFamily="monospace" fontWeight="700">
-                    Bloqueado (Zona Roja)
+                <g opacity="0.65">
+                  <image
+                    href="/edificios/UI_L_Headquarter_01.webp"
+                    x={badP.x - 20}
+                    y={badP.y - 26}
+                    width="40"
+                    height="40"
+                    preserveAspectRatio="xMidYMid meet"
+                  />
+                  <circle cx={badP.x + 14} cy={badP.y - 14} r="8" fill="#dc2626" stroke="#fecaca" strokeWidth="1.2" />
+                  <text x={badP.x + 14} y={badP.y - 11} textAnchor="middle" fill="#ffffff" fontSize="9" fontWeight="700">✕</text>
+                  <rect x={badP.x - 50} y={badP.y + 14} width="100" height="15" rx="3" fill="rgba(0,0,0,0.85)" stroke="#f87171" strokeWidth="0.8" />
+                  <text x={badP.x} y={badP.y + 24} textAnchor="middle" fill="#fca5a5" fontSize="8.5" fontFamily="monospace" fontWeight="700">
+                    Bloqueado (Rojo)
                   </text>
                 </g>
                 <g>
-                  <circle cx={goodP.x} cy={goodP.y} r="15" fill="rgba(6,78,59,0.9)" stroke="#34d399" strokeWidth="2" />
-                  <text x={goodP.x} y={goodP.y + 4} textAnchor="middle" fill="#a7f3d0" fontSize="12" fontWeight="700">✓</text>
+                  <image
+                    href="/edificios/UI_L_Headquarter_01.webp"
+                    x={goodP.x - 22}
+                    y={goodP.y - 28}
+                    width="44"
+                    height="44"
+                    preserveAspectRatio="xMidYMid meet"
+                  />
+                  <circle cx={goodP.x + 16} cy={goodP.y - 16} r="9" fill="#059669" stroke="#a7f3d0" strokeWidth="1.3" />
+                  <text x={goodP.x + 16} y={goodP.y - 13} textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="700">✓</text>
                   <line
-                    x1={goodP.x + 12}
+                    x1={goodP.x + 18}
                     y1={goodP.y - 6}
                     x2={bossPos.x - 28}
                     y2={bossPos.y + 6}
@@ -1436,7 +1471,7 @@ const MortemSpawnZoneScene: React.FC = () => {
                     strokeWidth="2"
                     strokeDasharray="5 4"
                   />
-                  <rect x={(goodP.x + bossPos.x) / 2 - 44} y={(goodP.y + bossPos.y) / 2 - 14} width="88" height="17" rx="4" fill="rgba(0,0,0,0.85)" stroke="#38bdf8" strokeWidth="1" />
+                  <rect x={(goodP.x + bossPos.x) / 2 - 46} y={(goodP.y + bossPos.y) / 2 - 14} width="92" height="17" rx="4" fill="rgba(0,0,0,0.88)" stroke="#38bdf8" strokeWidth="1" />
                   <text x={(goodP.x + bossPos.x) / 2} y={(goodP.y + bossPos.y) / 2 - 2} textAnchor="middle" fill="#7dd3fc" fontSize="9" fontFamily="monospace" fontWeight="700">
                     ~24–25s ida/vuelta
                   </text>
@@ -1445,7 +1480,7 @@ const MortemSpawnZoneScene: React.FC = () => {
             );
           })()}
 
-          {/* Step 3: Alliance Hive Ring + Rally Leader + Pizza Effect */}
+          {/* Step 3: Alliance Hive Ring + Rally Leader + Pizza Effect (with real HQ sprites) */}
           {step === 'rally' && (
             <>
               {/* Fast join lines to Rally Leader */}
@@ -1488,50 +1523,48 @@ const MortemSpawnZoneScene: React.FC = () => {
                 strokeWidth="2"
                 strokeDasharray="4 4"
               />
-              <circle cx={farPos.x} cy={farPos.y} r="11" fill="rgba(127,29,29,0.9)" stroke="#f87171" strokeWidth="1.5" />
-              <text x={farPos.x} y={farPos.y + 3} textAnchor="middle" fill="#fecaca" fontSize="9" fontFamily="monospace" fontWeight="700">
-                !
-              </text>
-              <text x={farPos.x - 10} y={farPos.y + 22} textAnchor="middle" fill="#fca5a5" fontSize="9" fontFamily="monospace" fontWeight="700">
-                Lejos = frena la rally
+              <image
+                href="/edificios/UI_L_Headquarter_01.webp"
+                x={farPos.x - 16}
+                y={farPos.y - 22}
+                width="32"
+                height="32"
+                preserveAspectRatio="xMidYMid meet"
+              />
+              <rect x={farPos.x - 54} y={farPos.y + 11} width="108" height="15" rx="3" fill="rgba(0,0,0,0.86)" stroke="#f87171" strokeWidth="0.8" />
+              <text x={farPos.x} y={farPos.y + 21} textAnchor="middle" fill="#fca5a5" fontSize="8.5" fontFamily="monospace" fontWeight="700">
+                ! Lejos = frena rally
               </text>
 
-              {/* Ring Bases */}
+              {/* Ring Bases with real Mansion/HQ sprites */}
               {allyRingBases.map((b) => {
                 const p = isoPoint(b.gx, b.gy);
+                const sz = b.isLeader ? 42 : 30;
                 return (
                   <g key={b.id}>
-                    <circle
-                      cx={p.x}
-                      cy={p.y}
-                      r={b.isLeader ? 14 : 9}
-                      fill={b.isLeader ? 'rgba(180,83,9,0.95)' : 'rgba(6,78,59,0.9)'}
-                      stroke={b.isLeader ? '#fbbf24' : '#34d399'}
-                      strokeWidth={b.isLeader ? 2.2 : 1.4}
+                    <image
+                      href={b.isLeader ? '/guias/motion/FM_AllyHQ_01.webp' : '/edificios/UI_L_Headquarter_01.webp'}
+                      x={p.x - sz / 2}
+                      y={p.y - sz * 0.65}
+                      width={sz}
+                      height={sz}
+                      preserveAspectRatio="xMidYMid meet"
                     />
-                    <text
-                      x={p.x}
-                      y={p.y + 3}
-                      textAnchor="middle"
-                      fill="#ffffff"
-                      fontSize={b.isLeader ? '10' : '8'}
-                      fontFamily="monospace"
-                      fontWeight="700"
-                    >
-                      {b.isLeader ? '★' : 'HQ'}
-                    </text>
                     {b.isLeader && (
-                      <text
-                        x={p.x}
-                        y={p.y - 19}
-                        textAnchor="middle"
-                        fill="#fde68a"
-                        fontSize="9"
-                        fontFamily="monospace"
-                        fontWeight="700"
-                      >
-                        Líder Rally
-                      </text>
+                      <>
+                        <rect x={p.x - 36} y={p.y - 38} width="72" height="15" rx="3" fill="rgba(180,83,9,0.92)" stroke="#fbbf24" strokeWidth="1" />
+                        <text
+                          x={p.x}
+                          y={p.y - 28}
+                          textAnchor="middle"
+                          fill="#fef3c7"
+                          fontSize="8.5"
+                          fontFamily="monospace"
+                          fontWeight="700"
+                        >
+                          ★ Líder Rally
+                        </text>
+                      </>
                     )}
                   </g>
                 );
