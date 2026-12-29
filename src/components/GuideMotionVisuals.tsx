@@ -84,209 +84,215 @@ const TacticalTruck: React.FC<{
 );
 
 /* ============================================================================
-   SCENE 1: CONVOY DE RECOLECCIÓN Y BUFF DE ALIANZA (MISIONES DÍA 1 Y 2)
+   SCENE 1: MISIONES ACUMULATIVAS (REINICIO A 0) + ECONOMÍA REAL DE ENERGÍA
    ============================================================================ */
 const MortemPrepConvoyScene: React.FC = () => {
   const { animationsEnabled } = useMotion();
-  const [buffActive, setBuffActive] = useState(true);
+  const [missionTab, setMissionTab] = useState<'gather' | 'infected' | 'bow'>('gather');
+  const [activeStepIdx, setActiveStepIdx] = useState<number>(0);
   const [playing, setPlaying] = useState(true);
-  const [progress, setProgress] = useState(32);
 
   const isRunning = playing && animationsEnabled;
 
+  const missions = {
+    gather: {
+      title: 'Recolectar Recursos',
+      badge: '0 Energía · 100% Gratis',
+      totalLabel: '79.7M acumulados / día',
+      steps: [
+        { req: '200K', cum: '200K', pts: 50 },
+        { req: '500K', cum: '700K', pts: 60 },
+        { req: '1M', cum: '1.7M', pts: 70 },
+        { req: '3M', cum: '4.7M', pts: 80 },
+        { req: '5M', cum: '9.7M', pts: 100 },
+        { req: '10M', cum: '19.7M', pts: 120 },
+        { req: '20M', cum: '39.7M', pts: 160 },
+        { req: '40M', cum: '79.7M', pts: 200 },
+      ],
+      note: 'Cada paso se reinicia a 0 al completarlo: no son 40M en total, sino 200K + 500K + 1M + 3M + 5M + 10M + 20M + 40M = 79.7M al día (840 pts). Como gasta 0 energía, es la mejor misión F2P.',
+    },
+    infected: {
+      title: 'Eliminar Infectados',
+      badge: '10 Energía / ataque',
+      totalLabel: '222 infectados = 2,220 Energía',
+      steps: [
+        { req: '3', cum: '3 (30⚡)', pts: 50 },
+        { req: '7', cum: '10 (100⚡)', pts: 60 },
+        { req: '12', cum: '22 (220⚡)', pts: 70 },
+        { req: '20', cum: '42 (420⚡)', pts: 80 },
+        { req: '30', cum: '72 (720⚡)', pts: 100 },
+        { req: '40', cum: '112 (1,120⚡)', pts: 120 },
+        { req: '50', cum: '162 (1,620⚡)', pts: 160 },
+        { req: '60', cum: '222 (2,220⚡)', pts: 200 },
+      ],
+      note: 'Con tu energía diaria fija (120 + 120 + 50 libro = 290⚡) llegas al Paso 3 (22 infectados). Si aprovechas la regen pasiva (1 cada 5 min sin dejarla llegar al tope de 240, +288⚡/día) llegas al Paso 4–5. Para el 8/8 necesitas latas guardadas.',
+    },
+    bow: {
+      title: 'Atacar B.O.W. (Rallies)',
+      badge: '25 Energía / rally',
+      totalLabel: '160 B.O.W. = 4,000 Energía',
+      steps: [
+        { req: '3', cum: '3 (75⚡)', pts: 50 },
+        { req: '6', cum: '9 (225⚡)', pts: 60 },
+        { req: '10', cum: '19 (475⚡)', pts: 70 },
+        { req: '15', cum: '34 (850⚡)', pts: 80 },
+        { req: '21', cum: '55 (1,375⚡)', pts: 100 },
+        { req: '28', cum: '83 (2,075⚡)', pts: 120 },
+        { req: '35', cum: '118 (2,950⚡)', pts: 160 },
+        { req: '42', cum: '160 (4,000⚡)', pts: 200 },
+      ],
+      note: 'Cada B.O.W. gasta 25⚡ (2.5× más que un infectado). Cerrar 8/8 exige 160 B.O.W. = 4,000⚡ por los mismos 840 pts. Si tienes poca energía, prioriza primero Infectados (2,220⚡) y Recolección (0⚡).',
+    },
+  };
+
+  const cur = missions[missionTab];
+
   useEffect(() => {
     if (!isRunning) return;
-    const stepMs = buffActive ? 220 : 420;
     const id = window.setInterval(() => {
-      setProgress((p) => (p >= 100 ? 12 : p + 4));
-    }, stepMs);
+      setActiveStepIdx((idx) => (idx >= 7 ? 0 : idx + 1));
+    }, 1500);
     return () => window.clearInterval(id);
-  }, [isRunning, buffActive]);
+  }, [isRunning, missionTab]);
 
-  const gatheredM = ((progress / 100) * 40).toFixed(1);
-  const buffLevel = Math.min(10, Math.max(1, Math.ceil((progress / 100) * 10)));
-  const buffMult = [1.1, 1.25, 1.5, 1.9, 2.5, 3.5, 4.7, 6.0, 7.5, 9.5][buffLevel - 1];
-  const cycleSec = buffActive ? 2.6 : 5.0;
-
-  const lanes = [
-    { name: 'Comida', icon: '/edificios/Item_Food.webp', color: '#22c55e', accent: '#86efac', delay: 0 },
-    { name: 'Madera', icon: '/edificios/Item_Wood.webp', color: '#f59e0b', accent: '#fde68a', delay: 0.7 },
-    { name: 'Hierro', icon: '/edificios/Item_Iron.webp', color: '#38bdf8', accent: '#bae6fd', delay: 1.4 },
-  ];
+  const activeStep = cur.steps[activeStepIdx] || cur.steps[0];
+  const cumPts = cur.steps.slice(0, activeStepIdx + 1).reduce((a, s) => a + s.pts, 0);
 
   return (
     <div className="rounded-2xl overflow-hidden border border-amber-500/30 bg-gradient-to-br from-[#120e07] via-[#09090d] to-[#050507] shadow-[0_14px_40px_rgba(0,0,0,0.65)]">
       {/* Top Interactive Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-black/65 border-b border-white/[0.08]">
-        <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-          <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-amber-300 font-bold">
-            Simulación en Vivo · Convoy de Preparación (Día 1 y 2)
-          </span>
+        <div className="flex flex-wrap items-center gap-1.5">
+          {[
+            { id: 'gather' as const, label: 'Recolección (0⚡)' },
+            { id: 'infected' as const, label: 'Infectados (10⚡)' },
+            { id: 'bow' as const, label: 'B.O.W. (25⚡)' },
+          ].map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => {
+                setMissionTab(t.id);
+                setActiveStepIdx(0);
+              }}
+              className={`px-2.5 py-1 rounded-lg font-mono text-[10px] uppercase font-bold cursor-pointer transition-all ${
+                missionTab === t.id
+                  ? t.id === 'gather'
+                    ? 'bg-emerald-600 text-white'
+                    : t.id === 'infected'
+                    ? 'bg-amber-500 text-black'
+                    : 'bg-red-600 text-white'
+                  : 'bg-white/[0.05] text-gray-400 hover:text-white'
+              }`}
+            >
+              {t.label}
+            </button>
+          ))}
         </div>
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setBuffActive((v) => !v)}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border font-mono text-[10px] uppercase font-bold cursor-pointer transition-all ${
-              buffActive
-                ? 'bg-amber-500/25 border-amber-400 text-amber-200 shadow-[0_0_12px_rgba(245,158,11,0.35)]'
-                : 'bg-white/[0.04] border-white/10 text-gray-400 hover:text-white'
-            }`}
-          >
-            <img src="/guias/motion/Buff_Gather_Speed.webp" alt="" className="w-4 h-4 rounded-sm object-contain" />
-            <span>{buffActive ? 'Buff +50% ACTIVO' : 'Activar Buff +50%'}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setPlaying((p) => !p)}
-            className="p-1.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-gray-300 cursor-pointer"
-            title={playing ? 'Pausar animación' : 'Reproducir animación'}
-          >
-            {playing ? <Pause size={12} /> : <Play size={12} />}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => setPlaying((p) => !p)}
+          className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 font-mono text-[10px] text-gray-300 cursor-pointer"
+        >
+          {playing ? <Pause size={11} /> : <Play size={11} />}
+          <span>{playing ? 'Auto' : 'Pausa'}</span>
+        </button>
       </div>
 
-      {/* Animated Map Stage */}
-      <div className="relative p-4 sm:p-5 overflow-hidden">
-        {/* Tactical Radar Grid Background */}
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.07]"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, #f59e0b 1px, transparent 1px), linear-gradient(to bottom, #f59e0b 1px, transparent 1px)',
-            backgroundSize: '28px 28px',
-          }}
-        />
-
-        <div className="relative z-10 grid grid-cols-12 items-center gap-2 sm:gap-4 min-h-[185px]">
-          {/* Left: Mansion Base */}
-          <div className="col-span-3 sm:col-span-2 flex flex-col items-center text-center">
-            <div className="relative p-2 rounded-xl bg-amber-950/35 border border-amber-500/40 shadow-[0_0_24px_rgba(245,158,11,0.2)]">
-              <img
-                src="/edificios/UI_L_Headquarter_01.webp"
-                alt="Mansión"
-                className="w-12 h-12 sm:w-16 sm:h-16 object-contain"
-              />
-              {buffActive && (
-                <img
-                  src="/guias/motion/Buff_Gather_Speed.webp"
-                  alt="Buff velocidad"
-                  className="w-6 h-6 rounded-md border border-amber-300 absolute -top-2 -right-2 shadow-lg"
-                />
-              )}
+      {/* Main Mission Step Reset Visualizer */}
+      <div className="p-4 sm:p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div className="font-bebas text-2xl text-white tracking-wider leading-none">
+              {cur.title}{' '}
+              <span className="font-mono text-[11px] text-amber-300 align-middle">
+                ({cur.badge})
+              </span>
             </div>
-            <span className="mt-1.5 font-mono text-[10px] font-bold text-amber-200 uppercase">Tu Mansión</span>
-            <span className="font-mono text-[9px] text-gray-400">
-              {buffActive ? '~4.5h para 40M' : '~8.5h sin buff'}
+            <div className="font-mono text-[11px] text-gray-400 mt-0.5">
+              Total real 8/8 (se reinicia a 0 en cada paso):{' '}
+              <strong className="text-white">{cur.totalLabel}</strong>
+            </div>
+          </div>
+          <div className="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/35 font-mono text-xs font-bold text-amber-300 tabular-nums">
+            Paso {activeStepIdx + 1}/8 · {cumPts} / 840 pts
+          </div>
+        </div>
+
+        {/* 8-Step Interactive Bars showing reset-to-zero + cumulative sum */}
+        <div className="grid grid-cols-4 sm:grid-cols-8 gap-1.5">
+          {cur.steps.map((s, idx) => {
+            const done = idx < activeStepIdx;
+            const current = idx === activeStepIdx;
+            return (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => {
+                  setPlaying(false);
+                  setActiveStepIdx(idx);
+                }}
+                className={`rounded-xl border p-2 text-center cursor-pointer transition-all ${
+                  current
+                    ? 'border-amber-400 bg-amber-500/20 shadow-[0_0_14px_rgba(245,158,11,0.3)] scale-[1.03]'
+                    : done
+                    ? 'border-emerald-500/45 bg-emerald-950/30'
+                    : 'border-white/[0.08] bg-black/50 hover:border-white/25'
+                }`}
+              >
+                <div className="font-mono text-[9px] text-gray-400">P{idx + 1}</div>
+                <div className={`font-bebas text-lg leading-tight ${current ? 'text-amber-300' : done ? 'text-emerald-300' : 'text-white'}`}>
+                  {s.req}
+                </div>
+                <div className="font-mono text-[9px] font-bold text-amber-300/90">+{s.pts}</div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Animated Reset-to-Zero Progress Bar for Current Step */}
+        <div className="rounded-xl bg-black/65 border border-white/[0.08] p-3 space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px]">
+            <span className="text-gray-300">
+              Paso {activeStepIdx + 1}: empieza en <strong className="text-white">0 ➔ {activeStep.req}</strong>
+            </span>
+            <span className="text-emerald-300 font-bold">
+              Acumulado real hasta Paso {activeStepIdx + 1}: {activeStep.cum}
             </span>
           </div>
-
-          {/* Center: 3 Animated Convoy Lanes */}
-          <div className="col-span-6 sm:col-span-7 flex flex-col justify-between gap-4 py-2">
-            {lanes.map((lane) => (
-              <div key={lane.name} className="relative h-8 flex items-center">
-                {/* Road track */}
-                <div className="w-full h-[2px] border-b border-dashed border-white/20 relative">
-                  <div
-                    className="absolute inset-y-0 left-0 h-[2px] opacity-60"
-                    style={{
-                      width: `${progress}%`,
-                      background: `linear-gradient(to right, ${lane.color}, transparent)`,
-                    }}
-                  />
-                </div>
-
-                {/* Moving Tactical Convoy Vehicle */}
-                <motion.div
-                  key={`${lane.name}-${buffActive}-${isRunning}`}
-                  initial={{ left: '0%' }}
-                  animate={
-                    isRunning
-                      ? { left: ['2%', '74%', '2%'] }
-                      : { left: '38%' }
-                  }
-                  transition={{
-                    duration: cycleSec,
-                    delay: lane.delay,
-                    repeat: Infinity,
-                    ease: 'easeInOut',
-                  }}
-                  className="absolute -top-2.5"
-                >
-                  <TacticalTruck
-                    color={lane.color}
-                    accent={lane.accent}
-                    boosted={buffActive}
-                    label={buffActive ? `+50% ${lane.name}` : lane.name}
-                  />
-                </motion.div>
-              </div>
-            ))}
-          </div>
-
-          {/* Right: 3 Resource Gathering Nodes */}
-          <div className="col-span-3 sm:col-span-3 flex flex-col justify-between gap-2.5">
-            {lanes.map((lane) => (
-              <div
-                key={lane.name}
-                className="flex items-center gap-2 px-2 sm:px-2.5 py-1.5 rounded-xl bg-black/70 border border-white/[0.08]"
-              >
-                <img src={lane.icon} alt={lane.name} className="w-7 h-7 object-contain shrink-0" />
-                <div className="min-w-0">
-                  <div className="font-mono text-[10px] font-bold text-white truncate">Nodo Nv.7</div>
-                  <div className="font-mono text-[9px]" style={{ color: lane.accent }}>
-                    +2.4M/viaje
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Live Telemetry Footer: Mission Progress -> Alliance Buff Level */}
-        <div className="relative z-10 mt-4 pt-3.5 border-t border-white/[0.08] grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div className="rounded-xl bg-black/60 border border-white/[0.07] p-2.5">
-            <div className="flex items-center justify-between font-mono text-[10px] mb-1">
-              <span className="text-gray-400">Meta Recolección Diaria</span>
-              <span className="text-emerald-300 font-bold tabular-nums">{gatheredM}M / 40M</span>
-            </div>
-            <div className="h-2 rounded-full bg-white/[0.06] overflow-hidden">
-              <motion.div
-                className="h-full bg-gradient-to-r from-emerald-500 to-amber-400"
-                animate={{ width: `${progress}%` }}
-                transition={{ duration: 0.25 }}
-              />
-            </div>
-            <div className="flex justify-between font-mono text-[9px] text-gray-500 mt-1">
-              <span>+840 pts/día (1,680 en 2D)</span>
-              <span className="text-amber-300">0 Gemas gastadas</span>
-            </div>
-          </div>
-
-          <div className="rounded-xl bg-black/60 border border-amber-500/25 p-2.5 flex items-center gap-2.5">
-            <img
-              src="/guias/motion/Buff_Mortem_Atk.webp"
-              alt="Buff Mortem"
-              className="w-9 h-9 rounded-lg bg-red-950/60 border border-red-500/40 p-1 object-contain shrink-0"
+          <div className="h-2.5 rounded-full bg-white/[0.06] overflow-hidden">
+            <motion.div
+              key={`${missionTab}-${activeStepIdx}`}
+              initial={{ width: '0%' }}
+              animate={{ width: '100%' }}
+              transition={{ duration: animationsEnabled ? 1.2 : 0.1, ease: 'easeOut' }}
+              className="h-full bg-gradient-to-r from-emerald-500 via-amber-400 to-red-500"
             />
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center justify-between font-mono text-[10px]">
-                <span className="text-gray-300 font-bold">Buff de Alianza</span>
-                <span className="text-amber-300 font-bold">Nv. {buffLevel} / 10</span>
-              </div>
-              <div className="font-bebas text-xl text-white leading-tight tracking-wider">
-                DAÑO ×{buffMult.toFixed(2)}{' '}
-                <span className="font-mono text-[10px] text-emerald-400">
-                  (+{Math.round((buffMult - 1) * 100)}%)
-                </span>
-              </div>
-            </div>
           </div>
         </div>
+
+        {/* Real Daily Stamina Economy Strip */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center font-mono">
+          <div className="rounded-lg bg-black/55 border border-white/10 p-2">
+            <div className="text-[9px] text-gray-400 uppercase">Botes diarios (×2)</div>
+            <div className="text-sm font-bold text-cyan-300">120 + 120 = 240⚡</div>
+          </div>
+          <div className="rounded-lg bg-black/55 border border-white/10 p-2">
+            <div className="text-[9px] text-gray-400 uppercase">Libro (~20–22h)</div>
+            <div className="text-sm font-bold text-emerald-300">+50⚡ / día</div>
+          </div>
+          <div className="rounded-lg bg-black/55 border border-white/10 p-2">
+            <div className="text-[9px] text-gray-400 uppercase">Regen (1 / 5 min)</div>
+            <div className="text-sm font-bold text-amber-300">Hasta +288⚡*</div>
+          </div>
+          <div className="rounded-lg bg-red-950/35 border border-red-500/35 p-2">
+            <div className="text-[9px] text-red-300 uppercase">Tope de barra</div>
+            <div className="text-sm font-bold text-red-200">240⚡ (se pausa)</div>
+          </div>
+        </div>
+
+        <p className="text-xs text-gray-300 font-inter leading-relaxed">{cur.note}</p>
       </div>
     </div>
   );

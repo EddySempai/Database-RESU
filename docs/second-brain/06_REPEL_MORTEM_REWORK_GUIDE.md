@@ -97,11 +97,17 @@ La Preparación Previa dura **2 días** con **las mismas 7 categorías cada día
 | **Usar Gemas** | `1,000` | `5,000` | `10,000` | `30,000` | `50,000` | `75,000` | `100,000` | `150,000` | `840` | **`1,680`** |
 | **Paquete de Estrategia de Mortem** *(Opcional, pago)* | `1 compra` (`+20,000`) | — | — | — | — | — | — | — | `20,000` | **`40,000`** |
 
-#### Matemática rápida para llegar a Nivel 10 (`160,000` pts = `×9.5` daño)
-- **Máximo 100% F2P por jugador (2 días):** **`10,080 puntos`** (`5,040/día`). Con **16 jugadores** al 100% F2P ya se llega a Nivel 10 (`161,280 pts`).
-- **Ruta "Cero Gemas / Cero Aceleradores":** Si cada miembro solo completa las **3 misiones gratis** (*Infectados + B.O.W. + Recolección* = **`5,040 pts`** en 2 días), con **32 miembros activos** la alianza alcanza **`161,280 pts` (Nivel 10 completo)** sin gastar ni una sola gema ni acelerador!
-- **Impacto del Paquete de Estrategia:** Cada compra aporta **`20,000 pts`** (equivale a 4 jugadores haciendo las 3 misiones gratis durante los 2 días). Con 8 compras repartidas entre la alianza se alcanza el Nivel 10 de inmediato.
-- **Tip de Eficiencia (Pasos 6–8):** Los últimos 3 pasos (`120 + 160 + 200 = 480 pts`) representan el **57% de todos los puntos** de cada misión. Vale mucho más completar al `8/8` las 3 misiones baratas (*Infectados, B.O.W., Recolección*) que dejar las 6 misiones a medias en el paso 4 (`260 pts`).
+#### Regla Crítica de Reinicio a 0 y Economía Real de Energía Diaria
+- **Cada paso se reinicia a `0` al completarlo** (los requisitos se **suman** entre sí, NO es solo el último valor):
+  - **Recolectar Recursos (`0` energía):** `200K + 500K + 1M + 3M + 5M + 10M + 20M + 40M` = **`79.7M` acumulados al día** (`840 pts`). Única misión 100% gratis sin límite de energía.
+  - **Eliminar Infectados (`10` energía c/u):** `3 + 7 + 12 + 20 + 30 + 40 + 50 + 60` = **`222` infectados al día** = **`2,220` energía**.
+  - **Atacar B.O.W. (`25` energía c/u):** `3 + 6 + 10 + 15 + 21 + 28 + 35 + 42` = **`160` B.O.W. al día** = **`4,000` energía**.
+- **Economía oficial de Energía diaria:**
+  - **Botes gratuitos diarios:** `120` al reinicio + `120` a mitad del día = **`240⚡`**.
+  - **Libro de Supervivencia (cada ~20–22h):** **`+50⚡`** (total fijo = **`290⚡/día`**).
+  - **Regeneración pasiva:** `1⚡` cada `5 min` (`+288⚡/día`), **se detiene si tu barra llega o supera `240⚡`** (aunque puedes acumular latas por encima de 240, pierdes la regen pasiva).
+  - **Conclusión:** Con `290⚡` fijos haces `29` infectados (Pasos 1–3 = `22`) o `11` B.O.W. (Pasos 1–2 = `9`). Cerrar `8/8` de Infectados (`2,220⚡`) o B.O.W. (`4,000⚡`) exige latas guardadas. Infectados rinde casi el doble de puntos por energía que B.O.W.
+- **Impacto del Paquete de Estrategia:** Cada compra aporta **`20,000 pts`**. Con 8 compras repartidas entre la alianza se alcanza el Nivel 10 (`160,000 pts`) de inmediato.
 
 ---
 
